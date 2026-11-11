@@ -7345,3 +7345,20 @@ Julian: „Ja, deployen“. Live gingen die Zeile im Stop-Hook (prüft den Ordne
 Julian: „im colletions hub sollten die designer zuerst kommen und erst dann die series collections“. `HUB_GROUPS` in `lib/collections.ts` bestimmt die Reihenfolge von Hub und Gruppenlinks: jetzt Gestalter, Reihen, Preise und Listen, Verlage. Tests, tsc, Lint, Build grün; im Browser nicht angesehen, weil sich nur die Reihenfolge ändert. Neu in der Roadmap: 5.10u, Julians Kuratieren der ersten sieben Bücher jeder Sammlung.
 
 **Deploy 2.18s/2.18t (2026-11-11):** Julian: „Ja, veröffentlichen“. Lokal zwei Commits (89ba825b Doku 2.18s, da4d875c 2.18t), `origin/main` hereingeholt (vier Commits; Konflikt in dieser Datei, beide Seiten behalten, der 2.18t-Nachtrag unter seinen Abschnitt gezogen), danach `tsc`, ESLint, 1.821 Tests, `npm run build` (18 von 18 Buchseiten) grün. `/code-review` (hoch) auf da4d875c: sechs Befunde; behoben in 4a49083c ein Test für einen Signal-Bot-Tag und die Zeile K18 im Plan. **Offen gelassen:** die Morgenmail (Herzschlag, 2.18g) zählt Bot-Tage weiter mit; ein Tag mit 1–49 Abweisungen heißt nicht mehr Bot-Tag; an einem Klick-Bot-Tag weicht der „Abgleich“ im Kauf-Trichter um die echten Klicks des Tages ab; der Vergleichszeitraum liest drei Hashes mehr. Gepusht 9059da47..4a49083c, Production `beautifulbooks-2xhhk4qxc` nach 55 s Ready. Einmal geprüft: Startseite lädt im Browser-Bereich. **Nicht geprüft:** `/admin/insights` live — der Browser-Bereich hat kein Admin-Cookie; Julian sieht es beim nächsten Besuch.
+
+## 2026-11-11 — Pinterest-Planung wieder aufgefüllt (ROADMAP 5.5)
+
+Julian: „fülle die warteschlange wieder auf“. Um 20:51 waren in Pinterest nur noch zwei Pins geplant (die zwei Tom-Adams-Pins vom 12.11.); die übrigen zehn sind zu ihren Terminen erschienen und stehen in der Warteschlange jetzt auf `veröffentlicht`. **Neue Pinnwände:** Italian book covers, Book cover design. **Eingeplant, jedes Formular vor „Schedule“ gegen die Datei verglichen, danach Pinterests Liste gelesen (10 geplant):**
+
+| Termin | Pin | Pinnwand |
+|---|---|---|
+| 12.11. 09:00 | *A Game of Thrones*, Mondadori (*Il Grande Inverno*) | Italian |
+| 12.11. 12:00 | Penguin-Clothbound-Wand | Classic |
+| 12.11. 19:00 | *It*, Jahrzehnte (neues Bild mit Motiv-Prüfung) | Covers through the decades |
+| 13.11. 09:00 | *Murder in Mesopotamia*, Tom Adams | Tom Adams |
+| 13.11. 12:00 | Great-Ideas-Wand | Book cover design |
+| 13.11. 15:00 | *The Great Gatsby*, Scribner (Cugat) | Classic |
+| 13.11. 19:00 | *The Shining*, Jahrzehnte (neues Bild) | Covers through the decades |
+| 13.11. 21:00 | *The Mysterious Mr. Quin*, Tom Adams | Tom Adams |
+
+**Warten weiter mit Ja:** fünf Tom-Adams-Pins, die chinesische *Game of Thrones*, die Szafran-Wand, *Gatsby* Jahrzehnte (sechs Cover). **Analytik:** nicht betroffen.

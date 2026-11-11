@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-08",
+  "updated": "2026-11-11",
   "pins": [
     {
       "id": "collection-sf-masterworks",
@@ -155,15 +155,15 @@
     {
       "id": "decades-OL81613W",
       "kind": "decades",
-      "status": "ja",
-      "slot": "2026-11-08 19:00",
+      "status": "geplant",
+      "slot": "2026-11-12 19:00",
       "board": "Covers through the decades",
       "picture": "https://buyitscovers.com/book/OL81613W/pin.jpg",
       "title": "It by Stephen King – book covers by decade, 1980s to 2020s",
       "description": "A selection of 53 book covers of It by Stephen King, one group per decade from the 1980s to the 2020s, counted from 57 printings with a known year on Open Library. Each cover opens its edition with publisher, year and ISBN.",
       "link": "https://buyitscovers.com/book/OL81613W/decades?via=pinterest",
-      "note": "Aus der ersten Liste vom 2026-10-31, noch nicht angelegt. Neues Bild vom 2026-11-08 mit der Motiv-Prüfung: im Cockpit unter „Dev-Server“.",
-      "decided": "2026-11-08"
+      "note": "Aus der ersten Liste vom 2026-10-31, noch nicht angelegt. Neues Bild vom 2026-11-08 mit der Motiv-Prüfung: im Cockpit unter „Dev-Server“. Termin vom Vorschlag 2026-11-08 19:00 verschoben (beim Einplanen am 2026-11-11 vorbei oder anders verteilt). Hochgeladen mit dem neuen Bild vom Dev-Server (Motiv-Prüfung).",
+      "decided": "2026-11-11"
     },
     {
       "id": "decades-OL49488W",
@@ -266,15 +266,15 @@
     {
       "id": "decades-OL81633W",
       "kind": "decades",
-      "status": "ja",
-      "slot": "2026-11-15 19:00",
+      "status": "geplant",
+      "slot": "2026-11-13 19:00",
       "board": "Covers through the decades",
       "picture": "https://buyitscovers.com/book/OL81633W/pin.jpg",
       "title": "The Shining by Stephen King – book covers by decade, 1970s to 2020s",
       "description": "A selection of 59 book covers of The Shining by Stephen King, one group per decade from the 1970s to the 2020s, counted from 74 printings with a known year on Open Library; 14 of them from the 1970s. Each cover opens its edition with publisher, year and ISBN.",
       "link": "https://buyitscovers.com/book/OL81633W/decades?via=pinterest",
-      "note": "Neues Bild vom 2026-11-08 mit der Motiv-Prüfung: im Cockpit unter „Dev-Server“.",
-      "decided": "2026-11-08"
+      "note": "Neues Bild vom 2026-11-08 mit der Motiv-Prüfung: im Cockpit unter „Dev-Server“. Termin vom Vorschlag 2026-11-15 19:00 verschoben (beim Einplanen am 2026-11-11 vorbei oder anders verteilt). Hochgeladen mit dem neuen Bild vom Dev-Server (Motiv-Prüfung).",
+      "decided": "2026-11-11"
     },
     {
       "id": "decades-OL498556W",
@@ -302,7 +302,7 @@
     {
       "id": "general-hugo-award-novel",
       "kind": "wall",
-      "status": "geplant",
+      "status": "veröffentlicht",
       "slot": "2026-11-08 19:00",
       "board": "Science fiction book covers",
       "picture": "https://buyitscovers.com/collections/hugo-award-novel/pin.jpg",
@@ -310,25 +310,25 @@
       "description": "Science fiction book covers of 74 Hugo Award winning novels in year order, from The Demolished Man to Dune, Neuromancer and N. K. Jemisin’s Broken Earth books. Each cover opens the other editions of that book, with publisher, year and ISBN.",
       "link": "https://buyitscovers.com/collections/hugo-award-novel?via=pinterest",
       "note": "Allgemeiner Name fürs Suchen: Pinnwand und Titel tragen den Suchbegriff, das Bild den Namen der Sammlung. Pinterest schlägt vor: „science fiction book covers“. Termin vom Vorschlag 2026-11-07 12:00 verschoben, weil er beim Einplanen am 2026-11-08 vorbei war.",
-      "decided": "2026-11-08"
+      "decided": "2026-11-11"
     },
     {
       "id": "general-penguin-clothbound-classics",
       "kind": "wall",
-      "status": "ja",
-      "slot": "2026-11-08 12:00",
+      "status": "geplant",
+      "slot": "2026-11-12 12:00",
       "board": "Classic book covers",
       "picture": "https://buyitscovers.com/collections/penguin-clothbound-classics/pin.jpg",
       "title": "Classic book covers – Penguin Clothbound Classics by Coralie Bickford-Smith",
       "description": "63 classic book covers from Penguin’s clothbound series, designed by Coralie Bickford-Smith from 2008: a pattern taken from a motif of the book, stamped in foil on coloured cloth. Each cover opens the other editions of that book, with publisher, year and ISBN.",
       "link": "https://buyitscovers.com/collections/penguin-clothbound-classics?via=pinterest",
-      "note": "Allgemeiner Name fürs Suchen: Pinnwand und Titel tragen den Suchbegriff, das Bild den Namen der Sammlung. Pinterest schlägt vor: „classic book covers“, „classic book cover design“.",
-      "decided": "2026-11-08"
+      "note": "Allgemeiner Name fürs Suchen: Pinnwand und Titel tragen den Suchbegriff, das Bild den Namen der Sammlung. Pinterest schlägt vor: „classic book covers“, „classic book cover design“. Termin vom Vorschlag 2026-11-08 12:00 verschoben (beim Einplanen am 2026-11-11 vorbei oder anders verteilt).",
+      "decided": "2026-11-11"
     },
     {
       "id": "general-tom-adams-christie",
       "kind": "wall",
-      "status": "geplant",
+      "status": "veröffentlicht",
       "slot": "2026-11-09 12:00",
       "board": "Vintage paperback covers",
       "picture": "https://buyitscovers.com/collections/tom-adams-christie/pin.jpg",
@@ -336,20 +336,20 @@
       "description": "42 Agatha Christie book covers that Tom Adams painted for Fontana paperbacks between 1963 and 1979: still lifes of the objects in a case, often with a clue hidden among them. Each cover opens the other editions of that book, with publisher, year and ISBN.",
       "link": "https://buyitscovers.com/collections/tom-adams-christie?via=pinterest",
       "note": "Allgemeiner Name fürs Suchen: Pinnwand und Titel tragen den Suchbegriff, das Bild den Namen der Sammlung. Pinterest schlägt vor: „vintage paperback covers“, „agatha christie book covers vintage“.",
-      "decided": "2026-11-08"
+      "decided": "2026-11-11"
     },
     {
       "id": "general-penguin-great-ideas",
       "kind": "wall",
-      "status": "ja",
-      "slot": "2026-11-10 12:00",
+      "status": "geplant",
+      "slot": "2026-11-13 12:00",
       "board": "Book cover design",
       "picture": "https://buyitscovers.com/collections/penguin-great-ideas/pin.jpg",
       "title": "Typography book cover design – Penguin Great Ideas",
       "description": "89 book covers from Penguin’s Great Ideas, from 2004: cream covers set only in type, each in the manner of the time the text was written, by David Pearson, Phil Baines, Catherine Dixon and Alistair Hall. Each cover opens the other editions of that book, with publisher, year and ISBN.",
       "link": "https://buyitscovers.com/collections/penguin-great-ideas?via=pinterest",
-      "note": "Allgemeiner Name fürs Suchen: Pinnwand und Titel tragen den Suchbegriff, das Bild den Namen der Sammlung. Pinterest schlägt vor: „typography book cover design“, „book cover design“.",
-      "decided": "2026-11-08"
+      "note": "Allgemeiner Name fürs Suchen: Pinnwand und Titel tragen den Suchbegriff, das Bild den Namen der Sammlung. Pinterest schlägt vor: „typography book cover design“, „book cover design“. Termin vom Vorschlag 2026-11-10 12:00 verschoben (beim Einplanen am 2026-11-11 vorbei oder anders verteilt).",
+      "decided": "2026-11-11"
     },
     {
       "id": "general-gene-szafran",
@@ -417,7 +417,7 @@
     {
       "id": "cover-OL103123W-ol14912671",
       "kind": "cover",
-      "status": "geplant",
+      "status": "veröffentlicht",
       "slot": "2026-11-08 21:00",
       "board": "Science fiction book covers",
       "picture": "https://covers.openlibrary.org/b/id/14912671.jpg",
@@ -426,7 +426,7 @@
       "alt": "Book cover: Fahrenheit 451 by Ray Bradbury, Ballantine Books, Inc. edition.",
       "link": "https://buyitscovers.com/book/OL103123W?via=pinterest&cover=ol:14912671",
       "note": "Einzel-Cover-Testlinie (Druck von 1953). Jahr und Verlag sind die des frühesten widerspruchsfreien Katalogeintrags mit diesem Bild (1 Eintrag trägt es) — Bild ansehen, ob es dazu passt. Scan 1080 × 2009 px, Open Librarys Original (die Seite zeigt höchstens 500 px). Pinnwand ist ein Vorschlag. Angesehen am 2026-11-04: das Flammengesicht mit Bibliotheksaufkleber, das schon der Vergleichs-Pin zeigte — ein Ballantine-Druck der 1960er/70er, nicht Mugnainis Umschlag von 1953; Jahr genommen. Termin vom Vorschlag 2026-11-05 15:00 verschoben, weil er beim Einplanen am 2026-11-08 vorbei war.",
-      "decided": "2026-11-08"
+      "decided": "2026-11-11"
     },
     {
       "id": "cover-OL103123W-ol14809927",
@@ -444,7 +444,7 @@
     {
       "id": "cover-OL64365W-ol15170942",
       "kind": "cover",
-      "status": "geplant",
+      "status": "veröffentlicht",
       "slot": "2026-11-09 09:00",
       "board": "Science fiction book covers",
       "picture": "https://covers.openlibrary.org/b/id/15170942.jpg",
@@ -453,7 +453,7 @@
       "alt": "Book cover: Brave New World by Aldous Huxley, Harper & Row, Publishers edition, 1946.",
       "link": "https://buyitscovers.com/book/OL64365W?via=pinterest&cover=ol:15170942",
       "note": "Einzel-Cover-Testlinie (Druck von 1946). Jahr und Verlag sind die des frühesten widerspruchsfreien Katalogeintrags mit diesem Bild (1 Eintrag trägt es) — Bild ansehen, ob es dazu passt. Scan 1860 × 2884 px, Open Librarys Original (die Seite zeigt höchstens 500 px). Pinnwand ist ein Vorschlag. Angesehen am 2026-11-04: dieselbe Gestaltung wie der andere Brave-New-World-Pin, ohne Banner — nur einen von beiden nehmen. Termin vom Vorschlag 2026-11-06 09:00 verschoben, weil er beim Einplanen am 2026-11-08 vorbei war.",
-      "decided": "2026-11-08"
+      "decided": "2026-11-11"
     },
     {
       "id": "cover-OL64365W-ol15170710",
@@ -486,7 +486,7 @@
     {
       "id": "cover-OL27258W-ol14538056",
       "kind": "cover",
-      "status": "geplant",
+      "status": "veröffentlicht",
       "slot": "2026-11-09 21:00",
       "board": "Science fiction book covers",
       "picture": "https://covers.openlibrary.org/b/id/14538056.jpg",
@@ -495,12 +495,12 @@
       "alt": "Book cover: Neuromancer by William Gibson, Ace edition, 1984.",
       "link": "https://buyitscovers.com/book/OL27258W?via=pinterest&cover=ol:14538056",
       "note": "Einzel-Cover-Testlinie (Druck von 1984). Jahr und Verlag sind die des frühesten widerspruchsfreien Katalogeintrags mit diesem Bild (1 Eintrag trägt es) — Bild ansehen, ob es dazu passt. Scan 916 × 1568 px, Open Librarys Original (die Seite zeigt höchstens 500 px). Pinnwand ist ein Vorschlag. Angesehen am 2026-11-04: die Ace Science Fiction Special von 1984, Bild gut. Termin vom Vorschlag 2026-11-07 09:00 verschoben, weil er beim Einplanen am 2026-11-08 vorbei war.",
-      "decided": "2026-11-08"
+      "decided": "2026-11-11"
     },
     {
       "id": "cover-OL27258W-ol12685227",
       "kind": "cover",
-      "status": "geplant",
+      "status": "veröffentlicht",
       "slot": "2026-11-10 09:00",
       "board": "German book covers",
       "picture": "https://covers.openlibrary.org/b/id/12685227.jpg",
@@ -509,7 +509,7 @@
       "alt": "Book cover: Neuromancer by William Gibson, Wilhelm Heyne Verlag edition, 1991, German edition.",
       "link": "https://buyitscovers.com/book/OL27258W?via=pinterest&cover=ol:12685227",
       "note": "Einzel-Cover-Testlinie (Deutsch, nicht Englisch). Jahr und Verlag sind die des frühesten widerspruchsfreien Katalogeintrags mit diesem Bild (1 Eintrag trägt es) — Bild ansehen, ob es dazu passt. Scan 650 × 1024 px, Open Librarys Original (die Seite zeigt höchstens 500 px). Pinnwand ist ein Vorschlag. Angesehen am 2026-11-04: Heyne-Taschenbuch, Bild gut. Termin vom Vorschlag 2026-11-07 15:00 verschoben, weil er beim Einplanen am 2026-11-08 vorbei war.",
-      "decided": "2026-11-08"
+      "decided": "2026-11-11"
     },
     {
       "id": "cover-OL1168083W-ol15256129",
@@ -584,7 +584,7 @@
     {
       "id": "cover-OL468431W-ol8238793",
       "kind": "cover",
-      "status": "geplant",
+      "status": "veröffentlicht",
       "slot": "2026-11-09 15:00",
       "board": "Classic book covers",
       "picture": "https://covers.openlibrary.org/b/id/8238793.jpg",
@@ -593,26 +593,26 @@
       "alt": "Book cover: The Great Gatsby by F. Scott Fitzgerald, The New Classics (New Directions) edition.",
       "link": "https://buyitscovers.com/book/OL468431W?via=pinterest&cover=ol:8238793",
       "note": "Einzel-Cover-Testlinie (Druck von 1925). Jahr und Verlag sind die des frühesten widerspruchsfreien Katalogeintrags mit diesem Bild (1 Eintrag trägt es) — Bild ansehen, ob es dazu passt. Das Bild ist zu 81 % eine Farbe — vielleicht ein Einband ohne Umschlag. Scan 887 × 1304 px, Open Librarys Original (die Seite zeigt höchstens 500 px). Pinnwand ist ein Vorschlag. Angesehen am 2026-11-04: Alvin Lustigs Jacke für die New Classics von New Directions (1945), nicht 1925; Jahr genommen — Gestaltung stark.",
-      "decided": "2026-11-08"
+      "decided": "2026-11-11"
     },
     {
       "id": "cover-OL468431W-ol14811160",
       "kind": "cover",
-      "status": "ja",
-      "slot": "2026-11-09 21:00",
+      "status": "geplant",
+      "slot": "2026-11-13 15:00",
       "board": "Classic book covers",
       "picture": "https://covers.openlibrary.org/b/id/14811160.jpg",
       "title": "The Great Gatsby by F. Scott Fitzgerald – C. Scribner's Sons · Classic book cover",
       "description": "The C. Scribner's Sons edition of The Great Gatsby by F. Scott Fitzgerald; publisher and scan are Open Library's record of this printing. The link opens this cover on the book's page, among the 349 covers on record for this book, each with publisher, year and ISBN.",
       "alt": "Book cover: The Great Gatsby by F. Scott Fitzgerald, C. Scribner's Sons edition.",
       "link": "https://buyitscovers.com/book/OL468431W?via=pinterest&cover=ol:14811160",
-      "note": "Einzel-Cover-Testlinie (Druck von 1925). Jahr und Verlag sind die des frühesten widerspruchsfreien Katalogeintrags mit diesem Bild (1 Eintrag trägt es) — Bild ansehen, ob es dazu passt. Das Bild ist zu 61 % eine Farbe — vielleicht ein Einband ohne Umschlag. Scan 996 × 1500 px, Open Librarys Original (die Seite zeigt höchstens 500 px). Pinnwand ist ein Vorschlag. Angesehen am 2026-11-04: Francis Cugats Jacke von 1925 als saubere, moderne Reproduktion (Scribner-Nachdruck), kein Scan von 1925; Jahr genommen.",
-      "decided": "2026-11-08"
+      "note": "Einzel-Cover-Testlinie (Druck von 1925). Jahr und Verlag sind die des frühesten widerspruchsfreien Katalogeintrags mit diesem Bild (1 Eintrag trägt es) — Bild ansehen, ob es dazu passt. Das Bild ist zu 61 % eine Farbe — vielleicht ein Einband ohne Umschlag. Scan 996 × 1500 px, Open Librarys Original (die Seite zeigt höchstens 500 px). Pinnwand ist ein Vorschlag. Angesehen am 2026-11-04: Francis Cugats Jacke von 1925 als saubere, moderne Reproduktion (Scribner-Nachdruck), kein Scan von 1925; Jahr genommen. Termin vom Vorschlag 2026-11-09 21:00 verschoben (beim Einplanen am 2026-11-11 vorbei oder anders verteilt).",
+      "decided": "2026-11-11"
     },
     {
       "id": "cover-OL3335245W-ol14813205",
       "kind": "cover",
-      "status": "geplant",
+      "status": "veröffentlicht",
       "slot": "2026-11-10 15:00",
       "board": "Classic book covers",
       "picture": "https://covers.openlibrary.org/b/id/14813205.jpg",
@@ -621,7 +621,7 @@
       "alt": "Book cover: The Catcher in the Rye by J. D. Salinger, Little, Brown and Co. edition.",
       "link": "https://buyitscovers.com/book/OL3335245W?via=pinterest&cover=ol:14813205",
       "note": "Einzel-Cover-Testlinie (Druck von 1945). Jahr und Verlag sind die des frühesten widerspruchsfreien Katalogeintrags mit diesem Bild (1 Eintrag trägt es) — Bild ansehen, ob es dazu passt. Scan 932 × 1500 px, Open Librarys Original (die Seite zeigt höchstens 500 px). Pinnwand ist ein Vorschlag. Angesehen am 2026-11-04: die Karussellpferd-Jacke der Erstausgabe von 1951 (Michael Mitchell) als saubere Reproduktion — der Datensatz sagt 1945, das Buch erschien 1951; Jahr genommen. Termin vom Vorschlag 2026-11-10 09:00 verschoben (dort lag schon ein anderer Pin).",
-      "decided": "2026-11-08"
+      "decided": "2026-11-11"
     },
     {
       "id": "cover-OL3335245W-ol15172532",
@@ -640,7 +640,7 @@
     {
       "id": "cover-OL27482W-ol15254146",
       "kind": "cover",
-      "status": "geplant",
+      "status": "veröffentlicht",
       "slot": "2026-11-10 21:00",
       "board": "Fantasy book covers",
       "picture": "https://covers.openlibrary.org/b/id/15254146.jpg",
@@ -649,12 +649,12 @@
       "alt": "Book cover: The Hobbit by J.R.R. Tolkien, Ballantine Books edition.",
       "link": "https://buyitscovers.com/book/OL27482W?via=pinterest&cover=ol:15254146",
       "note": "Einzel-Cover-Testlinie (Druck von 1966). Jahr und Verlag sind die des frühesten widerspruchsfreien Katalogeintrags mit diesem Bild (1 Eintrag trägt es) — Bild ansehen, ob es dazu passt. Das Bild ist zu 70 % eine Farbe — vielleicht ein Einband ohne Umschlag. Scan 1433 × 2443 px, Open Librarys Original (die Seite zeigt höchstens 500 px). Pinnwand ist ein Vorschlag. Angesehen am 2026-11-04: Ballantine-Taschenbuch mit Tolkiens Aquarell (Gestaltung ab 1973) und Preis 2,50 $ — ein Druck um 1979, nicht 1966; Jahr genommen.",
-      "decided": "2026-11-08"
+      "decided": "2026-11-11"
     },
     {
       "id": "cover-OL27513W-ol8171445",
       "kind": "cover",
-      "status": "geplant",
+      "status": "veröffentlicht",
       "slot": "2026-11-11 09:00",
       "board": "Fantasy book covers",
       "picture": "https://covers.openlibrary.org/b/id/8171445.jpg",
@@ -663,7 +663,7 @@
       "alt": "Book cover: The Fellowship of the Ring by J.R.R. Tolkien, Houghton Mifflin Company edition.",
       "link": "https://buyitscovers.com/book/OL27513W?via=pinterest&cover=ol:8171445",
       "note": "Einzel-Cover-Testlinie (Druck von 1954). Jahr und Verlag sind die des frühesten widerspruchsfreien Katalogeintrags mit diesem Bild (1 Eintrag trägt es) — Bild ansehen, ob es dazu passt. Das Bild ist zu 75 % eine Farbe — vielleicht ein Einband ohne Umschlag. Scan 787 × 1188 px, Open Librarys Original (die Seite zeigt höchstens 500 px). Pinnwand ist ein Vorschlag. Angesehen am 2026-11-04: Jacke mit Barbara Remingtons Zeichnung („looking-glass landscape“), die Houghton Mifflin ab Mitte der 1960er nutzte — nicht die Erstausgabe von 1954; Jahr genommen.",
-      "decided": "2026-11-08"
+      "decided": "2026-11-11"
     },
     {
       "id": "cover-OL27513W-ol8171449",
@@ -681,16 +681,16 @@
     {
       "id": "cover-OL257943W-ol15127373",
       "kind": "cover",
-      "status": "ja",
-      "slot": "2026-11-11 21:00",
+      "status": "geplant",
+      "slot": "2026-11-12 09:00",
       "board": "Italian book covers",
       "picture": "https://covers.openlibrary.org/b/id/15127373.jpg",
       "title": "A Game of Thrones (Il Grande Inverno) by George R. R. Martin – Mondadori 2000 · Italian book cover",
       "description": "The Mondadori edition of A Game of Thrones by George R. R. Martin, 2000, in Italian as Il Grande Inverno; publisher, year and scan are Open Library's record of this printing. The link opens this cover on the book's page, among the 90 covers on record for this book, each with publisher, year and ISBN.",
       "alt": "Book cover: A Game of Thrones by George R. R. Martin, Mondadori edition, 2000, Italian edition titled Il Grande Inverno.",
       "link": "https://buyitscovers.com/book/OL257943W?via=pinterest&cover=ol:15127373",
-      "note": "Einzel-Cover-Testlinie (Italienisch, nicht Englisch). Jahr und Verlag sind die des frühesten widerspruchsfreien Katalogeintrags mit diesem Bild (1 Eintrag trägt es) — Bild ansehen, ob es dazu passt. Das Bild ist zu 70 % eine Farbe — vielleicht ein Einband ohne Umschlag. Scan 1986 × 3034 px, Open Librarys Original (die Seite zeigt höchstens 500 px). Pinnwand ist ein Vorschlag. Angesehen am 2026-11-04: Mondadori-Hardcover, Bild gut.",
-      "decided": "2026-11-08"
+      "note": "Einzel-Cover-Testlinie (Italienisch, nicht Englisch). Jahr und Verlag sind die des frühesten widerspruchsfreien Katalogeintrags mit diesem Bild (1 Eintrag trägt es) — Bild ansehen, ob es dazu passt. Das Bild ist zu 70 % eine Farbe — vielleicht ein Einband ohne Umschlag. Scan 1986 × 3034 px, Open Librarys Original (die Seite zeigt höchstens 500 px). Pinnwand ist ein Vorschlag. Angesehen am 2026-11-04: Mondadori-Hardcover, Bild gut. Termin vom Vorschlag 2026-11-11 21:00 verschoben (beim Einplanen am 2026-11-11 vorbei oder anders verteilt).",
+      "decided": "2026-11-11"
     },
     {
       "id": "cover-OL257943W-ol15076208",
@@ -737,7 +737,7 @@
     {
       "id": "cover-OL472572W-ol10555802",
       "kind": "cover",
-      "status": "ja",
+      "status": "geplant",
       "slot": "2026-11-13 09:00",
       "board": "Tom Adams – Agatha Christie covers",
       "picture": "https://covers.openlibrary.org/b/id/10555802.jpg",
@@ -746,21 +746,21 @@
       "alt": "Book cover: Murder in Mesopotamia by Agatha Christie, Fontana/Collins edition, 1973, cover art by Tom Adams.",
       "link": "https://buyitscovers.com/book/OL472572W?via=pinterest&cover=ol:10555802",
       "note": "Einzel-Cover-Testlinie, Pinnwand nur aus der Sammlung „Tom Adams' Agatha Christie“ (Julian, 2026-11-04). Jahr und Verlag sind die des frühesten widerspruchsfreien Katalogeintrags mit diesem Bild (1 Eintrag trägt es) — Bild ansehen, ob es dazu passt. Datensatz OL31880140M. Quelle der Sammlung: fontana:939 (collectingchristie.com). Scan 1476 × 2502 px, Open Librarys Original (die Seite zeigt höchstens 500 px). Pinnwand ist ein Vorschlag. Angesehen am 2026-11-04: Fontana-Logo der 1970er, Strick und Totenkopf — passt zu 1973, Bild gut.",
-      "decided": "2026-11-08"
+      "decided": "2026-11-11"
     },
     {
       "id": "cover-OL472043W-ol14586400",
       "kind": "cover",
-      "status": "ja",
-      "slot": "2026-11-13 15:00",
+      "status": "geplant",
+      "slot": "2026-11-13 21:00",
       "board": "Tom Adams – Agatha Christie covers",
       "picture": "https://covers.openlibrary.org/b/id/14586400.jpg",
       "title": "The Mysterious Mr. Quin by Agatha Christie – Collins/Fontana Books 1965 · Tom Adams cover art",
       "description": "The Collins/Fontana Books edition of The Mysterious Mr. Quin by Agatha Christie, 1965, cover art by Tom Adams; publisher, year and scan are Open Library's record of this printing, the artist is collectingchristie.com's credit. The link opens this cover on the book's page, beside the other covers on record for this book, each with publisher, year and ISBN.",
       "alt": "Book cover: The Mysterious Mr. Quin by Agatha Christie, Collins/Fontana Books edition, 1965, cover art by Tom Adams.",
       "link": "https://buyitscovers.com/book/OL472043W?via=pinterest&cover=ol:14586400",
-      "note": "Einzel-Cover-Testlinie, Pinnwand nur aus der Sammlung „Tom Adams' Agatha Christie“ (Julian, 2026-11-04). Jahr und Verlag sind die des frühesten widerspruchsfreien Katalogeintrags mit diesem Bild (1 Eintrag trägt es) — Bild ansehen, ob es dazu passt. Datensatz OL51122700M. Quelle der Sammlung: fontana:1050 (collectingchristie.com). Das Bild ist zu 67 % eine Farbe — vielleicht ein Einband ohne Umschlag. Scan 509 × 796 px, Open Librarys Original (die Seite zeigt höchstens 500 px). Pinnwand ist ein Vorschlag. Angesehen am 2026-11-04: roter Umschlag mit Revolver und Falter, Kopfzeile der 1960er — passt zu 1965; nur 509 px breit.",
-      "decided": "2026-11-08"
+      "note": "Einzel-Cover-Testlinie, Pinnwand nur aus der Sammlung „Tom Adams' Agatha Christie“ (Julian, 2026-11-04). Jahr und Verlag sind die des frühesten widerspruchsfreien Katalogeintrags mit diesem Bild (1 Eintrag trägt es) — Bild ansehen, ob es dazu passt. Datensatz OL51122700M. Quelle der Sammlung: fontana:1050 (collectingchristie.com). Das Bild ist zu 67 % eine Farbe — vielleicht ein Einband ohne Umschlag. Scan 509 × 796 px, Open Librarys Original (die Seite zeigt höchstens 500 px). Pinnwand ist ein Vorschlag. Angesehen am 2026-11-04: roter Umschlag mit Revolver und Falter, Kopfzeile der 1960er — passt zu 1965; nur 509 px breit. Termin vom Vorschlag 2026-11-13 15:00 verschoben (beim Einplanen am 2026-11-11 vorbei oder anders verteilt).",
+      "decided": "2026-11-11"
     },
     {
       "id": "cover-OL471990W-ol6539918",
