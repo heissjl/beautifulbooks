@@ -2,7 +2,7 @@
 
 Julian, 2026-10-10, zum Red-Team-Befund K4: „ok, mache einen plan zur umsetzung“, dann: „ich glaube man kann hier noch nicht viel messen, weil wir kaum traffic haben. eher nochmal eine webrecherche machen, was wichtig für kleine neue seiten ist“. **Neu gefasst nach der [Recherche vom 2026-10-10](../seo-recherche-2026-10-10.md)**, die erste Fassung (Messen zuerst, Autorenseiten, mehr Einstiege) ist überholt.
 
-**Status (2026-10-31):** Schritt 0 gelesen (§ 0), Schritt 1 gebaut (2026-10-10), Schritt 6 gebaut (2026-10-14). Schritte 2, 3 und 8 kann Claude ohne Entscheidung bauen, Schritt 2 zuerst; Schritt 4 entscheidet Julian (die Zahlen sprechen für (a)); Schritt 5 ist zur Hälfte Julians Hand (Bing).
+**Status (2026-11-22):** zweite Lesung und Neubewertung in **§ 6** — die Sammlungen sind trotz Teil A nicht gecrawlt, Googlebot hängt in 2.114 `?cover=`-Varianten; Reihenfolge jetzt B (als `#cover=`) → C, externe Links auf Sammlungen. **Status (2026-10-31):** Schritt 0 gelesen (§ 0), Schritt 1 gebaut (2026-10-10), Schritt 6 gebaut (2026-10-14). Schritte 2, 3 und 8 kann Claude ohne Entscheidung bauen, Schritt 2 zuerst; Schritt 4 entscheidet Julian (die Zahlen sprechen für (a)); Schritt 5 ist zur Hälfte Julians Hand (Bing).
 
 ## 0. Was die Search Console nach vier Wochen sagt (Schritt 0, gelesen 2026-10-31)
 
@@ -123,3 +123,47 @@ Der Befund: 29 von 34 Anfragen heißen „<Titel> (book) cover(s)“; die Buchse
 | Lesen | Claude in Julians Chrome | 30 min | Ende November |
 
 **Julian entscheidet:** (1) Teil B so, (b) mit der kleinen (a) für belegte Cover? (2) Der Titelsatz aus C 1 — oder seine Fassung. (3) Ob die Hub-Texte in § A 3 von ihm kommen (seine Stimme) oder von Claude mit seinem Strich.
+
+## 6. Neu gedacht nach der zweiten Lesung (2026-11-22)
+
+Julian, 2026-11-22: „überdenke oder optimiere die seo-strategie für die website“. Gelesen in Julians Chrome (Search Console, Index-Stand 16.11., Leistung 30.10.–20.11.); alle Zahlen in der [Historie](../history.md) (2026-11-22).
+
+### 6.1 Was die Zahlen sagen
+
+| | 31.10. (§ 0) | 22.11. |
+|---|---|---|
+| Leistung | 5 Klicks / 116 Impr. / Pos. 27,6 (3.–29.10.) | **8 Klicks / 161 Impr. / Pos. 10,9** (30.10.–20.11., drei Wochen) |
+| Indexiert | 208 | **193** |
+| „Alternative page with proper canonical“ | ~130 | **2.114** |
+| „Discovered – not indexed“ | 56 Sammlungen + `/collections` | **60** — `/collections`, ~55 Sammlungen, 3 Jahrzehnte-Seiten; „Last crawled: N/A“ |
+| „Crawled – not indexed“ | 1 | 80 — fast nur `opengraph-image`-Adressen und `_next`-Dateien (Ressourcen, keine Seiten; harmlos) |
+| Crawl-Anfragen | 10,4 k (bis 29.10.) | 13 k seit 3.10., 158 ms, 99 % 200 |
+| Externe Links | 2 | 2 (bookshop.org, reddit.com) |
+
+1. **Wo die Seite indexiert ist, rankt sie.** Position 10,9 statt 27,6; Jahrzehnte-Seiten stehen auf 1–10, „sf masterworks yellow covers“ auf 4 mit 33 % Klickrate. Das Problem ist nicht die Qualität der Seiten, sondern dass zu wenige im Index sind und zu wenig Nachfrage auf sie trifft.
+2. **Teil A hat die Sammlungen nicht in den Crawl gebracht — noch nicht.** Drei Wochen nach dem Deploy ist keine der ~55 abgerufen; die URL-Prüfung von `edition-suhrkamp` sagt „URL is unknown to Google“, „Indexing requested“ (A 5 lief also), und der **Live-Test sagt „URL is available to Google … Page can be indexed“**. Technisch steht nichts im Weg. Der Linkbericht zählt die neuen Rücklinks noch nicht (Top-Ziele weiter Start, Versus, About, Shelf-Portrait).
+3. **Der Grund, warum Google keine Zeit für die Sammlungen hat, steht jetzt in der Tabelle:** 13 k Abrufe, davon ein großer Teil für **2.114 `?cover=`-Varianten**, die Google abruft, um dann der Canonical zu folgen. Jede Jahrzehnte-Seite verlinkt jedes ihrer Cover als `/book/<id>?cover=…` (`app/book/[id]/decades/page.tsx` Z. 189, 210), dazu `CoverWall`, `CollectionGrid`, `WallView`, `HeroFan` und die Treffer der Ähnlichkeitssuche in `BookDetail`. Die 65 indexierten Jahrzehnte-Seiten sind also eine Pumpe, die Googlebot in tausende Duplikate schickt. **Teil B ist damit nicht mehr Aufräumen, sondern die Voraussetzung für Teil A.**
+4. **Die Nachfrage ist klein und bildförmig.** 10 Anfragen in drei Wochen, alle „<Titel> (book) cover“ oder eine Reihe. Wer „dune cover“ sucht, will meist ein Bild — Google Bilder ist der Ort, an dem diese Seite gefunden werden kann (Teil C).
+
+### 6.2 Was sich an der Strategie ändert
+
+- **Reihenfolge B → C → Rest**, statt A → B → C. A bleibt gebaut; es wirkt erst, wenn Googlebot nicht mehr in den Varianten hängt.
+- **Teil B neu: interne Links tragen `#cover=` statt `?cover=`.** Ein Fragment ist für Google dieselbe Adresse wie die Canonical — kein Duplikat, kein Abruf. Die Kachel verlinkt `/book/<id>#cover=ol:123`; die Buchseite liest beim Laden das Fragment und ersetzt es per `router.replace` durch `?cover=` (die URL bleibt Quelle der Wahrheit, 6.5; geteilte `?cover=`-Links von Lesern gehen weiter). Neuer Tab, Mittelklick und Zurück funktionieren wie heute. Das ersetzt Weg (b) aus § 0 Schritt 8 (gleiches Server-HTML je `?cover=`) — einfacher, und es wirkt an der Quelle. Die kleine (a) — eigene Canonical für belegte Sammlungs-Cover — bleibt zurückgestellt, bis die Sammlungen indexiert sind (sonst wieder neue Adressen für denselben Crawl).
+  - Stellen: `app/book/[id]/decades/page.tsx`, `components/CoverWall.tsx`, `CollectionGrid.tsx`, `WallView.tsx`, `HeroFan.tsx`, `BookDetail.tsx` (Ähnlichkeitstreffer); die Pin-Links (`lib/pins.ts`) bleiben `?cover=` (extern, mit `?via=`).
+  - Analytik-Checkliste Punkt 4: die Signale lesen `/book/`-Links und `data-cover-id` — prüfen, ob ein Signal das gewählte Cover aus dem Link liest; `originOf` unberührt.
+  - Messen: „Alternative page with proper canonical“ muss ab dem Deploy aufhören zu wachsen, „Discovery“-Anteil im Crawl-Bericht sinken; die Zahl selbst fällt nur langsam (Google behält bekannte Adressen).
+- **Teil C wie geplant**, mit Titel „<Titel> book covers — <n> editions by language and year“ als Vorschlag (die Anfrage beginnt mit dem Titel, „book covers“ wörtlich; die Zahl ist die gezählte). Alt-Texte, Bild-Sitemap für Sammlungen. Neu dazu: **Bild-Sitemap auch für die Jahrzehnte-Seiten** — sie sind indexiert und ranken, also tragen sie die Bilder am ehesten in Google Bilder.
+- **Externe Links gezielt auf Sammlungen.** Zwei Links in sieben Wochen sind der eigentliche Deckel. Jeder Antwortzettel (5.6c), jeder Pin (5.5a) und jede Erwähnung, die auf eine Sammlung passt, verlinkt die Sammlung, nicht die Startseite oder ein Buch. Eine Sammlung, die von außen verlinkt ist, wird abgerufen; das ist der schnellste Hebel für Teil A, den es gibt.
+- **Bing endlich lesen** (Julian, zehn Minuten, in Chrome anmelden): Bing speist ChatGPT-Suche, Copilot und DuckDuckGo; ob Bing die Sammlungen schon hat, wissen wir nicht.
+- **Sprache bleibt (a)** — keine deutsche Anfrage in sieben Wochen.
+- **Nicht tun:** Buchseiten zurück in die Sitemap (Google findet sie ohnehin, 136 indexiert), `noindex` auf `?cover=` (widerspricht der Canonical), `opengraph-image` sperren (Ressourcen, kein Indexproblem), neue Seitengattungen, bevor die Sammlungen im Index sind.
+
+### 6.3 Nächstes Lesen
+
+**Mitte Dezember 2026**, drei Wochen nach dem Deploy von Teil B: dieselben Tabellen; Erfolg heißt, dass die Liste „Discovered“ schrumpft und erste Sammlungen unter „Indexed“ stehen. Bleiben sie dann noch draußen, ist das Qualitätsurteil über die Sammlungsseiten selbst die nächste Frage (Text, Server-HTML), nicht mehr die Verlinkung.
+
+### 6.4 Julian entscheidet
+
+1. Teil B als `#cover=` (statt (b) aus § 0)?
+2. Titelsatz Teil C: „<Titel> book covers — <n> editions by language and year“, oder seine Fassung.
+3. Bing Webmaster Tools in Chrome anmelden (zehn Minuten).

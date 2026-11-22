@@ -1,3 +1,17 @@
+## 2026-11-22 · Sieben Wochen Sitemap, zweite Lesung: die Sammlungen warten hinter 2.114 Cover-Varianten (ROADMAP 6.107, 2.16)
+
+Julian, 2026-11-22: „überdenke oder optimiere die seo-strategie für die website“. Gelesen in Julians Chrome (Claude in Chrome), Search Console der Domain-Property `buyitscovers.com`; Index-Stand 16.11.2026, Sitemap zuletzt gelesen 16.11. (132 Adressen, „Success“). Folgen in [PLAN-6.107 § 6](plans/PLAN-6.107-seo.md).
+
+**Leistung.** Drei Monate (bis 20.11.): 13 Klicks, 277 Impressionen, CTR 4,7 %, Position 17,9. **30.10.–20.11.:** 8 Klicks, 161 Impressionen, CTR 5 %, Position 10,9 (vorher 27,6). Seiten mit Klicks: `/collections/sf-masterworks-2022-yellows` 2/12 (Pos. 6,4), Start 1/9 (3,0), zwei `?cover=`-Adressen, zwei Jahrzehnte-Seiten, eine Buchseite je 1. 68 Seiten mit Impressionen, davon 37 Jahrzehnte-Seiten, die meisten auf Position 1–10; eine einzige Sammlung außer den Yellows (`sf-masterworks`, 1 Impression). Anfragen (10): „sf masterworks yellow covers“ 2/6 (4,0), „dune cover“ 0/5 (37,2), „treasure island book cover“ 0/2 (30,5), „sf masterworks covers“ (8,0), fünfmal *Lord of the Flies*/*Great Expectations*/*Mrs Dalloway* mit „cover“ (10–95). Keine deutsche Anfrage.
+
+**Index.** 193 indexiert (31.10.: 208), 2.341 nicht: *Alternative page with proper canonical* **2.114** (31.10.: ~130), *Blocked by robots.txt* 48, *Duplicate without user-selected canonical* 25, *noindex* 10, *Page with redirect* 3, *404* 1, *Crawled – currently not indexed* 80 (die Beispiele: `/book/<id>/opengraph-image?…` und `/_next/static/chunks/…` — Ressourcen, keine Seiten), *Discovered – currently not indexed* 60: drei Jahrzehnte-Seiten, `/collections` und jede veröffentlichte Sammlung außer den indexierten, alle „Last crawled: N/A“, „First detected: 10/10/2026“.
+
+**URL-Prüfung `/collections/edition-suhrkamp`:** „URL is unknown to Google“, „Indexing requested“ (Julians Antrag aus A 5); **Live-Test: „URL is available to Google“, „Page can be indexed“.**
+
+**Crawl-Statistik** (seit 3.10.): 13 k Anfragen, 75 MB, 158 ms; 99 % 200; Refresh 54 %, Discovery 46 %; HTML 76 %, JSON 10 %, JS 8 %, Bild 4 %; `www.` 14 Anfragen. **Links:** extern 2 (bookshop.org → Start, reddit.com → `/versus`), intern 703, Top-Ziele Start 187, `/versus` 187, `/about` 169, `/shelfportrait` 160 — die Rücklinks aus Teil A (31.10.) zählt der Bericht noch nicht.
+
+**Deutung.** Wo die Seite im Index ist, rankt sie (Jahrzehnte-Seiten 1–10, Yellows 4). Die Sammlungen sind technisch abrufbar, aber Googlebot verbringt seinen Crawl in den `?cover=`-Varianten, die jede Jahrzehnte-Seite und jede Wand für jedes Cover verlinkt (`app/book/[id]/decades/page.tsx`, `CoverWall`, `CollectionGrid`, `WallView`, `HeroFan`, `BookDetail`). Darum Teil B vor C, als `#cover=` statt `?cover=` in internen Links; 5.2 bleibt zurückgestellt (keine Buchseite unter „Crawled – not indexed“). Nächstes Lesen Mitte Dezember.
+
 ## 2026-10-31 · Die Sammlungen in den Crawl bringen: Rücklinks, Hub, Zählzeile (ROADMAP 6.107 Teil A)
 
 Julian, 2026-10-31: „bau Teil A“ ([PLAN-6.107 § 5](plans/PLAN-6.107-seo.md)). Der Befund aus § 0: Google kannte 59 Sammlungen aus der Sitemap und hatte 56 nie abgerufen, während 136 Buchseiten im Index standen, von denen keine ihre Sammlung nannte — abgerufen wird, was verlinkt ist.
