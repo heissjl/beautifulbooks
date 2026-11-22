@@ -264,6 +264,8 @@ Ohne Antwort gilt: (c), kein persönliches Konto, Zettel nur Bluesky, Zuruf, kei
 7. **Stilblatt: Claude schreibt die 87 Kalendertexte neu**, in der Stimme von „don't gatekeep the editions“ (Historie 2026-10-17), in Zehnerpaketen; Julian streicht.
 8. **Deutsch fürs Shelf-Portrait: ja**, Übersetzung vorziehen (5.18b, offen 1).
 
+**Nachtrag 2026-11-22 (Julian, nach der Durchsicht der Listen von Nikita Bier und Gary Vee):** bezahlter Test (Anzeigen als Informationskauf) **erstmal nein**; Ansprache §9.5 (Open Library, Web Curios, Kottke, Shelf Awareness, MetaFilter) **erstmal nein**. Offen: die bessere Umsetzung der täglichen Daten-Befunde und 5.11a als Produktfunktion (Foto → exakte Ausgaben → Teilbild).
+
 
 ---
 
