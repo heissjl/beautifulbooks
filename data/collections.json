@@ -46029,6 +46029,370 @@
           "coverIsbn": "9780241371374"
         }
       ]
+    },
+    {
+      "slug": "dalkey-archive-essentials",
+      "title": "Dalkey Archive Essentials",
+      "kind": "series",
+      "intro": "Dalkey Archive Press began its Essentials in 2021: a cream ground, a band of colour down the left edge, and a black-and-white collage cut with flat shapes in the same colour, a different one for every book — Barnes, Barth, Carson, Fosse, Gass, Markson, O'Brien, Sarraute and others. 39 volumes, in the order of the publisher's shop.",
+      "published": false,
+      "publishers": [
+        "Dalkey Archive Press",
+        "Dalkey Archive"
+      ],
+      "works": [
+        {
+          "id": "OL12885474W",
+          "title": "Miss MacIntosh, My Darling",
+          "author": "Marguerite Young",
+          "coverId": "ol:14624057",
+          "addedAt": "2026-11-29",
+          "from": "isbn:9781628973952",
+          "coverIsbn": "9781628973952"
+        },
+        {
+          "id": "OL1998436W",
+          "title": "Eros the Bittersweet",
+          "author": "Anne Carson",
+          "coverId": "ol:15286464",
+          "addedAt": "2026-11-29",
+          "from": "isbn:9781628973860",
+          "coverIsbn": "9781628973860"
+        },
+        {
+          "id": "OL17985475W",
+          "title": "The Sot-Weed Factor",
+          "author": "John Barth",
+          "coverId": "ol:15286465",
+          "addedAt": "2026-11-29",
+          "from": "isbn:9781628973945",
+          "coverIsbn": "9781628973945"
+        },
+        {
+          "id": "OL21589020W",
+          "title": "Trilogy",
+          "author": "Jon Fosse",
+          "coverId": "ol:15286466",
+          "addedAt": "2026-11-29",
+          "from": "isbn:9781628973907",
+          "coverIsbn": "9781628973907"
+        },
+        {
+          "id": "OL754948W",
+          "title": "Wittgenstein's Mistress",
+          "author": "David Markson",
+          "coverId": "ol:15286467",
+          "addedAt": "2026-11-29",
+          "from": "isbn:9781628973914",
+          "coverIsbn": "9781628973914"
+        },
+        {
+          "id": "OL1999221W",
+          "title": "The Tunnel",
+          "author": "William H. Gass",
+          "coverId": "ol:15286469",
+          "addedAt": "2026-11-29",
+          "from": "isbn:9781628976366",
+          "coverIsbn": "9781628976366"
+        },
+        {
+          "id": "OL27849403W",
+          "title": "The Making of Americans",
+          "author": "Gertrude Stein",
+          "coverId": "ol:15286470",
+          "addedAt": "2026-11-29",
+          "from": "isbn:9781628974669",
+          "coverIsbn": "9781628974669"
+        },
+        {
+          "id": "OL26597981W",
+          "title": "The Planetarium",
+          "author": "Nathalie Sarraute",
+          "coverId": "ol:15286471",
+          "addedAt": "2026-11-29",
+          "from": "isbn:9781628973891",
+          "coverIsbn": "9781628973891"
+        },
+        {
+          "id": "OL27493184W",
+          "title": "Mulligan Stew",
+          "author": "Gilbert Sorrentino",
+          "coverId": "ol:15286472",
+          "addedAt": "2026-11-29",
+          "from": "isbn:9781628974485",
+          "coverIsbn": "9781628974485"
+        },
+        {
+          "id": "OL26590000W",
+          "title": "Yellow Back Radio Broke-Down",
+          "author": "Ishmael Reed",
+          "coverId": "ol:15286473",
+          "addedAt": "2026-11-29",
+          "from": "isbn:9781628973877",
+          "coverIsbn": "9781628973877"
+        },
+        {
+          "id": "OL10105227W",
+          "title": "Europeana",
+          "author": "Patrik Ourednik",
+          "coverId": "ol:15286474",
+          "addedAt": "2026-11-29",
+          "from": "isbn:9781628975017",
+          "coverIsbn": "9781628975017"
+        },
+        {
+          "id": "OL16261083W",
+          "title": "Suicide",
+          "author": "Edouard Levé",
+          "coverId": "ol:15286475",
+          "addedAt": "2026-11-29",
+          "from": "isbn:9781628976106",
+          "coverIsbn": "9781628976106"
+        },
+        {
+          "id": "OL20988729W",
+          "title": "At Swim-Two-Birds",
+          "author": "Flann O'Brien",
+          "coverId": "ol:15272973",
+          "addedAt": "2026-11-29",
+          "from": "isbn:9781628973884",
+          "coverIsbn": "9781628973884"
+        },
+        {
+          "id": "OL12885473W",
+          "title": "Angel in the Forest",
+          "author": "Marguerite Young",
+          "coverId": "ol:15286476",
+          "addedAt": "2026-11-29",
+          "from": "isbn:9781628975512",
+          "coverIsbn": "9781628975512"
+        },
+        {
+          "id": "OL28848598W",
+          "title": "Zoo, or Letters Not about Love",
+          "author": "Viktor Shklovsky",
+          "coverId": "ol:15286477",
+          "addedAt": "2026-11-29",
+          "from": "isbn:9781628974966",
+          "coverIsbn": "9781628974966"
+        },
+        {
+          "id": "OL27849176W",
+          "title": "Chimera",
+          "author": "John Barth",
+          "coverId": "ol:15286478",
+          "addedAt": "2026-11-29",
+          "from": "isbn:9781628974454",
+          "coverIsbn": "9781628974454"
+        },
+        {
+          "id": "OL13427179W",
+          "title": "Phosphor in Dreamland",
+          "author": "Rikki Ducornet",
+          "coverId": "ol:15286479",
+          "addedAt": "2026-11-29",
+          "from": "isbn:9781628974430",
+          "coverIsbn": "9781628974430"
+        },
+        {
+          "id": "OL1364416W",
+          "title": "Pierrot Mon Ami",
+          "author": "Raymond Queneau",
+          "coverId": "ol:15286480",
+          "addedAt": "2026-11-29",
+          "from": "isbn:9781628974614",
+          "coverIsbn": "9781628974614"
+        },
+        {
+          "id": "OL23582W",
+          "title": "La Bâtarde",
+          "author": "Violette Leduc",
+          "coverId": "ol:15286481",
+          "addedAt": "2026-11-29",
+          "from": "isbn:9781628974577",
+          "coverIsbn": "9781628974577"
+        },
+        {
+          "id": "OL37617339W",
+          "title": "Morning & Evening",
+          "author": "Jon Fosse",
+          "coverId": "ol:15286482",
+          "addedAt": "2026-11-29",
+          "from": "isbn:9781628975529",
+          "coverIsbn": "9781628975529"
+        },
+        {
+          "id": "OL505605W",
+          "title": "Ryder",
+          "author": "Djuna Barnes",
+          "coverId": "ol:15286483",
+          "addedAt": "2026-11-29",
+          "from": "isbn:9781628974980",
+          "coverIsbn": "9781628974980"
+        },
+        {
+          "id": "OL2407497W",
+          "title": "Log of the S.S. The Mrs Unguentine",
+          "author": "Stanley Crawford",
+          "coverId": "ol:15286484",
+          "addedAt": "2026-11-29",
+          "from": "isbn:9781628975628",
+          "coverIsbn": "9781628975628"
+        },
+        {
+          "id": "OL11295831W",
+          "title": "The Magic Kingdom",
+          "author": "Stanley Elkin",
+          "coverId": "ol:15286485",
+          "addedAt": "2026-11-29",
+          "from": "isbn:9781628976083",
+          "coverIsbn": "9781628976083"
+        },
+        {
+          "id": "OL2734428W",
+          "title": "AVA",
+          "author": "Carole Maso",
+          "coverId": "ol:15286486",
+          "addedAt": "2026-11-29",
+          "from": "isbn:9781628976557",
+          "coverIsbn": "9781628976557"
+        },
+        {
+          "id": "OL11429682W",
+          "title": "Langrishe, Go Down",
+          "author": "Aidan Higgins",
+          "coverId": "ol:15286487",
+          "addedAt": "2026-11-29",
+          "from": "isbn:9781628973921",
+          "coverIsbn": "9781628973921"
+        },
+        {
+          "id": "OL37327342W",
+          "title": "Cobra",
+          "author": "Severo Sarduy",
+          "coverId": "ol:15286488",
+          "addedAt": "2026-11-29",
+          "from": "isbn:9781628975802",
+          "coverIsbn": "9781628975802"
+        },
+        {
+          "id": "OL3356334W",
+          "title": "Killoyle",
+          "author": "Roger Boylan",
+          "coverId": "ol:15286490",
+          "addedAt": "2026-11-29",
+          "from": "isbn:9781628976496",
+          "coverIsbn": "9781628976496"
+        },
+        {
+          "id": "OL37582578W",
+          "title": "Ladies Almanack",
+          "author": "Djuna Barnes",
+          "coverId": "ol:15286491",
+          "addedAt": "2026-11-29",
+          "from": "isbn:9781628975581",
+          "coverIsbn": "9781628975581"
+        },
+        {
+          "id": "OL2535336W",
+          "title": "The Trick Is to Keep Breathing",
+          "author": "Janice Galloway",
+          "coverId": "ol:15286492",
+          "addedAt": "2026-11-29",
+          "from": "isbn:9781628976458",
+          "coverIsbn": "9781628976458"
+        },
+        {
+          "id": "OL28848596W",
+          "title": "The Shutter of Snow",
+          "author": "Emily Holmes Coleman",
+          "coverId": "ol:15286494",
+          "addedAt": "2026-11-29",
+          "from": "isbn:9781628976069",
+          "coverIsbn": "9781628976069"
+        },
+        {
+          "id": "OL944244W",
+          "title": "The Family of Pascual Duarte",
+          "author": "Camilo José Cela",
+          "coverId": "ol:15286496",
+          "addedAt": "2026-11-29",
+          "from": "isbn:9781628975055",
+          "coverIsbn": "9781628975055"
+        },
+        {
+          "id": "OL25382123W",
+          "title": "Chapel Road",
+          "author": "Louis Paul Boon",
+          "coverId": "ol:15286497",
+          "addedAt": "2026-11-29",
+          "from": "isbn:9781628975192",
+          "coverIsbn": "9781628975192"
+        },
+        {
+          "id": "OL64465W",
+          "title": "Point Counter Point",
+          "author": "Aldous Huxley",
+          "coverId": "ol:15286498",
+          "addedAt": "2026-11-29",
+          "from": "isbn:9781628974492",
+          "coverIsbn": "9781628974492"
+        },
+        {
+          "id": "OL28848601W",
+          "title": "Time Must Have a Stop",
+          "author": "Aldous Huxley",
+          "coverId": "ol:15286499",
+          "addedAt": "2026-11-29",
+          "from": "isbn:9781628975062",
+          "coverIsbn": "9781628975062"
+        },
+        {
+          "id": "OL28848600W",
+          "title": "Jade Cabinet",
+          "author": "Rikki Ducornet",
+          "coverId": "ol:14726789",
+          "addedAt": "2026-11-29",
+          "from": "isbn:9781628975116",
+          "coverIsbn": "9781628975116"
+        },
+        {
+          "id": "OL30774W",
+          "title": "The Franchiser",
+          "author": "Stanley Elkin",
+          "coverId": "ol:15286501",
+          "addedAt": "2026-11-29",
+          "from": "isbn:9781628976243",
+          "coverIsbn": "9781628976243"
+        },
+        {
+          "id": "OL28848597W",
+          "title": "Billy & Girl",
+          "author": "Deborah Levy",
+          "coverId": "ol:15286502",
+          "addedAt": "2026-11-29",
+          "from": "isbn:9781628975031",
+          "coverIsbn": "9781628975031"
+        },
+        {
+          "id": "OL8773088W",
+          "title": "Dolly City",
+          "author": "Orly Castel-Bloom",
+          "coverId": "ol:15286504",
+          "addedAt": "2026-11-29",
+          "from": "isbn:9781628975604",
+          "coverIsbn": "9781628975604"
+        },
+        {
+          "id": "OL28849946W",
+          "title": "Impossible Object",
+          "author": "Nicholas Mosley",
+          "coverId": "ol:15286505",
+          "addedAt": "2026-11-29",
+          "from": "isbn:9781628975086",
+          "coverIsbn": "9781628975086"
+        }
+      ]
     }
   ]
 }
