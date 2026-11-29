@@ -1,5 +1,5 @@
 {
-  "curatedAt": "2026-10-31",
+  "curatedAt": "2026-11-29",
   "collections": [
     {
       "slug": "feminist-press",
@@ -45924,6 +45924,111 @@
         }
       ],
       "coverCredits": "isfdb"
+    },
+    {
+      "slug": "clarice-lispector-de-chirico",
+      "title": "Clarice Lispector in de Chirico",
+      "kind": "series",
+      "intro": "From 2014 Penguin Modern Classics published Clarice Lispector in new English translations and put a painting by Giorgio de Chirico on each cover — empty piazzas, statues, mannequins, and on the Complete Stories his portrait of Lispector herself. Ten volumes so far, in the order they appeared.",
+      "published": false,
+      "publishers": [
+        "Penguin",
+        "Penguin Books",
+        "Penguin Classics",
+        "Penguin Books, Limited"
+      ],
+      "works": [
+        {
+          "id": "OL1002132W",
+          "title": "Near to the Wild Heart",
+          "author": "Clarice Lispector",
+          "coverId": "ol:7679060",
+          "addedAt": "2026-11-29",
+          "from": "isbn:9780141197340",
+          "coverIsbn": "9780141197340"
+        },
+        {
+          "id": "OL1002138W",
+          "title": "The Passion According to G.H.",
+          "author": "Clarice Lispector",
+          "coverId": "ol:15286455",
+          "addedAt": "2026-11-29",
+          "from": "isbn:9780141197357",
+          "coverIsbn": "9780141197357"
+        },
+        {
+          "id": "OL1002156W",
+          "title": "Água Viva",
+          "author": "Clarice Lispector",
+          "coverId": "ol:15286456",
+          "addedAt": "2026-11-29",
+          "from": "isbn:9780141197364",
+          "coverIsbn": "9780141197364"
+        },
+        {
+          "id": "OL1002150W",
+          "title": "A Breath of Life",
+          "author": "Clarice Lispector",
+          "coverId": "ol:15286458",
+          "addedAt": "2026-11-29",
+          "from": "isbn:9780141197371",
+          "coverIsbn": "9780141197371"
+        },
+        {
+          "id": "OL17316448W",
+          "title": "Complete Stories",
+          "author": "Clarice Lispector",
+          "coverId": "ol:9151684",
+          "addedAt": "2026-11-29",
+          "from": "isbn:9780141197388",
+          "coverIsbn": "9780141197388"
+        },
+        {
+          "id": "OL1002120W",
+          "title": "The Hour of the Star",
+          "author": "Clarice Lispector",
+          "coverId": "ol:15286461",
+          "addedAt": "2026-11-29",
+          "from": "isbn:9780141392035",
+          "coverIsbn": "9780141392035"
+        },
+        {
+          "id": "OL19738166W",
+          "title": "The Chandelier",
+          "author": "Clarice Lispector",
+          "coverId": "ol:15286459",
+          "addedAt": "2026-11-29",
+          "from": "isbn:9780241371343",
+          "coverIsbn": "9780241371343"
+        },
+        {
+          "id": "OL1002131W",
+          "title": "The Apple in the Dark",
+          "author": "Clarice Lispector",
+          "coverId": "ol:15286462",
+          "addedAt": "2026-11-29",
+          "from": "isbn:9780241371350",
+          "coverIsbn": "9780241371350"
+        },
+        {
+          "id": "OL1002105W",
+          "title": "An Apprenticeship or The Book of Pleasures",
+          "author": "Clarice Lispector",
+          "coverId": "ol:10876854",
+          "addedAt": "2026-11-29",
+          "from": "isbn:9780241371367",
+          "coverIsbn": "9780241371367"
+        },
+        {
+          "id": "OL1002110W",
+          "title": "The Besieged City",
+          "author": "Clarice Lispector",
+          "coverId": "ol:15286460",
+          "addedAt": "2026-11-29",
+          "from": "isbn:9780241371374",
+          "coverIsbn": "9780241371374"
+        }
+      ]
     }
   ]
 }
