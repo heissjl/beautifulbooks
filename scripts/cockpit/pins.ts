@@ -47,8 +47,10 @@ export interface QueuedPin {
   slot?: string;
   /** Claude's hint: what to look at before saying yes. */
   note?: string;
-  /** Julian's own remark, kept with the pin. */
+  /** Julian's own remark, kept with the pin; one without `remarkDone` is a request to Claude (umgang §15, 2026-12-03). */
   remark?: string;
+  /** When Claude worked the remark off, `YYYY-MM-DD` (its answer stands in `note`); a changed remark clears it. */
+  remarkDone?: string;
   /** When the status last changed, `YYYY-MM-DD`. */
   decided?: string;
 }
@@ -120,6 +122,7 @@ export function applyEdit(queue: PinQueue, edit: Edit, today: string): { queue: 
   };
   if (next.alt === undefined) delete next.alt;
   if (next.remark === undefined) delete next.remark;
+  if (next.remark !== old.remark || next.remark === undefined) delete next.remarkDone;
   if (edit.status !== undefined && edit.status !== old.status) {
     next.status = edit.status;
     next.decided = today;
@@ -135,7 +138,7 @@ export function applyEdit(queue: PinQueue, edit: Edit, today: string): { queue: 
 
 /** The file as written: stable key order, one pin per block, a newline at the end. */
 export function serializeQueue(queue: PinQueue): string {
-  const order: Array<keyof QueuedPin> = ['id', 'kind', 'status', 'slot', 'board', 'picture', 'title', 'description', 'alt', 'link', 'note', 'remark', 'decided'];
+  const order: Array<keyof QueuedPin> = ['id', 'kind', 'status', 'slot', 'board', 'picture', 'title', 'description', 'alt', 'link', 'note', 'remark', 'remarkDone', 'decided'];
   const pins = queue.pins.map(p => Object.fromEntries(order.filter(k => p[k] !== undefined).map(k => [k, p[k]])));
   return JSON.stringify({ updated: queue.updated, pins }, null, 2) + '\n';
 }
@@ -149,6 +152,11 @@ export function parseQueue(text: string): PinQueue {
     ids.add(p.id);
   }
   return { updated: String(raw.updated ?? ''), pins: raw.pins };
+}
+
+/** A remark Claude has not yet worked off (Julian, 2026-12-03: „änderungswünsche … direkt zurückspielen über das anmerkungen-feld“). */
+export function openRemark(pin: Pick<QueuedPin, 'remark' | 'remarkDone' | 'status'>): boolean {
+  return !!pin.remark && !pin.remarkDone && DECISIONS.includes(pin.status);
 }
 
 /** What a pin shows: as the file says, else read from the id's prefix (the pins before 2026-11-04 carry none; `general-…` are walls with search names). */
