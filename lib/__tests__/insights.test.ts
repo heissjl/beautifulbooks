@@ -1,7 +1,7 @@
 /** The analytics' server counters and report (ROADMAP 3.1a, docs/plans/PLAN-3.1-analyse.md). */
 import { describe, expect, it } from 'vitest';
 import type { RedisCommands } from '../hotornot/store';
-import { BOT_DAY_MIN_CLICKS, BOT_DAY_MIN_REJECTED, change, clicksOutrunVisits, CLICKS_PER_VISIT_BOT, KNOWN_BOT_DAYS, clickField, dayOf, guardField, insightsKey, lastDays, parseClickField, parseGuardField, RETENTION_SECONDS, summarizeClicks, summarizeGuard, summarizeOps } from '../insights/model';
+import { BOT_DAY_MIN_CLICKS, BOT_DAY_MIN_REJECTED, change, clicksOutrunVisits, CLICKS_PER_VISIT_BOT, median, SIGNAL_SPIKE_FACTOR, SIGNAL_SPIKE_MIN, signalsSpike, KNOWN_BOT_DAYS, clickField, dayOf, guardField, insightsKey, lastDays, parseClickField, parseGuardField, RETENTION_SECONDS, summarizeClicks, summarizeGuard, summarizeOps } from '../insights/model';
 import { buildReport, parseMarket, parseRange } from '../insights/report';
 import { countClick, countOp, countRejected, countSignal, readDays } from '../insights/store';
 import { adminSessionToken, adminSessionValid, adminTokenValid } from '../suggest/auth';
@@ -239,6 +239,27 @@ describe('the guard (ROADMAP 3.1i)', () => {
     const s = summarizeGuard(days, [{}, {}, {}], [{ go: 19, seen: 30 }, { go: 93_363, seen: 20 }, { go: 120, seen: 80 }], [12, 20, 60]);
     expect(s.botDaysOn).toEqual({ go: ['2026-11-29'], seen: [] });
     expect(s.perDay[1]).toEqual({ day: '2026-11-29', rejected: { go: 0, seen: 0 }, counted: { go: 93_363, seen: 20 }, visits: 20, bot: true });
+  });
+
+  it('marks the signals of a day as a bot day when they stand far above the range’s median day', () => {
+    expect(median([])).toBe(0);
+    expect(median([3, 1, 2])).toBe(2);
+    expect(median([4, 1, 3, 2])).toBe(2.5);
+    expect(signalsSpike(SIGNAL_SPIKE_MIN, 0)).toBe(true);
+    // Below the floor a quiet range keeps a good day.
+    expect(signalsSpike(SIGNAL_SPIKE_MIN - 1, 0)).toBe(false);
+    expect(signalsSpike(SIGNAL_SPIKE_FACTOR * 40, 40)).toBe(false);
+    expect(signalsSpike(SIGNAL_SPIKE_FACTOR * 40 + 1, 40)).toBe(true);
+    // 16–18 Oct as measured, against readers' days of 2 to 52 signals; nothing turned away.
+    const days = ['2026-11-24', '2026-11-25', '2026-11-26', '2026-11-27', '2026-11-28'];
+    const s = summarizeGuard(days, days.map(() => ({})), [{ go: 1, seen: 12 }, { go: 0, seen: 1_800 }, { go: 2, seen: 52 }, { go: 0, seen: 2 }, { go: 1, seen: 30 }], [5, 900, 20, 1, 10]);
+    expect(s.botDaysOn).toEqual({ go: [], seen: ['2026-11-25'] });
+  });
+
+  it('keeps a busy range whole when no day stands ten times above its median', () => {
+    const days = ['2026-11-24', '2026-11-25', '2026-11-26'];
+    const s = summarizeGuard(days, days.map(() => ({})), [{ go: 30, seen: 300 }, { go: 60, seen: 900 }, { go: 20, seen: 250 }], [100, 300, 90]);
+    expect(s.botDays).toEqual([]);
   });
 
   it('marks the scraper days from before the guard from the record, since the store cannot say', () => {
