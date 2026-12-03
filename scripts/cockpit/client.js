@@ -427,12 +427,13 @@
     for (const x of [t, d, a]) { const m = x.match(COMPLETE); if (m) out.push(`„${m[0]}“ behauptet Vollständigkeit`); }
     return out;
   }
+  function pinPicSrc(id, source, pics) { return `/pin-pictures/${id}-${source}.jpg?t=${S ? S.token : ''}&v=${encodeURIComponent(pics[source])}`; }
   const pinStatusName = { entwurf: 'zu entscheiden', ja: 'ja', nein: 'nein', geplant: 'geplant', 'veröffentlicht': 'veröffentlicht' };
   function pinCard(p) {
     const editable = ['entwurf', 'ja', 'nein'].includes(p.status);
     const pics = (pinData.pictures || {})[p.id] || {};
     const shown = pinShow[p.id] || (pics.dev ? 'dev' : pics.prod ? 'prod' : null);
-    const img = shown && pics[shown] ? `<img src="/pin-pictures/${esc(p.id)}-${shown}.jpg?t=${S ? S.token : ''}&v=${encodeURIComponent(pics[shown])}" alt="Pin-Bild ${esc(p.title)}" loading="lazy">` : `<div class="pin-noimg">noch kein Bild geholt</div>`;
+    const img = shown && pics[shown] ? `<button type="button" class="pin-zoom" data-pin-open="${esc(p.id)}" title="groß ansehen (Pfeiltasten blättern, J/N entscheiden)"><img src="${esc(pinPicSrc(p.id, shown, pics))}" alt="Pin-Bild ${esc(p.title)}" loading="lazy"><span class="pin-zoom-hint">⤢ groß</span></button>` : `<div class="pin-noimg">noch kein Bild geholt</div>`;
     const srcSeg = ['prod', 'dev'].map(k => pics[k] ? `<button class="${shown === k ? 'on' : ''}" data-pin-act="show-${k}" data-pin="${esc(p.id)}">${k === 'prod' ? 'Produktion' : 'Dev-Server'}</button>` : '').join('');
     const fetchBtns = S ? `<button class="btn ghost" data-pin-act="pic-prod" data-pin="${esc(p.id)}" title="einmal von buyitscovers.com, höchstens alle 5 s">Bild von Produktion</button><button class="btn ghost" data-pin-act="pic-dev" data-pin="${esc(p.id)}" title="vom laufenden npm run dev auf :3000">vom Dev-Server</button>` : '';
     const probs = editable ? pinProblems(p) : [];
@@ -469,14 +470,101 @@
     const inKind = p => pinKind === 'alle' || kindOf(p) === pinKind;
     const kinds = `<div class="seg" data-pinkind>${PIN_KINDS.map(([k, label]) => `<button data-val="${k}" class="${pinKind === k ? 'on' : ''}">${label} <span class="count">${all.filter(p => inFilter(p) && (k === 'alle' || kindOf(p) === k)).length}</span></button>`).join('')}</div>`;
     const shown = all.filter(p => inFilter(p) && inKind(p));
+    pinShownIds = shown.map(p => p.id);
     return topbar('Pins', `${esc(pinData.file)} · zuletzt geändert ${esc(pinData.queue.updated)} · Ja heißt: Claude plant ihn in Pinterest ein`, false) +
       `<div class="pin-bar">${seg}${kinds}${S ? `<button class="btn ghost" data-pin-act="reload">neu laden</button>` : ''}</div>` +
       (shown.length ? shown.map(pinCard).join('') : '<p class="muted">Nichts in dieser Auswahl.</p>');
   }
 
+  /* Large preview (Julian, 2026-12-03: „ich muss die erstellten bilder in großer vorschau sehen können“).
+     A modal over the view: the picture as big as the window allows, a click shows it at 100 % (scrollable),
+     beside it the text as Pinterest gets it, the feed width (≈ 236 px), the problems and Ja/Nein/Offen.
+     Arrows page through the pins the view showed when it opened; after Ja or Nein it moves to the next one. */
+  const pinBox = { ids: null, i: 0, full: false };
+  let pinShownIds = [];
+  function pinBoxEl() {
+    let d = document.getElementById('pinbox');
+    if (!d) { d = document.createElement('dialog'); d.id = 'pinbox'; d.className = 'pinbox'; d.setAttribute('aria-label', 'Pin groß'); document.body.appendChild(d); d.addEventListener('close', () => { pinBox.ids = null; d.innerHTML = ''; }); }
+    return d;
+  }
+  function openPinBox(id) {
+    const ids = pinShownIds.includes(id) ? pinShownIds.slice() : [id];
+    pinBox.ids = ids; pinBox.i = ids.indexOf(id); pinBox.full = false;
+    const d = pinBoxEl();
+    renderPinBox();
+    if (!d.open) d.showModal();
+  }
+  function closePinBox() { const d = document.getElementById('pinbox'); if (d && d.open) d.close(); }
+  function stepPinBox(k) {
+    if (!pinBox.ids) return;
+    const n = pinBox.i + k;
+    if (n < 0 || n >= pinBox.ids.length) return;
+    pinBox.i = n; pinBox.full = false; renderPinBox();
+  }
+  function renderPinBox() {
+    const d = document.getElementById('pinbox');
+    if (!d || !pinBox.ids || !pinData || !pinData.queue) return;
+    const id = pinBox.ids[pinBox.i];
+    const p = pinData.queue.pins.find(x => x.id === id);
+    if (!p) { closePinBox(); return; }
+    const editable = ['entwurf', 'ja', 'nein'].includes(p.status);
+    const pics = (pinData.pictures || {})[p.id] || {};
+    const shown = pinShow[p.id] || (pics.dev ? 'dev' : pics.prod ? 'prod' : null);
+    const src = shown && pics[shown] ? pinPicSrc(p.id, shown, pics) : null;
+    const probs = editable ? pinProblems(p) : [];
+    const srcSeg = ['prod', 'dev'].map(k => pics[k] ? `<button class="${shown === k ? 'on' : ''}" data-pin-act="show-${k}" data-pin="${esc(p.id)}">${k === 'prod' ? 'Produktion' : 'Dev-Server'}</button>` : '').join('');
+    const fetchBtns = S ? `<button class="btn ghost" data-pin-act="pic-prod" data-pin="${esc(p.id)}">Bild von Produktion</button> <button class="btn ghost" data-pin-act="pic-dev" data-pin="${esc(p.id)}">vom Dev-Server</button>` : '';
+    const n = pinBox.ids.length;
+    const alt = pinValue(p, 'alt'), remark = pinValue(p, 'remark');
+    const acts = editable && S
+      ? `<div class="pin-acts"><button class="btn yes ${p.status === 'ja' ? 'on' : ''}" data-pin-act="ja" data-pin="${esc(p.id)}" ${probs.length ? 'disabled title="erst die Hinweise lösen (in der Karte)"' : ''}>Ja <kbd>J</kbd></button><button class="btn no ${p.status === 'nein' ? 'on' : ''}" data-pin-act="nein" data-pin="${esc(p.id)}">Nein <kbd>N</kbd></button><button class="btn ghost ${p.status === 'entwurf' ? 'on' : ''}" data-pin-act="entwurf" data-pin="${esc(p.id)}">Offen</button></div>`
+      : editable ? '<p class="small muted">Entscheiden geht nur über <code>npm run cockpit</code>.</p>' : '';
+    d.innerHTML = `<div class="pinbox-stage ${pinBox.full ? 'full' : ''}">${src
+        ? `<img src="${esc(src)}" alt="Pin-Bild ${esc(p.title)}" data-pinbox-zoom title="${pinBox.full ? 'ins Fenster einpassen' : 'in voller Größe (100 %)'}">`
+        : `<div class="pinbox-noimg"><p>Noch kein Bild geholt.</p>${fetchBtns}</div>`}</div>
+      <div class="pinbox-side">
+        <div class="pinbox-top"><button class="btn ghost" data-pinbox-step="-1" ${pinBox.i === 0 ? 'disabled' : ''} aria-label="voriger Pin">←</button><span class="small muted">${pinBox.i + 1} von ${n}</span><button class="btn ghost" data-pinbox-step="1" ${pinBox.i === n - 1 ? 'disabled' : ''} aria-label="nächster Pin">→</button><button class="btn ghost" data-pinbox-close aria-label="schließen">✕</button></div>
+        <div class="pin-head"><span class="pill pin-st-${esc(p.status)}">${esc(pinStatusName[p.status] || p.status)}</span> <span class="pill">${esc(pinKindName[kindOf(p)] || kindOf(p))}</span> <span class="small muted">${esc(p.slot || 'ohne Termin')} · ${esc(p.board)}</span></div>
+        ${acts}
+        ${probs.length ? `<ul class="pin-probs small">${probs.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
+        ${src ? `<div class="small muted"><span data-pinbox-size>…</span> · ${pinBox.full ? 'Klick ins Bild: einpassen' : 'Klick ins Bild: 100 %'}</div><div class="pin-src">${srcSeg}</div>` : ''}
+        ${p.note ? `<div class="pin-note small"><b>Hinweis:</b> ${esc(p.note)}</div>` : ''}
+        <div class="pin-title">${esc(pinValue(p, 'title'))}</div>
+        <p class="small">${esc(pinValue(p, 'description'))}</p>
+        ${alt ? `<p class="small muted"><b>Alt:</b> ${esc(alt)}</p>` : ''}
+        ${remark ? `<p class="small"><b>Anmerkung:</b> ${esc(remark)}</p>` : ''}
+        ${pinEdits[p.id] ? '<p class="small lvl-act">Text in der Karte geändert, noch nicht gespeichert — Ja oder Nein speichert ihn mit.</p>' : ''}
+        ${src ? `<figure class="pinbox-feed"><img src="${esc(src)}" alt=""><figcaption class="small muted">so breit im Pinterest-Feed (236 px)</figcaption></figure>` : ''}
+        <div class="small"><a href="${esc(p.link)}" target="_blank" rel="noopener">Ziel öffnen</a> · <a href="${esc(p.picture)}" target="_blank" rel="noopener">Bild auf der Seite</a></div>
+      </div>`;
+    const big = d.querySelector('[data-pinbox-zoom]'), size = d.querySelector('[data-pinbox-size]');
+    if (big && size) { const show = () => { if (big.naturalWidth) size.textContent = `${big.naturalWidth} × ${big.naturalHeight} px`; }; if (big.complete) show(); else big.addEventListener('load', show, { once: true }); }
+  }
+  document.addEventListener('click', e => {
+    const o = e.target.closest('[data-pin-open]');
+    if (o) { e.preventDefault(); openPinBox(o.dataset.pinOpen); return; }
+    const d = document.getElementById('pinbox');
+    if (!d || !d.open) return;
+    if (e.target === d || e.target.closest('[data-pinbox-close]')) { closePinBox(); return; }
+    const st = e.target.closest('[data-pinbox-step]');
+    if (st) { stepPinBox(Number(st.dataset.pinboxStep)); return; }
+    if (e.target.closest('[data-pinbox-zoom]')) { pinBox.full = !pinBox.full; renderPinBox(); }
+  });
+  document.addEventListener('keydown', e => {
+    const d = document.getElementById('pinbox');
+    if (!d || !d.open || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.key === 'ArrowRight') { e.preventDefault(); stepPinBox(1); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); stepPinBox(-1); }
+    else if (e.key === 'j' || e.key === 'J' || e.key === 'n' || e.key === 'N') {
+      const b = d.querySelector(`[data-pin-act="${e.key.toLowerCase() === 'j' ? 'ja' : 'nein'}"]`);
+      if (b && !b.disabled) { e.preventDefault(); b.click(); }
+    }
+  });
+
   const VIEWS = { home: vHome, board: vBoard, sync: vSync, tools: vTools, services: vServices, features: vFeatures, site: vSite, lab: vLab, identity: vIdentity, artefacts: vArtefacts, hints: vHints, pins: vPins };
   function render() {
     $('#main').innerHTML = VIEWS[view]();
+    if (pinBox.ids) renderPinBox();
     document.querySelectorAll('nav.side button[data-v]').forEach(b => b.classList.toggle('on', b.dataset.v === view));
     const qi = $('#q');
     if (qi) qi.oninput = e => { q = e.target.value.toLowerCase().trim(); const pos = e.target.selectionStart; render(); const n = $('#q'); n.focus(); n.setSelectionRange(pos, pos); };
@@ -546,6 +634,7 @@
       const i = pinData.queue.pins.findIndex(x => x.id === id);
       pinData.queue.pins[i] = r.pin;
       delete pinEdits[id];
+      if ((act === 'ja' || act === 'nein') && b.closest('#pinbox') && pinBox.ids && pinBox.i < pinBox.ids.length - 1) { pinBox.i++; pinBox.full = false; }
       toast(act === 'ja' ? 'Ja — gespeichert' : act === 'nein' ? 'Nein — gespeichert' : act === 'entwurf' ? 'Wieder offen' : 'Text gespeichert');
       const keep = window.scrollY;
       render(); window.scrollTo(0, keep);
