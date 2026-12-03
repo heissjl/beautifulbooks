@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { applyEdit, kindOf, parseQueue, pictureFile, pictureUrl, problems, serializeQueue, withKinds, type PinQueue, type QueuedPin } from '../pins';
+import { applyEdit, kindOf, openRemark, parseQueue, pictureFile, pictureUrl, problems, serializeQueue, withKinds, type PinQueue, type QueuedPin } from '../pins';
 
 const pin = (over: Partial<QueuedPin> = {}): QueuedPin => ({
   id: 'decades-OL49488W',
@@ -80,6 +80,29 @@ describe('applyEdit', () => {
     const q = queue(pin());
     applyEdit(q, { id: 'decades-OL49488W', status: 'nein' }, '2026-11-01');
     expect(q.pins[0].status).toBe('entwurf');
+  });
+});
+
+describe('remarks back to Claude', () => {
+  it('a new or changed remark is open again; the same text keeps it done', () => {
+    const done = pin({ remark: 'heller', remarkDone: '2026-12-03' });
+    const same = applyEdit(queue(done), { id: 'decades-OL49488W', remark: ' heller ', title: 'x' }, '2026-12-04');
+    expect('queue' in same && same.queue.pins[0].remarkDone).toBe('2026-12-03');
+    const changed = applyEdit(queue(done), { id: 'decades-OL49488W', remark: 'doch dunkler' }, '2026-12-04');
+    expect('queue' in changed && changed.queue.pins[0]).not.toHaveProperty('remarkDone');
+    const gone = applyEdit(queue(done), { id: 'decades-OL49488W', remark: '' }, '2026-12-04');
+    expect('queue' in gone && gone.queue.pins[0]).not.toHaveProperty('remarkDone');
+  });
+  it('open means a remark, not worked off, on a pin still to decide', () => {
+    expect(openRemark(pin({ remark: 'x' }))).toBe(true);
+    expect(openRemark(pin({ remark: 'x', remarkDone: '2026-12-03' }))).toBe(false);
+    expect(openRemark(pin({ remark: 'x', status: 'geplant' }))).toBe(false);
+    expect(openRemark(pin())).toBe(false);
+  });
+  it('the file keeps remarkDone after the remark', () => {
+    const text = serializeQueue(queue(pin({ remark: 'r', remarkDone: '2026-12-03', decided: '2026-12-01' })));
+    expect(text.indexOf('"remark"')).toBeLessThan(text.indexOf('"remarkDone"'));
+    expect(text.indexOf('"remarkDone"')).toBeLessThan(text.indexOf('"decided"'));
   });
 });
 

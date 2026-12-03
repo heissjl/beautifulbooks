@@ -398,10 +398,12 @@
   // The one list of pins: Julian edits title and description, says ja or nein; pictures come from a local cache the server fills on a click.
   const PIN_LIMITS = { title: 100, description: 500, alt: 500 };
   const COMPLETE = /\b(every|all|complete)\b/i;
-  const PIN_FILTERS = [['offen', 'Zu entscheiden'], ['ja', 'Ja'], ['nein', 'Nein'], ['geplant', 'Geplant'], ['alle', 'Alle']];
+  const PIN_FILTERS = [['offen', 'Zu entscheiden'], ['anmerkung', 'Mit Anmerkung'], ['ja', 'Ja'], ['nein', 'Nein'], ['geplant', 'Geplant'], ['alle', 'Alle']];
   // What a pin shows (the test line of 2026-11-04): as pins.ts reads it, the file's kind or the id's prefix.
   const PIN_KINDS = [['alle', 'Alle Arten'], ['cover', 'Einzel-Cover'], ['wall', 'Wände'], ['decades', 'Jahrzehnte'], ['compare', 'Vergleich']];
   const pinKindName = { cover: 'Einzel-Cover', wall: 'Wand', decades: 'Jahrzehnte', compare: 'Vergleich' };
+  // A remark Claude has not worked off yet (pins.ts openRemark; umgang §15, 2026-12-03).
+  const openRemark = p => !!p.remark && !p.remarkDone && ['entwurf', 'ja', 'nein'].includes(p.status);
   const kindOf = p => p.kind || (p.id.startsWith('cover-') ? 'cover' : p.id.startsWith('compare-') ? 'compare' : p.id.startsWith('decades-') ? 'decades' : 'wall');
   let pinData = S ? null : { queue: D.pins.queue, pictures: {}, file: D.pins.file };
   let pinFilter = 'offen', pinKind = 'alle', pinLoading = false;
@@ -427,6 +429,13 @@
     for (const x of [t, d, a]) { const m = x.match(COMPLETE); if (m) out.push(`„${m[0]}“ behauptet Vollständigkeit`); }
     return out;
   }
+  function remarkState(p) {
+    if (!p.remark) return '';
+    if (p.remarkDone) return `<span class="pin-count small">von Claude erledigt ${esc(p.remarkDone)}</span>`;
+    return '<span class="pin-count small lvl-act">wartet auf Claude</span>';
+  }
+  // Saves the remark (and any text) and leaves the pin open: the remark is then a request to Claude.
+  function backBtn(p) { return `<button class="btn ghost" data-pin-act="back" data-pin="${esc(p.id)}" ${pinValue(p, 'remark').trim() ? '' : 'disabled'} title="speichert die Anmerkung, der Pin bleibt offen; Claude arbeitet sie vor neuen Vorschlägen ab">Zurück an Claude</button>`; }
   function pinPicSrc(id, source, pics) { return `/pin-pictures/${id}-${source}.jpg?t=${S ? S.token : ''}&v=${encodeURIComponent(pics[source])}`; }
   const pinStatusName = { entwurf: 'zu entscheiden', ja: 'ja', nein: 'nein', geplant: 'geplant', 'veröffentlicht': 'veröffentlicht' };
   function pinCard(p) {
@@ -444,10 +453,10 @@
       ? `<label class="pin-field">Titel ${counter(t.trim().length, PIN_LIMITS.title)}<input data-pin-field="title" data-pin="${esc(p.id)}" value="${esc(t)}"></label>
          <label class="pin-field">Beschreibung ${counter(d.trim().length, PIN_LIMITS.description)}<textarea rows="6" data-pin-field="description" data-pin="${esc(p.id)}">${esc(d)}</textarea></label>
          <label class="pin-field">Alt-Text (Pinterest, „More options“) ${counter(pinValue(p, 'alt').trim().length, PIN_LIMITS.alt)}<textarea rows="2" data-pin-field="alt" data-pin="${esc(p.id)}" placeholder="bei Einzel-Covern gefüllt, sonst optional">${esc(pinValue(p, 'alt'))}</textarea></label>
-         <label class="pin-field">Deine Anmerkung<input data-pin-field="remark" data-pin="${esc(p.id)}" value="${esc(pinValue(p, 'remark'))}" placeholder="optional"></label>`
+         <label class="pin-field">Deine Anmerkung — Änderungswunsch an Claude ${remarkState(p)}<textarea rows="2" data-pin-field="remark" data-pin="${esc(p.id)}" placeholder="optional, z. B. „anderes Cover nehmen“ oder „Titel kürzer“">${esc(pinValue(p, 'remark'))}</textarea></label>`
       : `<div class="pin-title">${esc(p.title)}</div><p class="small">${esc(p.description)}</p>${p.alt ? `<p class="small muted"><b>Alt:</b> ${esc(p.alt)}</p>` : ''}${p.remark ? `<p class="small"><b>Anmerkung:</b> ${esc(p.remark)}</p>` : ''}`;
     const acts = editable && S
-      ? `<div class="pin-acts"><button class="btn yes ${p.status === 'ja' ? 'on' : ''}" data-pin-act="ja" data-pin="${esc(p.id)}" ${probs.length ? 'disabled title="erst die Hinweise oben lösen"' : ''}>Ja</button><button class="btn no ${p.status === 'nein' ? 'on' : ''}" data-pin-act="nein" data-pin="${esc(p.id)}">Nein</button><button class="btn ghost ${p.status === 'entwurf' ? 'on' : ''}" data-pin-act="entwurf" data-pin="${esc(p.id)}">Offen</button><button class="btn ghost" data-pin-act="save" data-pin="${esc(p.id)}" ${dirty ? '' : 'disabled'}>Text speichern</button></div>`
+      ? `<div class="pin-acts"><button class="btn yes ${p.status === 'ja' ? 'on' : ''}" data-pin-act="ja" data-pin="${esc(p.id)}" ${probs.length ? 'disabled title="erst die Hinweise oben lösen"' : ''}>Ja</button><button class="btn no ${p.status === 'nein' ? 'on' : ''}" data-pin-act="nein" data-pin="${esc(p.id)}">Nein</button><button class="btn ghost ${p.status === 'entwurf' ? 'on' : ''}" data-pin-act="entwurf" data-pin="${esc(p.id)}">Offen</button><button class="btn ghost" data-pin-act="save" data-pin="${esc(p.id)}" ${dirty ? '' : 'disabled'}>Text speichern</button>${backBtn(p)}</div>`
       : editable ? '<p class="small muted">Entscheiden geht nur über <code>npm run cockpit</code> (mit Server).</p>' : '';
     return `<article class="pin-card st-${esc(p.status)}" id="pin-${esc(p.id)}">
       <div class="pin-pic">${img}<div class="pin-src">${srcSeg}</div><div class="pin-fetch">${fetchBtns}</div></div>
@@ -464,8 +473,9 @@
     if (S && !pinData) { loadPins(); return topbar('Pins', 'lädt …', false); }
     if (!pinData || pinData.error || !pinData.queue) return topbar('Pins', '', false) + `<div class="box"><p>${esc((pinData && pinData.error) || D.pins.error || D.pins.file + ' fehlt')}</p></div>`;
     const all = pinData.queue.pins.slice().sort((a, b) => (a.slot || '9999').localeCompare(b.slot || '9999'));
-    const inFilter = p => pinFilter === 'alle' || (pinFilter === 'offen' ? p.status === 'entwurf' : pinFilter === 'geplant' ? ['geplant', 'veröffentlicht'].includes(p.status) : p.status === pinFilter);
-    const n = k => all.filter(p => k === 'alle' || (k === 'offen' ? p.status === 'entwurf' : k === 'geplant' ? ['geplant', 'veröffentlicht'].includes(p.status) : p.status === k)).length;
+    const inSel = (k, p) => k === 'alle' || (k === 'offen' ? p.status === 'entwurf' : k === 'anmerkung' ? openRemark(p) : k === 'geplant' ? ['geplant', 'veröffentlicht'].includes(p.status) : p.status === k);
+    const inFilter = p => inSel(pinFilter, p);
+    const n = k => all.filter(p => inSel(k, p)).length;
     const seg = `<div class="seg" data-pinfilter>${PIN_FILTERS.map(([k, label]) => `<button data-val="${k}" class="${pinFilter === k ? 'on' : ''}">${label} <span class="count">${n(k)}</span></button>`).join('')}</div>`;
     const inKind = p => pinKind === 'alle' || kindOf(p) === pinKind;
     const kinds = `<div class="seg" data-pinkind>${PIN_KINDS.map(([k, label]) => `<button data-val="${k}" class="${pinKind === k ? 'on' : ''}">${label} <span class="count">${all.filter(p => inFilter(p) && (k === 'alle' || kindOf(p) === k)).length}</span></button>`).join('')}</div>`;
@@ -532,7 +542,7 @@
         <div class="pin-title">${esc(pinValue(p, 'title'))}</div>
         <p class="small">${esc(pinValue(p, 'description'))}</p>
         ${alt ? `<p class="small muted"><b>Alt:</b> ${esc(alt)}</p>` : ''}
-        ${remark ? `<p class="small"><b>Anmerkung:</b> ${esc(remark)}</p>` : ''}
+        ${editable && S ? `<label class="pin-field">Änderungswunsch an Claude ${remarkState(p)}<textarea rows="3" data-pin-field="remark" data-pin="${esc(p.id)}" placeholder="z. B. „anderes Cover nehmen“ oder „Titel kürzer“">${esc(remark)}</textarea></label><div class="pin-acts">${backBtn(p)}</div>` : remark ? `<p class="small"><b>Anmerkung:</b> ${esc(remark)}</p>` : ''}
         ${pinEdits[p.id] ? '<p class="small lvl-act">Text in der Karte geändert, noch nicht gespeichert — Ja oder Nein speichert ihn mit.</p>' : ''}
         ${src ? `<figure class="pinbox-feed"><img src="${esc(src)}" alt=""><figcaption class="small muted">so breit im Pinterest-Feed (236 px)</figcaption></figure>` : ''}
         <div class="small"><a href="${esc(p.link)}" target="_blank" rel="noopener">Ziel öffnen</a> · <a href="${esc(p.picture)}" target="_blank" rel="noopener">Bild auf der Seite</a></div>
@@ -552,7 +562,7 @@
   });
   document.addEventListener('keydown', e => {
     const d = document.getElementById('pinbox');
-    if (!d || !d.open || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (!d || !d.open || e.metaKey || e.ctrlKey || e.altKey || e.target.closest('input, textarea')) return;
     if (e.key === 'ArrowRight') { e.preventDefault(); stepPinBox(1); }
     else if (e.key === 'ArrowLeft') { e.preventDefault(); stepPinBox(-1); }
     else if (e.key === 'j' || e.key === 'J' || e.key === 'n' || e.key === 'N') {
@@ -590,6 +600,10 @@
 
 
   document.addEventListener('input', e => {
+    const r = e.target.closest('#pinbox [data-pin-field="remark"]');
+    if (r) document.querySelectorAll(`#pinbox [data-pin-act="back"]`).forEach(x => { x.disabled = !r.value.trim(); });
+  });
+  document.addEventListener('input', e => {
     const f = e.target.closest('[data-pin-field]');
     if (!f) return;
     const id = f.dataset.pin, k = f.dataset.pinField;
@@ -605,6 +619,7 @@
     if (probs.length) { if (!ul) { ul = document.createElement('ul'); ul.className = 'pin-probs small'; card.querySelector('.pin-body .small:not(.pin-note)').before(ul); } ul.innerHTML = probs.map(x => `<li>${esc(x)}</li>`).join(''); } else if (ul) ul.remove();
     const yes = card.querySelector('[data-pin-act="ja"]'); if (yes) yes.disabled = probs.length > 0;
     const save = card.querySelector('[data-pin-act="save"]'); if (save) save.disabled = false;
+    if (k === 'remark') document.querySelectorAll(`[data-pin-act="back"][data-pin="${CSS.escape(id)}"]`).forEach(x => { x.disabled = !f.value.trim(); });
   });
   document.addEventListener('click', async e => {
     const seg = e.target.closest('[data-pinfilter] button');
@@ -629,13 +644,14 @@
       }
       const body = { id };
       if (pinEdits[id]) Object.assign(body, pinEdits[id]);
-      if (act !== 'save') body.status = act;
+      if (act === 'back') body.status = 'entwurf';
+      else if (act !== 'save') body.status = act;
       const r = await api('/api/pins/save', body);
       const i = pinData.queue.pins.findIndex(x => x.id === id);
       pinData.queue.pins[i] = r.pin;
       delete pinEdits[id];
-      if ((act === 'ja' || act === 'nein') && b.closest('#pinbox') && pinBox.ids && pinBox.i < pinBox.ids.length - 1) { pinBox.i++; pinBox.full = false; }
-      toast(act === 'ja' ? 'Ja — gespeichert' : act === 'nein' ? 'Nein — gespeichert' : act === 'entwurf' ? 'Wieder offen' : 'Text gespeichert');
+      if ((act === 'ja' || act === 'nein' || act === 'back') && b.closest('#pinbox') && pinBox.ids && pinBox.i < pinBox.ids.length - 1) { pinBox.i++; pinBox.full = false; }
+      toast(act === 'ja' ? 'Ja — gespeichert' : act === 'nein' ? 'Nein — gespeichert' : act === 'entwurf' ? 'Wieder offen' : act === 'back' ? 'Anmerkung gespeichert — Claude arbeitet sie ab' : 'Text gespeichert');
       const keep = window.scrollY;
       render(); window.scrollTo(0, keep);
     } catch (err) { b.disabled = false; toast('Nicht gegangen: ' + err.message); }
