@@ -1,7 +1,7 @@
 /** The analytics' server counters and report (ROADMAP 3.1a, docs/plans/PLAN-3.1-analyse.md). */
 import { describe, expect, it } from 'vitest';
 import type { RedisCommands } from '../hotornot/store';
-import { BOT_DAY_MIN_REJECTED, change, KNOWN_BOT_DAYS, clickField, dayOf, guardField, insightsKey, lastDays, parseClickField, parseGuardField, RETENTION_SECONDS, summarizeClicks, summarizeGuard, summarizeOps } from '../insights/model';
+import { BOT_DAY_MIN_CLICKS, BOT_DAY_MIN_REJECTED, change, clicksOutrunVisits, CLICKS_PER_VISIT_BOT, KNOWN_BOT_DAYS, clickField, dayOf, guardField, insightsKey, lastDays, parseClickField, parseGuardField, RETENTION_SECONDS, summarizeClicks, summarizeGuard, summarizeOps } from '../insights/model';
 import { buildReport, parseMarket, parseRange } from '../insights/report';
 import { countClick, countOp, countRejected, countSignal, readDays } from '../insights/store';
 import { adminSessionToken, adminSessionValid, adminTokenValid } from '../suggest/auth';
@@ -223,8 +223,22 @@ describe('the guard (ROADMAP 3.1i)', () => {
     expect(s.rejected).toEqual({ go: 302, seen: 925 });
     expect(s.byReason).toEqual({ headless: 20, 'old-browser': 1200, 'not-a-click': 2, 'not-own-page': 5 });
     // A day with nothing counted and nothing rejected is not a bot day; equal numbers are not either.
-    expect(s.perDay[2]).toEqual({ day: '2026-10-22', rejected: { go: 0, seen: 0 }, counted: { go: 0, seen: 0 }, bot: false });
+    expect(s.perDay[2]).toEqual({ day: '2026-10-22', rejected: { go: 0, seen: 0 }, counted: { go: 0, seen: 0 }, visits: 0, bot: false });
     expect(s.perDay[3]?.bot).toBe(false);
+  });
+
+  it('marks the clicks of a day as a bot day when they outrun the book page visits (3.1i)', () => {
+    expect(clicksOutrunVisits(BOT_DAY_MIN_CLICKS, 0)).toBe(true);
+    // Below the floor a reader whose blocker stops the signal keeps their clicks.
+    expect(clicksOutrunVisits(BOT_DAY_MIN_CLICKS - 1, 0)).toBe(false);
+    // A rush of real readers: many clicks, but not CLICKS_PER_VISIT_BOT for every visit.
+    expect(clicksOutrunVisits(CLICKS_PER_VISIT_BOT * 40, 40)).toBe(false);
+    expect(clicksOutrunVisits(CLICKS_PER_VISIT_BOT * 40 + 1, 40)).toBe(true);
+    // 4 Nov as measured: 93,363 clicks, 20 signals.
+    const days = ['2026-11-28', '2026-11-29', '2026-11-30'];
+    const s = summarizeGuard(days, [{}, {}, {}], [{ go: 19, seen: 30 }, { go: 93_363, seen: 20 }, { go: 120, seen: 80 }], [12, 20, 60]);
+    expect(s.botDaysOn).toEqual({ go: ['2026-11-29'], seen: [] });
+    expect(s.perDay[1]).toEqual({ day: '2026-11-29', rejected: { go: 0, seen: 0 }, counted: { go: 93_363, seen: 20 }, visits: 20, bot: true });
   });
 
   it('marks the scraper days from before the guard from the record, since the store cannot say', () => {
@@ -244,7 +258,7 @@ describe('the guard (ROADMAP 3.1i)', () => {
     if (!report.ok) throw new Error('expected a report');
     expect(report.clicks.total).toBe(0);
     expect(report.guard.botDays).toEqual(['2026-10-04']);
-    expect(report.guard.perDay[6]).toEqual({ day: '2026-10-04', rejected: { go: BOT_DAY_MIN_REJECTED, seen: 1 }, counted: { go: 1, seen: 1 }, bot: true });
+    expect(report.guard.perDay[6]).toEqual({ day: '2026-10-04', rejected: { go: BOT_DAY_MIN_REJECTED, seen: 1 }, counted: { go: 1, seen: 1 }, visits: 0, bot: true });
     expect(report.guard.rejected).toEqual({ go: BOT_DAY_MIN_REJECTED, seen: 1 });
   });
 
@@ -276,6 +290,28 @@ describe('the guard (ROADMAP 3.1i)', () => {
     expect(report.channels.perDay[6]?.clicks).toBe(0);
     expect(report.channels.rows).toEqual([]);
     expect(report.clicks.total).toBe(1);
+  });
+
+  it('leaves out clicks that passed the guard but outran the book page visits (3.1i)', async () => {
+    const redis = fakeRedis();
+    const opts = { env: PROD, commands: redis.commands, now: NOW };
+    const visit = { t: 'book', work: 'OL1168083W', from: 'search', market: 'de', pages: '2', seen: '13-40', picked: true, verdict: 'differs', bought: true, found: false, entry: 'engine' } as const;
+    await countSignal(visit, opts);
+    for (let i = 0; i < BOT_DAY_MIN_CLICKS; i++) await countClick({ provider: 'bookshop', market: 'us', kind: 'product' }, opts);
+    const report = await buildReport(7, undefined, redis.commands, NOW);
+    if (!report.ok) throw new Error('expected a report');
+    expect(report.guard.botDaysOn).toEqual({ go: ['2026-10-04'], seen: [] });
+    expect(report.guard.perDay[6]?.visits).toBe(1);
+    expect(report.clicks.total).toBe(0);
+    // The visit stays: only the count the scraper filled is left out.
+    expect(report.books.visits).toBe(1);
+
+    // With enough book page visits behind them the same clicks count.
+    for (let i = 0; i < BOT_DAY_MIN_CLICKS / CLICKS_PER_VISIT_BOT; i++) await countSignal(visit, opts);
+    const busy = await buildReport(7, undefined, redis.commands, NOW);
+    if (!busy.ok) throw new Error('expected a report');
+    expect(busy.guard.botDays).toEqual([]);
+    expect(busy.clicks.total).toBe(BOT_DAY_MIN_CLICKS);
   });
 
   it('does not let a few stray rejections erase a real click (2.18t)', async () => {

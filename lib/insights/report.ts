@@ -112,12 +112,14 @@ export async function buildReport(
   const [clickRead, previousRead, opsRead, bookRead, previousBookRead, searchRead, worksRead, emptyRead, photoRead, cpuRead, landingRead, guardRead, previousGuardRead, previousSearchRead, previousLandingRead] = reads.map(r => (r.ok ? r.hashes : []));
   // What was counted decides which days are bot days, so the guard reads the raw days, every market's clicks:
   // a bot day is one whatever the view is narrowed to.
-  const guardOf = (days: string[], guardDays: DayHash[], clickDays: DayHash[], ...signalDays: DayHash[][]) => {
+  // The book page visits are held against the clicks, since only a book page carries shop links.
+  const guardOf = (days: string[], guardDays: DayHash[], clickDays: DayHash[], bookDays: DayHash[], ...otherSignalDays: DayHash[][]) => {
     const perDay = summarizeClicks(days, clickDays).perDay;
+    const visits = days.map((_, i) => signalsOn(bookDays[i]));
     return summarizeGuard(days, guardDays, days.map((_, i) => ({
       go: perDay[i]?.clicks ?? 0,
-      seen: signalDays.reduce((sum, hashes) => sum + signalsOn(hashes[i]), 0),
-    })));
+      seen: otherSignalDays.reduce((sum, hashes) => sum + signalsOn(hashes[i]), visits[i] ?? 0),
+    })), visits);
   };
   const guard = guardOf(current, guardRead, clickRead, bookRead, searchRead, landingRead);
   const before = guardOf(previous, previousGuardRead, previousRead, previousBookRead, previousSearchRead, previousLandingRead);
