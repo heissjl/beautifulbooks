@@ -36,6 +36,15 @@ export function pinLink(path: string, origin: string = SITE_URL): string {
   return `${origin.replace(/\/$/, '')}${path}${path.includes('?') ? '&' : '?'}via=${PIN_VIA}`;
 }
 
+/**
+ * Where a click on a cover does something: on the site, not on Pinterest (Julian, 2026-12-03: „dass ein klick auf ein
+ * cover gemacht werden kann gilt ja erst, wenn man auf unserer website ist"). The host is read from the origin, so the
+ * name of the site is not written a second time (`sitename.test.ts`).
+ */
+export function onSite(origin: string = SITE_URL): string {
+  try { return `On ${new URL(origin).host}`; } catch { return 'On the website'; }
+}
+
 const listOf = (names: readonly string[]): string =>
   names.length <= 1 ? names.join('') : `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`;
 
@@ -65,7 +74,7 @@ export function decadePin(f: DecadePinFacts, origin: string = SITE_URL): Pin {
   if (title.length > PIN_TITLE_MAX) title = `${f.title} – book covers by decade`;
   const decades = f.from && f.to ? ` from the ${f.from}s to the ${f.to}s` : '';
   const first = `A selection of ${f.covers} book covers of ${f.title}${by}, one group per decade${decades}, counted from ${f.records} printings with a known year on Open Library.`;
-  const second = 'Each cover opens its edition with publisher, year and ISBN.';
+  const second = `${onSite(origin)}, each cover opens its edition with publisher, year and ISBN.`;
   return {
     picture: `${origin.replace(/\/$/, '')}/book/${f.id}/pin.jpg`,
     board: DECADES_BOARD,
@@ -98,7 +107,7 @@ export function collectionPin(f: CollectionPinFacts, origin: string = SITE_URL):
     ? `, with cover art by ${listOf(f.artists)} and others where ${f.creditSource ?? 'the record'} names the artist`
     : '';
   const first = `${f.count} ${f.what} on one wall${books}${art}.`;
-  const second = 'Each cover opens the other editions of that book, with publisher, year and ISBN.';
+  const second = `${onSite(origin)}, each cover opens the other editions of that book, with publisher, year and ISBN.`;
   return {
     picture: `${origin.replace(/\/$/, '')}/collections/${f.slug}/pin.jpg`,
     board: f.title,
@@ -106,6 +115,32 @@ export function collectionPin(f: CollectionPinFacts, origin: string = SITE_URL):
     description: `${first} ${second}`,
     link: pinLink(`/collections/${f.slug}`, origin),
   };
+}
+
+/** How many covers one pin picture may leave out (`?without=`), so the address stays short. */
+export const PIN_WITHOUT_MAX = 24;
+
+/**
+ * A cover's key in a pin picture: `ol:<n>` for Open Library's image of cover n,
+ * the path segment for the site's own image route, `u:<hash>` for anything else.
+ * The picture names the keys of its tiles (`X-Pin-Tiles`), and `?without=` takes
+ * them back, so one cover can be swapped for the next candidate (Julian,
+ * 2026-12-03, in the Cockpit: „das letzte cover ändern").
+ */
+export function pinCoverKey(url: string): string {
+  const ol = /covers\.openlibrary\.org\/b\/id\/(\d+)(?:-[SML])?\.jpg/.exec(url);
+  if (ol) return `ol:${ol[1]}`;
+  const own = /\/img\/[SML]\/([\w.:-]{1,80})$/.exec(url);
+  if (own) return own[1];
+  let h = 0x811c9dc5;
+  for (let i = 0; i < url.length; i++) { h ^= url.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
+  return `u:${h.toString(16).padStart(8, '0')}`;
+}
+
+/** `?without=ol:1,ol:2` as a set of keys: well-formed ones only, at most `PIN_WITHOUT_MAX`. */
+export function parsePinWithout(param: string | null | undefined): Set<string> {
+  const keys = (param ?? '').split(',').map(k => k.trim()).filter(k => /^[\w.:-]{1,80}$/.test(k));
+  return new Set(keys.slice(0, PIN_WITHOUT_MAX));
 }
 
 /** The words a pin must not carry: completeness (CLAUDE.md) and ranking (PLAN-5 §2). */
@@ -144,7 +179,7 @@ export function comparePin(f: ComparePinFacts, origin: string = SITE_URL): Pin {
   if (title.length > PIN_TITLE_MAX) title = `${f.title}${by} – three editions`;
   if (title.length > PIN_TITLE_MAX) title = `${f.title} – three editions`;
   const first = `Three editions of ${f.title}${by} next to each other: ${listOf(f.editions.map(editionLabel))}, out of ${f.covers} covers on record for this book.`;
-  const second = 'Each cover opens its edition with publisher, year and ISBN, beside the other editions on record.';
+  const second = `${onSite(origin)}, each cover opens its edition with publisher, year and ISBN, beside the other editions on record.`;
   const ids = f.editions.map(e => e.coverId);
   return {
     picture: `${base}/book/${f.id}/compare.jpg?covers=${ids.join(',')}`,

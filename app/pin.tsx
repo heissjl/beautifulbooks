@@ -3,6 +3,7 @@ import sharp from 'sharp';
 import { asJpeg, DISPLAY, loadCovers, OG, ogFonts, TEXT, Wordmark } from '@/app/og';
 import { ARTWORK_HEIGHT, ARTWORK_WIDTH, distinctArtwork } from '@/lib/artwork';
 import { mosaicGround } from '@/lib/inspiration/mosaicground';
+import { pinCoverKey } from '@/lib/pins';
 import { PIN_SIZE, pinCount, pinLayout, pinTitleLines, pinTitleSize, type PinCount, type Rect } from '@/lib/pinlayout';
 import { SITE_URL } from '@/lib/seo';
 
@@ -73,6 +74,8 @@ export interface PinInput {
    * never a collection's — a series' covers are meant to look alike.
    */
   distinctArtwork?: boolean;
+  /** Covers left out by key (`pinCoverKey`, `?without=`): the next candidates take their places. */
+  without?: ReadonlySet<string>;
 }
 
 /** How dark the mosaic is where no word stands (the poster's board picture uses half). */
@@ -101,13 +104,13 @@ async function loadTiles(covers: readonly PinCover[], want: number, tile: Rect, 
   const got = await Promise.all(asked.map(async (c): Promise<Tile | null> => {
     const [src] = await loadCovers([c.url], 1, BUDGET_MS);
     if (!src) return null;
-    return { src: await cut(src, tile), credit: c.credit, raster: distinct ? await artworkRaster(src) : undefined };
+    return { src: await cut(src, tile), credit: c.credit, key: pinCoverKey(c.url), raster: distinct ? await artworkRaster(src) : undefined };
   }));
   const tiles = got.filter((g): g is Tile => g !== null);
   return { tiles: (distinct ? distinctArtwork(tiles, t => t.raster, 6) : tiles).slice(0, want), failed: asked.length - tiles.length };
 }
 
-interface Tile { src: string; credit?: string; raster?: Uint8Array }
+interface Tile { src: string; credit?: string; key: string; raster?: Uint8Array }
 
 /** The small raster `lib/artwork.ts` compares, a scan's plain margin trimmed first; none when the picture does not decode. */
 async function artworkRaster(dataUrl: string): Promise<Uint8Array | undefined> {
@@ -152,7 +155,9 @@ export function creditsLine(credits: readonly (string | undefined)[], source?: s
   return `Cover art: ${list}${source ? ` (${source})` : ''}`;
 }
 
-export async function pinPicture(input: PinInput): Promise<Response> {
+export async function pinPicture(given: PinInput): Promise<Response> {
+  const without = given.without ?? new Set<string>();
+  const input = without.size > 0 ? { ...given, covers: given.covers.filter(c => !without.has(pinCoverKey(c.url))) } : given;
   const wanted: PinCount = input.covers.length >= 9 ? 9 : 6;
   const titleSize = pinTitleSize(input.title);
   const titleLines = pinTitleLines(input.title, titleSize);
@@ -200,6 +205,8 @@ export async function pinPicture(input: PinInput): Promise<Response> {
   picture.headers.set('Cache-Control', whole ? HELD : HOLE);
   // For the probe (`scripts/measure-pins.ts`): how many covers were drawn and whether a credits line stands.
   picture.headers.set('X-Pin-Covers', String(tiles.length));
+  // Which covers stand in the tiles, left to right and top to bottom: the keys `?without=` takes.
+  picture.headers.set('X-Pin-Tiles', tiles.map(t => t.key).join(','));
   picture.headers.set('X-Pin-Credits', credits ? '1' : '0');
   picture.headers.set('X-Pin-Title-Lines', String(titleLines));
   return picture;

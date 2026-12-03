@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { collectionPin, comparePin, coverPin, decadePin, FORBIDDEN_PIN_WORDS, PIN_ALT_MAX, PIN_DESCRIPTION_MAX, PIN_TITLE_MAX, pinLink, sameTitle, type Pin } from '../pins';
+import { collectionPin, comparePin, coverPin, decadePin, FORBIDDEN_PIN_WORDS, onSite, parsePinWithout, pinCoverKey, PIN_WITHOUT_MAX, PIN_ALT_MAX, PIN_DESCRIPTION_MAX, PIN_TITLE_MAX, pinLink, sameTitle, type Pin } from '../pins';
 
 const LIVE = 'https://buyitscovers.com';
 
@@ -61,13 +61,21 @@ describe.each<[string, Pin]>([['Dune', dune], ['Harry Potter', potter], ['SF Mas
   },
 );
 
+describe('where a cover opens (Julian, 2026-12-03)', () => {
+  it('says the site, read from the origin, and never claims a click on Pinterest', () => {
+    expect(onSite(LIVE)).toBe('On buyitscovers.com');
+    expect(onSite('not a url')).toBe('On the website');
+    for (const p of [dune, masterworks, press, duneCompare]) expect(p.description).not.toMatch(/(^|\. )Each cover opens/);
+  });
+});
+
 describe('a decade pin', () => {
   it('carries the page’s numbers and the span in Julian’s words, and no publishers (2026-11-03)', () => {
     expect(dune.board).toBe('Covers through the decades');
     expect(dune.title).toBe('Dune by Frank Herbert – book covers by decade, 1960s to 2020s');
     expect(dune.description).toBe(
       'A selection of 83 book covers of Dune by Frank Herbert, one group per decade from the 1960s to the 2020s, counted from 140 printings with a known year on Open Library. ' +
-      'Each cover opens its edition with publisher, year and ISBN.',
+      'On buyitscovers.com, each cover opens its edition with publisher, year and ISBN.',
     );
     expect(dune.link).toBe('https://buyitscovers.com/book/OL893414W/decades?via=pinterest');
     expect(dune.picture).toBe('https://buyitscovers.com/book/OL893414W/pin.jpg');
@@ -82,7 +90,7 @@ describe('a decade pin', () => {
     expect(long.title).toBe('The Life and Opinions of Tristram Shandy, Gentleman – book covers by decade');
     const shorter = decadePin({ id: 'OL1W', title: 'The Life and Opinions of Tristram Shandy', author: 'Laurence Sterne', covers: 30, records: 40, from: 1900, to: 2010 }, LIVE);
     expect(shorter.title).toBe('The Life and Opinions of Tristram Shandy by Laurence Sterne – book covers by decade, 1900s to 2010s');
-    expect(long.description).toMatch(/^A selection of 30 book covers of .* Each cover opens its edition/);
+    expect(long.description).toMatch(/^A selection of 30 book covers of .* On buyitscovers\.com, each cover opens its edition/);
   });
 });
 
@@ -94,6 +102,7 @@ describe('a collection pin', () => {
     expect(masterworks.description).toContain('cover art by Chris Moore, Jim Burns and Fred Gambino and others where ISFDB names the artist');
     expect(press.description).not.toContain('cover art');
     expect(press.link).toBe('https://buyitscovers.com/collections/feminist-press?via=pinterest');
+    expect(masterworks.description).toMatch(/On buyitscovers\.com, each cover opens the other editions of that book, with publisher, year and ISBN\.$/);
   });
 });
 
@@ -104,7 +113,7 @@ describe('a comparison pin (second format)', () => {
     expect(duneCompare.title).toBe('Dune by Frank Herbert – three editions, 1965, 1978, 1984');
     expect(duneCompare.description).toBe(
       'Three editions of Dune by Frank Herbert next to each other: Chilton (1965), New English Library (1978) and 1984, out of 84 covers on record for this book. ' +
-      'Each cover opens its edition with publisher, year and ISBN, beside the other editions on record.',
+      'On buyitscovers.com, each cover opens its edition with publisher, year and ISBN, beside the other editions on record.',
     );
     expect(duneCompare.link).toBe('https://buyitscovers.com/book/OL893414W?via=pinterest&cover=ol:2');
   });
@@ -185,5 +194,20 @@ describe('pinLink', () => {
   it('appends the mark to a path with or without a query', () => {
     expect(pinLink('/collections/sf-masterworks', LIVE)).toBe('https://buyitscovers.com/collections/sf-masterworks?via=pinterest');
     expect(pinLink('/book/OL1W?cover=ol:1', 'https://buyitscovers.com/')).toBe('https://buyitscovers.com/book/OL1W?cover=ol:1&via=pinterest');
+  });
+});
+
+describe('swapping a cover in a pin picture (2026-12-03)', () => {
+  it('keys a cover by what the picture fetched', () => {
+    expect(pinCoverKey('https://covers.openlibrary.org/b/id/15230634-L.jpg')).toBe('ol:15230634');
+    expect(pinCoverKey('https://buyitscovers.com/img/L/gb-abc123')).toBe('gb-abc123');
+    expect(pinCoverKey('https://example.org/a.jpg')).toMatch(/^u:[0-9a-f]{8}$/);
+    expect(pinCoverKey('https://example.org/a.jpg')).toBe(pinCoverKey('https://example.org/a.jpg'));
+  });
+
+  it('reads ?without= as well-formed keys only, and at most PIN_WITHOUT_MAX', () => {
+    expect([...parsePinWithout('ol:1, ol:2,,<script>,gb-x')]).toEqual(['ol:1', 'ol:2', 'gb-x']);
+    expect(parsePinWithout(null).size).toBe(0);
+    expect(parsePinWithout(Array.from({ length: 40 }, (_, i) => `ol:${i}`).join(',')).size).toBe(PIN_WITHOUT_MAX);
   });
 });

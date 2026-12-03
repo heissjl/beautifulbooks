@@ -75,6 +75,7 @@
       "description": "343 book covers of Nineteen Eighty-Four by George Orwell, one group per decade from the 1940s to the 2020s, counted from 349 printings with a known year on Open Library. Publishers include New American Library, Penguin and Secker & Warburg; each cover opens its edition with publisher, year and ISBN.",
       "link": "https://buyitscovers.com/book/OL1168083W/decades?via=pinterest",
       "remark": "Julian (2026-11-14): zwei gleiche Cover im Bild; der Pin steht nicht mehr auf der Pinnwand. Ersetzt durch decades-OL1168083W-2.",
+      "remarkDone": "2026-12-03",
       "decided": "2026-11-03"
     },
     {
@@ -82,12 +83,13 @@
       "kind": "decades",
       "status": "entwurf",
       "board": "Covers through the decades",
-      "picture": "https://buyitscovers.com/book/OL257943W/pin.jpg",
+      "picture": "https://buyitscovers.com/book/OL257943W/pin.jpg?without=ol:15141362,ol:13871375,ol:12338481,ol:12340614,ol:11261391",
       "title": "A Game of Thrones by George R. R. Martin – book covers by decade, 1990s to 2020s",
-      "description": "A selection of 90 book covers of A Game of Thrones by George R. R. Martin, one group per decade from the 1990s to the 2020s, counted from 97 printings with a known year on Open Library. Each cover opens its edition with publisher, year and ISBN.",
+      "description": "A selection of 90 book covers of A Game of Thrones by George R. R. Martin, one group per decade from the 1990s to the 2020s, counted from 97 printings with a known year on Open Library. On buyitscovers.com, each cover opens its edition with publisher, year and ISBN.",
       "link": "https://buyitscovers.com/book/OL257943W/decades?via=pinterest",
-      "note": "Text am 2026-11-04 in Pinterest auf Julians Wortlaut gebracht („Text ändern“), war zu seinem Termin am 2026-11-04 veröffentlicht worden und wurde abends am veröffentlichten Pin über „Edit Pin“ geändert; das Bild bleibt das alte ohne Mosaik-Grund. Wieder offen: der veröffentlichte Pin wurde von Julian wegen eines doppelten Motivs gelöscht. Neues Bild vom 2026-11-08 mit der Motiv-Prüfung: im Cockpit unter „Dev-Server“. Angesehen: keine Doppel. Vor einem Ja ansehen.",
+      "note": "Anmerkung vom 2026-12-03 umgesetzt: fünf Cover herausgenommen — ein Platzhalter „Juego de Tronos (Spanish Edition) … not the actual book cover“, ein Bild mit weißem Rand (E-Book-Ansicht), ein 3D-Buchmodell, dazu *A Storm of Swords* und *Le Trône de fer, l’intégrale 2* (andere Bände). Jetzt neun gedruckte Umschläge (Katalanisch, Portugiesisch, Türkisch, Spanisch, Niederländisch …); zwei spanische Gigamesh-Ausgaben mit verschiedenen Bildern von Jon Snow und Wolf stehen nebeneinander. Neues Bild vom Dev-Server (die Produktion kennt `?without=` erst nach dem nächsten Deploy; im Cockpit „Dev-Server“ wählen). Text am 2026-11-04 in Pinterest auf Julians Wortlaut gebracht („Text ändern“), war zu seinem Termin am 2026-11-04 veröffentlicht worden und wurde abends am veröffentlichten Pin über „Edit Pin“ geändert; das Bild bleibt das alte ohne Mosaik-Grund. Wieder offen: der veröffentlichte Pin wurde von Julian wegen eines doppelten Motivs gelöscht. Neues Bild vom 2026-11-08 mit der Motiv-Prüfung: im Cockpit unter „Dev-Server“. Angesehen: keine Doppel. Vor einem Ja ansehen.",
       "remark": "ein paar der cover sind keine richtigen, sondern ebooks",
+      "remarkDone": "2026-12-03",
       "decided": "2026-11-08"
     },
     {
@@ -123,12 +125,13 @@
       "kind": "decades",
       "status": "entwurf",
       "board": "Covers through the decades",
-      "picture": "https://buyitscovers.com/book/OL893414W/pin.jpg",
+      "picture": "https://buyitscovers.com/book/OL893414W/pin.jpg?without=ol:13916320,ol:12981475,ol:12819203,ol:15287376",
       "title": "Dune by Frank Herbert – book covers by decade, 1960s to 2020s",
-      "description": "A selection of 84 book covers of Dune by Frank Herbert, one group per decade from the 1960s to the 2020s, counted from 104 printings with a known year on Open Library. Each cover opens its edition with publisher, year and ISBN.",
+      "description": "A selection of 84 book covers of Dune by Frank Herbert, one group per decade from the 1960s to the 2020s, counted from 104 printings with a known year on Open Library. On buyitscovers.com, each cover opens its edition with publisher, year and ISBN.",
       "link": "https://buyitscovers.com/book/OL893414W/decades?via=pinterest",
-      "note": "Text am 2026-11-04 in Pinterest auf Julians Wortlaut gebracht („Text ändern“), in der Planung über „Edit this Pin“ geändert; das Bild bleibt das alte ohne Mosaik-Grund. Wieder offen: der veröffentlichte Pin wurde von Julian wegen eines doppelten Motivs gelöscht. Neues Bild vom 2026-11-08 mit der Motiv-Prüfung: im Cockpit unter „Dev-Server“. Angesehen: keine Doppel. Vor einem Ja ansehen.",
+      "note": "Anmerkung vom 2026-12-03 umgesetzt: die drei Cover der unteren Zeile (Diuna polnisch, russische Ausgabe, 50th Anniversary) herausgenommen; das nachrückende „Dune Ebook Collection“ ebenfalls. Unten stehen jetzt SF Masterworks (Wurm), Debolsillo (Planet) und die Canyon-Ausgabe; neu im Bild die NEL/Hugo-Ausgabe und eine Ausgabe mit Gestalt in Orange. Neues Bild vom Dev-Server (die Produktion kennt `?without=` erst nach dem nächsten Deploy; im Cockpit „Dev-Server“ wählen). Text am 2026-11-04 in Pinterest auf Julians Wortlaut gebracht („Text ändern“), in der Planung über „Edit this Pin“ geändert; das Bild bleibt das alte ohne Mosaik-Grund. Wieder offen: der veröffentlichte Pin wurde von Julian wegen eines doppelten Motivs gelöscht. Neues Bild vom 2026-11-08 mit der Motiv-Prüfung: im Cockpit unter „Dev-Server“. Angesehen: keine Doppel. Vor einem Ja ansehen.",
       "remark": "suche nochmal drei andere cover in der unteren zeile",
+      "remarkDone": "2026-12-03",
       "decided": "2026-11-08"
     },
     {
@@ -188,12 +191,13 @@
       "status": "entwurf",
       "slot": "2026-11-09 19:00",
       "board": "Covers through the decades",
-      "picture": "https://buyitscovers.com/book/OL66554W/pin.jpg",
+      "picture": "https://buyitscovers.com/book/OL66554W/pin.jpg?without=ol:15043406,ol:14554089",
       "title": "Pride and Prejudice by Jane Austen – book covers by decade, 1910s to 2020s",
-      "description": "A selection of 196 book covers of Pride and Prejudice by Jane Austen, one group per decade from the 1910s to the 2020s, counted from 189 printings with a known year on Open Library. Each cover opens its edition with publisher, year and ISBN.",
+      "description": "A selection of 196 book covers of Pride and Prejudice by Jane Austen, one group per decade from the 1910s to the 2020s, counted from 189 printings with a known year on Open Library. On buyitscovers.com, each cover opens its edition with publisher, year and ISBN.",
       "link": "https://buyitscovers.com/book/OL66554W/decades?via=pinterest",
-      "note": "Prüfen: die Seite zeigt zusätzlich eine Gruppe „1810s“ — zwei Cover von Nelson Doubleday und Fine Editions Press, also Nachdrucke mit dem Jahr der Erstausgabe im Katalog. Titel und Text nennen deshalb 1910s als Anfang; wer auf der Seite nach unten scrollt, sieht trotzdem „1810s“. Nehmen oder bis zur Korrektur zurückstellen. Neues Bild vom 2026-11-08 mit der Motiv-Prüfung: im Cockpit unter „Dev-Server“. Zwei Kacheln sind einfarbige Einbände.",
-      "remark": "das erste und das sechste cover müssen überarbeitet werden"
+      "note": "Anmerkung vom 2026-12-03 umgesetzt: das erste (Titelblatt der Fine Editions Press) und das sechste Cover (dunkelgrüner Einband ohne Bild) herausgenommen. Neu: Laurel-Ausgabe vorn, ein gelbes Blumen-Cover, ein Ringe-Muster unten rechts. Weiter im Bild: ein roter Leineneinband mit kleinem Titelschild (Mitte rechts) — sag, wenn der auch raus soll. Neues Bild vom Dev-Server (die Produktion kennt `?without=` erst nach dem nächsten Deploy; im Cockpit „Dev-Server“ wählen). Prüfen: die Seite zeigt zusätzlich eine Gruppe „1810s“ — zwei Cover von Nelson Doubleday und Fine Editions Press, also Nachdrucke mit dem Jahr der Erstausgabe im Katalog. Titel und Text nennen deshalb 1910s als Anfang; wer auf der Seite nach unten scrollt, sieht trotzdem „1810s“. Nehmen oder bis zur Korrektur zurückstellen. Neues Bild vom 2026-11-08 mit der Motiv-Prüfung: im Cockpit unter „Dev-Server“. Zwei Kacheln sind einfarbige Einbände.",
+      "remark": "das erste und das sechste cover müssen überarbeitet werden",
+      "remarkDone": "2026-12-03"
     },
     {
       "id": "decades-OL3335245W",
@@ -229,7 +233,7 @@
       "board": "Covers through the decades",
       "picture": "https://buyitscovers.com/book/OL455327W/pin.jpg",
       "title": "Lord of the Flies by William Golding – book covers by decade, 1950s to 2020s",
-      "description": "A selection of 84 book covers of Lord of the Flies by William Golding. On the website you can find each cover opens its edition with publisher, year and ISBN.",
+      "description": "A selection of 84 book covers of Lord of the Flies by William Golding. On buyitscovers.com, each cover opens its edition with publisher, year and ISBN.",
       "link": "https://buyitscovers.com/book/OL455327W/decades?via=pinterest",
       "note": "Neues Bild vom 2026-11-08 mit der Motiv-Prüfung: im Cockpit unter „Dev-Server“.",
       "decided": "2026-12-03"
@@ -266,12 +270,13 @@
       "status": "entwurf",
       "slot": "2026-11-15 12:00",
       "board": "Covers through the decades",
-      "picture": "https://buyitscovers.com/book/OL3140822W/pin.jpg",
+      "picture": "https://buyitscovers.com/book/OL3140822W/pin.jpg?without=ol:15153498,ol:15153493,ol:15153360",
       "title": "To Kill a Mockingbird by Harper Lee – book covers by decade, 1960s to 2020s",
-      "description": "A selection of 95 book covers of To Kill a Mockingbird by Harper Lee, one group per decade from the 1960s to the 2020s, counted from 157 printings with a known year on Open Library; 81 of those printings date from the 1960s alone. Each cover opens its edition with publisher, year and ISBN.",
+      "description": "A selection of 95 book covers of To Kill a Mockingbird by Harper Lee, one group per decade from the 1960s to the 2020s, counted from 157 printings with a known year on Open Library; 81 of those printings date from the 1960s alone. On buyitscovers.com, each cover opens its edition with publisher, year and ISBN.",
       "link": "https://buyitscovers.com/book/OL3140822W/decades?via=pinterest",
-      "note": "Neues Bild vom 2026-11-08 mit der Motiv-Prüfung: im Cockpit unter „Dev-Server“.",
-      "remark": "zwei gleiche cover"
+      "note": "Anmerkung vom 2026-12-03 umgesetzt: das doppelte Perma-Bound-Cover (rosa, Vogel am Baumloch) zweimal herausgenommen — es stand dreimal in den Kandidaten —, dazu ein Hörbuch (Recorded Books). Jetzt neun verschiedene, darunter die spanische „Matar un ruiseñor“ mit Gregory Peck. Neues Bild vom Dev-Server (die Produktion kennt `?without=` erst nach dem nächsten Deploy; im Cockpit „Dev-Server“ wählen). Neues Bild vom 2026-11-08 mit der Motiv-Prüfung: im Cockpit unter „Dev-Server“.",
+      "remark": "zwei gleiche cover",
+      "remarkDone": "2026-12-03"
     },
     {
       "id": "decades-OL81633W",
@@ -292,12 +297,13 @@
       "status": "entwurf",
       "slot": "2026-11-16 12:00",
       "board": "Covers through the decades",
-      "picture": "https://buyitscovers.com/book/OL498556W/pin.jpg",
+      "picture": "https://buyitscovers.com/book/OL498556W/pin.jpg?without=ol:13250537,ol:1726797",
       "title": "Metamorphosis by Franz Kafka – book covers by decade, 1940s to 2020s",
-      "description": "A selection of 228 book covers of Metamorphosis by Franz Kafka, one group per decade from the 1940s to the 2020s, counted from 225 printings with a known year on Open Library. Each cover opens its edition with publisher, year and ISBN.",
+      "description": "A selection of 228 book covers of Metamorphosis by Franz Kafka, one group per decade from the 1940s to the 2020s, counted from 225 printings with a known year on Open Library. On buyitscovers.com, each cover opens its edition with publisher, year and ISBN.",
       "link": "https://buyitscovers.com/book/OL498556W/decades?via=pinterest",
-      "note": "Bild kaputt: drei Cover, drei leere Felder (die Cover luden beim Rendern nicht rechtzeitig). Nicht so posten — erst am Tag des Hochladens das Bild neu abrufen und ansehen, sonst die Reserve unten nehmen. Neues Bild vom 2026-11-08 mit der Motiv-Prüfung: im Cockpit unter „Dev-Server“. Nur drei Cover geladen, drei leere Felder — so nicht hochladen; sonst die Reserve The Hitchhiker’s Guide.",
-      "remark": "hier ist das bild unvollständig"
+      "note": "Anmerkung vom 2026-12-03 umgesetzt: das Bild war unvollständig, weil die erste Katalogseite des Werks nur drei Cover hat. Das Pin-Bild liest jetzt bis zu zwei weitere Katalogseiten, wenn die erste zu wenige hat (`app/book/[id]/pin.jpg`, nie Google). Dazu ein EasyRead-Großdruck und ein Hörbuch (Kafka & Maupassant) herausgenommen. Jetzt neun Cover. **Achtung:** Open Library hat das Werk am 2026-12-01 in „Die Verwandlung“ umbenannt — so steht es jetzt im Bild, der Pin-Titel sagt „Metamorphosis“. Neues Bild vom Dev-Server (die Produktion kennt `?without=` erst nach dem nächsten Deploy; im Cockpit „Dev-Server“ wählen). Bild kaputt: drei Cover, drei leere Felder (die Cover luden beim Rendern nicht rechtzeitig). Nicht so posten — erst am Tag des Hochladens das Bild neu abrufen und ansehen, sonst die Reserve unten nehmen. Neues Bild vom 2026-11-08 mit der Motiv-Prüfung: im Cockpit unter „Dev-Server“. Nur drei Cover geladen, drei leere Felder — so nicht hochladen; sonst die Reserve The Hitchhiker’s Guide.",
+      "remark": "hier ist das bild unvollständig",
+      "remarkDone": "2026-12-03"
     },
     {
       "id": "decades-OL2163649W",
@@ -306,7 +312,7 @@
       "board": "Covers through the decades",
       "picture": "https://buyitscovers.com/book/OL2163649W/pin.jpg",
       "title": "The Hitchhiker's Guide to the Galaxy by Douglas Adams – book covers by decade, 1970s to 2020s",
-      "description": "A selection of 66 book covers of The Hitchhiker's Guide to the Galaxy by Douglas Adams, one group per decade from the 1970s to the 2020s, counted from 65 printings with a known year on Open Library. Each cover opens its edition with publisher, year and ISBN.",
+      "description": "A selection of 66 book covers of The Hitchhiker's Guide to the Galaxy by Douglas Adams, one group per decade from the 1970s to the 2020s, counted from 65 printings with a known year on Open Library. On buyitscovers.com, each cover opens its edition with publisher, year and ISBN.",
       "link": "https://buyitscovers.com/book/OL2163649W/decades?via=pinterest",
       "note": "Reserve für Metamorphosis. Bild gut; die zwei polnischen Cover oben links sind fast gleich (bekannte Lücke von 5.5a, gefaltet wird auf dem Pin noch nicht). Neues Bild vom 2026-11-08 mit der Motiv-Prüfung: im Cockpit unter „Dev-Server“.",
       "decided": "2026-12-03"
@@ -384,7 +390,7 @@
       "board": "Fantasy book covers",
       "picture": "https://buyitscovers.com/collections/ballantine-adult-fantasy/pin.jpg",
       "title": "Fantasy book cover art – the Ballantine Adult Fantasy paperbacks, 1969 to 1974",
-      "description": "44 fantasy book covers from Ballantine’s Adult Fantasy series, edited by Lin Carter from 1969 to 1974, many of them painted by Gervasio Gallardo. Each cover opens the other editions of that book, with publisher, year and ISBN.",
+      "description": "44 fantasy book covers from Ballantine’s Adult Fantasy series, edited by Lin Carter from 1969 to 1974, many of them painted by Gervasio Gallardo. On buyitscovers.com, each cover opens the other editions of that book, with publisher, year and ISBN.",
       "link": "https://buyitscovers.com/collections/ballantine-adult-fantasy?via=pinterest",
       "note": "Allgemeiner Name fürs Suchen: Pinnwand und Titel tragen den Suchbegriff, das Bild den Namen der Sammlung. Pinterest schlägt vor: „fantasy book cover art“."
     },
@@ -394,12 +400,13 @@
       "status": "entwurf",
       "slot": "2026-11-13 12:00",
       "board": "Classic book covers",
-      "picture": "https://buyitscovers.com/collections/penguin-classics-the-black-band-years/pin.jpg",
+      "picture": "https://buyitscovers.com/collections/penguin-classics-the-black-band-years/pin.jpg?without=ol:103087,ol:103097,ol:103105",
       "title": "Classic book covers – Penguin Classics with period paintings, 1980s to 2000s",
-      "description": "98 classic book covers from Penguin Classics between the mid-1980s and the early 2000s: a cream frame, a black panel for author and title, and a period picture chosen for each book. Each cover opens the other editions of that book, with publisher, year and ISBN.",
+      "description": "98 classic book covers from Penguin Classics between the mid-1980s and the early 2000s: a cream frame, a black panel for author and title, and a period picture chosen for each book. On buyitscovers.com, each cover opens the other editions of that book, with publisher, year and ISBN.",
       "link": "https://buyitscovers.com/collections/penguin-classics-the-black-band-years?via=pinterest",
-      "note": "Allgemeiner Name fürs Suchen: Pinnwand und Titel tragen den Suchbegriff, das Bild den Namen der Sammlung. Pinterest schlägt vor: „vintage penguin paperbacks“, „classic book covers vintage“. Das Bild brauchte auf dem Dev-Server über 50 s; vor dem Hochladen einmal von der Produktion holen, die Funktion hat 30 s.",
-      "remark": "ein paar der cover sind zu unscharf"
+      "note": "Anmerkung vom 2026-12-03 umgesetzt: die drei unscharfen Cover herausgenommen (Adam Bede, Sybil, Ivanhoe). Neu: Pamela, Jonathan Wild, The Vicar of Wakefield, James Hogg, Burke — alle scharf. Neues Bild vom Dev-Server (die Produktion kennt `?without=` erst nach dem nächsten Deploy; im Cockpit „Dev-Server“ wählen). Allgemeiner Name fürs Suchen: Pinnwand und Titel tragen den Suchbegriff, das Bild den Namen der Sammlung. Pinterest schlägt vor: „vintage penguin paperbacks“, „classic book covers vintage“. Das Bild brauchte auf dem Dev-Server über 50 s; vor dem Hochladen einmal von der Produktion holen, die Funktion hat 30 s.",
+      "remark": "ein paar der cover sind zu unscharf",
+      "remarkDone": "2026-12-03"
     },
     {
       "id": "general-reihe-hanser-covers-by-heinz-edelmann",
@@ -409,7 +416,7 @@
       "board": "Book cover design",
       "picture": "https://buyitscovers.com/collections/reihe-hanser-covers-by-heinz-edelmann/pin.jpg",
       "title": "1960s and 1970s book cover design – Heinz Edelmann’s yellow Reihe Hanser",
-      "description": "102 yellow book covers of Reihe Hanser, Carl Hanser’s paperback series begun in 1967, which Heinz Edelmann designed until the mid-1970s. Each cover opens the other editions of that book, with publisher, year and ISBN.",
+      "description": "102 yellow book covers of Reihe Hanser, Carl Hanser’s paperback series begun in 1967, which Heinz Edelmann designed until the mid-1970s. On buyitscovers.com, each cover opens the other editions of that book, with publisher, year and ISBN.",
       "link": "https://buyitscovers.com/collections/reihe-hanser-covers-by-heinz-edelmann?via=pinterest",
       "note": "Allgemeiner Name fürs Suchen: Pinnwand und Titel tragen den Suchbegriff, das Bild den Namen der Sammlung. Pinterest schlägt vor: „1970s book cover design“, „book cover illustration“. Das Bild brauchte auf dem Dev-Server über 50 s; vor dem Hochladen einmal von der Produktion holen, die Funktion hat 30 s.",
       "decided": "2026-12-03"
@@ -869,9 +876,10 @@
       "board": "Science fiction book covers",
       "picture": "https://buyitscovers.com/collections/nebula-award-best-novel/pin.jpg",
       "title": "Science fiction book covers – 62 Nebula Award winning novels",
-      "description": "Science fiction book covers of 62 Nebula Award winning novels in year order, from Dune, Babel-17 and The Left Hand of Darkness to The Buffalo Hunter Hunter, mostly the first edition’s cover. Each cover opens the other editions of that book, with publisher, year and ISBN.",
+      "description": "Science fiction book covers of 62 Nebula Award winning novels in year order, from Dune, Babel-17 and The Left Hand of Darkness to The Buffalo Hunter Hunter, mostly the first edition’s cover. On buyitscovers.com, each cover opens the other editions of that book, with publisher, year and ISBN.",
       "link": "https://buyitscovers.com/collections/nebula-award-best-novel?via=pinterest",
-      "note": "Allgemeiner Name fürs Suchen: Pinnwand und Titel tragen den Suchbegriff, das Bild den Namen der Sammlung. Sammlung am 2026-12-03 auf /collections der Produktion veröffentlicht gesehen, noch kein Pin. Vorgeschlagen, weil die Wände mit Suchnamen im Monat bis 2.12. nach den Jahrzehnten am meisten brachten (Hugo 1.795, Clothbound 780). Gegenstück zur Hugo-Wand, die auf derselben Pinnwand 1.795 Impressions holte. Bild von der Produktion am 2026-12-03 angesehen: neun verschiedene Erstausgaben der ersten Jahre (Dune, Babel-17, Flowers for Algernon, Einstein Intersection, Rite of Passage, Left Hand of Darkness, Ringworld, A Time of Changes, The Gods Themselves), keine leere Kachel, kein Doppel. Im Bild steht der Sammlungsname „Nebula Award – best novel“; Titel und Text des Pins vermeiden „best“ (FORBIDDEN_PIN_WORDS), das Bild trägt es."
+      "note": "Allgemeiner Name fürs Suchen: Pinnwand und Titel tragen den Suchbegriff, das Bild den Namen der Sammlung. Sammlung am 2026-12-03 auf /collections der Produktion veröffentlicht gesehen, noch kein Pin. Vorgeschlagen, weil die Wände mit Suchnamen im Monat bis 2.12. nach den Jahrzehnten am meisten brachten (Hugo 1.795, Clothbound 780). Gegenstück zur Hugo-Wand, die auf derselben Pinnwand 1.795 Impressions holte. Bild von der Produktion am 2026-12-03 angesehen: neun verschiedene Erstausgaben der ersten Jahre (Dune, Babel-17, Flowers for Algernon, Einstein Intersection, Rite of Passage, Left Hand of Darkness, Ringworld, A Time of Changes, The Gods Themselves), keine leere Kachel, kein Doppel. Im Bild steht der Sammlungsname „Nebula Award – best novel“; Titel und Text des Pins vermeiden „best“ (FORBIDDEN_PIN_WORDS), das Bild trägt es.",
+      "remark": "cover sind ok, aber in andere reihenfolge legen"
     },
     {
       "id": "general-library-of-america",
@@ -881,7 +889,7 @@
       "board": "Classic book covers",
       "picture": "https://buyitscovers.com/collections/library-of-america/pin.jpg",
       "title": "Classic book covers – Library of America jackets by Robert Scudellari",
-      "description": "72 classic book covers from the Library of America, in the jacket Robert Scudellari designed in the early 1980s: black, a small portrait of the author, the name lettered by hand by Gun Larson, a red, white and blue band. On the website each cover opens the other editions of that book, with publisher, year and ISBN.",
+      "description": "72 classic book covers from the Library of America, in the jacket Robert Scudellari designed in the early 1980s: black, a small portrait of the author, the name lettered by hand by Gun Larson, a red, white and blue band. On buyitscovers.com, each cover opens the other editions of that book, with publisher, year and ISBN.",
       "link": "https://buyitscovers.com/collections/library-of-america?via=pinterest",
       "note": "Allgemeiner Name fürs Suchen: Pinnwand und Titel tragen den Suchbegriff, das Bild den Namen der Sammlung. Sammlung am 2026-12-03 auf /collections der Produktion veröffentlicht gesehen, noch kein Pin. Vorgeschlagen, weil die Wände mit Suchnamen im Monat bis 2.12. nach den Jahrzehnten am meisten brachten (Hugo 1.795, Clothbound 780). Pinnwand Classic book covers, auf der Clothbound 780 holte. Bild von der Produktion am 2026-12-03 angesehen: neun Bände (Crime Novels, Baldwin, Thurber, Dos Passos, Nabokov, American Poetry, Stowe, Twain, Howells), alle im schwarzen Umschlag mit Band, keine leere Kachel, kein Doppel; Howells unten rechts mit Gebrauchsspuren. Eine ruhige, einheitliche Reihe — Julian fand nahezu gleiche Cover schon langweilig, hier tragen die Porträts und die Schrift den Unterschied.",
       "decided": "2026-12-03"
@@ -894,7 +902,7 @@
       "board": "Fantasy book covers",
       "picture": "https://buyitscovers.com/collections/dtv-phantastica-covers-by-celestino-piatti/pin.jpg",
       "title": "Fantasy book cover art – Celestino Piatti’s dtv phantastica paperbacks",
-      "description": "36 book covers of dtv phantastica, a German paperback series of fantastic and horror fiction: Celestino Piatti drew a different picture for each volume on the same black ground, a bat for Dracula, snails, a werewolf, a spaceship. Each cover opens the other editions of that book, with publisher, year and ISBN.",
+      "description": "36 book covers of dtv phantastica, a German paperback series of fantastic and horror fiction: Celestino Piatti drew a different picture for each volume on the same black ground, a bat for Dracula, snails, a werewolf, a spaceship. On buyitscovers.com, each cover opens the other editions of that book, with publisher, year and ISBN.",
       "link": "https://buyitscovers.com/collections/dtv-phantastica-covers-by-celestino-piatti?via=pinterest",
       "note": "Allgemeiner Name fürs Suchen: Pinnwand und Titel tragen den Suchbegriff, das Bild den Namen der Sammlung. Sammlung am 2026-12-03 auf /collections der Produktion veröffentlicht gesehen, noch kein Pin. Vorgeschlagen, weil die Wände mit Suchnamen im Monat bis 2.12. nach den Jahrzehnten am meisten brachten (Hugo 1.795, Clothbound 780). Pinterest schlug für die Ballantine-Wand „fantasy book cover art“ vor; die Ballantine-Wand wartet noch als Entwurf auf derselben Pinnwand — beide verschieden, nicht dasselbe Bild. Bild von der Produktion am 2026-12-03 angesehen: neun verschiedene Piatti-Bilder (Mammuts, Fledermaus, Teufel, Lems Eden, Dracula-Paar, Dame in Grün, Schnecken, Wachsfigur, Katze), keine leere Kachel, kein Doppel. Bei allen Kacheln sind oben und unten Zeilen angeschnitten (Autorname, „dtv phantastica“) — so sind die Scans der Sammlung Keller gerahmt; ansehen, ob das stört.",
       "decided": "2026-12-03"
@@ -906,7 +914,7 @@
       "board": "Covers through the decades",
       "picture": "https://buyitscovers.com/book/OL261794W/pin.jpg",
       "title": "A Clockwork Orange by Anthony Burgess – book covers by decade, 1960s to 2020s",
-      "description": "A selection of 78 book covers of A Clockwork Orange by Anthony Burgess, one group per decade from the 1960s to the 2020s, counted from 89 printings with a known year on Open Library. Each cover opens its edition with publisher, year and ISBN.",
+      "description": "A selection of 78 book covers of A Clockwork Orange by Anthony Burgess, one group per decade from the 1960s to the 2020s, counted from 89 printings with a known year on Open Library. On buyitscovers.com, each cover opens its edition with publisher, year and ISBN.",
       "link": "https://buyitscovers.com/book/OL261794W/decades?via=pinterest",
       "note": "Vorgeschlagen, weil die Jahrzehnte-Pins im Monat bis 2.12. 59 % der Impressions trugen (5,75k von 9,81k) und dystopische und SF-Klassiker vorn liegen (Brave New World 2.247). Zahlen von der Zählung der Jahrzehnte-Seite am 2026-12-03 (Open Library, ohne Google). Bild von der Produktion am 2026-12-03 angesehen: neun verschiedene Ausgaben (Türkisch, Deutsch, zwei Spanisch, Polnisch, Englisch), aber links oben und links Mitte stehen zwei Ballantine-Ausgaben mit derselben schrägen Titelschrift, einmal orange auf weiß, einmal orange auf schwarz — derselbe Entwurf in anderen Farben wie bei Charlotte’s Web; links oben dazu ein schräg fotografiertes Buch — Vorschlag Nein.",
       "decided": "2026-12-03"
@@ -918,7 +926,7 @@
       "board": "Covers through the decades",
       "picture": "https://buyitscovers.com/book/OL675783W/pin.jpg",
       "title": "The Handmaid's Tale by Margaret Atwood – book covers by decade, 1980s to 2020s",
-      "description": "A selection of 73 book covers of The Handmaid's Tale by Margaret Atwood, one group per decade from the 1980s to the 2020s, counted from 85 printings with a known year on Open Library. Each cover opens its edition with publisher, year and ISBN.",
+      "description": "A selection of 73 book covers of The Handmaid's Tale by Margaret Atwood, one group per decade from the 1980s to the 2020s, counted from 85 printings with a known year on Open Library. On buyitscovers.com, each cover opens its edition with publisher, year and ISBN.",
       "link": "https://buyitscovers.com/book/OL675783W/decades?via=pinterest",
       "note": "Vorgeschlagen, weil die Jahrzehnte-Pins im Monat bis 2.12. 59 % der Impressions trugen (5,75k von 9,81k) und dystopische und SF-Klassiker vorn liegen (Brave New World 2.247). Zahlen von der Zählung der Jahrzehnte-Seite am 2026-12-03 (Open Library, ohne Google). Bild von der Produktion am 2026-12-03 angesehen: Mitte und links unten zeigen dasselbe Motiv, den roten Handschuh im Stacheldraht, beide spanisch („El cuento de la criada“); sechs von neun Kacheln spanisch oder portugiesisch — Vorschlag Nein.",
       "decided": "2026-12-03"
@@ -928,60 +936,65 @@
       "kind": "decades",
       "status": "entwurf",
       "board": "Covers through the decades",
-      "picture": "https://buyitscovers.com/book/OL2172356W/pin.jpg",
+      "picture": "https://buyitscovers.com/book/OL2172356W/pin.jpg?without=ol:12740086,ol:12326879",
       "title": "Do Androids Dream of Electric Sheep? by Philip K. Dick – book covers by decade, 1960s to 2020s",
-      "description": "A selection of 68 book covers of Do Androids Dream of Electric Sheep? by Philip K. Dick, one group per decade from the 1960s to the 2020s, counted from 69 printings with a known year on Open Library. Each cover opens its edition with publisher, year and ISBN.",
+      "description": "A selection of 68 book covers of Do Androids Dream of Electric Sheep? by Philip K. Dick, one group per decade from the 1960s to the 2020s, counted from 69 printings with a known year on Open Library. On buyitscovers.com, each cover opens its edition with publisher, year and ISBN.",
       "link": "https://buyitscovers.com/book/OL2172356W/decades?via=pinterest",
-      "note": "Vorgeschlagen, weil die Jahrzehnte-Pins im Monat bis 2.12. 59 % der Impressions trugen (5,75k von 9,81k) und dystopische und SF-Klassiker vorn liegen (Brave New World 2.247). Zahlen von der Zählung der Jahrzehnte-Seite am 2026-12-03 (Open Library, ohne Google). Bild von der Produktion am 2026-12-03 angesehen: rechts unten ist ein Foto des Mondes, kein Buchumschlag (falscher Scan im Katalog); sonst acht verschiedene, darunter der Signet-Kopf und SF Masterworks — Vorschlag Nein.",
-      "remark": "das letzte cover ändern"
+      "note": "Anmerkung vom 2026-12-03 umgesetzt: das letzte Cover (Mondfoto) herausgenommen; das nachrückende war ein unscharfes Foto eines Blade-Runner-Buchrückens und ist ebenfalls raus. Jetzt unten rechts eine blaue Ausgabe mit Sternen. Neues Bild vom Dev-Server (die Produktion kennt `?without=` erst nach dem nächsten Deploy; im Cockpit „Dev-Server“ wählen). Vorgeschlagen, weil die Jahrzehnte-Pins im Monat bis 2.12. 59 % der Impressions trugen (5,75k von 9,81k) und dystopische und SF-Klassiker vorn liegen (Brave New World 2.247). Zahlen von der Zählung der Jahrzehnte-Seite am 2026-12-03 (Open Library, ohne Google). Bild von der Produktion am 2026-12-03 angesehen: rechts unten ist ein Foto des Mondes, kein Buchumschlag (falscher Scan im Katalog); sonst acht verschiedene, darunter der Signet-Kopf und SF Masterworks — Vorschlag Nein.",
+      "remark": "das letzte cover ändern",
+      "remarkDone": "2026-12-03"
     },
     {
       "id": "decades-OL98459W",
       "kind": "decades",
       "status": "entwurf",
       "board": "Covers through the decades",
-      "picture": "https://buyitscovers.com/book/OL98459W/pin.jpg",
+      "picture": "https://buyitscovers.com/book/OL98459W/pin.jpg?without=ol:12277916,ol:15241037",
       "title": "Slaughterhouse-Five by Kurt Vonnegut – book covers by decade, 1950s to 2020s",
-      "description": "A selection of 46 book covers of Slaughterhouse-Five by Kurt Vonnegut, one group per decade from the 1950s to the 2020s, counted from 54 printings with a known year on Open Library. Each cover opens its edition with publisher, year and ISBN.",
+      "description": "A selection of 46 book covers of Slaughterhouse-Five by Kurt Vonnegut, one group per decade from the 1950s to the 2020s, counted from 54 printings with a known year on Open Library. On buyitscovers.com, each cover opens its edition with publisher, year and ISBN.",
       "link": "https://buyitscovers.com/book/OL98459W/decades?via=pinterest",
-      "note": "Vorgeschlagen, weil die Jahrzehnte-Pins im Monat bis 2.12. 59 % der Impressions trugen (5,75k von 9,81k) und dystopische und SF-Klassiker vorn liegen (Brave New World 2.247). Zahlen von der Zählung der Jahrzehnte-Seite am 2026-12-03 (Open Library, ohne Google). Bild von der Produktion am 2026-12-03 angesehen: rechts oben die Monarch Notes, ein Lernführer, nicht der Roman; links unten ein Sammelband mit fünf weiteren Romanen; rechts unten ein kleines Bild mit großem weißem Rand. Dazu beginnt die Zählung in den 1950s, der Roman erschien 1969 (Katalogjahr eines Nachdrucks) — Vorschlag Nein.",
-      "remark": "das letzte cover ändern"
+      "note": "Anmerkung vom 2026-12-03 umgesetzt: das letzte Cover (kleines Bild mit großem weißem Rand) herausgenommen, dazu die Monarch Notes (ein Lernführer, nicht der Roman). Neu: ein zweites türkisches Cover und „Schlachthof 5“ (Hoffmann und Campe). Der Sammelband mit fünf Romanen (rot) steht weiter im Bild. Die Zählung beginnt weiter in den 1950s (Katalogjahr eines Nachdrucks, der Roman ist von 1969). Neues Bild vom Dev-Server (die Produktion kennt `?without=` erst nach dem nächsten Deploy; im Cockpit „Dev-Server“ wählen). Vorgeschlagen, weil die Jahrzehnte-Pins im Monat bis 2.12. 59 % der Impressions trugen (5,75k von 9,81k) und dystopische und SF-Klassiker vorn liegen (Brave New World 2.247). Zahlen von der Zählung der Jahrzehnte-Seite am 2026-12-03 (Open Library, ohne Google). Bild von der Produktion am 2026-12-03 angesehen: rechts oben die Monarch Notes, ein Lernführer, nicht der Roman; links unten ein Sammelband mit fünf weiteren Romanen; rechts unten ein kleines Bild mit großem weißem Rand. Dazu beginnt die Zählung in den 1950s, der Roman erschien 1969 (Katalogjahr eines Nachdrucks) — Vorschlag Nein.",
+      "remark": "das letzte cover ändern",
+      "remarkDone": "2026-12-03"
     },
     {
       "id": "decades-OL52114W",
       "kind": "decades",
-      "status": "entwurf",
+      "status": "ja",
       "slot": "2026-12-05 19:00",
       "board": "Covers through the decades",
       "picture": "https://buyitscovers.com/book/OL52114W/pin.jpg",
       "title": "The War of the Worlds by H. G. Wells – book covers by decade, 1890s to 2020s",
-      "description": "A selection of 222 book covers of The War of the Worlds by H. G. Wells, one group per decade from the 1890s to the 2020s, counted from 224 printings with a known year on Open Library. Each cover opens its edition with publisher, year and ISBN.",
+      "description": "A selection of 222 book covers of The War of the Worlds by H. G. Wells.",
       "link": "https://buyitscovers.com/book/OL52114W/decades?via=pinterest",
-      "note": "Vorgeschlagen, weil die Jahrzehnte-Pins im Monat bis 2.12. 59 % der Impressions trugen (5,75k von 9,81k) und dystopische und SF-Klassiker vorn liegen (Brave New World 2.247). Zahlen von der Zählung der Jahrzehnte-Seite am 2026-12-03 (Open Library, ohne Google). Bild von der Produktion am 2026-12-03 angesehen: neun verschiedene Motive, kein Doppel, keine leere Kachel — Dreibeiner in vielen Fassungen, Dover Thrift, Friendly Frog, ein spanisches Jugendbuch. Schwach: alle Cover neu, keines aus der Zeit vor 1950 im Bild; „Classic Starts“ (links Mitte) und Saddleback (rechts unten) sind Nacherzählungen für Kinder, nicht Wells’ Text. Vor einem Ja diese zwei ansehen."
+      "note": "Vorgeschlagen, weil die Jahrzehnte-Pins im Monat bis 2.12. 59 % der Impressions trugen (5,75k von 9,81k) und dystopische und SF-Klassiker vorn liegen (Brave New World 2.247). Zahlen von der Zählung der Jahrzehnte-Seite am 2026-12-03 (Open Library, ohne Google). Bild von der Produktion am 2026-12-03 angesehen: neun verschiedene Motive, kein Doppel, keine leere Kachel — Dreibeiner in vielen Fassungen, Dover Thrift, Friendly Frog, ein spanisches Jugendbuch. Schwach: alle Cover neu, keines aus der Zeit vor 1950 im Bild; „Classic Starts“ (links Mitte) und Saddleback (rechts unten) sind Nacherzählungen für Kinder, nicht Wells’ Text. Vor einem Ja diese zwei ansehen.",
+      "decided": "2026-12-03"
     },
     {
       "id": "decades-OL103134W",
       "kind": "decades",
       "status": "entwurf",
       "board": "Covers through the decades",
-      "picture": "https://buyitscovers.com/book/OL103134W/pin.jpg",
+      "picture": "https://buyitscovers.com/book/OL103134W/pin.jpg?without=ol:14828020,ol:12970820",
       "title": "The Martian Chronicles by Ray Bradbury – book covers by decade, 1950s to 2020s",
-      "description": "A selection of 61 book covers of The Martian Chronicles by Ray Bradbury, one group per decade from the 1950s to the 2020s, counted from 65 printings with a known year on Open Library. Each cover opens its edition with publisher, year and ISBN.",
+      "description": "A selection of 61 book covers of The Martian Chronicles by Ray Bradbury, one group per decade from the 1950s to the 2020s, counted from 65 printings with a known year on Open Library. On buyitscovers.com, each cover opens its edition with publisher, year and ISBN.",
       "link": "https://buyitscovers.com/book/OL103134W/decades?via=pinterest",
-      "note": "Vorgeschlagen, weil die Jahrzehnte-Pins im Monat bis 2.12. 59 % der Impressions trugen (5,75k von 9,81k) und dystopische und SF-Klassiker vorn liegen (Brave New World 2.247). Zahlen von der Zählung der Jahrzehnte-Seite am 2026-12-03 (Open Library, ohne Google). Bild von der Produktion am 2026-12-03 angesehen: Mitte Mitte ist „Otras crónicas marcianas“, ein anderes Buch; rechts oben ein einfarbiger blauer Einband ohne Umschlag (französisch) — Vorschlag Nein.",
-      "remark": "das dritte cover ändern"
+      "note": "Anmerkung vom 2026-12-03 umgesetzt: das dritte Cover (blauer Einband ohne Bild) herausgenommen, dazu „Otras crónicas marcianas“ (ein anderes Buch). Neu: zwei spanische Ausgaben (Cátedra, Planeta). Jetzt neun Umschläge, Italienisch, Englisch, Spanisch, Katalanisch. Neues Bild vom Dev-Server (die Produktion kennt `?without=` erst nach dem nächsten Deploy; im Cockpit „Dev-Server“ wählen). Vorgeschlagen, weil die Jahrzehnte-Pins im Monat bis 2.12. 59 % der Impressions trugen (5,75k von 9,81k) und dystopische und SF-Klassiker vorn liegen (Brave New World 2.247). Zahlen von der Zählung der Jahrzehnte-Seite am 2026-12-03 (Open Library, ohne Google). Bild von der Produktion am 2026-12-03 angesehen: Mitte Mitte ist „Otras crónicas marcianas“, ein anderes Buch; rechts oben ein einfarbiger blauer Einband ohne Umschlag (französisch) — Vorschlag Nein.",
+      "remark": "das dritte cover ändern",
+      "remarkDone": "2026-12-03"
     },
     {
       "id": "decades-OL1095427W",
       "kind": "decades",
       "status": "entwurf",
       "board": "Covers through the decades",
-      "picture": "https://buyitscovers.com/book/OL1095427W/pin.jpg",
+      "picture": "https://buyitscovers.com/book/OL1095427W/pin.jpg?without=ol:13792328,ol:11203105",
       "title": "Jane Eyre by Charlotte Brontë – book covers by decade, 1840s to 2020s",
-      "description": "A selection of 336 book covers of Jane Eyre by Charlotte Brontë, one group per decade from the 1840s to the 2020s, counted from 324 printings with a known year on Open Library. Each cover opens its edition with publisher, year and ISBN.",
+      "description": "A selection of 336 book covers of Jane Eyre by Charlotte Brontë, one group per decade from the 1840s to the 2020s, counted from 324 printings with a known year on Open Library. On buyitscovers.com, each cover opens its edition with publisher, year and ISBN.",
       "link": "https://buyitscovers.com/book/OL1095427W/decades?via=pinterest",
-      "note": "Vorgeschlagen, weil die Jahrzehnte-Pins im Monat bis 2.12. 59 % der Impressions trugen (5,75k von 9,81k) und dystopische und SF-Klassiker vorn liegen (Brave New World 2.247). Zahlen von der Zählung der Jahrzehnte-Seite am 2026-12-03 (Open Library, ohne Google). Bild von der Produktion am 2026-12-03 angesehen: nur fünf Cover und eine leere Kachel; links unten ist Karen Swallow Priors Lesebegleiter, nicht der Roman; dazu zählt die Seite 336 Cover aus 324 datierten Drucken — Vorschlag Nein.",
-      "remark": "neue cover aussuchen, die heir sind fast leer"
+      "note": "Anmerkung vom 2026-12-03 umgesetzt: neue Cover: das Bild liest jetzt bis zu zwei weitere Katalogseiten, wenn die erste zu wenige hat (vorher nur fünf Cover und eine leere Kachel); das fast leere Penguin-Popular-Classics-Cover und Karen Swallow Priors Lesebegleiter herausgenommen. Jetzt neun verschiedene: Hand mit rotem Tuch, Silhouette, Waterhouse-Gemälde, Tarnmuster, zwei Ornament-Ausgaben. Neues Bild vom Dev-Server (die Produktion kennt `?without=` erst nach dem nächsten Deploy; im Cockpit „Dev-Server“ wählen). Vorgeschlagen, weil die Jahrzehnte-Pins im Monat bis 2.12. 59 % der Impressions trugen (5,75k von 9,81k) und dystopische und SF-Klassiker vorn liegen (Brave New World 2.247). Zahlen von der Zählung der Jahrzehnte-Seite am 2026-12-03 (Open Library, ohne Google). Bild von der Produktion am 2026-12-03 angesehen: nur fünf Cover und eine leere Kachel; links unten ist Karen Swallow Priors Lesebegleiter, nicht der Roman; dazu zählt die Seite 336 Cover aus 324 datierten Drucken — Vorschlag Nein.",
+      "remark": "neue cover aussuchen, die heir sind fast leer",
+      "remarkDone": "2026-12-03"
     },
     {
       "id": "decades-OL138052W",
@@ -990,20 +1003,22 @@
       "board": "Covers through the decades",
       "picture": "https://buyitscovers.com/book/OL138052W/pin.jpg",
       "title": "Alice's Adventures in Wonderland by Lewis Carroll – book covers by decade, 1860s to 2020s",
-      "description": "A selection of 180 book covers of Alice's Adventures in Wonderland by Lewis Carroll, one group per decade from the 1860s to the 2020s, counted from 187 printings with a known year on Open Library. Each cover opens its edition with publisher, year and ISBN.",
+      "description": "A selection of 180 book covers of Alice's Adventures in Wonderland by Lewis Carroll, one group per decade from the 1860s to the 2020s, counted from 187 printings with a known year on Open Library. On buyitscovers.com, each cover opens its edition with publisher, year and ISBN.",
       "link": "https://buyitscovers.com/book/OL138052W/decades?via=pinterest",
-      "note": "Vorgeschlagen, weil die Jahrzehnte-Pins im Monat bis 2.12. 59 % der Impressions trugen (5,75k von 9,81k) und dystopische und SF-Klassiker vorn liegen (Brave New World 2.247). Zahlen von der Zählung der Jahrzehnte-Seite am 2026-12-03 (Open Library, ohne Google). Bild von der Produktion am 2026-12-03 angesehen: links oben (Puffin) und links unten (deutsche illustrierte Ausgabe) zeigen dieselbe Tenniel-Zeichnung der Teegesellschaft; fünf von neun deutsch, zwei davon fast leere Print-on-Demand-Umschläge (Dogma, GRIN) — Vorschlag Nein."
+      "note": "Vorgeschlagen, weil die Jahrzehnte-Pins im Monat bis 2.12. 59 % der Impressions trugen (5,75k von 9,81k) und dystopische und SF-Klassiker vorn liegen (Brave New World 2.247). Zahlen von der Zählung der Jahrzehnte-Seite am 2026-12-03 (Open Library, ohne Google). Bild von der Produktion am 2026-12-03 angesehen: links oben (Puffin) und links unten (deutsche illustrierte Ausgabe) zeigen dieselbe Tenniel-Zeichnung der Teegesellschaft; fünf von neun deutsch, zwei davon fast leere Print-on-Demand-Umschläge (Dogma, GRIN) — Vorschlag Nein.",
+      "remark": "platz 1 und 3 behalten, sonst andere cover wählen"
     },
     {
       "id": "decades-OL1865528W",
       "kind": "decades",
-      "status": "entwurf",
+      "status": "ja",
       "board": "Covers through the decades",
       "picture": "https://buyitscovers.com/book/OL1865528W/pin.jpg",
       "title": "The Bell Jar by Sylvia Plath – book covers by decade, 1960s to 2020s",
-      "description": "A selection of 68 book covers of The Bell Jar by Sylvia Plath, one group per decade from the 1960s to the 2020s, counted from 74 printings with a known year on Open Library. Each cover opens its edition with publisher, year and ISBN.",
+      "description": "A selection of 68 book covers of The Bell Jar by Sylvia Plath.",
       "link": "https://buyitscovers.com/book/OL1865528W/decades?via=pinterest",
-      "note": "Vorgeschlagen, weil die Jahrzehnte-Pins im Monat bis 2.12. 59 % der Impressions trugen (5,75k von 9,81k) und dystopische und SF-Klassiker vorn liegen (Brave New World 2.247). Zahlen von der Zählung der Jahrzehnte-Seite am 2026-12-03 (Open Library, ohne Google). Bild von der Produktion am 2026-12-03 angesehen: Mitte links und das kleine Bild oben Mitte (Edhasa) sind dasselbe Foto, Hände vor einem Gesicht mit Strickschal; sieben von neun spanisch — Vorschlag Nein."
+      "note": "Vorgeschlagen, weil die Jahrzehnte-Pins im Monat bis 2.12. 59 % der Impressions trugen (5,75k von 9,81k) und dystopische und SF-Klassiker vorn liegen (Brave New World 2.247). Zahlen von der Zählung der Jahrzehnte-Seite am 2026-12-03 (Open Library, ohne Google). Bild von der Produktion am 2026-12-03 angesehen: Mitte links und das kleine Bild oben Mitte (Edhasa) sind dasselbe Foto, Hände vor einem Gesicht mit Strickschal; sieben von neun spanisch — Vorschlag Nein.",
+      "decided": "2026-12-03"
     },
     {
       "id": "decades-OL71037W",
@@ -1012,7 +1027,7 @@
       "board": "Covers through the decades",
       "picture": "https://buyitscovers.com/book/OL71037W/pin.jpg",
       "title": "The Lion, the Witch and the Wardrobe by C. S. Lewis – book covers by decade, 1950s to 2010s",
-      "description": "A selection of 65 book covers of The Lion, the Witch and the Wardrobe by C. S. Lewis, one group per decade from the 1950s to the 2010s, counted from 80 printings with a known year on Open Library. Each cover opens its edition with publisher, year and ISBN.",
+      "description": "A selection of 65 book covers of The Lion, the Witch and the Wardrobe by C. S. Lewis, one group per decade from the 1950s to the 2010s, counted from 80 printings with a known year on Open Library. On buyitscovers.com, each cover opens its edition with publisher, year and ISBN.",
       "link": "https://buyitscovers.com/book/OL71037W/decades?via=pinterest",
       "note": "Vorgeschlagen, weil die Jahrzehnte-Pins im Monat bis 2.12. 59 % der Impressions trugen (5,75k von 9,81k) und dystopische und SF-Klassiker vorn liegen (Brave New World 2.247). Zahlen von der Zählung der Jahrzehnte-Seite am 2026-12-03 (Open Library, ohne Google). Bild von der Produktion am 2026-12-03 angesehen: rechts oben (deutsch, „Der König von Narnia“) und links unten (spanisch) zeigen dasselbe Eisschloss aus dem Film von 2005; links unten und links Mitte unscharf — Vorschlag Nein."
     },
@@ -1024,10 +1039,22 @@
       "board": "Covers through the decades",
       "picture": "https://buyitscovers.com/book/OL24156W/pin.jpg",
       "title": "The Strange Case of Dr. Jekyll and Mr. Hyde by Robert Louis Stevenson – book covers by decade",
-      "description": "A selection of 133 book covers of The Strange Case of Dr. Jekyll and Mr. Hyde by Robert Louis Stevenson, one group per decade from the 1880s to the 2020s, counted from 145 printings with a known year on Open Library. Each cover opens its edition with publisher, year and ISBN.",
+      "description": "A selection of 133 book covers of The Strange Case of Dr. Jekyll and Mr. Hyde by Robert Louis Stevenson, one group per decade from the 1880s to the 2020s, counted from 145 printings with a known year on Open Library. On buyitscovers.com, each cover opens its edition with publisher, year and ISBN.",
       "link": "https://buyitscovers.com/book/OL24156W/decades?via=pinterest",
       "note": "Vorgeschlagen, weil die Jahrzehnte-Pins im Monat bis 2.12. 59 % der Impressions trugen (5,75k von 9,81k) und dystopische und SF-Klassiker vorn liegen (Brave New World 2.247). Zahlen von der Zählung der Jahrzehnte-Seite am 2026-12-03 (Open Library, ohne Google). Bild von der Produktion am 2026-12-03 angesehen: neun verschiedene Motive, kein Doppel, keine leere Kachel, alle englisch bis auf eine spanische Jugendausgabe; Mitte Mitte ist ein schwarzer Scholar-Select-Umschlag ohne Bild, die Kachel ist die schwächste. Der Titel trägt keine Jahrzehnte, weil er mit „1880s to 2020s“ über 100 Zeichen käme; die Beschreibung nennt sie.",
       "decided": "2026-12-03"
+    },
+    {
+      "id": "general-sf-masterworks-relaunch-international",
+      "kind": "wall",
+      "status": "entwurf",
+      "slot": "2026-12-08 12:00",
+      "board": "Science fiction book covers",
+      "picture": "https://buyitscovers.com/collections/sf-masterworks-relaunch-international/pin.jpg",
+      "title": "Science fiction book covers – SF Masterworks in translation, 165 novels",
+      "description": "165 science fiction book covers of the SF Masterworks in other languages: the novels of Gollancz’s relaunch as French, German, Spanish, Russian, Italian, Polish or Japanese publishers dressed them, from Babel-17 and Cities in Flight to I Am Legend. On buyitscovers.com, each cover opens the other editions of that book, with publisher, year and ISBN.",
+      "link": "https://buyitscovers.com/collections/sf-masterworks-relaunch-international?via=pinterest",
+      "note": "Julian (2026-12-03): „bau auch nochmal einen neuen pin mit anderen sf masterworks covern als davor“. Allgemeiner Name fürs Suchen, Pinnwand Science fiction book covers. Sammlung am 2026-12-03 auf /collections der Produktion veröffentlicht. Bild von der Produktion angesehen: neun Übersetzungen mit eigenen Bildern (Babel-17 italienisch gelb, Blish französisch, Dick russisch, Wolfe spanisch, Haldeman portugiesisch, Pohl spanisch, Matheson italienisch, Zelazny französisch, Cordwainer Smith französisch); kein Cover und kein Motiv aus dem alten SF-Masterworks-Pin (dort die englischen Gollancz-Bilder von Moore, Harris, Thiesen). Verworfen: die Relaunch-Sammlung — dieselben Gemälde wie im alten Pin, nur neu eingefärbt; ohne die acht Bücher des alten Pins wären fünf von neun Philip K. Dick. **Fehler im Bild:** in der Zeile „Cover art“ ist das „š“ von s.BENeš als Ersatzzeichen gesetzt (die Bildschrift hat das Zeichen nicht; im Datensatz steht es richtig). Vor einem Ja entscheiden, ob das stört."
     }
   ]
 }

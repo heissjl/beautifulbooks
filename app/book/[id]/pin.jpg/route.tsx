@@ -3,6 +3,7 @@ import { measure } from '@/app/api/measure';
 import { rateLimited } from '@/app/api/rate';
 import { pinPicture } from '@/app/pin';
 import { indexSignatures } from '@/lib/coverindex';
+import { parsePinWithout } from '@/lib/pins';
 import { authorLine, coverImages } from '@/lib/seo';
 import { getWorkPage, isWorkId } from '@/lib/work';
 import { foldDuplicateCovers } from '@/lib/works';
@@ -20,8 +21,15 @@ import { foldDuplicateCovers } from '@/lib/works';
  *
  * A static segment, so it wins over `cover/` and `decades/`; the extension
  * keeps the language proxy away. Open to crawlers in robots.txt (`PIN_IMAGES`).
+ *
+ * `?without=ol:1,ol:2` leaves those covers out (the keys the picture names in
+ * `X-Pin-Tiles`), and the next candidates take their places — how a cover
+ * Julian strikes in the Cockpit is swapped (2026-12-03).
  */
 export const maxDuration = 30;
+
+/** Catalogue pages read past the first when it holds too few covers. */
+const EXTRA_PAGES = 2;
 
 const NOT_FOUND = { status: 404, headers: { 'Cache-Control': 'no-store' } };
 
@@ -41,7 +49,21 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
   }
   if (!page) return NextResponse.json({ error: 'No such book' }, NOT_FOUND);
 
-  const folded = foldDuplicateCovers(page.covers, indexSignatures(page.covers.map(c => c.id)), page.editions);
-  const urls = coverImages(folded, 18, page.editions);
-  return pinPicture({ title: page.work.title, line: authorLine(page.work.authors), covers: urls.map(url => ({ url })), seed: page.work.id, distinctArtwork: true });
+  const without = parsePinWithout(request.nextUrl.searchParams.get('without'));
+  const wanted = 18 + without.size;
+  // A work whose first catalogue page holds few covers (Metamorphosis: 3, Jane Eyre: 5 on 2026-12-03) left holes in its
+  // pin; up to two more pages are read for candidates, never Google. A later page that fails keeps what came.
+  let covers = page.covers;
+  let editions = page.editions;
+  let next = page.page.nextOffset;
+  for (let more = 0; more < EXTRA_PAGES && next !== undefined && covers.length < wanted; more++) {
+    const later = await getWorkPage(id, { offset: next, googleBooks: false, siblings: false, workDescription: 'never' }).catch(() => null);
+    if (!later) break;
+    covers = [...covers, ...later.covers];
+    editions = [...editions, ...later.editions];
+    next = later.page.nextOffset;
+  }
+  const folded = foldDuplicateCovers(covers, indexSignatures(covers.map(c => c.id)), editions);
+  const urls = coverImages(folded, wanted, editions);
+  return pinPicture({ title: page.work.title, line: authorLine(page.work.authors), covers: urls.map(url => ({ url })), seed: page.work.id, distinctArtwork: true, without });
 }
