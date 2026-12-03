@@ -185,10 +185,41 @@ pre.out{background:var(--panel-2);border-radius:8px;padding:.5rem;font-size:.75r
 
 /* Pins (docs/pins/queue.json) */
 .pin-bar{display:flex;gap:.8rem;align-items:center;flex-wrap:wrap;margin:0 0 1rem}
-.pin-card{display:grid;grid-template-columns:280px minmax(0,1fr);gap:1.2rem;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:1rem;margin:0 0 1rem;box-shadow:var(--shadow)}
+.pin-card{display:grid;grid-template-columns:220px minmax(0,1fr);gap:1.2rem;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:1rem;margin:0 0 1rem;box-shadow:var(--shadow)}
 .pin-card.st-ja{border-color:var(--s-done)}
 .pin-card.st-nein{opacity:.72}
-.pin-pic img{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:8px;display:block;background:var(--panel-2)}
+.pin-pic img{width:100%;aspect-ratio:2/3;object-fit:contain;border-radius:8px;display:block;background:var(--panel-2)}
+.pin-zoom{position:relative;display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;border-radius:8px}
+.pin-zoom:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pin-zoom-hint{position:absolute;right:.4rem;bottom:.4rem;background:rgba(20,15,10,.7);color:#fff;font-size:.75rem;padding:.1rem .45rem;border-radius:999px;opacity:.85}
+.pin-zoom:hover .pin-zoom-hint{opacity:1}
+/* Large preview (2026-12-03) */
+html:has(.pinbox[open]){overflow:hidden}
+.pinbox{width:100vw;height:100vh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#15110d;color:var(--ink);display:none}
+.pinbox[open]{display:grid;grid-template-columns:minmax(0,1fr) 360px}
+.pinbox::backdrop{background:transparent}
+.pinbox-stage{display:flex;align-items:center;justify-content:center;padding:1rem;min-width:0;min-height:0;overflow:hidden}
+.pinbox-stage img{max-width:100%;max-height:calc(100vh - 2rem);object-fit:contain;cursor:zoom-in;box-shadow:0 6px 30px rgba(0,0,0,.5);background:#fff}
+.pinbox-stage.full{display:block;overflow:auto}
+.pinbox-stage.full img{max-width:none;max-height:none;cursor:zoom-out;margin:0 auto;display:block}
+.pinbox-noimg{color:#ddd;text-align:center}
+.pinbox-side{background:var(--panel);overflow-y:auto;padding:1rem 1.1rem 2rem;overflow-wrap:anywhere}
+.pinbox-top{display:flex;align-items:center;gap:.5rem;margin:0 0 .8rem}
+.pinbox .pin-acts{margin:.6rem 0 .8rem}
+.pinbox-top [data-pinbox-close]{margin-left:auto}
+.pinbox .btn{font:inherit;font-size:.9rem;border:1px solid var(--line);background:var(--panel-2);color:var(--ink);border-radius:8px;padding:.4rem .9rem;cursor:pointer}
+.pinbox .btn:disabled{opacity:.45;cursor:not-allowed}
+.pinbox .btn.ghost{background:none}
+.pinbox-noimg .btn{color:#eee;border-color:#777}
+.pinbox .btn.yes{border-color:var(--s-done);color:var(--s-done)}
+.pinbox .btn.yes.on{background:var(--s-done);color:var(--panel)}
+.pinbox .btn.no{border-color:var(--warn);color:var(--warn)}
+.pinbox .btn.no.on{background:var(--warn);color:var(--panel)}
+.pinbox .btn.ghost.on{background:var(--panel-2)}
+.pinbox kbd{font:inherit;font-size:.7rem;opacity:.6;margin-left:.2rem}
+.pinbox-feed{margin:.8rem 0}
+.pinbox-feed img{width:236px;display:block;border-radius:16px;background:var(--panel-2)}
+@media (max-width:800px){.pinbox[open]{display:flex;flex-direction:column;overflow:hidden}.pinbox-stage{flex:0 0 58vh;padding:.5rem}.pinbox-stage img{max-height:calc(58vh - 1rem)}.pinbox-side{flex:1 1 auto;min-height:0}.pinbox-feed{display:none}}
 .pin-noimg{aspect-ratio:2/3;border-radius:8px;background:var(--panel-2);display:flex;align-items:center;justify-content:center;color:var(--ink-3);font-size:.85rem;text-align:center;padding:1rem}
 .pin-src{display:flex;gap:.3rem;margin:.4rem 0 0}
 .pin-src button{font:inherit;font-size:.75rem;border:1px solid var(--line);background:none;color:var(--ink-2);border-radius:999px;padding:.1rem .55rem;cursor:pointer}
@@ -216,22 +247,4 @@ pre.out{background:var(--panel-2);border-radius:8px;padding:.5rem;font-size:.75r
 .pill.pin-st-ja{background:var(--s-done-bg);color:var(--s-done)}
 .pill.pin-st-nein{background:var(--warn-bg);color:var(--warn)}
 .pill.pin-st-geplant,.pill.pin-st-veröffentlicht{background:var(--s-open-bg);color:var(--s-open)}
-.pin-zoom-open{display:block;position:relative;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
-.pin-zoom-hint{position:absolute;right:.4rem;bottom:.4rem;font-size:.75rem;background:rgba(0,0,0,.6);color:#fff;border-radius:999px;padding:.1rem .55rem;opacity:0;transition:opacity .12s}
-.pin-zoom-open:hover .pin-zoom-hint,.pin-zoom-open:focus-visible .pin-zoom-hint{opacity:1}
-body.zoom-on{overflow:hidden}
-#pin-zoom{position:fixed;inset:0;z-index:20;background:rgba(12,12,14,.92);display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,380px);gap:1rem;padding:1rem}
-#pin-zoom .pin-zoom-pic{display:flex;align-items:center;justify-content:center;min-height:0;overflow:hidden;cursor:zoom-in}
-#pin-zoom .pin-zoom-pic img{max-height:calc(100vh - 2rem);max-width:100%;width:auto;height:auto;display:block;border-radius:6px;box-shadow:0 10px 40px rgba(0,0,0,.5)}
-#pin-zoom.full .pin-zoom-pic{overflow:auto;align-items:flex-start;cursor:zoom-out}
-#pin-zoom.full .pin-zoom-pic img{max-height:none;max-width:none;width:1000px}
-#pin-zoom .pin-zoom-side{background:var(--panel);color:var(--ink);border-radius:12px;padding:1rem;overflow-y:auto;max-height:calc(100vh - 2rem)}
-#pin-zoom .pin-zoom-nav{display:flex;gap:.4rem;align-items:center;flex-wrap:wrap;margin:0 0 .8rem}
-#pin-zoom .btn{font:inherit;font-size:.9rem;border:1px solid var(--line);background:var(--panel-2);color:var(--ink);border-radius:8px;padding:.4rem .9rem;cursor:pointer;text-decoration:none}
-#pin-zoom .btn:disabled{opacity:.45;cursor:not-allowed}
-#pin-zoom .btn.ghost{background:none}
-#pin-zoom .btn.yes{border-color:var(--s-done);color:var(--s-done)}
-#pin-zoom .btn.yes.on{background:var(--s-done);color:var(--panel)}
-#pin-zoom .btn.no{border-color:var(--warn);color:var(--warn)}
-#pin-zoom .btn.no.on{background:var(--warn);color:var(--panel)}
-@media (max-width:700px){.pin-card{grid-template-columns:1fr}.pin-pic{max-width:260px}#pin-zoom{grid-template-columns:1fr;overflow-y:auto}#pin-zoom .pin-zoom-side{max-height:none}}
+@media (max-width:700px){.pin-card{grid-template-columns:1fr}.pin-pic{max-width:260px}}
