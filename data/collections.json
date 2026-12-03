@@ -45929,6 +45929,7 @@
       "slug": "clarice-lispector-de-chirico",
       "title": "Clarice Lispector in de Chirico",
       "kind": "series",
+      "group": "designers",
       "intro": "From 2014 Penguin Modern Classics published Clarice Lispector in new English translations and put a painting by Giorgio de Chirico on each cover — empty piazzas, statues, mannequins, and on the Complete Stories his portrait of Lispector herself. Ten volumes so far, in the order they appeared.",
       "published": false,
       "publishers": [
@@ -46034,6 +46035,7 @@
       "slug": "dalkey-archive-essentials",
       "title": "Dalkey Archive Essentials",
       "kind": "series",
+      "group": "series",
       "intro": "Dalkey Archive Press began its Essentials in 2021: a cream ground, a band of colour down the left edge, and a black-and-white collage cut with flat shapes in the same colour, a different one for every book — Barnes, Barth, Carson, Fosse, Gass, Markson, O'Brien, Sarraute and others. 39 volumes, in the order of the publisher's shop.",
       "published": false,
       "publishers": [
