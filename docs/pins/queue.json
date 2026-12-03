@@ -396,7 +396,8 @@
       "title": "Classic book covers – Penguin Classics with period paintings, 1980s to 2000s",
       "description": "98 classic book covers from Penguin Classics between the mid-1980s and the early 2000s: a cream frame, a black panel for author and title, and a period picture chosen for each book. Each cover opens the other editions of that book, with publisher, year and ISBN.",
       "link": "https://buyitscovers.com/collections/penguin-classics-the-black-band-years?via=pinterest",
-      "note": "Allgemeiner Name fürs Suchen: Pinnwand und Titel tragen den Suchbegriff, das Bild den Namen der Sammlung. Pinterest schlägt vor: „vintage penguin paperbacks“, „classic book covers vintage“. Das Bild brauchte auf dem Dev-Server über 50 s; vor dem Hochladen einmal von der Produktion holen, die Funktion hat 30 s."
+      "note": "Allgemeiner Name fürs Suchen: Pinnwand und Titel tragen den Suchbegriff, das Bild den Namen der Sammlung. Pinterest schlägt vor: „vintage penguin paperbacks“, „classic book covers vintage“. Das Bild brauchte auf dem Dev-Server über 50 s; vor dem Hochladen einmal von der Produktion holen, die Funktion hat 30 s.",
+      "remark": "ein paar der cover sind zu unscharf"
     },
     {
       "id": "general-reihe-hanser-covers-by-heinz-edelmann",
@@ -441,7 +442,7 @@
     {
       "id": "cover-OL103123W-ol14809927",
       "kind": "cover",
-      "status": "entwurf",
+      "status": "nein",
       "slot": "2026-11-05 21:00",
       "board": "Science fiction book covers",
       "picture": "https://covers.openlibrary.org/b/id/14809927.jpg",
@@ -449,7 +450,8 @@
       "description": "The Ballantine Books edition of Fahrenheit 451 by Ray Bradbury; publisher and scan are Open Library's record of this printing. The link opens this cover on the book's page, among the 134 covers on record for this book, each with publisher, year and ISBN.",
       "alt": "Book cover: Fahrenheit 451 by Ray Bradbury, Ballantine Books edition.",
       "link": "https://buyitscovers.com/book/OL103123W?via=pinterest&cover=ol:14809927",
-      "note": "Einzel-Cover-Testlinie (Druck von 1953). Jahr und Verlag sind die des frühesten widerspruchsfreien Katalogeintrags mit diesem Bild (1 Eintrag trägt es) — Bild ansehen, ob es dazu passt. Scan 905 × 1500 px, Open Librarys Original (die Seite zeigt höchstens 500 px). Pinnwand ist ein Vorschlag. Angesehen am 2026-11-04: Del-Rey/Ballantine-Taschenbuch der 1990er („The classic bestseller about censorship“, ISBN 0-345-34296-8), nicht 1953 — Jahr aus Titel, Beschreibung und Alt-Text genommen."
+      "note": "Einzel-Cover-Testlinie (Druck von 1953). Jahr und Verlag sind die des frühesten widerspruchsfreien Katalogeintrags mit diesem Bild (1 Eintrag trägt es) — Bild ansehen, ob es dazu passt. Scan 905 × 1500 px, Open Librarys Original (die Seite zeigt höchstens 500 px). Pinnwand ist ein Vorschlag. Angesehen am 2026-11-04: Del-Rey/Ballantine-Taschenbuch der 1990er („The classic bestseller about censorship“, ISBN 0-345-34296-8), nicht 1953 — Jahr aus Titel, Beschreibung und Alt-Text genommen.",
+      "decided": "2026-12-03"
     },
     {
       "id": "cover-OL64365W-ol15170942",
@@ -678,7 +680,7 @@
     {
       "id": "cover-OL27513W-ol8171449",
       "kind": "cover",
-      "status": "entwurf",
+      "status": "nein",
       "slot": "2026-11-11 15:00",
       "board": "Fantasy book covers",
       "picture": "https://covers.openlibrary.org/b/id/8171449.jpg",
@@ -686,7 +688,8 @@
       "description": "The George Allen & Unwin edition of The Fellowship of the Ring by J.R.R. Tolkien, 1959; publisher, year and scan are Open Library's record of this printing. The link opens this cover on the book's page, among the 152 covers on record for this book, each with publisher, year and ISBN.",
       "alt": "Book cover: The Fellowship of the Ring by J.R.R. Tolkien, George Allen & Unwin edition, 1959.",
       "link": "https://buyitscovers.com/book/OL27513W?via=pinterest&cover=ol:8171449",
-      "note": "Einzel-Cover-Testlinie (Druck von 1959). Jahr und Verlag sind die des frühesten widerspruchsfreien Katalogeintrags mit diesem Bild (1 Eintrag trägt es) — Bild ansehen, ob es dazu passt. Scan 997 × 1490 px, Open Librarys Original (die Seite zeigt höchstens 500 px). Pinnwand ist ein Vorschlag. Angesehen am 2026-11-04: Tolkiens eigene Jacke (Ring und Auge), Allen & Unwin — passt zu einem Druck der 1950er, Bild gut."
+      "note": "Einzel-Cover-Testlinie (Druck von 1959). Jahr und Verlag sind die des frühesten widerspruchsfreien Katalogeintrags mit diesem Bild (1 Eintrag trägt es) — Bild ansehen, ob es dazu passt. Scan 997 × 1490 px, Open Librarys Original (die Seite zeigt höchstens 500 px). Pinnwand ist ein Vorschlag. Angesehen am 2026-11-04: Tolkiens eigene Jacke (Ring und Auge), Allen & Unwin — passt zu einem Druck der 1950er, Bild gut.",
+      "decided": "2026-12-03"
     },
     {
       "id": "cover-OL257943W-ol15127373",
