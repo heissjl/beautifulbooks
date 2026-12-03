@@ -246,8 +246,8 @@ export const CLICKS_PER_VISIT_BOT = 10;
  * day of the range. The day stays named under the tiles, so a real rush that
  * trips this is seen, not lost.
  */
-export const SIGNAL_SPIKE_MIN = 200;
-export const SIGNAL_SPIKE_FACTOR = 10;
+export const SIGNAL_SPIKE_MIN = 300;
+export const SIGNAL_SPIKE_FACTOR = 15;
 
 /** The median of the counts, 0 for none. */
 export function median(values: ReadonlyArray<number>): number {

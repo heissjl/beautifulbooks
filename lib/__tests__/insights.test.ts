@@ -256,7 +256,7 @@ describe('the guard (ROADMAP 3.1i)', () => {
     expect(s.botDaysOn).toEqual({ go: [], seen: ['2026-11-25'] });
   });
 
-  it('keeps a busy range whole when no day stands ten times above its median', () => {
+  it('keeps a busy range whole when no day stands far above its median', () => {
     const days = ['2026-11-24', '2026-11-25', '2026-11-26'];
     const s = summarizeGuard(days, days.map(() => ({})), [{ go: 30, seen: 300 }, { go: 60, seen: 900 }, { go: 20, seen: 250 }], [100, 300, 90]);
     expect(s.botDays).toEqual([]);
