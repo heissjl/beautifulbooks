@@ -185,7 +185,7 @@ pre.out{background:var(--panel-2);border-radius:8px;padding:.5rem;font-size:.75r
 
 /* Pins (docs/pins/queue.json) */
 .pin-bar{display:flex;gap:.8rem;align-items:center;flex-wrap:wrap;margin:0 0 1rem}
-.pin-card{display:grid;grid-template-columns:220px minmax(0,1fr);gap:1.2rem;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:1rem;margin:0 0 1rem;box-shadow:var(--shadow)}
+.pin-card{display:grid;grid-template-columns:280px minmax(0,1fr);gap:1.2rem;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:1rem;margin:0 0 1rem;box-shadow:var(--shadow)}
 .pin-card.st-ja{border-color:var(--s-done)}
 .pin-card.st-nein{opacity:.72}
 .pin-pic img{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:8px;display:block;background:var(--panel-2)}
@@ -216,4 +216,22 @@ pre.out{background:var(--panel-2);border-radius:8px;padding:.5rem;font-size:.75r
 .pill.pin-st-ja{background:var(--s-done-bg);color:var(--s-done)}
 .pill.pin-st-nein{background:var(--warn-bg);color:var(--warn)}
 .pill.pin-st-geplant,.pill.pin-st-veröffentlicht{background:var(--s-open-bg);color:var(--s-open)}
-@media (max-width:700px){.pin-card{grid-template-columns:1fr}.pin-pic{max-width:260px}}
+.pin-zoom-open{display:block;position:relative;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.pin-zoom-hint{position:absolute;right:.4rem;bottom:.4rem;font-size:.75rem;background:rgba(0,0,0,.6);color:#fff;border-radius:999px;padding:.1rem .55rem;opacity:0;transition:opacity .12s}
+.pin-zoom-open:hover .pin-zoom-hint,.pin-zoom-open:focus-visible .pin-zoom-hint{opacity:1}
+body.zoom-on{overflow:hidden}
+#pin-zoom{position:fixed;inset:0;z-index:20;background:rgba(12,12,14,.92);display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,380px);gap:1rem;padding:1rem}
+#pin-zoom .pin-zoom-pic{display:flex;align-items:center;justify-content:center;min-height:0;overflow:hidden;cursor:zoom-in}
+#pin-zoom .pin-zoom-pic img{max-height:calc(100vh - 2rem);max-width:100%;width:auto;height:auto;display:block;border-radius:6px;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+#pin-zoom.full .pin-zoom-pic{overflow:auto;align-items:flex-start;cursor:zoom-out}
+#pin-zoom.full .pin-zoom-pic img{max-height:none;max-width:none;width:1000px}
+#pin-zoom .pin-zoom-side{background:var(--panel);color:var(--ink);border-radius:12px;padding:1rem;overflow-y:auto;max-height:calc(100vh - 2rem)}
+#pin-zoom .pin-zoom-nav{display:flex;gap:.4rem;align-items:center;flex-wrap:wrap;margin:0 0 .8rem}
+#pin-zoom .btn{font:inherit;font-size:.9rem;border:1px solid var(--line);background:var(--panel-2);color:var(--ink);border-radius:8px;padding:.4rem .9rem;cursor:pointer;text-decoration:none}
+#pin-zoom .btn:disabled{opacity:.45;cursor:not-allowed}
+#pin-zoom .btn.ghost{background:none}
+#pin-zoom .btn.yes{border-color:var(--s-done);color:var(--s-done)}
+#pin-zoom .btn.yes.on{background:var(--s-done);color:var(--panel)}
+#pin-zoom .btn.no{border-color:var(--warn);color:var(--warn)}
+#pin-zoom .btn.no.on{background:var(--warn);color:var(--panel)}
+@media (max-width:700px){.pin-card{grid-template-columns:1fr}.pin-pic{max-width:260px}#pin-zoom{grid-template-columns:1fr;overflow-y:auto}#pin-zoom .pin-zoom-side{max-height:none}}

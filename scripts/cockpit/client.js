@@ -427,12 +427,59 @@
     for (const x of [t, d, a]) { const m = x.match(COMPLETE); if (m) out.push(`„${m[0]}“ behauptet Vollständigkeit`); }
     return out;
   }
+  function pinPicSrc(id, source, stamp) { return `/pin-pictures/${esc(id)}-${source}.jpg?t=${S ? S.token : ''}&v=${encodeURIComponent(stamp)}`; }
+  function pinShownSource(p) {
+    const pics = (pinData.pictures || {})[p.id] || {};
+    const k = pinShow[p.id] || (pics.dev ? 'dev' : pics.prod ? 'prod' : null);
+    return k && pics[k] ? { source: k, stamp: pics[k] } : null;
+  }
+
+  /* The large view (Julian, 2026-12-03: „ich muss die erstellten bildern in großer vorschau sehen können"): one picture at the
+     height of the window, a click shows it at its own size (1000 × 1500), ← → step through the pins of the current selection
+     that have a picture, and Ja / Nein / Offen decide from here as on the card. */
+  let pinZoom = null;          // id of the pin in the large view, or null
+  let pinZoomFull = false;     // own size instead of fitted
+  let pinShownIds = [];        // the pins of the current selection, in order (set by vPins)
+  function pinZoomList() { return pinShownIds.filter(id => { const p = pinData.queue.pins.find(x => x.id === id); return p && pinShownSource(p); }); }
+  function renderZoom() {
+    let el = document.getElementById('pin-zoom');
+    if (!pinZoom || !pinData || !pinData.queue) { if (el) el.remove(); document.body.classList.remove('zoom-on'); return; }
+    const p = pinData.queue.pins.find(x => x.id === pinZoom);
+    const pic = p && pinShownSource(p);
+    if (!pic) { pinZoom = null; return renderZoom(); }
+    if (!el) { el = document.createElement('div'); el.id = 'pin-zoom'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); document.body.appendChild(el); }
+    document.body.classList.add('zoom-on');
+    const list = pinZoomList(), i = list.indexOf(p.id);
+    const editable = ['entwurf', 'ja', 'nein'].includes(p.status);
+    const acts = editable && S
+      ? `<button class="btn yes ${p.status === 'ja' ? 'on' : ''}" data-pin-act="ja" data-pin="${esc(p.id)}" ${pinProblems(p).length ? 'disabled title="erst die Hinweise an der Karte lösen"' : ''}>Ja</button><button class="btn no ${p.status === 'nein' ? 'on' : ''}" data-pin-act="nein" data-pin="${esc(p.id)}">Nein</button><button class="btn ghost ${p.status === 'entwurf' ? 'on' : ''}" data-pin-act="entwurf" data-pin="${esc(p.id)}">Offen</button>`
+      : '';
+    el.className = pinZoomFull ? 'full' : '';
+    el.innerHTML = `<div class="pin-zoom-pic" data-pin-zoom-toggle title="${pinZoomFull ? 'ins Fenster einpassen' : 'in eigener Größe (1000 × 1500)'}"><img src="${pinPicSrc(p.id, pic.source, pic.stamp)}" alt="Pin-Bild ${esc(p.title)}"></div>
+      <aside class="pin-zoom-side">
+        <div class="pin-zoom-nav"><button class="btn ghost" data-pin-zoom-step="-1" ${i <= 0 ? 'disabled' : ''}>← vorheriger</button><span class="small muted">${i + 1} von ${list.length}</span><button class="btn ghost" data-pin-zoom-step="1" ${i < 0 || i >= list.length - 1 ? 'disabled' : ''}>nächster →</button><button class="btn ghost" data-pin-zoom-close title="Esc">schließen</button></div>
+        <div><span class="pill pin-st-${esc(p.status)}">${esc(pinStatusName[p.status] || p.status)}</span> <span class="small muted">${esc(p.slot || 'ohne Termin')} · ${esc(p.board)} · ${pic.source === 'prod' ? 'Bild von der Produktion' : 'Bild vom Dev-Server'}</span></div>
+        <div class="pin-title">${esc(pinValue(p, 'title'))}</div>
+        <p class="small">${esc(pinValue(p, 'description'))}</p>
+        ${p.note ? `<div class="pin-note small"><b>Hinweis:</b> ${esc(p.note)}</div>` : ''}
+        ${p.remark ? `<p class="small"><b>Anmerkung:</b> ${esc(p.remark)}</p>` : ''}
+        <div class="pin-acts">${acts}<a class="btn ghost" href="${pinPicSrc(p.id, pic.source, pic.stamp)}" target="_blank" rel="noopener">im neuen Tab</a></div>
+      </aside>`;
+  }
+  function openZoom(id) { pinZoom = id; pinZoomFull = false; renderZoom(); }
+  function stepZoom(d) {
+    const list = pinZoomList(), i = list.indexOf(pinZoom);
+    if (i < 0 || !list[i + d]) return;
+    pinZoom = list[i + d]; pinZoomFull = false; renderZoom();
+    const card = document.getElementById('pin-' + pinZoom); if (card) card.scrollIntoView({ block: 'center' });
+  }
+
   const pinStatusName = { entwurf: 'zu entscheiden', ja: 'ja', nein: 'nein', geplant: 'geplant', 'veröffentlicht': 'veröffentlicht' };
   function pinCard(p) {
     const editable = ['entwurf', 'ja', 'nein'].includes(p.status);
     const pics = (pinData.pictures || {})[p.id] || {};
     const shown = pinShow[p.id] || (pics.dev ? 'dev' : pics.prod ? 'prod' : null);
-    const img = shown && pics[shown] ? `<img src="/pin-pictures/${esc(p.id)}-${shown}.jpg?t=${S ? S.token : ''}&v=${encodeURIComponent(pics[shown])}" alt="Pin-Bild ${esc(p.title)}" loading="lazy">` : `<div class="pin-noimg">noch kein Bild geholt</div>`;
+    const img = shown && pics[shown] ? `<button class="pin-zoom-open" data-pin-zoom="${esc(p.id)}" title="groß ansehen (← → blättern, Esc schließt)"><img src="${pinPicSrc(p.id, shown, pics[shown])}" alt="Pin-Bild ${esc(p.title)}" loading="lazy"><span class="pin-zoom-hint">groß ansehen</span></button>` : `<div class="pin-noimg">noch kein Bild geholt</div>`;
     const srcSeg = ['prod', 'dev'].map(k => pics[k] ? `<button class="${shown === k ? 'on' : ''}" data-pin-act="show-${k}" data-pin="${esc(p.id)}">${k === 'prod' ? 'Produktion' : 'Dev-Server'}</button>` : '').join('');
     const fetchBtns = S ? `<button class="btn ghost" data-pin-act="pic-prod" data-pin="${esc(p.id)}" title="einmal von buyitscovers.com, höchstens alle 5 s">Bild von Produktion</button><button class="btn ghost" data-pin-act="pic-dev" data-pin="${esc(p.id)}" title="vom laufenden npm run dev auf :3000">vom Dev-Server</button>` : '';
     const probs = editable ? pinProblems(p) : [];
@@ -469,6 +516,7 @@
     const inKind = p => pinKind === 'alle' || kindOf(p) === pinKind;
     const kinds = `<div class="seg" data-pinkind>${PIN_KINDS.map(([k, label]) => `<button data-val="${k}" class="${pinKind === k ? 'on' : ''}">${label} <span class="count">${all.filter(p => inFilter(p) && (k === 'alle' || kindOf(p) === k)).length}</span></button>`).join('')}</div>`;
     const shown = all.filter(p => inFilter(p) && inKind(p));
+    pinShownIds = shown.map(p => p.id);
     return topbar('Pins', `${esc(pinData.file)} · zuletzt geändert ${esc(pinData.queue.updated)} · Ja heißt: Claude plant ihn in Pinterest ein`, false) +
       `<div class="pin-bar">${seg}${kinds}${S ? `<button class="btn ghost" data-pin-act="reload">neu laden</button>` : ''}</div>` +
       (shown.length ? shown.map(pinCard).join('') : '<p class="muted">Nichts in dieser Auswahl.</p>');
@@ -529,13 +577,14 @@
     const act = b.dataset.pinAct, id = b.dataset.pin;
     try {
       if (act === 'reload') { pinData = null; render(); return; }
-      if (act === 'show-prod' || act === 'show-dev') { pinShow[id] = act.slice(5); render(); return; }
+      if (act === 'show-prod' || act === 'show-dev') { pinShow[id] = act.slice(5); render(); if (pinZoom === id) renderZoom(); return; }
       if (act === 'pic-prod' || act === 'pic-dev') {
         const source = act.slice(4);
         b.disabled = true; toast(source === 'prod' ? 'Hole das Bild von der Produktion …' : 'Lasse den Dev-Server das Bild rechnen …');
         const r = await api('/api/pins/picture', { id, source });
         pinData.pictures[id] = Object.assign(pinData.pictures[id] || {}, { [source]: new Date().toISOString() });
         pinShow[id] = source;
+        if (pinZoom === id) renderZoom();
         toast(r.covers ? `Bild da, ${r.covers} Cover` : 'Bild da');
         render(); return;
       }
@@ -548,7 +597,7 @@
       delete pinEdits[id];
       toast(act === 'ja' ? 'Ja — gespeichert' : act === 'nein' ? 'Nein — gespeichert' : act === 'entwurf' ? 'Wieder offen' : 'Text gespeichert');
       const keep = window.scrollY;
-      render(); window.scrollTo(0, keep);
+      render(); window.scrollTo(0, keep); renderZoom();
     } catch (err) { b.disabled = false; toast('Nicht gegangen: ' + err.message); }
   });
 
@@ -591,7 +640,25 @@
       render();
     }
   });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDrawer(); });
+  document.addEventListener('keydown', e => {
+    if (pinZoom) {
+      if (e.key === 'Escape') { e.preventDefault(); pinZoom = null; renderZoom(); return; }
+      if (e.target.closest && e.target.closest('input,textarea')) return;
+      if (e.key === 'ArrowRight') { e.preventDefault(); stepZoom(1); return; }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); stepZoom(-1); return; }
+      return;
+    }
+    if (e.key === 'Escape') closeDrawer();
+  });
+  document.addEventListener('click', e => {
+    const open = e.target.closest('[data-pin-zoom]');
+    if (open) { e.preventDefault(); openZoom(open.dataset.pinZoom); return; }
+    if (!pinZoom) return;
+    const step = e.target.closest('[data-pin-zoom-step]');
+    if (step) { e.preventDefault(); stepZoom(Number(step.dataset.pinZoomStep)); return; }
+    if (e.target.closest('[data-pin-zoom-close]') || e.target.id === 'pin-zoom') { e.preventDefault(); pinZoom = null; renderZoom(); return; }
+    if (e.target.closest('[data-pin-zoom-toggle]')) { e.preventDefault(); pinZoomFull = !pinZoomFull; renderZoom(); }
+  });
 
   /* Deep links: #board, #board/julian, #theme/samml, #item/6.23, #route//collections, #lab/isfdb, #sync … */
   function fromHash() {
