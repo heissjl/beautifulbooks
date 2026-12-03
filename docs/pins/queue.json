@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-14",
+  "updated": "2026-12-03",
   "pins": [
     {
       "id": "collection-sf-masterworks",
@@ -40,15 +40,15 @@
     {
       "id": "decades-OL82563W",
       "kind": "decades",
-      "status": "geplant",
+      "status": "veröffentlicht",
       "slot": "2026-11-01 19:00",
       "board": "Covers through the decades",
       "picture": "https://buyitscovers.com/book/OL82563W/pin.jpg",
       "title": "Harry Potter and the Philosopher's Stone by J. K. Rowling – book covers by decade, 1990s to 2020s",
       "description": "185 book covers of Harry Potter and the Philosopher's Stone by J. K. Rowling, one group per decade from the 1990s to the 2020s, counted from 254 printings with a known year on Open Library. Publishers include Bloomsbury, Salamandra and Media Rodzina; each cover opens its edition with publisher, year and ISBN.",
       "link": "https://buyitscovers.com/book/OL82563W/decades?via=pinterest",
-      "note": "Am 2026-11-03 abends weiter nicht sichtbar: nicht unter „Scheduled Pins“, nicht unter „Created“. Grund unbekannt, keine Benachrichtigung dazu.",
-      "decided": "2026-10-31"
+      "note": "Am 2026-11-03 abends weiter nicht sichtbar: nicht unter „Scheduled Pins“, nicht unter „Created“. Grund unbekannt, keine Benachrichtigung dazu. In Pinterests Statistik vom 2026-12-03 (letzte 30 Tage) mit Impressions gelistet; Pinterest zeigt keine geplanten Pins mehr. 19 Impressions. Seit dem 2./3.11. weder unter „Created“ noch geplant — veröffentlicht und wieder weg.",
+      "decided": "2026-12-03"
     },
     {
       "id": "decades-OL1168007W",
@@ -86,6 +86,7 @@
       "description": "A selection of 90 book covers of A Game of Thrones by George R. R. Martin, one group per decade from the 1990s to the 2020s, counted from 97 printings with a known year on Open Library. Each cover opens its edition with publisher, year and ISBN.",
       "link": "https://buyitscovers.com/book/OL257943W/decades?via=pinterest",
       "note": "Text am 2026-11-04 in Pinterest auf Julians Wortlaut gebracht („Text ändern“), war zu seinem Termin am 2026-11-04 veröffentlicht worden und wurde abends am veröffentlichten Pin über „Edit Pin“ geändert; das Bild bleibt das alte ohne Mosaik-Grund. Wieder offen: der veröffentlichte Pin wurde von Julian wegen eines doppelten Motivs gelöscht. Neues Bild vom 2026-11-08 mit der Motiv-Prüfung: im Cockpit unter „Dev-Server“. Angesehen: keine Doppel. Vor einem Ja ansehen.",
+      "remark": "ein paar der cover sind keine richtigen, sondern ebooks",
       "decided": "2026-11-08"
     },
     {
@@ -125,6 +126,7 @@
       "description": "A selection of 84 book covers of Dune by Frank Herbert, one group per decade from the 1960s to the 2020s, counted from 104 printings with a known year on Open Library. Each cover opens its edition with publisher, year and ISBN.",
       "link": "https://buyitscovers.com/book/OL893414W/decades?via=pinterest",
       "note": "Text am 2026-11-04 in Pinterest auf Julians Wortlaut gebracht („Text ändern“), in der Planung über „Edit this Pin“ geändert; das Bild bleibt das alte ohne Mosaik-Grund. Wieder offen: der veröffentlichte Pin wurde von Julian wegen eines doppelten Motivs gelöscht. Neues Bild vom 2026-11-08 mit der Motiv-Prüfung: im Cockpit unter „Dev-Server“. Angesehen: keine Doppel. Vor einem Ja ansehen.",
+      "remark": "suche nochmal drei andere cover in der unteren zeile",
       "decided": "2026-11-08"
     },
     {
@@ -188,7 +190,8 @@
       "title": "Pride and Prejudice by Jane Austen – book covers by decade, 1910s to 2020s",
       "description": "A selection of 196 book covers of Pride and Prejudice by Jane Austen, one group per decade from the 1910s to the 2020s, counted from 189 printings with a known year on Open Library. Each cover opens its edition with publisher, year and ISBN.",
       "link": "https://buyitscovers.com/book/OL66554W/decades?via=pinterest",
-      "note": "Prüfen: die Seite zeigt zusätzlich eine Gruppe „1810s“ — zwei Cover von Nelson Doubleday und Fine Editions Press, also Nachdrucke mit dem Jahr der Erstausgabe im Katalog. Titel und Text nennen deshalb 1910s als Anfang; wer auf der Seite nach unten scrollt, sieht trotzdem „1810s“. Nehmen oder bis zur Korrektur zurückstellen. Neues Bild vom 2026-11-08 mit der Motiv-Prüfung: im Cockpit unter „Dev-Server“. Zwei Kacheln sind einfarbige Einbände."
+      "note": "Prüfen: die Seite zeigt zusätzlich eine Gruppe „1810s“ — zwei Cover von Nelson Doubleday und Fine Editions Press, also Nachdrucke mit dem Jahr der Erstausgabe im Katalog. Titel und Text nennen deshalb 1910s als Anfang; wer auf der Seite nach unten scrollt, sieht trotzdem „1810s“. Nehmen oder bis zur Korrektur zurückstellen. Neues Bild vom 2026-11-08 mit der Motiv-Prüfung: im Cockpit unter „Dev-Server“. Zwei Kacheln sind einfarbige Einbände.",
+      "remark": "das erste und das sechste cover müssen überarbeitet werden"
     },
     {
       "id": "decades-OL3335245W",
@@ -206,51 +209,54 @@
     {
       "id": "decades-OL483391W",
       "kind": "decades",
-      "status": "entwurf",
+      "status": "nein",
       "slot": "2026-11-11 19:00",
       "board": "Covers through the decades",
       "picture": "https://buyitscovers.com/book/OL483391W/pin.jpg",
       "title": "Charlotte's Web by E. B. White – book covers by decade, 1950s to 2010s",
       "description": "A selection of 90 book covers of Charlotte's Web by E. B. White, one group per decade from the 1950s to the 2010s, counted from 102 printings with a known year on Open Library, Garth Williams' drawings on many of them. Each cover opens its edition with publisher, year and ISBN.",
       "link": "https://buyitscovers.com/book/OL483391W/decades?via=pinterest",
-      "note": "Garth Williams steht auf den Covern des Bildes („Pictures by Garth Williams“); die Seite selbst nennt ihn nicht. Neues Bild vom 2026-11-08 mit der Motiv-Prüfung: im Cockpit unter „Dev-Server“. Mehrere Kacheln zeigen dieselbe Garth-Williams-Zeichnung in anderen Farben; die Prüfung fängt das nicht — Vorschlag Nein."
+      "note": "Garth Williams steht auf den Covern des Bildes („Pictures by Garth Williams“); die Seite selbst nennt ihn nicht. Neues Bild vom 2026-11-08 mit der Motiv-Prüfung: im Cockpit unter „Dev-Server“. Mehrere Kacheln zeigen dieselbe Garth-Williams-Zeichnung in anderen Farben; die Prüfung fängt das nicht — Vorschlag Nein.",
+      "decided": "2026-12-03"
     },
     {
       "id": "decades-OL455327W",
       "kind": "decades",
-      "status": "entwurf",
+      "status": "ja",
       "slot": "2026-11-12 19:00",
       "board": "Covers through the decades",
       "picture": "https://buyitscovers.com/book/OL455327W/pin.jpg",
       "title": "Lord of the Flies by William Golding – book covers by decade, 1950s to 2020s",
-      "description": "A selection of 84 book covers of Lord of the Flies by William Golding, one group per decade from the 1950s to the 2020s, counted from 95 printings with a known year on Open Library. Each cover opens its edition with publisher, year and ISBN.",
+      "description": "A selection of 84 book covers of Lord of the Flies by William Golding. On the website you can find each cover opens its edition with publisher, year and ISBN.",
       "link": "https://buyitscovers.com/book/OL455327W/decades?via=pinterest",
-      "note": "Neues Bild vom 2026-11-08 mit der Motiv-Prüfung: im Cockpit unter „Dev-Server“."
+      "note": "Neues Bild vom 2026-11-08 mit der Motiv-Prüfung: im Cockpit unter „Dev-Server“.",
+      "decided": "2026-12-03"
     },
     {
       "id": "decades-OL468431W",
       "kind": "decades",
-      "status": "geplant",
+      "status": "veröffentlicht",
       "slot": "2026-11-16 19:00",
       "board": "Covers through the decades",
       "picture": "https://buyitscovers.com/book/OL468431W/pin.jpg",
       "title": "The Great Gatsby by F. Scott Fitzgerald – book covers by decade, 1920s to 2020s",
       "description": "A selection of 349 book covers of The Great Gatsby by F. Scott Fitzgerald, one group per decade from the 1920s to the 2020s, counted from 341 printings with a known year on Open Library; the 2010s alone hold 140 covers in 14 languages. Each cover opens its edition with publisher, year and ISBN.",
       "link": "https://buyitscovers.com/book/OL468431W/decades?via=pinterest",
-      "note": "Bild: zeigt sechs Cover statt neun (zwei Reihen, oben und unten leer). Brauchbar, aber schwächer als die anderen. Neues Bild vom 2026-11-08 mit der Motiv-Prüfung: im Cockpit unter „Dev-Server“. Es sind sechs Cover, nicht neun. Termin vom Vorschlag 2026-11-13 19:00 verschoben (beim Einplanen am 2026-11-14 vorbei). Hochgeladen mit dem neuen Bild vom Dev-Server (sechs Cover).",
-      "decided": "2026-11-14"
+      "note": "Bild: zeigt sechs Cover statt neun (zwei Reihen, oben und unten leer). Brauchbar, aber schwächer als die anderen. Neues Bild vom 2026-11-08 mit der Motiv-Prüfung: im Cockpit unter „Dev-Server“. Es sind sechs Cover, nicht neun. Termin vom Vorschlag 2026-11-13 19:00 verschoben (beim Einplanen am 2026-11-14 vorbei). Hochgeladen mit dem neuen Bild vom Dev-Server (sechs Cover). In Pinterests Statistik vom 2026-12-03 (letzte 30 Tage) mit Impressions gelistet; Pinterest zeigt keine geplanten Pins mehr. 247 Impressions.",
+      "decided": "2026-12-03"
     },
     {
       "id": "decades-OL46125W",
       "kind": "decades",
-      "status": "entwurf",
+      "status": "ja",
       "slot": "2026-11-14 19:00",
       "board": "Covers through the decades",
       "picture": "https://buyitscovers.com/book/OL46125W/pin.jpg",
       "title": "Foundation by Isaac Asimov – book covers by decade, 1950s to 2010s",
-      "description": "A selection of 47 book covers of Foundation by Isaac Asimov, one group per decade from the 1950s to the 2010s, counted from 61 printings with a known year on Open Library. Each cover opens its edition with publisher, year and ISBN.",
+      "description": "A selection of 47 book covers of Foundation by Isaac Asimov, one group per decade from the 1950s to the 2010s.",
       "link": "https://buyitscovers.com/book/OL46125W/decades?via=pinterest",
-      "note": "Neues Bild vom 2026-11-08 mit der Motiv-Prüfung: im Cockpit unter „Dev-Server“."
+      "note": "Neues Bild vom 2026-11-08 mit der Motiv-Prüfung: im Cockpit unter „Dev-Server“.",
+      "decided": "2026-12-03"
     },
     {
       "id": "decades-OL3140822W",
@@ -262,7 +268,8 @@
       "title": "To Kill a Mockingbird by Harper Lee – book covers by decade, 1960s to 2020s",
       "description": "A selection of 95 book covers of To Kill a Mockingbird by Harper Lee, one group per decade from the 1960s to the 2020s, counted from 157 printings with a known year on Open Library; 81 of those printings date from the 1960s alone. Each cover opens its edition with publisher, year and ISBN.",
       "link": "https://buyitscovers.com/book/OL3140822W/decades?via=pinterest",
-      "note": "Neues Bild vom 2026-11-08 mit der Motiv-Prüfung: im Cockpit unter „Dev-Server“."
+      "note": "Neues Bild vom 2026-11-08 mit der Motiv-Prüfung: im Cockpit unter „Dev-Server“.",
+      "remark": "zwei gleiche cover"
     },
     {
       "id": "decades-OL81633W",
@@ -287,18 +294,20 @@
       "title": "Metamorphosis by Franz Kafka – book covers by decade, 1940s to 2020s",
       "description": "A selection of 228 book covers of Metamorphosis by Franz Kafka, one group per decade from the 1940s to the 2020s, counted from 225 printings with a known year on Open Library. Each cover opens its edition with publisher, year and ISBN.",
       "link": "https://buyitscovers.com/book/OL498556W/decades?via=pinterest",
-      "note": "Bild kaputt: drei Cover, drei leere Felder (die Cover luden beim Rendern nicht rechtzeitig). Nicht so posten — erst am Tag des Hochladens das Bild neu abrufen und ansehen, sonst die Reserve unten nehmen. Neues Bild vom 2026-11-08 mit der Motiv-Prüfung: im Cockpit unter „Dev-Server“. Nur drei Cover geladen, drei leere Felder — so nicht hochladen; sonst die Reserve The Hitchhiker’s Guide."
+      "note": "Bild kaputt: drei Cover, drei leere Felder (die Cover luden beim Rendern nicht rechtzeitig). Nicht so posten — erst am Tag des Hochladens das Bild neu abrufen und ansehen, sonst die Reserve unten nehmen. Neues Bild vom 2026-11-08 mit der Motiv-Prüfung: im Cockpit unter „Dev-Server“. Nur drei Cover geladen, drei leere Felder — so nicht hochladen; sonst die Reserve The Hitchhiker’s Guide.",
+      "remark": "hier ist das bild unvollständig"
     },
     {
       "id": "decades-OL2163649W",
       "kind": "decades",
-      "status": "entwurf",
+      "status": "ja",
       "board": "Covers through the decades",
       "picture": "https://buyitscovers.com/book/OL2163649W/pin.jpg",
       "title": "The Hitchhiker's Guide to the Galaxy by Douglas Adams – book covers by decade, 1970s to 2020s",
       "description": "A selection of 66 book covers of The Hitchhiker's Guide to the Galaxy by Douglas Adams, one group per decade from the 1970s to the 2020s, counted from 65 printings with a known year on Open Library. Each cover opens its edition with publisher, year and ISBN.",
       "link": "https://buyitscovers.com/book/OL2163649W/decades?via=pinterest",
-      "note": "Reserve für Metamorphosis. Bild gut; die zwei polnischen Cover oben links sind fast gleich (bekannte Lücke von 5.5a, gefaltet wird auf dem Pin noch nicht). Neues Bild vom 2026-11-08 mit der Motiv-Prüfung: im Cockpit unter „Dev-Server“."
+      "note": "Reserve für Metamorphosis. Bild gut; die zwei polnischen Cover oben links sind fast gleich (bekannte Lücke von 5.5a, gefaltet wird auf dem Pin noch nicht). Neues Bild vom 2026-11-08 mit der Motiv-Prüfung: im Cockpit unter „Dev-Server“.",
+      "decided": "2026-12-03"
     },
     {
       "id": "general-hugo-award-novel",
@@ -355,15 +364,15 @@
     {
       "id": "general-gene-szafran",
       "kind": "wall",
-      "status": "geplant",
+      "status": "veröffentlicht",
       "slot": "2026-11-15 12:00",
       "board": "Science fiction book covers",
       "picture": "https://buyitscovers.com/collections/gene-szafran/pin.jpg",
       "title": "1970s book covers – science fiction paperback art by Gene Szafran",
       "description": "88 science fiction paperback covers painted by Gene Szafran in the early 1970s for Signet, Ballantine, Bantam and Lancer: airbrushed figures in rainbow halos, mandalas and melting colour. Each cover opens the other editions of that book, with publisher, year and ISBN.",
       "link": "https://buyitscovers.com/collections/gene-szafran?via=pinterest",
-      "note": "Allgemeiner Name fürs Suchen: Pinnwand und Titel tragen den Suchbegriff, das Bild den Namen der Sammlung. Pinterest schlägt vor: „1970s book covers“, „vintage sci fi paperback“. Termin vom Vorschlag 2026-11-11 12:00 verschoben (beim Einplanen am 2026-11-14 vorbei).",
-      "decided": "2026-11-14"
+      "note": "Allgemeiner Name fürs Suchen: Pinnwand und Titel tragen den Suchbegriff, das Bild den Namen der Sammlung. Pinterest schlägt vor: „1970s book covers“, „vintage sci fi paperback“. Termin vom Vorschlag 2026-11-11 12:00 verschoben (beim Einplanen am 2026-11-14 vorbei). In Pinterests Statistik vom 2026-12-03 (letzte 30 Tage) mit Impressions gelistet; Pinterest zeigt keine geplanten Pins mehr. 13 Impressions.",
+      "decided": "2026-12-03"
     },
     {
       "id": "general-ballantine-adult-fantasy",
@@ -704,7 +713,7 @@
       "description": "The Golden Rich edition of A Game of Thrones by George R. R. Martin, 2002, in Chinese as Mo huan yuan bing; publisher, year and scan are Open Library's record of this printing. The link opens this cover on the book's page, among the 90 covers on record for this book, each with publisher, year and ISBN.",
       "alt": "Book cover: A Game of Thrones by George R. R. Martin, Golden Rich edition, 2002, Chinese edition titled Mo huan yuan bing.",
       "link": "https://buyitscovers.com/book/OL257943W?via=pinterest&cover=ol:15076208",
-      "note": "Einzel-Cover-Testlinie (Chinesisch, nicht Englisch). Jahr und Verlag sind die des frühesten widerspruchsfreien Katalogeintrags mit diesem Bild (1 Eintrag trägt es) — Bild ansehen, ob es dazu passt. Scan 575 × 843 px, Open Librarys Original (die Seite zeigt höchstens 500 px). Pinnwand ist ein Vorschlag. Angesehen am 2026-11-04: taiwanische Ausgabe; der Katalog führt den Titel in Pinyin („Mo huan yuan bing“), so stünde er im Pin — Bild gut, nur 575 px breit. Termin vom Vorschlag 2026-11-12 09:00 verschoben (beim Einplanen am 2026-11-14 vorbei).",
+      "note": "Einzel-Cover-Testlinie (Chinesisch, nicht Englisch). Jahr und Verlag sind die des frühesten widerspruchsfreien Katalogeintrags mit diesem Bild (1 Eintrag trägt es) — Bild ansehen, ob es dazu passt. Scan 575 × 843 px, Open Librarys Original (die Seite zeigt höchstens 500 px). Pinnwand ist ein Vorschlag. Angesehen am 2026-11-04: taiwanische Ausgabe; der Katalog führt den Titel in Pinyin („Mo huan yuan bing“), so stünde er im Pin — Bild gut, nur 575 px breit. Termin vom Vorschlag 2026-11-12 09:00 verschoben (beim Einplanen am 2026-11-14 vorbei). Stand 2026-12-03: Pinterest zeigt keine geplanten Pins mehr; die übermittelte Statistik nennt diesen Pin nicht namentlich, darum bleibt `geplant` — unter „Created“ nachsehen.",
       "decided": "2026-11-14"
     },
     {
@@ -766,7 +775,7 @@
     {
       "id": "cover-OL471990W-ol6539918",
       "kind": "cover",
-      "status": "geplant",
+      "status": "veröffentlicht",
       "slot": "2026-11-15 21:00",
       "board": "Tom Adams – Agatha Christie covers",
       "picture": "https://covers.openlibrary.org/b/id/6539918.jpg",
@@ -774,13 +783,13 @@
       "description": "The Fontana edition of The Mirror Crack'd from Side to Side by Agatha Christie, 1971, cover art by Tom Adams; publisher, year and scan are Open Library's record of this printing, the artist is collectingchristie.com's credit. The link opens this cover on the book's page, beside the other covers on record for this book, each with publisher, year and ISBN.",
       "alt": "Book cover: The Mirror Crack'd from Side to Side by Agatha Christie, Fontana edition, 1971, cover art by Tom Adams.",
       "link": "https://buyitscovers.com/book/OL471990W?via=pinterest&cover=ol:6539918",
-      "note": "Einzel-Cover-Testlinie, Pinnwand nur aus der Sammlung „Tom Adams' Agatha Christie“ (Julian, 2026-11-04). Jahr und Verlag sind die des frühesten widerspruchsfreien Katalogeintrags mit diesem Bild (1 Eintrag trägt es) — Bild ansehen, ob es dazu passt. Datensatz OL24214111M. Quelle der Sammlung: fontana:1077 (collectingchristie.com). Scan 2054 × 3449 px, Open Librarys Original (die Seite zeigt höchstens 500 px). Pinnwand ist ein Vorschlag. Angesehen am 2026-11-04: Fontana Books mit Preisaufkleber 95¢ (Exportausgabe) — Bild gut, 1971 plausibel. Termin vom Vorschlag 2026-11-13 21:00 verschoben (beim Einplanen am 2026-11-14 vorbei).",
-      "decided": "2026-11-14"
+      "note": "Einzel-Cover-Testlinie, Pinnwand nur aus der Sammlung „Tom Adams' Agatha Christie“ (Julian, 2026-11-04). Jahr und Verlag sind die des frühesten widerspruchsfreien Katalogeintrags mit diesem Bild (1 Eintrag trägt es) — Bild ansehen, ob es dazu passt. Datensatz OL24214111M. Quelle der Sammlung: fontana:1077 (collectingchristie.com). Scan 2054 × 3449 px, Open Librarys Original (die Seite zeigt höchstens 500 px). Pinnwand ist ein Vorschlag. Angesehen am 2026-11-04: Fontana Books mit Preisaufkleber 95¢ (Exportausgabe) — Bild gut, 1971 plausibel. Termin vom Vorschlag 2026-11-13 21:00 verschoben (beim Einplanen am 2026-11-14 vorbei). In Pinterests Statistik vom 2026-12-03 (letzte 30 Tage) mit Impressions gelistet; Pinterest zeigt keine geplanten Pins mehr. Unter den Einzel-Cover-Pins (22 Pins, je 1–157 Impressions).",
+      "decided": "2026-12-03"
     },
     {
       "id": "cover-OL472458W-ol11477286",
       "kind": "cover",
-      "status": "geplant",
+      "status": "veröffentlicht",
       "slot": "2026-11-15 09:00",
       "board": "Tom Adams – Agatha Christie covers",
       "picture": "https://covers.openlibrary.org/b/id/11477286.jpg",
@@ -788,13 +797,13 @@
       "description": "The Fontana Books edition of A Caribbean Mystery by Agatha Christie, cover art by Tom Adams; publisher and scan are Open Library's record of this printing, the artist is collectingchristie.com's credit. The link opens this cover on the book's page, beside the other covers on record for this book, each with publisher, year and ISBN.",
       "alt": "Book cover: A Caribbean Mystery by Agatha Christie, Fontana Books edition, cover art by Tom Adams.",
       "link": "https://buyitscovers.com/book/OL472458W?via=pinterest&cover=ol:11477286",
-      "note": "Einzel-Cover-Testlinie, Pinnwand nur aus der Sammlung „Tom Adams' Agatha Christie“ (Julian, 2026-11-04). Jahr und Verlag sind die des frühesten widerspruchsfreien Katalogeintrags mit diesem Bild (1 Eintrag trägt es) — Bild ansehen, ob es dazu passt. Datensatz OL32844426M. VERDACHT: der Datensatz nennt „Collins“, die Sammlung Fontana — das Bild kann trotzdem der Fontana-Druck sein, oder der Eintrag ist ein anderer. Quelle der Sammlung: fontana:1418.r (collectingchristie.com). Scan 1428 × 2374 px, Open Librarys Original (die Seite zeigt höchstens 500 px). Pinnwand ist ein Vorschlag. Angesehen am 2026-11-04: Cover mit dem Balken „FONTANA BOOKS“ der 1960er; der Datensatz sagt Collins 1973 — Verlag nach dem Bild auf Fontana Books gesetzt, Jahr genommen. Termin vom Vorschlag 2026-11-14 09:00 verschoben (beim Einplanen am 2026-11-14 vorbei).",
-      "decided": "2026-11-14"
+      "note": "Einzel-Cover-Testlinie, Pinnwand nur aus der Sammlung „Tom Adams' Agatha Christie“ (Julian, 2026-11-04). Jahr und Verlag sind die des frühesten widerspruchsfreien Katalogeintrags mit diesem Bild (1 Eintrag trägt es) — Bild ansehen, ob es dazu passt. Datensatz OL32844426M. VERDACHT: der Datensatz nennt „Collins“, die Sammlung Fontana — das Bild kann trotzdem der Fontana-Druck sein, oder der Eintrag ist ein anderer. Quelle der Sammlung: fontana:1418.r (collectingchristie.com). Scan 1428 × 2374 px, Open Librarys Original (die Seite zeigt höchstens 500 px). Pinnwand ist ein Vorschlag. Angesehen am 2026-11-04: Cover mit dem Balken „FONTANA BOOKS“ der 1960er; der Datensatz sagt Collins 1973 — Verlag nach dem Bild auf Fontana Books gesetzt, Jahr genommen. Termin vom Vorschlag 2026-11-14 09:00 verschoben (beim Einplanen am 2026-11-14 vorbei). In Pinterests Statistik vom 2026-12-03 (letzte 30 Tage) mit Impressions gelistet; Pinterest zeigt keine geplanten Pins mehr. Unter den Einzel-Cover-Pins (22 Pins, je 1–157 Impressions).",
+      "decided": "2026-12-03"
     },
     {
       "id": "cover-OL472324W-ol14895285",
       "kind": "cover",
-      "status": "geplant",
+      "status": "veröffentlicht",
       "slot": "2026-11-16 09:00",
       "board": "Tom Adams – Agatha Christie covers",
       "picture": "https://covers.openlibrary.org/b/id/14895285.jpg",
@@ -802,13 +811,13 @@
       "description": "The Fontana edition of Death in the Clouds by Agatha Christie, 1969, cover art by Tom Adams; publisher, year and scan are Open Library's record of this printing, the artist is collectingchristie.com's credit. The link opens this cover on the book's page, beside the other covers on record for this book, each with publisher, year and ISBN.",
       "alt": "Book cover: Death in the Clouds by Agatha Christie, Fontana edition, 1969, cover art by Tom Adams.",
       "link": "https://buyitscovers.com/book/OL472324W?via=pinterest&cover=ol:14895285",
-      "note": "Einzel-Cover-Testlinie, Pinnwand nur aus der Sammlung „Tom Adams' Agatha Christie“ (Julian, 2026-11-04). Jahr und Verlag sind die des frühesten widerspruchsfreien Katalogeintrags mit diesem Bild (1 Eintrag trägt es) — Bild ansehen, ob es dazu passt. Datensatz OL43378335M. Quelle der Sammlung: fontana:1923 (collectingchristie.com). Scan 1080 × 1801 px, Open Librarys Original (die Seite zeigt höchstens 500 px). Pinnwand ist ein Vorschlag. Angesehen am 2026-11-04: Wespe über dem Doppeldecker, Preis 3/6 mit neuem Fontana-Logo — passt zu 1969, Bild gut. Termin vom Vorschlag 2026-11-14 15:00 verschoben (beim Einplanen am 2026-11-14 vorbei).",
-      "decided": "2026-11-14"
+      "note": "Einzel-Cover-Testlinie, Pinnwand nur aus der Sammlung „Tom Adams' Agatha Christie“ (Julian, 2026-11-04). Jahr und Verlag sind die des frühesten widerspruchsfreien Katalogeintrags mit diesem Bild (1 Eintrag trägt es) — Bild ansehen, ob es dazu passt. Datensatz OL43378335M. Quelle der Sammlung: fontana:1923 (collectingchristie.com). Scan 1080 × 1801 px, Open Librarys Original (die Seite zeigt höchstens 500 px). Pinnwand ist ein Vorschlag. Angesehen am 2026-11-04: Wespe über dem Doppeldecker, Preis 3/6 mit neuem Fontana-Logo — passt zu 1969, Bild gut. Termin vom Vorschlag 2026-11-14 15:00 verschoben (beim Einplanen am 2026-11-14 vorbei). In Pinterests Statistik vom 2026-12-03 (letzte 30 Tage) mit Impressions gelistet; Pinterest zeigt keine geplanten Pins mehr. Unter den Einzel-Cover-Pins (22 Pins, je 1–157 Impressions).",
+      "decided": "2026-12-03"
     },
     {
       "id": "cover-OL471664W-ol15218253",
       "kind": "cover",
-      "status": "geplant",
+      "status": "veröffentlicht",
       "slot": "2026-11-16 15:00",
       "board": "Tom Adams – Agatha Christie covers",
       "picture": "https://covers.openlibrary.org/b/id/15218253.jpg",
@@ -816,13 +825,13 @@
       "description": "The Fontana edition of The Sittaford Mystery by Agatha Christie, 1971, cover art by Tom Adams; publisher, year and scan are Open Library's record of this printing, the artist is collectingchristie.com's credit. The link opens this cover on the book's page, beside the other covers on record for this book, each with publisher, year and ISBN.",
       "alt": "Book cover: The Sittaford Mystery by Agatha Christie, Fontana edition, 1971, cover art by Tom Adams.",
       "link": "https://buyitscovers.com/book/OL471664W?via=pinterest&cover=ol:15218253",
-      "note": "Einzel-Cover-Testlinie, Pinnwand nur aus der Sammlung „Tom Adams' Agatha Christie“ (Julian, 2026-11-04). Jahr und Verlag sind die des frühesten widerspruchsfreien Katalogeintrags mit diesem Bild (1 Eintrag trägt es) — Bild ansehen, ob es dazu passt. Datensatz OL9212466M. Quelle der Sammlung: fontana:2550 (collectingchristie.com). Scan 632 × 1049 px, Open Librarys Original (die Seite zeigt höchstens 500 px). Pinnwand ist ein Vorschlag. Angesehen am 2026-11-04: Fontana-Logo der 1970er, Bullterrier und Geister — passt zu 1971, Bild gut. Termin vom Vorschlag 2026-11-14 21:00 verschoben (beim Einplanen am 2026-11-14 vorbei).",
-      "decided": "2026-11-14"
+      "note": "Einzel-Cover-Testlinie, Pinnwand nur aus der Sammlung „Tom Adams' Agatha Christie“ (Julian, 2026-11-04). Jahr und Verlag sind die des frühesten widerspruchsfreien Katalogeintrags mit diesem Bild (1 Eintrag trägt es) — Bild ansehen, ob es dazu passt. Datensatz OL9212466M. Quelle der Sammlung: fontana:2550 (collectingchristie.com). Scan 632 × 1049 px, Open Librarys Original (die Seite zeigt höchstens 500 px). Pinnwand ist ein Vorschlag. Angesehen am 2026-11-04: Fontana-Logo der 1970er, Bullterrier und Geister — passt zu 1971, Bild gut. Termin vom Vorschlag 2026-11-14 21:00 verschoben (beim Einplanen am 2026-11-14 vorbei). In Pinterests Statistik vom 2026-12-03 (letzte 30 Tage) mit Impressions gelistet; Pinterest zeigt keine geplanten Pins mehr. Unter den Einzel-Cover-Pins (22 Pins, je 1–157 Impressions).",
+      "decided": "2026-12-03"
     },
     {
       "id": "cover-OL472165W-ol10767288",
       "kind": "cover",
-      "status": "geplant",
+      "status": "veröffentlicht",
       "slot": "2026-11-16 21:00",
       "board": "Tom Adams – Agatha Christie covers",
       "picture": "https://covers.openlibrary.org/b/id/10767288.jpg",
@@ -830,21 +839,180 @@
       "description": "The Fontana/Collins edition of Peril at End House by Agatha Christie, 1977, cover art by Tom Adams; publisher, year and scan are Open Library's record of this printing, the artist is collectingchristie.com's credit. The link opens this cover on the book's page, beside the other covers on record for this book, each with publisher, year and ISBN.",
       "alt": "Book cover: Peril at End House by Agatha Christie, Fontana/Collins edition, 1977, cover art by Tom Adams.",
       "link": "https://buyitscovers.com/book/OL472165W?via=pinterest&cover=ol:10767288",
-      "note": "Einzel-Cover-Testlinie, Pinnwand nur aus der Sammlung „Tom Adams' Agatha Christie“ (Julian, 2026-11-04). Jahr und Verlag sind die des frühesten widerspruchsfreien Katalogeintrags mit diesem Bild (1 Eintrag trägt es) — Bild ansehen, ob es dazu passt. Datensatz OL32108953M. Quelle der Sammlung: fontana:2615 (collectingchristie.com). Scan 1426 × 2444 px, Open Librarys Original (die Seite zeigt höchstens 500 px). Pinnwand ist ein Vorschlag. Angesehen am 2026-11-04: Fontana-Logo der 1970er, Flieger — passt zu 1977; Schreibweise „Fontana/ Collins“ auf „Fontana/Collins“ gebracht. Termin vom Vorschlag 2026-11-15 09:00 verschoben (beim Einplanen am 2026-11-14 vorbei).",
-      "decided": "2026-11-14"
+      "note": "Einzel-Cover-Testlinie, Pinnwand nur aus der Sammlung „Tom Adams' Agatha Christie“ (Julian, 2026-11-04). Jahr und Verlag sind die des frühesten widerspruchsfreien Katalogeintrags mit diesem Bild (1 Eintrag trägt es) — Bild ansehen, ob es dazu passt. Datensatz OL32108953M. Quelle der Sammlung: fontana:2615 (collectingchristie.com). Scan 1426 × 2444 px, Open Librarys Original (die Seite zeigt höchstens 500 px). Pinnwand ist ein Vorschlag. Angesehen am 2026-11-04: Fontana-Logo der 1970er, Flieger — passt zu 1977; Schreibweise „Fontana/ Collins“ auf „Fontana/Collins“ gebracht. Termin vom Vorschlag 2026-11-15 09:00 verschoben (beim Einplanen am 2026-11-14 vorbei). In Pinterests Statistik vom 2026-12-03 (letzte 30 Tage) mit Impressions gelistet; Pinterest zeigt keine geplanten Pins mehr. Unter den Einzel-Cover-Pins (22 Pins, je 1–157 Impressions).",
+      "decided": "2026-12-03"
     },
     {
       "id": "decades-OL1168083W-2",
       "kind": "decades",
-      "status": "geplant",
+      "status": "veröffentlicht",
       "slot": "2026-11-15 19:00",
       "board": "Covers through the decades",
       "picture": "https://buyitscovers.com/book/OL1168083W/pin.jpg",
       "title": "Nineteen Eighty-Four by George Orwell – book covers by decade, 1940s to 2020s",
       "description": "A selection of 343 book covers of Nineteen Eighty-Four by George Orwell, one group per decade from the 1940s to the 2020s, counted from 349 printings with a known year on Open Library. Each cover opens its edition with publisher, year and ISBN.",
       "link": "https://buyitscovers.com/book/OL1168083W/decades?via=pinterest",
-      "note": "Neu hochgeladen auf Julians Wort (2026-11-14: „re-upload it with 9 different covers“): Bild vom Dev-Server mit der Motiv-Prüfung, neun verschiedene Cover angesehen; Zahlen wie im Pin vom 3.11.",
-      "decided": "2026-11-14"
+      "note": "Neu hochgeladen auf Julians Wort (2026-11-14: „re-upload it with 9 different covers“): Bild vom Dev-Server mit der Motiv-Prüfung, neun verschiedene Cover angesehen; Zahlen wie im Pin vom 3.11. In Pinterests Statistik vom 2026-12-03 (letzte 30 Tage) mit Impressions gelistet; Pinterest zeigt keine geplanten Pins mehr. *1984* zweimal (764 und 186 Impressions), welche Zahl zu welchem Pin gehört, sagt die Liste nicht.",
+      "decided": "2026-12-03"
+    },
+    {
+      "id": "general-nebula-award-best-novel",
+      "kind": "wall",
+      "status": "entwurf",
+      "slot": "2026-12-05 12:00",
+      "board": "Science fiction book covers",
+      "picture": "https://buyitscovers.com/collections/nebula-award-best-novel/pin.jpg",
+      "title": "Science fiction book covers – 62 Nebula Award winning novels",
+      "description": "Science fiction book covers of 62 Nebula Award winning novels in year order, from Dune, Babel-17 and The Left Hand of Darkness to The Buffalo Hunter Hunter, mostly the first edition’s cover. Each cover opens the other editions of that book, with publisher, year and ISBN.",
+      "link": "https://buyitscovers.com/collections/nebula-award-best-novel?via=pinterest",
+      "note": "Allgemeiner Name fürs Suchen: Pinnwand und Titel tragen den Suchbegriff, das Bild den Namen der Sammlung. Sammlung am 2026-12-03 auf /collections der Produktion veröffentlicht gesehen, noch kein Pin. Vorgeschlagen, weil die Wände mit Suchnamen im Monat bis 2.12. nach den Jahrzehnten am meisten brachten (Hugo 1.795, Clothbound 780). Gegenstück zur Hugo-Wand, die auf derselben Pinnwand 1.795 Impressions holte. Bild von der Produktion am 2026-12-03 angesehen: neun verschiedene Erstausgaben der ersten Jahre (Dune, Babel-17, Flowers for Algernon, Einstein Intersection, Rite of Passage, Left Hand of Darkness, Ringworld, A Time of Changes, The Gods Themselves), keine leere Kachel, kein Doppel. Im Bild steht der Sammlungsname „Nebula Award – best novel“; Titel und Text des Pins vermeiden „best“ (FORBIDDEN_PIN_WORDS), das Bild trägt es."
+    },
+    {
+      "id": "general-library-of-america",
+      "kind": "wall",
+      "status": "entwurf",
+      "slot": "2026-12-06 12:00",
+      "board": "Classic book covers",
+      "picture": "https://buyitscovers.com/collections/library-of-america/pin.jpg",
+      "title": "Classic book covers – Library of America jackets by Robert Scudellari",
+      "description": "72 classic book covers from the Library of America, in the jacket Robert Scudellari designed in the early 1980s: black, a small portrait of the author, the name lettered by hand by Gun Larson, a red, white and blue band. Each cover opens the other editions of that book, with publisher, year and ISBN.",
+      "link": "https://buyitscovers.com/collections/library-of-america?via=pinterest",
+      "note": "Allgemeiner Name fürs Suchen: Pinnwand und Titel tragen den Suchbegriff, das Bild den Namen der Sammlung. Sammlung am 2026-12-03 auf /collections der Produktion veröffentlicht gesehen, noch kein Pin. Vorgeschlagen, weil die Wände mit Suchnamen im Monat bis 2.12. nach den Jahrzehnten am meisten brachten (Hugo 1.795, Clothbound 780). Pinnwand Classic book covers, auf der Clothbound 780 holte. Bild von der Produktion am 2026-12-03 angesehen: neun Bände (Crime Novels, Baldwin, Thurber, Dos Passos, Nabokov, American Poetry, Stowe, Twain, Howells), alle im schwarzen Umschlag mit Band, keine leere Kachel, kein Doppel; Howells unten rechts mit Gebrauchsspuren. Eine ruhige, einheitliche Reihe — Julian fand nahezu gleiche Cover schon langweilig, hier tragen die Porträts und die Schrift den Unterschied."
+    },
+    {
+      "id": "general-dtv-phantastica-covers-by-celestino-piatti",
+      "kind": "wall",
+      "status": "entwurf",
+      "slot": "2026-12-07 12:00",
+      "board": "Fantasy book covers",
+      "picture": "https://buyitscovers.com/collections/dtv-phantastica-covers-by-celestino-piatti/pin.jpg",
+      "title": "Fantasy book cover art – Celestino Piatti’s dtv phantastica paperbacks",
+      "description": "36 book covers of dtv phantastica, a German paperback series of fantastic and horror fiction: Celestino Piatti drew a different picture for each volume on the same black ground, a bat for Dracula, snails, a werewolf, a spaceship. Each cover opens the other editions of that book, with publisher, year and ISBN.",
+      "link": "https://buyitscovers.com/collections/dtv-phantastica-covers-by-celestino-piatti?via=pinterest",
+      "note": "Allgemeiner Name fürs Suchen: Pinnwand und Titel tragen den Suchbegriff, das Bild den Namen der Sammlung. Sammlung am 2026-12-03 auf /collections der Produktion veröffentlicht gesehen, noch kein Pin. Vorgeschlagen, weil die Wände mit Suchnamen im Monat bis 2.12. nach den Jahrzehnten am meisten brachten (Hugo 1.795, Clothbound 780). Pinterest schlug für die Ballantine-Wand „fantasy book cover art“ vor; die Ballantine-Wand wartet noch als Entwurf auf derselben Pinnwand — beide verschieden, nicht dasselbe Bild. Bild von der Produktion am 2026-12-03 angesehen: neun verschiedene Piatti-Bilder (Mammuts, Fledermaus, Teufel, Lems Eden, Dracula-Paar, Dame in Grün, Schnecken, Wachsfigur, Katze), keine leere Kachel, kein Doppel. Bei allen Kacheln sind oben und unten Zeilen angeschnitten (Autorname, „dtv phantastica“) — so sind die Scans der Sammlung Keller gerahmt; ansehen, ob das stört."
+    },
+    {
+      "id": "decades-OL261794W",
+      "kind": "decades",
+      "status": "entwurf",
+      "board": "Covers through the decades",
+      "picture": "https://buyitscovers.com/book/OL261794W/pin.jpg",
+      "title": "A Clockwork Orange by Anthony Burgess – book covers by decade, 1960s to 2020s",
+      "description": "A selection of 78 book covers of A Clockwork Orange by Anthony Burgess, one group per decade from the 1960s to the 2020s, counted from 89 printings with a known year on Open Library. Each cover opens its edition with publisher, year and ISBN.",
+      "link": "https://buyitscovers.com/book/OL261794W/decades?via=pinterest",
+      "note": "Vorgeschlagen, weil die Jahrzehnte-Pins im Monat bis 2.12. 59 % der Impressions trugen (5,75k von 9,81k) und dystopische und SF-Klassiker vorn liegen (Brave New World 2.247). Zahlen von der Zählung der Jahrzehnte-Seite am 2026-12-03 (Open Library, ohne Google). Bild von der Produktion am 2026-12-03 angesehen: neun verschiedene Ausgaben (Türkisch, Deutsch, zwei Spanisch, Polnisch, Englisch), aber links oben und links Mitte stehen zwei Ballantine-Ausgaben mit derselben schrägen Titelschrift, einmal orange auf weiß, einmal orange auf schwarz — derselbe Entwurf in anderen Farben wie bei Charlotte’s Web; links oben dazu ein schräg fotografiertes Buch — Vorschlag Nein."
+    },
+    {
+      "id": "decades-OL675783W",
+      "kind": "decades",
+      "status": "entwurf",
+      "board": "Covers through the decades",
+      "picture": "https://buyitscovers.com/book/OL675783W/pin.jpg",
+      "title": "The Handmaid's Tale by Margaret Atwood – book covers by decade, 1980s to 2020s",
+      "description": "A selection of 73 book covers of The Handmaid's Tale by Margaret Atwood, one group per decade from the 1980s to the 2020s, counted from 85 printings with a known year on Open Library. Each cover opens its edition with publisher, year and ISBN.",
+      "link": "https://buyitscovers.com/book/OL675783W/decades?via=pinterest",
+      "note": "Vorgeschlagen, weil die Jahrzehnte-Pins im Monat bis 2.12. 59 % der Impressions trugen (5,75k von 9,81k) und dystopische und SF-Klassiker vorn liegen (Brave New World 2.247). Zahlen von der Zählung der Jahrzehnte-Seite am 2026-12-03 (Open Library, ohne Google). Bild von der Produktion am 2026-12-03 angesehen: Mitte und links unten zeigen dasselbe Motiv, den roten Handschuh im Stacheldraht, beide spanisch („El cuento de la criada“); sechs von neun Kacheln spanisch oder portugiesisch — Vorschlag Nein."
+    },
+    {
+      "id": "decades-OL2172356W",
+      "kind": "decades",
+      "status": "entwurf",
+      "board": "Covers through the decades",
+      "picture": "https://buyitscovers.com/book/OL2172356W/pin.jpg",
+      "title": "Do Androids Dream of Electric Sheep? by Philip K. Dick – book covers by decade, 1960s to 2020s",
+      "description": "A selection of 68 book covers of Do Androids Dream of Electric Sheep? by Philip K. Dick, one group per decade from the 1960s to the 2020s, counted from 69 printings with a known year on Open Library. Each cover opens its edition with publisher, year and ISBN.",
+      "link": "https://buyitscovers.com/book/OL2172356W/decades?via=pinterest",
+      "note": "Vorgeschlagen, weil die Jahrzehnte-Pins im Monat bis 2.12. 59 % der Impressions trugen (5,75k von 9,81k) und dystopische und SF-Klassiker vorn liegen (Brave New World 2.247). Zahlen von der Zählung der Jahrzehnte-Seite am 2026-12-03 (Open Library, ohne Google). Bild von der Produktion am 2026-12-03 angesehen: rechts unten ist ein Foto des Mondes, kein Buchumschlag (falscher Scan im Katalog); sonst acht verschiedene, darunter der Signet-Kopf und SF Masterworks — Vorschlag Nein."
+    },
+    {
+      "id": "decades-OL98459W",
+      "kind": "decades",
+      "status": "entwurf",
+      "board": "Covers through the decades",
+      "picture": "https://buyitscovers.com/book/OL98459W/pin.jpg",
+      "title": "Slaughterhouse-Five by Kurt Vonnegut – book covers by decade, 1950s to 2020s",
+      "description": "A selection of 46 book covers of Slaughterhouse-Five by Kurt Vonnegut, one group per decade from the 1950s to the 2020s, counted from 54 printings with a known year on Open Library. Each cover opens its edition with publisher, year and ISBN.",
+      "link": "https://buyitscovers.com/book/OL98459W/decades?via=pinterest",
+      "note": "Vorgeschlagen, weil die Jahrzehnte-Pins im Monat bis 2.12. 59 % der Impressions trugen (5,75k von 9,81k) und dystopische und SF-Klassiker vorn liegen (Brave New World 2.247). Zahlen von der Zählung der Jahrzehnte-Seite am 2026-12-03 (Open Library, ohne Google). Bild von der Produktion am 2026-12-03 angesehen: rechts oben die Monarch Notes, ein Lernführer, nicht der Roman; links unten ein Sammelband mit fünf weiteren Romanen; rechts unten ein kleines Bild mit großem weißem Rand. Dazu beginnt die Zählung in den 1950s, der Roman erschien 1969 (Katalogjahr eines Nachdrucks) — Vorschlag Nein."
+    },
+    {
+      "id": "decades-OL52114W",
+      "kind": "decades",
+      "status": "entwurf",
+      "slot": "2026-12-05 19:00",
+      "board": "Covers through the decades",
+      "picture": "https://buyitscovers.com/book/OL52114W/pin.jpg",
+      "title": "The War of the Worlds by H. G. Wells – book covers by decade, 1890s to 2020s",
+      "description": "A selection of 222 book covers of The War of the Worlds by H. G. Wells, one group per decade from the 1890s to the 2020s, counted from 224 printings with a known year on Open Library. Each cover opens its edition with publisher, year and ISBN.",
+      "link": "https://buyitscovers.com/book/OL52114W/decades?via=pinterest",
+      "note": "Vorgeschlagen, weil die Jahrzehnte-Pins im Monat bis 2.12. 59 % der Impressions trugen (5,75k von 9,81k) und dystopische und SF-Klassiker vorn liegen (Brave New World 2.247). Zahlen von der Zählung der Jahrzehnte-Seite am 2026-12-03 (Open Library, ohne Google). Bild von der Produktion am 2026-12-03 angesehen: neun verschiedene Motive, kein Doppel, keine leere Kachel — Dreibeiner in vielen Fassungen, Dover Thrift, Friendly Frog, ein spanisches Jugendbuch. Schwach: alle Cover neu, keines aus der Zeit vor 1950 im Bild; „Classic Starts“ (links Mitte) und Saddleback (rechts unten) sind Nacherzählungen für Kinder, nicht Wells’ Text. Vor einem Ja diese zwei ansehen."
+    },
+    {
+      "id": "decades-OL103134W",
+      "kind": "decades",
+      "status": "entwurf",
+      "board": "Covers through the decades",
+      "picture": "https://buyitscovers.com/book/OL103134W/pin.jpg",
+      "title": "The Martian Chronicles by Ray Bradbury – book covers by decade, 1950s to 2020s",
+      "description": "A selection of 61 book covers of The Martian Chronicles by Ray Bradbury, one group per decade from the 1950s to the 2020s, counted from 65 printings with a known year on Open Library. Each cover opens its edition with publisher, year and ISBN.",
+      "link": "https://buyitscovers.com/book/OL103134W/decades?via=pinterest",
+      "note": "Vorgeschlagen, weil die Jahrzehnte-Pins im Monat bis 2.12. 59 % der Impressions trugen (5,75k von 9,81k) und dystopische und SF-Klassiker vorn liegen (Brave New World 2.247). Zahlen von der Zählung der Jahrzehnte-Seite am 2026-12-03 (Open Library, ohne Google). Bild von der Produktion am 2026-12-03 angesehen: Mitte Mitte ist „Otras crónicas marcianas“, ein anderes Buch; rechts oben ein einfarbiger blauer Einband ohne Umschlag (französisch) — Vorschlag Nein."
+    },
+    {
+      "id": "decades-OL1095427W",
+      "kind": "decades",
+      "status": "entwurf",
+      "board": "Covers through the decades",
+      "picture": "https://buyitscovers.com/book/OL1095427W/pin.jpg",
+      "title": "Jane Eyre by Charlotte Brontë – book covers by decade, 1840s to 2020s",
+      "description": "A selection of 336 book covers of Jane Eyre by Charlotte Brontë, one group per decade from the 1840s to the 2020s, counted from 324 printings with a known year on Open Library. Each cover opens its edition with publisher, year and ISBN.",
+      "link": "https://buyitscovers.com/book/OL1095427W/decades?via=pinterest",
+      "note": "Vorgeschlagen, weil die Jahrzehnte-Pins im Monat bis 2.12. 59 % der Impressions trugen (5,75k von 9,81k) und dystopische und SF-Klassiker vorn liegen (Brave New World 2.247). Zahlen von der Zählung der Jahrzehnte-Seite am 2026-12-03 (Open Library, ohne Google). Bild von der Produktion am 2026-12-03 angesehen: nur fünf Cover und eine leere Kachel; links unten ist Karen Swallow Priors Lesebegleiter, nicht der Roman; dazu zählt die Seite 336 Cover aus 324 datierten Drucken — Vorschlag Nein."
+    },
+    {
+      "id": "decades-OL138052W",
+      "kind": "decades",
+      "status": "entwurf",
+      "board": "Covers through the decades",
+      "picture": "https://buyitscovers.com/book/OL138052W/pin.jpg",
+      "title": "Alice's Adventures in Wonderland by Lewis Carroll – book covers by decade, 1860s to 2020s",
+      "description": "A selection of 180 book covers of Alice's Adventures in Wonderland by Lewis Carroll, one group per decade from the 1860s to the 2020s, counted from 187 printings with a known year on Open Library. Each cover opens its edition with publisher, year and ISBN.",
+      "link": "https://buyitscovers.com/book/OL138052W/decades?via=pinterest",
+      "note": "Vorgeschlagen, weil die Jahrzehnte-Pins im Monat bis 2.12. 59 % der Impressions trugen (5,75k von 9,81k) und dystopische und SF-Klassiker vorn liegen (Brave New World 2.247). Zahlen von der Zählung der Jahrzehnte-Seite am 2026-12-03 (Open Library, ohne Google). Bild von der Produktion am 2026-12-03 angesehen: links oben (Puffin) und links unten (deutsche illustrierte Ausgabe) zeigen dieselbe Tenniel-Zeichnung der Teegesellschaft; fünf von neun deutsch, zwei davon fast leere Print-on-Demand-Umschläge (Dogma, GRIN) — Vorschlag Nein."
+    },
+    {
+      "id": "decades-OL1865528W",
+      "kind": "decades",
+      "status": "entwurf",
+      "board": "Covers through the decades",
+      "picture": "https://buyitscovers.com/book/OL1865528W/pin.jpg",
+      "title": "The Bell Jar by Sylvia Plath – book covers by decade, 1960s to 2020s",
+      "description": "A selection of 68 book covers of The Bell Jar by Sylvia Plath, one group per decade from the 1960s to the 2020s, counted from 74 printings with a known year on Open Library. Each cover opens its edition with publisher, year and ISBN.",
+      "link": "https://buyitscovers.com/book/OL1865528W/decades?via=pinterest",
+      "note": "Vorgeschlagen, weil die Jahrzehnte-Pins im Monat bis 2.12. 59 % der Impressions trugen (5,75k von 9,81k) und dystopische und SF-Klassiker vorn liegen (Brave New World 2.247). Zahlen von der Zählung der Jahrzehnte-Seite am 2026-12-03 (Open Library, ohne Google). Bild von der Produktion am 2026-12-03 angesehen: Mitte links und das kleine Bild oben Mitte (Edhasa) sind dasselbe Foto, Hände vor einem Gesicht mit Strickschal; sieben von neun spanisch — Vorschlag Nein."
+    },
+    {
+      "id": "decades-OL71037W",
+      "kind": "decades",
+      "status": "entwurf",
+      "board": "Covers through the decades",
+      "picture": "https://buyitscovers.com/book/OL71037W/pin.jpg",
+      "title": "The Lion, the Witch and the Wardrobe by C. S. Lewis – book covers by decade, 1950s to 2010s",
+      "description": "A selection of 65 book covers of The Lion, the Witch and the Wardrobe by C. S. Lewis, one group per decade from the 1950s to the 2010s, counted from 80 printings with a known year on Open Library. Each cover opens its edition with publisher, year and ISBN.",
+      "link": "https://buyitscovers.com/book/OL71037W/decades?via=pinterest",
+      "note": "Vorgeschlagen, weil die Jahrzehnte-Pins im Monat bis 2.12. 59 % der Impressions trugen (5,75k von 9,81k) und dystopische und SF-Klassiker vorn liegen (Brave New World 2.247). Zahlen von der Zählung der Jahrzehnte-Seite am 2026-12-03 (Open Library, ohne Google). Bild von der Produktion am 2026-12-03 angesehen: rechts oben (deutsch, „Der König von Narnia“) und links unten (spanisch) zeigen dasselbe Eisschloss aus dem Film von 2005; links unten und links Mitte unscharf — Vorschlag Nein."
+    },
+    {
+      "id": "decades-OL24156W",
+      "kind": "decades",
+      "status": "entwurf",
+      "slot": "2026-12-06 19:00",
+      "board": "Covers through the decades",
+      "picture": "https://buyitscovers.com/book/OL24156W/pin.jpg",
+      "title": "The Strange Case of Dr. Jekyll and Mr. Hyde by Robert Louis Stevenson – book covers by decade",
+      "description": "A selection of 133 book covers of The Strange Case of Dr. Jekyll and Mr. Hyde by Robert Louis Stevenson, one group per decade from the 1880s to the 2020s, counted from 145 printings with a known year on Open Library. Each cover opens its edition with publisher, year and ISBN.",
+      "link": "https://buyitscovers.com/book/OL24156W/decades?via=pinterest",
+      "note": "Vorgeschlagen, weil die Jahrzehnte-Pins im Monat bis 2.12. 59 % der Impressions trugen (5,75k von 9,81k) und dystopische und SF-Klassiker vorn liegen (Brave New World 2.247). Zahlen von der Zählung der Jahrzehnte-Seite am 2026-12-03 (Open Library, ohne Google). Bild von der Produktion am 2026-12-03 angesehen: neun verschiedene Motive, kein Doppel, keine leere Kachel, alle englisch bis auf eine spanische Jugendausgabe; Mitte Mitte ist ein schwarzer Scholar-Select-Umschlag ohne Bild, die Kachel ist die schwächste. Der Titel trägt keine Jahrzehnte, weil er mit „1880s to 2020s“ über 100 Zeichen käme; die Beschreibung nennt sie."
     }
   ]
 }
