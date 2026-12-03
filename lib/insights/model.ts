@@ -233,8 +233,8 @@ export const BOT_DAY_MIN_REJECTED = 50;
  * whose blocker stops the signal from erasing their own clicks, the ratio
  * keeps a real rush of readers (a Reddit post) in the count.
  */
-export const BOT_DAY_MIN_CLICKS = 50;
-export const CLICKS_PER_VISIT_BOT = 5;
+export const BOT_DAY_MIN_CLICKS = 100;
+export const CLICKS_PER_VISIT_BOT = 10;
 
 /** Whether a day's clicks outrun its book page visits too far to be readers'. */
 export function clicksOutrunVisits(clicks: number, visits: number): boolean {
