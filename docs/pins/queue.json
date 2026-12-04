@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-03",
+  "updated": "2026-12-04",
   "pins": [
     {
       "id": "collection-sf-masterworks",
@@ -1054,7 +1054,19 @@
       "title": "Science fiction book covers – SF Masterworks in translation, 165 novels",
       "description": "165 science fiction book covers of the SF Masterworks in other languages: the novels of Gollancz’s relaunch as French, German, Spanish, Russian, Italian, Polish or Japanese publishers dressed them, from Babel-17 and Cities in Flight to I Am Legend. On buyitscovers.com, each cover opens the other editions of that book, with publisher, year and ISBN.",
       "link": "https://buyitscovers.com/collections/sf-masterworks-relaunch-international?via=pinterest",
-      "note": "Julian (2026-12-03): „bau auch nochmal einen neuen pin mit anderen sf masterworks covern als davor“. Allgemeiner Name fürs Suchen, Pinnwand Science fiction book covers. Sammlung am 2026-12-03 auf /collections der Produktion veröffentlicht. Bild von der Produktion angesehen: neun Übersetzungen mit eigenen Bildern (Babel-17 italienisch gelb, Blish französisch, Dick russisch, Wolfe spanisch, Haldeman portugiesisch, Pohl spanisch, Matheson italienisch, Zelazny französisch, Cordwainer Smith französisch); kein Cover und kein Motiv aus dem alten SF-Masterworks-Pin (dort die englischen Gollancz-Bilder von Moore, Harris, Thiesen). Verworfen: die Relaunch-Sammlung — dieselben Gemälde wie im alten Pin, nur neu eingefärbt; ohne die acht Bücher des alten Pins wären fünf von neun Philip K. Dick. **Fehler im Bild:** in der Zeile „Cover art“ ist das „š“ von s.BENeš als Ersatzzeichen gesetzt (die Bildschrift hat das Zeichen nicht; im Datensatz steht es richtig). Vor einem Ja entscheiden, ob das stört."
+      "note": "Stand 2026-12-04: Julian wollte die Originale („ich wollte noch ein sf masterworks mit den originalen“) — der Pin dafür ist collection-sf-masterworks-2. Dieser hier bleibt ein eigener Vorschlag, offen. Julian (2026-12-03): „bau auch nochmal einen neuen pin mit anderen sf masterworks covern als davor“. Allgemeiner Name fürs Suchen, Pinnwand Science fiction book covers. Sammlung am 2026-12-03 auf /collections der Produktion veröffentlicht. Bild von der Produktion angesehen: neun Übersetzungen mit eigenen Bildern (Babel-17 italienisch gelb, Blish französisch, Dick russisch, Wolfe spanisch, Haldeman portugiesisch, Pohl spanisch, Matheson italienisch, Zelazny französisch, Cordwainer Smith französisch); kein Cover und kein Motiv aus dem alten SF-Masterworks-Pin (dort die englischen Gollancz-Bilder von Moore, Harris, Thiesen). Verworfen: die Relaunch-Sammlung — dieselben Gemälde wie im alten Pin, nur neu eingefärbt; ohne die acht Bücher des alten Pins wären fünf von neun Philip K. Dick. **Fehler im Bild:** in der Zeile „Cover art“ ist das „š“ von s.BENeš als Ersatzzeichen gesetzt (die Bildschrift hat das Zeichen nicht; im Datensatz steht es richtig). Vor einem Ja entscheiden, ob das stört."
+    },
+    {
+      "id": "collection-sf-masterworks-2",
+      "kind": "wall",
+      "status": "entwurf",
+      "slot": "2026-12-08 19:00",
+      "board": "SF Masterworks",
+      "picture": "https://buyitscovers.com/collections/sf-masterworks/pin.jpg?without=ol:15263131,ol:911108,ol:6451288,ol:15258698,ol:15258699,ol:911114,ol:911105,ol:911120,ol:911117",
+      "title": "SF Masterworks – science fiction book covers from Gateway to The Drowned World",
+      "description": "75 science fiction book covers of the original SF Masterworks on one wall: Gateway, The Rediscovery of Man, Last and First Men, The Dispossessed and more, with cover art by Boris Vallejo, Chris Moore, Les Edwards and Jim Burns and others where ISFDB names the artist. On buyitscovers.com, each cover opens the other editions of that book, with publisher, year and ISBN.",
+      "link": "https://buyitscovers.com/collections/sf-masterworks?via=pinterest",
+      "note": "Julian (2026-12-04): „ich wollte noch ein sf masterworks mit den originalen, nur andere 9 cover als auf dem pin am anfang“. Dieselbe Sammlung wie der veröffentlichte Pin vom 1.11., das Bild lässt dessen neun Cover weg (`?without=` mit den neun Cover-Ids: zweimal The Forever War, I Am Legend, Cities in Flight, Do Androids Dream, The Stars My Destination, Babel-17, Lord of Light, The Fifth Head of Cerberus). Bild vom Dev-Server am 2026-12-04 angesehen: Gateway, The Rediscovery of Man, Last and First Men, Earth Abides, Martian Time-Slip, The Demolished Man, Stand on Zanzibar, The Dispossessed, The Drowned World — neun verschiedene Originalumschläge mit dem SF-Masterworks-Kopf, keine leere Kachel, kein Buch und kein Motiv aus dem ersten Pin; Credits Boris Vallejo, Chris Moore, Les Edwards, Jim Burns (ISFDB). Pinnwand SF Masterworks, weil das Bild ein anderes ist. Die Produktion liefert das Bild erst nach dem nächsten Deploy (`?without=`); im Cockpit „Dev-Server“ wählen."
     }
   ]
 }

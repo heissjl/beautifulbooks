@@ -7543,3 +7543,11 @@ Julian: „bau auch nochmal einen neuen pin mit anderen sf masterworks covern al
 **Neuer SF-Masterworks-Pin:** „Science fiction book covers – SF Masterworks in translation, 165 novels“ aus der Sammlung *SF Masterworks — international relaunch covers*, Vorschlag 8.12. 12:00. Kein Cover und kein Motiv aus dem alten Pin. Verworfen: die Relaunch-Sammlung (dieselben Gemälde neu eingefärbt). **Befund:** im Bild ist das „š“ von s.BENeš ein Ersatzzeichen — die Bildschrift hat das Zeichen nicht (zu prüfen in `app/og`, eigene Sache).
 
 **Analytik:** nicht betroffen — die Pin-Bilder sind keine Leserseiten, `via=pinterest` bleibt, nichts Neues gespeichert oder gesendet.
+
+## 2026-12-04 — Ein zweiter SF-Masterworks-Pin mit den Originalen (ROADMAP 5.5)
+
+Julian: „ich wollte noch ein sf masterworks mit den originalen, nur andere 9 cover als auf dem pin am anfang“. Neuer Entwurf `collection-sf-masterworks-2` (Pinnwand SF Masterworks, Vorschlag 8.12. 19:00): dieselbe Sammlung, das Bild über `?without=` ohne die neun Cover des Pins vom 1.11. Unter `next dev` gerechnet und angesehen: Gateway, The Rediscovery of Man, Last and First Men, Earth Abides, Martian Time-Slip, The Demolished Man, Stand on Zanzibar, The Dispossessed, The Drowned World — neun verschiedene Originalumschläge, keine Überschneidung, keine leere Kachel. Die Produktion liefert das Bild erst nach dem Deploy von `cef7bc19`. Der Übersetzungs-Pin vom Vorabend bleibt ein eigener, offener Vorschlag.
+
+**Entschieden (Julian, 2026-12-04): die 18 veröffentlichten Pins behalten in Pinterest ihre alte Beschreibung** („Nein, so lassen“); nur neue Pins tragen den Satz „On buyitscovers.com, each cover opens …“.
+
+**Analytik:** nicht betroffen — nur Warteschlange und Doku, `via=pinterest` wie bisher.
