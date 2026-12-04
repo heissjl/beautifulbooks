@@ -1,7 +1,7 @@
 /** The analytics' server counters and report (ROADMAP 3.1a, docs/plans/PLAN-3.1-analyse.md). */
 import { describe, expect, it } from 'vitest';
 import type { RedisCommands } from '../hotornot/store';
-import { BOT_DAY_MIN_REJECTED, change, KNOWN_BOT_DAYS, clickField, dayOf, guardField, insightsKey, lastDays, parseClickField, parseGuardField, RETENTION_SECONDS, summarizeClicks, summarizeGuard, summarizeOps } from '../insights/model';
+import { BOT_DAY_MIN_CLICKS, BOT_DAY_MIN_REJECTED, change, clicksOutrunVisits, CLICKS_PER_VISIT_BOT, median, SIGNAL_SPIKE_FACTOR, SIGNAL_SPIKE_MIN, signalsSpike, usualSignalDay, KNOWN_BOT_DAYS, clickField, dayOf, guardField, insightsKey, lastDays, parseClickField, parseGuardField, RETENTION_SECONDS, summarizeClicks, summarizeGuard, summarizeOps } from '../insights/model';
 import { buildReport, parseMarket, parseRange } from '../insights/report';
 import { countClick, countOp, countRejected, countSignal, readDays } from '../insights/store';
 import { adminSessionToken, adminSessionValid, adminTokenValid } from '../suggest/auth';
@@ -223,8 +223,61 @@ describe('the guard (ROADMAP 3.1i)', () => {
     expect(s.rejected).toEqual({ go: 302, seen: 925 });
     expect(s.byReason).toEqual({ headless: 20, 'old-browser': 1200, 'not-a-click': 2, 'not-own-page': 5 });
     // A day with nothing counted and nothing rejected is not a bot day; equal numbers are not either.
-    expect(s.perDay[2]).toEqual({ day: '2026-10-22', rejected: { go: 0, seen: 0 }, counted: { go: 0, seen: 0 }, bot: false });
+    expect(s.perDay[2]).toEqual({ day: '2026-10-22', rejected: { go: 0, seen: 0 }, counted: { go: 0, seen: 0 }, visits: 0, bot: false });
     expect(s.perDay[3]?.bot).toBe(false);
+  });
+
+  it('marks the clicks of a day as a bot day when they outrun the book page visits (3.1i)', () => {
+    expect(clicksOutrunVisits(BOT_DAY_MIN_CLICKS, 0)).toBe(true);
+    // Below the floor a reader whose blocker stops the signal keeps their clicks.
+    expect(clicksOutrunVisits(BOT_DAY_MIN_CLICKS - 1, 0)).toBe(false);
+    // A rush of real readers: many clicks, but not CLICKS_PER_VISIT_BOT for every visit.
+    expect(clicksOutrunVisits(CLICKS_PER_VISIT_BOT * 40, 40)).toBe(false);
+    expect(clicksOutrunVisits(CLICKS_PER_VISIT_BOT * 40 + 1, 40)).toBe(true);
+    // 4 Nov as measured: 93,363 clicks, 20 signals.
+    const days = ['2026-11-28', '2026-11-29', '2026-11-30'];
+    const s = summarizeGuard(days, [{}, {}, {}], [{ go: 19, seen: 30 }, { go: 93_363, seen: 20 }, { go: 120, seen: 80 }], [12, 20, 60]);
+    expect(s.botDaysOn).toEqual({ go: ['2026-11-29'], seen: [] });
+    expect(s.perDay[1]).toEqual({ day: '2026-11-29', rejected: { go: 0, seen: 0 }, counted: { go: 93_363, seen: 20 }, visits: 20, bot: true });
+  });
+
+  it('marks the signals of a day as a bot day when they stand far above the range’s median day', () => {
+    expect(median([])).toBe(0);
+    expect(median([3, 1, 2])).toBe(2);
+    expect(median([4, 1, 3, 2])).toBe(2.5);
+    expect(signalsSpike(SIGNAL_SPIKE_MIN, 0)).toBe(true);
+    // Below the floor a quiet range keeps a good day.
+    expect(signalsSpike(SIGNAL_SPIKE_MIN - 1, 0)).toBe(false);
+    expect(signalsSpike(SIGNAL_SPIKE_FACTOR * 40, 40)).toBe(false);
+    expect(signalsSpike(SIGNAL_SPIKE_FACTOR * 40 + 1, 40)).toBe(true);
+    // 16–18 Oct as measured, against readers' days of 2 to 52 signals; nothing turned away.
+    const days = ['2026-11-24', '2026-11-25', '2026-11-26', '2026-11-27', '2026-11-28'];
+    const s = summarizeGuard(days, days.map(() => ({})), [{ go: 1, seen: 12 }, { go: 0, seen: 1_800 }, { go: 2, seen: 52 }, { go: 0, seen: 2 }, { go: 1, seen: 30 }], [5, 900, 20, 1, 10]);
+    expect(s.botDaysOn).toEqual({ go: [], seen: ['2026-11-25'] });
+  });
+
+  it('keeps a busy range whole when no day stands far above its median', () => {
+    const days = ['2026-11-24', '2026-11-25', '2026-11-26'];
+    const s = summarizeGuard(days, days.map(() => ({})), [{ go: 30, seen: 300 }, { go: 60, seen: 900 }, { go: 20, seen: 250 }], [100, 300, 90]);
+    expect(s.botDays).toEqual([]);
+  });
+
+  it('takes the usual day from days with signals that are not bot days already', () => {
+    expect(usualSignalDay([
+      { day: '2026-11-01', seen: 0, rejected: 0 },
+      { day: '2026-11-02', seen: 0, rejected: 0 },
+      { day: '2026-11-03', seen: 20, rejected: 0 },
+      { day: '2026-11-04', seen: 30, rejected: 0 },
+      { day: '2026-11-05', seen: 40, rejected: 900 },
+      { day: '2026-10-17', seen: 974, rejected: 0 },
+    ])).toBe(25);
+  });
+
+  it('does not let a bot’s book visits vouch for its clicks', () => {
+    const days = ['2026-11-24', '2026-11-25'];
+    // 900 book visits among 1,800 signals: 5,000 clicks are fewer than ten per visit, but the visits are the bot's.
+    const s = summarizeGuard(days, [{}, {}], [{ go: 3, seen: 20 }, { go: 5_000, seen: 1_800 }], [10, 900], 20);
+    expect(s.botDaysOn).toEqual({ go: ['2026-11-25'], seen: ['2026-11-25'] });
   });
 
   it('marks the scraper days from before the guard from the record, since the store cannot say', () => {
@@ -244,7 +297,7 @@ describe('the guard (ROADMAP 3.1i)', () => {
     if (!report.ok) throw new Error('expected a report');
     expect(report.clicks.total).toBe(0);
     expect(report.guard.botDays).toEqual(['2026-10-04']);
-    expect(report.guard.perDay[6]).toEqual({ day: '2026-10-04', rejected: { go: BOT_DAY_MIN_REJECTED, seen: 1 }, counted: { go: 1, seen: 1 }, bot: true });
+    expect(report.guard.perDay[6]).toEqual({ day: '2026-10-04', rejected: { go: BOT_DAY_MIN_REJECTED, seen: 1 }, counted: { go: 1, seen: 1 }, visits: 0, bot: true });
     expect(report.guard.rejected).toEqual({ go: BOT_DAY_MIN_REJECTED, seen: 1 });
   });
 
@@ -276,6 +329,43 @@ describe('the guard (ROADMAP 3.1i)', () => {
     expect(report.channels.perDay[6]?.clicks).toBe(0);
     expect(report.channels.rows).toEqual([]);
     expect(report.clicks.total).toBe(1);
+  });
+
+  it('leaves out clicks that passed the guard but outran the book page visits (3.1i)', async () => {
+    const redis = fakeRedis();
+    const opts = { env: PROD, commands: redis.commands, now: NOW };
+    const visit = { t: 'book', work: 'OL1168083W', from: 'search', market: 'de', pages: '2', seen: '13-40', picked: true, verdict: 'differs', bought: true, found: false, entry: 'engine' } as const;
+    await countSignal(visit, opts);
+    for (let i = 0; i < BOT_DAY_MIN_CLICKS; i++) await countClick({ provider: 'bookshop', market: 'us', kind: 'product' }, opts);
+    const report = await buildReport(7, undefined, redis.commands, NOW);
+    if (!report.ok) throw new Error('expected a report');
+    expect(report.guard.botDaysOn).toEqual({ go: ['2026-10-04'], seen: [] });
+    expect(report.guard.perDay[6]?.visits).toBe(1);
+    expect(report.clicks.total).toBe(0);
+    // The visit stays: only the count the scraper filled is left out.
+    expect(report.books.visits).toBe(1);
+
+    // With enough book page visits behind them the same clicks count.
+    for (let i = 0; i < BOT_DAY_MIN_CLICKS / CLICKS_PER_VISIT_BOT; i++) await countSignal(visit, opts);
+    const busy = await buildReport(7, undefined, redis.commands, NOW);
+    if (!busy.ok) throw new Error('expected a report');
+    expect(busy.guard.botDays).toEqual([]);
+    expect(busy.clicks.total).toBe(BOT_DAY_MIN_CLICKS);
+  });
+
+  it('catches a scraper that ran most of the week against the week before (3.1i)', async () => {
+    const redis = fakeRedis();
+    const visit = { t: 'landing', page: 'home', entry: 'reddit', first: true, opened: false } as const;
+    const put = async (day: string, n: number) => {
+      for (let i = 0; i < n; i++) await countSignal(visit, { env: PROD, commands: redis.commands, now: new Date(`${day}T08:00:00Z`) });
+    };
+    // The week before: readers' days. This week: four days at 400 signals, three quiet.
+    for (const day of ['2026-09-21', '2026-09-22', '2026-09-23', '2026-09-24', '2026-09-25', '2026-09-26', '2026-09-27']) await put(day, 20);
+    for (const day of ['2026-09-28', '2026-09-29', '2026-09-30', '2026-10-01']) await put(day, 400);
+    for (const day of ['2026-10-02', '2026-10-03', '2026-10-04']) await put(day, 20);
+    const report = await buildReport(7, undefined, redis.commands, NOW);
+    if (!report.ok) throw new Error('expected a report');
+    expect(report.guard.botDaysOn.seen).toEqual(['2026-09-28', '2026-09-29', '2026-09-30', '2026-10-01']);
   });
 
   it('does not let a few stray rejections erase a real click (2.18t)', async () => {

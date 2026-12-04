@@ -7,7 +7,7 @@ import { buyLinksFor, isWordsProvider, searchLinksFor, titleSearchLinksFor } fro
 import type { RedisCommands } from '../redis';
 import { LOCAL_COUNTRIES, localShopLinks } from '../localshops';
 import type { Market } from '../market';
-import { change, FEW_CLICKS, lastDays, MAX_RANGE_DAYS, summarizeClicks, summarizeGuard, summarizeOps, withoutDays, type ClickSummary, type DayHash, type GuardSummary, type OpsSummary } from './model';
+import { change, FEW_CLICKS, lastDays, MAX_RANGE_DAYS, seenRejected, summarizeClicks, summarizeGuard, summarizeOps, usualSignalDay, withoutDays, type ClickSummary, type DayHash, type GuardSummary, type OpsSummary } from './model';
 import { readDays } from './store';
 import { emptySearches, summarizeChannels, summarizePhotos, summarizeBooks, summarizeSearches, topWorks, type BookSummary, type ChannelSummary, type PhotoSummary, type SearchSummary, type WorkRow } from './visits';
 import { costUsd } from './prices';
@@ -112,15 +112,25 @@ export async function buildReport(
   const [clickRead, previousRead, opsRead, bookRead, previousBookRead, searchRead, worksRead, emptyRead, photoRead, cpuRead, landingRead, guardRead, previousGuardRead, previousSearchRead, previousLandingRead] = reads.map(r => (r.ok ? r.hashes : []));
   // What was counted decides which days are bot days, so the guard reads the raw days, every market's clicks:
   // a bot day is one whatever the view is narrowed to.
-  const guardOf = (days: string[], guardDays: DayHash[], clickDays: DayHash[], ...signalDays: DayHash[][]) => {
+  // The book page visits are held against the clicks, since only a book page carries shop links.
+  const countsOf = (days: string[], clickDays: DayHash[], bookDays: DayHash[], ...otherSignalDays: DayHash[][]) => {
     const perDay = summarizeClicks(days, clickDays).perDay;
-    return summarizeGuard(days, guardDays, days.map((_, i) => ({
+    const visits = days.map((_, i) => signalsOn(bookDays[i]));
+    const counted = days.map((_, i) => ({
       go: perDay[i]?.clicks ?? 0,
-      seen: signalDays.reduce((sum, hashes) => sum + signalsOn(hashes[i]), 0),
-    })));
+      seen: otherSignalDays.reduce((sum, hashes) => sum + signalsOn(hashes[i]), visits[i] ?? 0),
+    }));
+    return { visits, counted };
   };
-  const guard = guardOf(current, guardRead, clickRead, bookRead, searchRead, landingRead);
-  const before = guardOf(previous, previousGuardRead, previousRead, previousBookRead, previousSearchRead, previousLandingRead);
+  const current_ = countsOf(current, clickRead, bookRead, searchRead, landingRead);
+  const then = countsOf(previous, previousRead, previousBookRead, previousSearchRead, previousLandingRead);
+  // One baseline for both ranges, so the change figures compare like with like.
+  const usual = usualSignalDay([
+    ...previous.map((day, i) => ({ day, seen: then.counted[i]?.seen ?? 0, rejected: seenRejected(previousGuardRead[i]) })),
+    ...current.map((day, i) => ({ day, seen: current_.counted[i]?.seen ?? 0, rejected: seenRejected(guardRead[i]) })),
+  ]);
+  const guard = summarizeGuard(current, guardRead, current_.counted, current_.visits, usual);
+  const before = summarizeGuard(previous, previousGuardRead, then.counted, then.visits, usual);
   const signals = (hashes: DayHash[]) => withoutDays(current, hashes, guard.botDaysOn.seen);
   const clicks = summarizeClicks(current, withoutDays(current, clickRead, guard.botDaysOn.go), market);
   const previousTotal = summarizeClicks(previous, withoutDays(previous, previousRead, before.botDaysOn.go), market).total;
