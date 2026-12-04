@@ -7577,3 +7577,18 @@ Julian, nach einem Brief mit drei Wegen (A: die geprüfte Datei auf die 500 Inde
 
 **Analytik-Checkliste:** (2) kein bezahlter Aufruf; (4) nur der Satz unter dem Titel ändert sich, kein Signal liest ihn; (6) gesendet wird nur die Werk-ID an Wikidata, vom Server, nichts über den Leser, nichts gespeichert.
 
+**Geprüft gegen `npm run dev` auf dem Mac (2026-12-04, nachmittags; Worktree `../bb-616b`, `DEBUG=1 next dev -p 3116` ohne das `.env.local` des Hauptordners).** Je Werk ein `curl` mit `Sec-Fetch-Site: same-origin` auf `/api/works/<ID>`, 2 s Abstand; die Wikidata-Antwort danach je einmal von Hand mit derselben SPARQL-Abfrage (`P648` → `P577`), weil zwei Laufzeit-Anfragen ins Timeout liefen.
+
+| Werk | Open Library | Wikidata (von Hand) | Quelle auf der Seite | Wikidata zur Laufzeit | OL-Ausgabenseite |
+|---|---|---|---|---|---|
+| *'Salem's Lot* OL81632W | 1959 | Q753290: 1975 | `openlibrary` | **Timeout 2,5 s** (erste Anfrage des Servers) | 759 ms |
+| *The Bell Jar* OL1865528W | 1948 | Q1213085: 1963 | `openlibrary` | 566 ms | 927 ms |
+| *Confessions* OL137872W | 1555 | Q54643913, ohne Datum | `openlibrary` | **Timeout 2,5 s** (von Hand 10,2 s) | 854 ms |
+| *War and Peace* OL267171W | 1845 | Q161531: 1869 | `openlibrary` | 437 ms | 518 ms |
+| *Silas Marner* OL20874W | 1860 | Q638327: 1861 | `openlibrary` | 293 ms (von Hand 26,1 s) | 454 ms |
+| *Nineteen Eighty-Four* OL1168083W | 1949 | Q208460: 1949 | `checked` | 522 ms | 486 ms |
+| *Pride and Prejudice* OL66554W | 1813 | Q170583: 1813, Q137916572 ohne Datum | `checked` | 343 ms (von Hand 4,4 s) | 479 ms |
+
+**Ergebnis wie erwartet:** die fünf falschen Jahre bleiben Zitat, die zwei einigen werden `checked`; die Silas-Marner-ID kam aus einer Open-Library-Suche (`OL20874W`; der Suchindex nennt dort 1800, der Werk-Datensatz nach `lib/firstyear.ts` 1860). Im Browser-Bereich sagt `/book/OL1168083W` „… First published in 1949.“ und `/book/OL81632W` „… Open Library dates the book to 1959.“ Gesamtzeit je Anfrage 1,5–4,5 s, *'Salem's Lot* als erste 8,7 s (Kompilieren). **Zwei Befunde:** (1) Wikidata streut stark — 2 von 7 Laufzeit-Anfragen liefen in die 2,5 s, von Hand dauerten drei Anfragen 4,4 s, 10,2 s und 26,1 s; bei *Confessions* war das folgenlos (kein Datum), bei einem einigen Werk bliebe die Seite beim Zitat. (2) Ein Timeout wird nicht im Daten-Cache gehalten (`fetchJson` wirft), aber die Antwort von `/api/works` geht dann mit `CACHE_FULL` (`s-maxage=86400`) hinaus — in der Produktion hielte das CDN das Zitat für dieses Werk also einen Tag lang; ob `silent` wie Googles Ausfall `CACHE_DEGRADED` bekommen soll, ist eine Frage für 6.16, nicht geändert. Nebenbei: Google antwortete ohne Schlüssel 429 (erwartet, der Worktree hat kein `.env.local`); `next dev` brach beim ersten Start nach einem Upgrade-Hinweis zu einer Next.js-Sicherheitslücke ab und lief beim zweiten — nichts aktualisiert.
+
+**Analytik-Checkliste:** nichts bewegt sich, nur Dokumentation.
