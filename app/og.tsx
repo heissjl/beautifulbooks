@@ -88,11 +88,24 @@ export function Wordmark({ size, color }: { size: number; color: string }) {
 export async function loadCovers(urls: string[], want: number, timeoutMs = 5000): Promise<string[]> {
   const one = async (url: string): Promise<string | null> => {
     try {
-      const res = await fetch(url, { signal: AbortSignal.timeout(timeoutMs), redirect: 'follow' });
-      const type = res.headers.get('content-type') ?? '';
+      // The optimizer keeps one copy per format, and browsers asked it for WebP: a request
+      // without that Accept header misses the cached copy and goes to Open Library (2.18u).
+      const optimizer = url.includes('/_next/image?');
+      const res = await fetch(url, {
+        signal: AbortSignal.timeout(timeoutMs),
+        redirect: 'follow',
+        ...(optimizer ? { headers: { accept: 'image/webp,image/*;q=0.8' } } : {}),
+      });
+      let type = res.headers.get('content-type') ?? '';
       if (!res.ok || !type.startsWith('image/')) return null;
-      const bytes = Buffer.from(await res.arrayBuffer());
-      return bytes.length < 1024 ? null : `data:${type};base64,${bytes.toString('base64')}`;
+      let bytes: Buffer = Buffer.from(await res.arrayBuffer());
+      if (bytes.length < 1024) return null;
+      // The card generator draws JPEG and PNG; anything else is turned into JPEG here.
+      if (type !== 'image/jpeg' && type !== 'image/png') {
+        bytes = await sharp(bytes).jpeg({ quality: 90 }).toBuffer();
+        type = 'image/jpeg';
+      }
+      return `data:${type};base64,${bytes.toString('base64')}`;
     } catch {
       return null;
     }

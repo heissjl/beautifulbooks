@@ -29,3 +29,22 @@ describe('loadCoverSets', () => {
     expect(await loadCoverSets(sets, 2)).toHaveLength(2);
   });
 });
+
+describe('loadCovers and the optimizer (2.18u)', () => {
+  afterEach(() => vi.restoreAllMocks());
+
+  it('asks the optimizer for WebP, the copy browsers left in its cache, and hands the card a JPEG', async () => {
+    const sharp = (await import('sharp')).default;
+    // Noise, so the file is over the 1 KB a placeholder is told apart by.
+    let seed = 1;
+    const raw = Buffer.alloc(60 * 90 * 3, 0).map(() => (seed = (seed * 1103515245 + 12345) % 2147483648) % 256);
+    const padded = await sharp(raw, { raw: { width: 60, height: 90, channels: 3 } }).webp({ lossless: true }).toBuffer();
+    expect(padded.length).toBeGreaterThan(1024);
+    const fetched = vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response(new Uint8Array(padded), { headers: { 'content-type': 'image/webp' } }));
+    const { loadCovers } = await import('@/app/og');
+    const [img] = await loadCovers(['https://example.test/_next/image?url=x&w=384&q=75'], 1);
+    expect(img?.startsWith('data:image/jpeg;base64,')).toBe(true);
+    const init = fetched.mock.calls[0][1] as RequestInit;
+    expect((init.headers as Record<string, string>).accept).toContain('image/webp');
+  });
+});
