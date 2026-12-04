@@ -17,6 +17,7 @@ import { foldDuplicateCovers } from '@/lib/works';
 import { DEFAULT_LOCALE, type Locale } from '@/lib/i18n/locale';
 import { translator } from '@/lib/i18n/server';
 import { measure } from '@/app/api/measure';
+import { coverHref } from '@/lib/coverlink';
 
 /**
  * One book through the decades (ROADMAP 5.4a, PLAN-5 §3).
@@ -186,7 +187,7 @@ export default async function Page({ params, locale = DEFAULT_LOCALE }: PageProp
                   const eager = eagerIds.has(cover.id);
                   return (
                     <li key={cover.id}>
-                      <Link href={`/book/${id}?cover=${encodeURIComponent(cover.id)}`} className="group block">
+                      <Link href={coverHref(id, cover.id)} className="group block">
                         <div className="cover-shadow relative aspect-[2/3] overflow-hidden rounded-card bg-surface-2 transition-transform duration-300 group-hover:-translate-y-1">
                           <CoverImage src={cover.urlSmall ?? cover.url} alt="" sizes="(max-width: 640px) 30vw, 15vw" priority={eager} />
                         </div>
@@ -207,7 +208,7 @@ export default async function Page({ params, locale = DEFAULT_LOCALE }: PageProp
               <ul className="mt-4 grid grid-cols-3 gap-3 sm:grid-cols-6 sm:gap-4">
                 {decades.undated.map(cover => (
                   <li key={cover.id}>
-                    <Link href={`/book/${id}?cover=${encodeURIComponent(cover.id)}`} className="group block">
+                    <Link href={coverHref(id, cover.id)} className="group block">
                       <div className="cover-shadow relative aspect-[2/3] overflow-hidden rounded-card bg-surface-2 transition-transform duration-300 group-hover:-translate-y-1">
                         <CoverImage src={cover.urlSmall ?? cover.url} alt="" sizes="(max-width: 640px) 30vw, 15vw" />
                       </div>

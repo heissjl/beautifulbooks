@@ -8,13 +8,14 @@ import { wallCover, type CuratedWork } from '@/lib/curated';
 import type { WallWork } from '@/lib/collections';
 import { tileTitle } from '@/lib/normalize';
 import { useT } from './i18n';
+import { coverHref } from '@/lib/coverlink';
 
 type Tile = CuratedWork | WallWork;
 
 interface CoverWallProps {
   works: Tile[];
   /**
-   * Open the work's wall with this very cover selected (`?cover=`), as a
+   * Open the work's wall with this very cover selected (`#cover=`, which the book page turns into `?cover=`; 6.107 Teil B), as a
    * collection wants: the tile is a chosen printing, and the reader clicked
    * that one, not the book in general (Julian, 2026-09-26).
    */
@@ -59,7 +60,7 @@ function CoverTile({ w, selectCover, caption, hideAuthor = false, from, tall = f
   const image = 'image' in w ? w.image : undefined;
   return (
     <Link
-      href={selectCover && !image ? `/book/${target}?cover=${encodeURIComponent(`ol:${w.coverId}`)}` : `/book/${target}`}
+      href={selectCover && !image ? coverHref(target, `ol:${w.coverId}`) : `/book/${target}`}
       className="group block focus-visible:outline-none"
       title={caption ? undefined : `${tileTitle(w.title)} — ${w.author}`}
       onClick={() => {

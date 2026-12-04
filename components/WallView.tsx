@@ -11,6 +11,7 @@ import { postJson, useMyWalls } from './useMyWalls';
 import { coverUrlFor } from '@/lib/coverurl';
 import { editHref } from '@/lib/walls/edit';
 import { MIN_SHOWCASE_TILES, tileCoverId, UNSAVED_HOURS, visibleTiles, type PublicWall, type WallOp } from '@/lib/walls/model';
+import { coverHref } from '@/lib/coverlink';
 
 /**
  * A reader's wall (ROADMAP 5.13a). A cover wall like every other on the site
@@ -118,7 +119,7 @@ export default function WallView({ initial }: { initial: PublicWall }) {
             return (
               <li key={tile.coverId} id={tileAnchor(tile.workId, tile.coverId)} className="scroll-mt-24">
                 <Link
-                  href={`/book/${tile.workId}?cover=${tileCoverId(tile)}`}
+                  href={coverHref(tile.workId, tileCoverId(tile))}
                   title={label}
                   onClick={() => rememberWall({ href: `/c/${wall.id}#${tileAnchor(tile.workId, tile.coverId)}`, title: wall.title, workId: tile.workId })}
                   className="cover-shadow relative block aspect-[2/3] overflow-hidden rounded-card bg-surface-2 transition-transform duration-300 ease-out hover:-translate-y-1">
