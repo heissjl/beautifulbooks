@@ -9,6 +9,7 @@ import type { WallWork } from '@/lib/collections';
 import { coverProxyPath } from '@/lib/coverurl';
 import { useT } from './i18n';
 import { GRID_SHOWN, MOSAIC } from './collectionGridSize';
+import { coverHref } from '@/lib/coverlink';
 
 /**
  * One collection on /collections as two rows of covers with a mosaic of the
@@ -43,7 +44,7 @@ export default function CollectionGrid({ slug, title, works, total }: { slug: st
         return (
           <li key={`${w.id}:${w.image ?? w.coverId}`} className={aside}>
             <Link
-              href={w.image ? `/book/${target}` : `/book/${target}?cover=${encodeURIComponent(`ol:${w.coverId}`)}`}
+              href={w.image ? `/book/${target}` : coverHref(target, `ol:${w.coverId}`)}
               onClick={() => {
                 storeWorkPreview(target, { title: w.title, authors: [w.author], coverUrls: [wallCover(w, 'L')] });
                 // Back to the overview, at this collection's card (components/cameFrom.ts).

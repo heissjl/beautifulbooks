@@ -58,6 +58,21 @@ function yearOf(cover: Cover, byId: Map<string, Edition>): number | undefined {
   return best;
 }
 
+/**
+ * The printing a decade tile stands for, as far as the records say: the
+ * earliest year among its editions and that edition's publisher (the year
+ * is the one the tile was sorted by), never a publisher from another year. For the tile's alt text (ROADMAP 6.107
+ * Teil C); either part may be missing, and nothing is guessed.
+ */
+export function printingOf(cover: Cover, editions: readonly Edition[]): { year?: number; publisher?: string } {
+  const byId = new Map(editions.map(e => [e.id, e]));
+  const year = yearOf(cover, byId);
+  const dated = cover.editionIds.map(id => byId.get(id)).filter((e): e is Edition => !!e);
+  // The publisher of the dated edition only: another edition's publisher beside this year would name a printing nobody recorded.
+  const first = year === undefined ? dated.find(e => e.publisher?.trim()) : dated.find(e => e.year === year && e.publisher?.trim());
+  return { year, publisher: first?.publisher?.trim() || undefined };
+}
+
 function countBy<T extends string>(values: Array<T | undefined>): Partial<Record<T, number>> {
   const out: Partial<Record<T, number>> = {};
   for (const v of values) if (v) out[v] = (out[v] ?? 0) + 1;

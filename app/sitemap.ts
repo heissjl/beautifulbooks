@@ -2,7 +2,8 @@ import type { MetadataRoute } from 'next';
 import decadePages from '@/data/decade-pages.json';
 import { SITE_URL } from '@/lib/seo';
 import { liveCollections, liveRecords } from '@/lib/collections-live';
-import { decadePagesToOffer, lastGrown } from '@/lib/sitemapplan';
+import { decadePagesToOffer, lastGrown, sitemapImages } from '@/lib/sitemapplan';
+import { coverIdsOfWork } from '@/lib/coverindex';
 import { inspirationEnabled } from '@/lib/inspiration/switch';
 
 /**
@@ -21,6 +22,8 @@ export const revalidate = 3600;
 const ABOUT_UPDATED = '2026-10-09';
 /** When the Shelf-Portrait editor's page last changed. */
 const SHELFPORTRAIT_UPDATED = '2026-10-06';
+/** Images offered per decade page: two of the page's first rows of six (6.107 Teil C). */
+const DECADE_SITEMAP_IMAGES = 24;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const published = (await liveCollections({ includeDrafts: false })).filter(c => c.published);
@@ -35,7 +38,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         { url: `${SITE_URL}/collections`, ...(newest ? { lastModified: newest } : {}) },
         ...published.map(c => {
           const day = grown.get(c.slug);
-          return { url: `${SITE_URL}/collections/${c.slug}`, ...(day ? { lastModified: day } : {}) };
+          // The covers the wall shows, for Google Images (6.107 Teil C): searches for this site are "<title> cover".
+          const images = sitemapImages(SITE_URL, c.works.map(w => (w.image ? { image: w.image } : { coverId: `ol:${w.coverId}` })));
+          return { url: `${SITE_URL}/collections/${c.slug}`, ...(day ? { lastModified: day } : {}), ...(images.length ? { images } : {}) };
         }),
       ]
     : [];
@@ -44,10 +49,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     for the page to say something (`DECADE_MIN_COVERS`). Dated by the decade
     index's build, which is when their content was last measured.
   */
-  const decades = decadePagesToOffer(decadePages.pages, inCollections).map(page => ({
-    url: `${SITE_URL}/book/${page.id}/decades`,
-    lastModified: decadePages.builtAt.slice(0, 10),
-  }));
+  const decades = decadePagesToOffer(decadePages.pages, inCollections).map(page => {
+    // Indexed and ranking (Search Console, 2026-11-22), so their images are the likeliest to reach Google Images;
+    // taken from the cover index the decade pages were measured from (6.107 Teil C).
+    // A sample, not the wall: each image is a fetch through /img (and from Open Library on a CDN miss), so
+    // the sitemap offers DECADE_SITEMAP_IMAGES per page rather than up to 278 (code review, 2026-12-04).
+    const images = sitemapImages(SITE_URL, coverIdsOfWork(page.id).slice(0, DECADE_SITEMAP_IMAGES).map(coverId => ({ coverId })));
+    return {
+      url: `${SITE_URL}/book/${page.id}/decades`,
+      lastModified: decadePages.builtAt.slice(0, 10),
+      ...(images.length ? { images } : {}),
+    };
+  });
 
   // No changeFrequency, no priority: both engines ignore them (Google, Bing, 2025–2026).
   return [

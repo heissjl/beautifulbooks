@@ -119,6 +119,21 @@ export function indexSize(): { works: number; covers: number } {
 }
 
 /**
+ * The covers the index holds for one work, in index order (ROADMAP 6.107
+ * Teil C: the image sitemap of the decade pages, which are built from the
+ * same snapshot), without withdrawn covers. Empty for a work the index does not know.
+ */
+export function coverIdsOfWork(workId: string): string[] {
+  const idx = load();
+  const w = idx.works.findIndex(row => row[0] === workId);
+  if (w < 0) return [];
+  const out: string[] = [];
+  // A cover withdrawn on request (hiddencovers) is never offered again, as in `similarTo`.
+  for (let i = 0; i < idx.coverIds.length; i++) if (idx.workOf[i] === w && !isHiddenCover(idx.coverIds[i])) out.push(idx.coverIds[i]);
+  return out;
+}
+
+/**
  * Signatures for these covers, out of the built index (ROADMAP 5.4a, 2026-09-09).
  *
  * The point is what it does **not** do: no image is fetched and nothing is

@@ -8,13 +8,15 @@ import { wallCover, type CuratedWork } from '@/lib/curated';
 import type { WallWork } from '@/lib/collections';
 import { tileTitle } from '@/lib/normalize';
 import { useT } from './i18n';
+import { coverHref } from '@/lib/coverlink';
+import type { Translate } from '@/lib/i18n/translate';
 
 type Tile = CuratedWork | WallWork;
 
 interface CoverWallProps {
   works: Tile[];
   /**
-   * Open the work's wall with this very cover selected (`?cover=`), as a
+   * Open the work's wall with this very cover selected (`#cover=`, which the book page turns into `?cover=`; 6.107 Teil B), as a
    * collection wants: the tile is a chosen printing, and the reader clicked
    * that one, not the book in general (Julian, 2026-09-26).
    */
@@ -59,7 +61,7 @@ function CoverTile({ w, selectCover, caption, hideAuthor = false, from, tall = f
   const image = 'image' in w ? w.image : undefined;
   return (
     <Link
-      href={selectCover && !image ? `/book/${target}?cover=${encodeURIComponent(`ol:${w.coverId}`)}` : `/book/${target}`}
+      href={selectCover && !image ? coverHref(target, `ol:${w.coverId}`) : `/book/${target}`}
       className="group block focus-visible:outline-none"
       title={caption ? undefined : `${tileTitle(w.title)} — ${w.author}`}
       onClick={() => {
@@ -68,7 +70,7 @@ function CoverTile({ w, selectCover, caption, hideAuthor = false, from, tall = f
       }}
     >
       <div className={`cover-shadow relative ${tall ? 'aspect-[20/33]' : 'aspect-[2/3]'} overflow-hidden rounded-card bg-surface-2 transition-transform duration-300 ease-out group-hover:-translate-y-1 group-focus-visible:ring-2 group-focus-visible:ring-accent group-focus-visible:ring-offset-2 group-focus-visible:ring-offset-bg`}>
-        <CoverImage src={wallCover({ coverId: w.coverId, image }, 'M')} alt={t('{title} by {author}', { title: w.title, author: w.author })} sizes="(max-width: 640px) 33vw, (max-width: 1024px) 25vw, 16vw" />
+        <CoverImage src={wallCover({ coverId: w.coverId, image }, 'M')} alt={tileAlt(w, t)} sizes="(max-width: 640px) 33vw, (max-width: 1024px) 25vw, 16vw" />
       </div>
       {caption && (
         <>
@@ -95,6 +97,22 @@ function CoverTile({ w, selectCover, caption, hideAuthor = false, from, tall = f
       )}
     </Link>
   );
+}
+
+/**
+ * What the image is, for a reader who cannot see it and for an image search
+ * (ROADMAP 6.107 Teil C): a book cover, of this book, and its artist or its
+ * painting where the collection credits one — the same credit the caption
+ * shows, never more. Publisher and year would help too, but a tile does not
+ * carry them.
+ */
+function tileAlt(w: Tile, t: Translate): string {
+  const base = { title: tileTitle(w.title), author: w.author };
+  if ('coverArtists' in w && w.coverArtists && w.coverArtists.length > 0) {
+    return t('{title} by {author}, book cover with art by {artists}', { ...base, artists: w.coverArtists.join(', ') });
+  }
+  if ('coverArt' in w && w.coverArt) return t('{title} by {author}, book cover: {art}', { ...base, art: w.coverArt });
+  return t('{title} by {author}, book cover', base);
 }
 
 /** Consecutive tiles of one edition; without names, blocks of `size`. */

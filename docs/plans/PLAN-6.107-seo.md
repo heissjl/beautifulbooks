@@ -164,6 +164,6 @@ Julian, 2026-11-22: „überdenke oder optimiere die seo-strategie für die webs
 
 ### 6.4 Julian entscheidet
 
-1. Teil B als `#cover=` (statt (b) aus § 0)?
-2. Titelsatz Teil C: „<Titel> book covers — <n> editions by language and year“, oder seine Fassung.
+1. Teil B als `#cover=` (statt (b) aus § 0)? — **Ja, 2026-12-04** („Teil B und danach Teil C“), gebaut am selben Tag (Historie).
+2. Titelsatz Teil C: „<Titel> book covers — <n> editions by language and year“, oder seine Fassung. — **2026-12-04: „<Titel> by <Autor> — book covers by language and year“** (Julians Wahl, mit Autor, ohne Zahl), gebaut am selben Tag mit Alt-Texten und Bild-Sitemap (Historie).
 3. Bing Webmaster Tools in Chrome anmelden (zehn Minuten).

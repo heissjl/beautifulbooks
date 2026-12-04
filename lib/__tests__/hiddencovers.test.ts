@@ -6,6 +6,9 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { NextRequest } from 'next/server';
 import ringsFile from '@/data/hero-rings.json';
+import startersFile from '@/data/versus-starters.json';
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
 import { isHiddenCover, isHiddenCoverUrl, parseHiddenCovers, setHiddenCoversForTest, withoutHiddenCovers } from '../hiddencovers';
 import { browseLists } from '../inspiration/browse';
 import { coversOfEditions } from '../inspiration/covers';
@@ -57,6 +60,13 @@ describe('the list', () => {
 });
 
 describe('every path a cover takes', () => {
+  it("the game's starter set holds no hidden cover, as file or line (6.82a; scripts/hide-cover.ts removes both)", () => {
+    for (const c of startersFile.covers) {
+      expect(isHiddenCover(c.id), c.id).toBe(false);
+      expect(existsSync(join(process.cwd(), 'public', c.src)), c.src).toBe(true);
+    }
+  });
+
   it('the image route refuses it without asking upstream', async () => {
     setHiddenCoversForTest(['ol:123']);
     const upstream = vi.spyOn(globalThis, 'fetch');

@@ -185,7 +185,7 @@ export const COLLECTION_RING_MIN_COLOUR = RING_MIN_COLOUR;
 export interface CollectionRingCover {
   /** `ol:<id>`. */
   coverId: string;
-  /** The work whose wall holds this cover (the pick's `coverWork` if it has one), for `/book/<workId>?cover=`. */
+  /** The work whose wall holds this cover (the pick's `coverWork` if it has one), for `coverHref` (`/book/<workId>#cover=`). */
   workId: string;
   title: string;
   author: string;
