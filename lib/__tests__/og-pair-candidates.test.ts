@@ -10,3 +10,17 @@ describe('pairCoverCandidates', () => {
     ]);
   });
 });
+
+describe('pairCoverCandidates on Vercel (2.18u)', () => {
+  it('asks the optimizer’s copy first, the address the pages show the cover under', () => {
+    const before = process.env.NEXT_PUBLIC_COVER_CDN;
+    process.env.NEXT_PUBLIC_COVER_CDN = 'on';
+    try {
+      expect(pairCoverCandidates('ol:191075', 'https://example.test')[0]).toBe(
+        'https://example.test/_next/image?url=https%3A%2F%2Fbuyitscovers.com%2Fimg%2FM%2Fol-191075&w=384&q=75',
+      );
+    } finally {
+      if (before === undefined) delete process.env.NEXT_PUBLIC_COVER_CDN; else process.env.NEXT_PUBLIC_COVER_CDN = before;
+    }
+  });
+});
