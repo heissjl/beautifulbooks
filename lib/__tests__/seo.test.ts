@@ -68,6 +68,10 @@ describe('bookJsonLd', () => {
     });
   });
 
+  it('leaves the date out where Open Library and Wikidata disagree (6.16, E24)', () => {
+    expect(bookJsonLd({ ...ORWELL, wikidataFirstYear: 1950 }, []).datePublished).toBeUndefined();
+  });
+
   it('never invents ratings or offers', () => {
     const json = bookJsonLd(ORWELL, []);
     expect(json.aggregateRating).toBeUndefined();

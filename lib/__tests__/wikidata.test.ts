@@ -61,9 +61,14 @@ describe('withSecondSourceYear', () => {
     expect(agreed.firstPublishYearSource).toBe('checked');
   });
 
-  it('keeps quoting Open Library on a different year, none, or silence', () => {
+  it('keeps both years on a different year, quoted, neither stated (Julian: „Beide nennen“)', () => {
     const bellJar = work('OL1865528W', 1948); // Open Library's stray 1948 (2026-11-03)
-    expect(withSecondSourceYear(bellJar, { kind: 'year', year: 1963, items: ['Q1'] })).toEqual(bellJar);
+    expect(withSecondSourceYear(bellJar, { kind: 'year', year: 1963, items: ['Q1'] }))
+      .toEqual({ ...bellJar, wikidataFirstYear: 1963 });
+  });
+
+  it('keeps quoting Open Library alone on none or silence', () => {
+    const bellJar = work('OL1865528W', 1948);
     expect(withSecondSourceYear(bellJar, { kind: 'none' })).toEqual(bellJar);
     expect(withSecondSourceYear(bellJar, { kind: 'silent' })).toEqual(bellJar);
   });

@@ -23,6 +23,12 @@ export interface Work {
    * number, which is wrong for a third of the curated books. The page words the two apart.
    */
   firstPublishYearSource?: 'openlibrary' | 'checked';
+  /**
+   * Wikidata's year where it names another than Open Library's (ROADMAP 6.16, SPEC E24): the page
+   * then quotes both (Julian, 2026-12-04: „Beide nennen“) and states neither. Absent where they agree,
+   * where Wikidata has none or did not answer, and wherever the checked file holds the year.
+   */
+  wikidataFirstYear?: number;
   /** Total edition count reported by the source, not just what was loaded. */
   editionCount?: number;
   /**

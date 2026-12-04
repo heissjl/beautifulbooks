@@ -64,6 +64,7 @@ export function withCheckedYear<T extends Work>(work: T): T {
 export function withSecondSourceYear<T extends Work>(work: T, second: WikidataYear): T {
   if (checkedFirstYear(work.id)) return work;
   if (second.kind !== 'year' || work.firstPublishYear === undefined) return work;
-  if (second.year !== work.firstPublishYear) return work;
+  // A disagreement is shown, not resolved: the page quotes both years (Julian, 2026-12-04: „Beide nennen“).
+  if (second.year !== work.firstPublishYear) return { ...work, wikidataFirstYear: second.year };
   return { ...work, firstPublishYearSource: 'checked' };
 }

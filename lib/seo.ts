@@ -199,7 +199,8 @@ export function bookJsonLd(
     ...(authors.length > 0 && {
       author: authors.map(name => ({ '@type': 'Person', name })),
     }),
-    ...(work.firstPublishYear && { datePublished: String(work.firstPublishYear) }),
+    // Not where Wikidata names another year (6.16, E24): structured data has no room for a quote of two sources.
+    ...(work.firstPublishYear && work.wikidataFirstYear === undefined && { datePublished: String(work.firstPublishYear) }),
     ...(covers.length > 0 && { image: coverImages(covers, 4, editions) }),
     sameAs: `https://openlibrary.org/works/${work.id}`,
   };

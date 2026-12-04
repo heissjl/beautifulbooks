@@ -517,7 +517,10 @@ function BookDetail({ collections }: { collections: WorkCollectionLink[] }) {
     work.firstPublishYear
       ? work.firstPublishYearSource === 'checked'
         ? t('First published in {year}.', { year: String(work.firstPublishYear) })
-        : t('Open Library dates the book to {year}.', { year: String(work.firstPublishYear) })
+        // Two sources that disagree are both quoted, neither stated (Julian, 2026-12-04: „Beide nennen“; SPEC E24).
+        : work.wikidataFirstYear !== undefined
+          ? t('Open Library dates the book to {year}, Wikidata to {other}.', { year: String(work.firstPublishYear), other: String(work.wikidataFirstYear) })
+          : t('Open Library dates the book to {year}.', { year: String(work.firstPublishYear) })
       : undefined,
   ].filter(Boolean).join(' ');
 

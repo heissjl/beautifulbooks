@@ -217,12 +217,14 @@ describe('getWorkPage', () => {
       expect(wikidataCalls()).toHaveLength(1);
     });
 
-    it('keeps quoting Open Library where Wikidata names another year or fails', async () => {
+    it('quotes both where Wikidata names another year, and Open Library alone where it fails', async () => {
       wikidata = says('1950');
-      expect((await getWorkPage(NINETEEN, { offset: 0, googleBooks: false, firstYearCheck: true }))!.work.firstPublishYearSource).toBe('openlibrary');
+      expect((await getWorkPage(NINETEEN, { offset: 0, googleBooks: false, firstYearCheck: true }))!.work)
+        .toMatchObject({ firstPublishYear: 1949, firstPublishYearSource: 'openlibrary', wikidataFirstYear: 1950 });
       wikidata = () => ({ status: 503 });
       const silent = await getWorkPage(NINETEEN, { offset: 0, googleBooks: false, firstYearCheck: true });
       expect(silent!.work).toMatchObject({ firstPublishYear: 1949, firstPublishYearSource: 'openlibrary' });
+      expect(silent!.work.wikidataFirstYear).toBeUndefined();
     });
 
     it('asks nobody unless the caller wants it, on a later page, or for a year the file already holds', async () => {

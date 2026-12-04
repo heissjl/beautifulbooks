@@ -463,6 +463,7 @@ export const de: Readonly<Record<string, string>> = {
   'and {n} editions, the most printed first.': 'und {n} Ausgaben, die meistgedruckten zuerst.',
   'All collections by readers': 'Alle Sammlungen von Lesern',
   'Open Library dates the book to {year}.': 'Open Library datiert das Buch auf {year}.',
+  'Open Library dates the book to {year}, Wikidata to {other}.': 'Open Library datiert das Buch auf {year}, Wikidata auf {other}.',
   'First published in {year}.': 'Erstausgabe {year}.',
   '{covers} so far, from {checked} of {total} editions checked': 'Bisher {covers} aus {checked} von {total} geprüften Ausgaben',
   '{covers} from the first {checked} of {total} editions': '{covers} aus den ersten {checked} von {total} Ausgaben',
