@@ -1,6 +1,5 @@
 import SiteCard from '@/app/opengraph-image';
-import { asJpeg, coverWallCard } from '@/app/og';
-import { coverUrlFor } from '@/lib/coverurl';
+import { asJpeg, coverWallCard, pairCoverCandidates } from '@/app/og';
 import { isWallId, tileCoverId, visibleTiles } from '@/lib/walls/model';
 import { wallStoreFromEnv } from '@/lib/walls/store';
 import { wallsEnabled } from '@/lib/walls/switch';
@@ -17,10 +16,14 @@ import { measure } from '@/app/api/measure';
  * owner beyond that name (E22). A collection Julian or reports took down,
  * an empty one, a switched-off feature or a silent store gets the site card.
  *
- * Built on request and kept an hour: a reader's collection changes while it
- * is being made, and messengers keep their own copy of a card anyway.
+ * Built on request and kept five minutes (2.18u, 2026-12-04; an hour
+ * before): a reader's collection changes while it is being made, and a link
+ * is often pasted into a post right after the last cover went in — X fetches
+ * the card then and keeps its copy for days, so a card drawn a minute too
+ * early, or with a cover that did not arrive, must not be held for long. The
+ * covers come from the edge-held `/img/` route, so drawing it again is cheap.
  */
-export const revalidate = 3600;
+export const revalidate = 300;
 export const alt = 'A collection of covers';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/jpeg';
@@ -39,10 +42,11 @@ export default async function Image({ params }: { params: Promise<{ id: string }
   const tiles = wall ? visibleTiles(wall.tiles) : [];
   if (!wall || wall.hiddenBy || tiles.length === 0) return asJpeg(await SiteCard());
 
-  const coverUrls = tiles.map(t => coverUrlFor(tileCoverId(t), 'M')).filter((u): u is string => !!u);
+  // Through the site's image route first, which is warm for covers the reader has just chosen (2.18u).
+  const coverSets = tiles.map(t => pairCoverCandidates(tileCoverId(t)));
   const count = `${tiles.length} ${tiles.length === 1 ? 'cover' : 'covers'}`;
   return coverWallCard({
-    coverUrls,
+    coverSets,
     title: cardTitle(wall.title),
     facts: wall.by ? `${count}, collected by ${wall.by}` : count,
   });

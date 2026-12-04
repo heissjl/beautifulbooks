@@ -44,15 +44,17 @@ export default async function Image({ params }: { params: Promise<{ slug: string
   // The site card as JPEG too, since this route is declared as one.
   if (!c) return asJpeg(await SiteCard());
 
-  const coverUrls = c.works
+  // One address per cover, as before 2.18u: these cards are built ahead from Open Library,
+  // and a build asking the live site's image route hundreds of times would meet its bot check.
+  const coverSets = c.works
     .filter(w => w.image || w.coverId > 0)
     .map(w => {
       const src = wallCover(w, 'M');
       // A collection's own image is a path on this site; a fetch needs the whole address.
-      return src.startsWith('/') ? `${SITE_URL}${src}` : src;
+      return [src.startsWith('/') ? `${SITE_URL}${src}` : src];
     });
   const names = c.kind === 'authors' ? authorsShown(c) : [];
   const byline = names.length === 0 ? '' : names.length <= 2 ? names.join(' and ') : `${names[0]}, ${names[1]} and ${names.length - 2} more`;
   const count = `${c.works.length} ${c.works.length === 1 ? 'book' : 'books'}`;
-  return coverWallCard({ coverUrls, title: c.title, facts: `${count}${byline ? ` by ${byline}` : ''}` });
+  return coverWallCard({ coverSets, title: c.title, facts: `${count}${byline ? ` by ${byline}` : ''}` });
 }
