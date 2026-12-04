@@ -7630,3 +7630,5 @@ Die Worktrees dieser Zweige auf dem Mac sind seit dem 2026-10-07 entfernt (Absch
 - `mvp-hobby` `93fa6de2039009159c4429fa74feebeef97f2d8c`
 - `worktree-2.18-betrieb` `b1a079eb926c12e17a1157da9c4fc198c399880b`
 - `worktree-session-2026-09-11` `6905fd78fd6e3172abbf1a486bca9376877eec50`
+
+**Gelöscht am 2026-12-04, 16:42 MEZ, von Julian** mit dem Befehl oben, vom Mac aus. Danach einmal `git ls-remote --heads origin` gelesen: alle 23 sind weg, 16 Zweige sind übrig (`main`, die laufenden `project-thread-*`, `publish-2-13-deps`, ein neuer Dependabot-Zweig und die fünf mit eigener Arbeit aus der Tabelle: `adoring-volhard-3f8ef6`, `art-funnel-lab`, `jev-cover-filtering-9ed86c`, `vinyl-album-lab-idea-1101ce`, `worktree-agent-a8766b0b53398557f`). Der lokale Worktree `2.18-betrieb` hat einen Commit, der weder in `main` noch auf GitHub liegt; er ist unberührt.
