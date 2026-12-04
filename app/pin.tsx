@@ -4,7 +4,7 @@ import { asJpeg, DISPLAY, loadCovers, OG, ogFonts, TEXT, Wordmark } from '@/app/
 import { ARTWORK_HEIGHT, ARTWORK_WIDTH, distinctArtwork } from '@/lib/artwork';
 import { mosaicGround } from '@/lib/inspiration/mosaicground';
 import { orderPinCovers, pinCoverKey } from '@/lib/pins';
-import { PIN_SIZE, pinCount, pinLayout, pinTitleLines, pinTitleSize, type PinCount, type Rect } from '@/lib/pinlayout';
+import { PIN_SIZE, pinCount, pinCredits, pinLayout, pinTitleLines, pinTitleSize, type PinCount, type Rect } from '@/lib/pinlayout';
 import { SITE_URL } from '@/lib/seo';
 
 /**
@@ -141,21 +141,6 @@ async function cut(dataUrl: string, tile: Rect): Promise<string> {
   }
 }
 
-/** The credits line: the artists of the covers shown, each once, cut to what the line holds, "and others" for the rest. */
-export function creditsLine(credits: readonly (string | undefined)[], source?: string, maxChars = 72): string {
-  const names: string[] = [];
-  for (const c of credits) if (c && !names.includes(c)) names.push(c);
-  if (names.length === 0) return '';
-  const shown: string[] = [];
-  for (const name of names) {
-    const next = [...shown, name].join(', ');
-    if (shown.length > 0 && next.length > maxChars) break;
-    shown.push(name);
-  }
-  const rest = names.length - shown.length;
-  const list = rest > 0 ? `${shown.join(', ')} and others` : shown.length > 1 ? `${shown.slice(0, -1).join(', ')} and ${shown[shown.length - 1]}` : shown[0];
-  return `Cover art: ${list}${source ? ` (${source})` : ''}`;
-}
 
 export async function pinPicture(given: PinInput): Promise<Response> {
   const without = given.without ?? new Set<string>();
@@ -164,12 +149,13 @@ export async function pinPicture(given: PinInput): Promise<Response> {
   const wanted: PinCount = input.covers.length >= 9 ? 9 : 6;
   const titleSize = pinTitleSize(input.title);
   const titleLines = pinTitleLines(input.title, titleSize);
-  const probe = pinLayout(wanted, { credits: input.covers.some(c => c.credit), titleLines });
+  const guess = pinCredits(input.covers.slice(0, wanted).map(c => c.credit), input.creditSource);
+  const probe = pinLayout(wanted, { credits: guess.lines > 0, creditLines: guess.lines, titleLines });
   const { tiles: loaded, failed } = await loadTiles(input.covers, wanted, probe.tiles[0], input.distinctArtwork === true);
   const count = pinCount(loaded.length);
-  const credits = creditsLine(loaded.map(t => t.credit), input.creditSource);
+  const { text: credits, lines: creditLines } = pinCredits(loaded.map(t => t.credit), input.creditSource);
   // Fewer than six: the six-layout with what came, and a short hold.
-  const L = pinLayout(count || 6, { credits: credits !== '', titleLines });
+  const L = pinLayout(count || 6, { credits: credits !== '', creditLines, titleLines });
   // Every tile filled — or the wall itself has fewer than nine and six came.
   const whole = loaded.length >= 9 || (loaded.length >= 6 && (input.covers.length < 9 || (input.distinctArtwork === true && failed === 0)));
   const tiles = loaded.slice(0, count || 6);
@@ -195,7 +181,7 @@ export async function pinPicture(given: PinInput): Promise<Response> {
           </div>
         ))}
         <div style={{ position: 'absolute', left: L.foot.x, top: L.foot.y, width: L.foot.width, height: L.foot.height, display: 'flex', flexDirection: 'column', justifyContent: 'flex-end' }}>
-          {credits && <div style={{ ...TEXT, display: 'flex', fontSize: L.type.credits, lineHeight: 1.3, fontStyle: 'italic', color: OG.ink2, marginBottom: 14, whiteSpace: 'nowrap', overflow: 'hidden' }}>{credits}</div>}
+          {credits && <div style={{ ...TEXT, display: 'flex', fontSize: L.type.credits, lineHeight: 1.3, fontStyle: 'italic', color: OG.ink2, marginBottom: 14 }}>{credits}</div>}
           <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between' }}>
             <Wordmark size={L.type.site} color={OG.ink} />
             <div style={{ ...TEXT, display: 'flex', fontSize: L.type.address, color: OG.ink2 }}>{PIN_ADDRESS}</div>
@@ -206,11 +192,11 @@ export async function pinPicture(given: PinInput): Promise<Response> {
     { ...PIN_SIZE, fonts: await ogFonts() },
   ), true);
   picture.headers.set('Cache-Control', whole ? HELD : HOLE);
-  // For the probe (`scripts/measure-pins.ts`): how many covers were drawn and whether a credits line stands.
+  // For the probe (`scripts/measure-pins.ts`): how many covers were drawn and how many lines of credits stand.
   picture.headers.set('X-Pin-Covers', String(tiles.length));
   // Which covers stand in the tiles, left to right and top to bottom: the keys `?without=` takes.
   picture.headers.set('X-Pin-Tiles', tiles.map(t => t.key).join(','));
-  picture.headers.set('X-Pin-Credits', credits ? '1' : '0');
+  picture.headers.set('X-Pin-Credits', String(credits ? creditLines : 0));
   picture.headers.set('X-Pin-Title-Lines', String(titleLines));
   return picture;
 }

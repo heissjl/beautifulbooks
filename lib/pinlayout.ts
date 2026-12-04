@@ -48,6 +48,43 @@ const UNDER_TITLE = 12 + 39 + 25;
 /** The site's line (34 px italic) and the bottom margin — and a credits line (22 px) above it when there is one. */
 const FOOT = 128;
 const CREDITS_ROOM = 40;
+/** One more line of credits: 22 px at 1.3. */
+const CREDITS_LINE = 29;
+/** At most this many lines of credits; past them the line says "and others" (never reached with nine covers so far). */
+export const PIN_CREDIT_LINES_MAX = 4;
+/** Letters a credits line holds at 22 px italic across the foot (880 px): 85 fitted on the black-band pin (2026-12-04), 82 keeps a margin. */
+export const PIN_CREDIT_CHARS = 82;
+
+/**
+ * The credits under the covers: **every** artist the file names for the covers shown, each once, and where the names
+ * come from (Julian, 2026-12-04: „alle cover art namensquellen die wir haben für die gezeigten bücher sollten auch auf
+ * dem bild stehen. das sollte eine allgemeine regel für die pins sein"). The line wraps; only past
+ * `PIN_CREDIT_LINES_MAX` lines does it end in "and others". Before that day it was cut after 72 letters.
+ */
+export function pinCredits(credits: readonly (string | undefined)[], source?: string): { text: string; lines: number } {
+  const names: string[] = [];
+  for (const c of credits) if (c && !names.includes(c)) names.push(c);
+  if (names.length === 0) return { text: '', lines: 0 };
+  const tail = source ? ` (${source})` : '';
+  const room = PIN_CREDIT_CHARS * PIN_CREDIT_LINES_MAX;
+  const join = (xs: string[], more: boolean) => (more ? `${xs.join(', ')} and others` : xs.length > 1 ? `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}` : xs[0]);
+  let shown = names;
+  while (shown.length > 1 && `Cover art: ${join(shown, shown.length < names.length)}${tail}`.length > room) shown = shown.slice(0, -1);
+  const text = `Cover art: ${join(shown, shown.length < names.length)}${tail}`;
+  return { text, lines: creditLines(text) };
+}
+
+/** How many lines a credits text takes, breaking between words as the picture does. */
+export function creditLines(text: string, perLine: number = PIN_CREDIT_CHARS): number {
+  if (!text) return 0;
+  let lines = 1;
+  let used = 0;
+  for (const word of text.split(' ')) {
+    const need = used === 0 ? word.length : used + 1 + word.length;
+    if (need > perLine && used > 0) { lines++; used = word.length; } else used = need;
+  }
+  return Math.min(lines, PIN_CREDIT_LINES_MAX);
+}
 
 const TYPE: PinLayout['type'] = { title: 60, line: 30, credits: 22, site: 34, address: 28 };
 
@@ -65,10 +102,10 @@ export function pinTitleLines(title: string, size: number = pinTitleSize(title),
   return title.length > perLine ? 2 : 1;
 }
 
-export function pinLayout(count: PinCount = 9, { credits = false, titleLines = 2 }: { credits?: boolean; titleLines?: 1 | 2 } = {}): PinLayout {
+export function pinLayout(count: PinCount = 9, { credits = false, creditLines: lines = 1, titleLines = 2 }: { credits?: boolean; creditLines?: number; titleLines?: 1 | 2 } = {}): PinLayout {
   const { width, height } = PIN_SIZE;
   const head = TOP + Math.round(titleLines * TYPE.title * TITLE_LEADING) + UNDER_TITLE;
-  const foot = FOOT + (credits ? CREDITS_ROOM : 0);
+  const foot = FOOT + (credits ? CREDITS_ROOM + (Math.min(Math.max(lines, 1), PIN_CREDIT_LINES_MAX) - 1) * CREDITS_LINE : 0);
   const cols = 3;
   const rows = count / cols;
   const band = height - head - foot;

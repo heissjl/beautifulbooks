@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { decadeLine, groupByDecade, worthAPage } from '../decades';
+import { decadeLine, groupByDecade, printingOf, worthAPage } from '../decades';
 import type { Cover, Edition } from '../model';
 
 const ed = (over: Partial<Edition> & { id: string }): Edition => ({
@@ -82,5 +82,26 @@ describe('decadeLine', () => {
     expect(text).toBe('1 cover from 1 publisher, Signet.');
     expect(text).not.toMatch(/\ball\b/i);
     expect(text).not.toMatch(/\bevery\b|\bcomplete\b/i);
+  });
+});
+
+describe('printingOf (6.107 Teil C, alt text)', () => {
+  const editions = [
+    ed({ id: 'a', year: 1987, publisher: 'Penguin' }),
+    ed({ id: 'b', year: 1961, publisher: ' Signet ' }),
+    ed({ id: 'c', year: 1955 }),
+    ed({ id: 'd' }),
+  ];
+  it('takes the earliest year and a publisher from the records', () => {
+    expect(printingOf(cov('x', ['a', 'b']), editions)).toEqual({ year: 1961, publisher: 'Signet' });
+    expect(printingOf(cov('x', ['a', 'c']), editions)).toEqual({ year: 1955, publisher: undefined });
+  });
+  it('skips a blank publisher for one the records give', () => {
+    const two = [ed({ id: 'p', year: 1961, publisher: '  ' }), ed({ id: 'q', year: 1961, publisher: 'Signet' })];
+    expect(printingOf(cov('x', ['p', 'q']), two)).toEqual({ year: 1961, publisher: 'Signet' });
+  });
+  it('guesses nothing where the records say nothing', () => {
+    expect(printingOf(cov('x', ['d']), editions)).toEqual({ year: undefined, publisher: undefined });
+    expect(printingOf(cov('x', ['zz']), editions)).toEqual({ year: undefined, publisher: undefined });
   });
 });
