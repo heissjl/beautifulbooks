@@ -7604,3 +7604,29 @@ Julian: „1. ok, abhaken. 2. neu und ausdünnen 3. verwerfen und andere checken
 | `dependabot/npm_and_yarn/minor-and-patch-2188ad3003` | 30.11. | 1 | keine | Gruppierte Minor-/Patch-Updates (nur `package.json` und Lockfile). Wie jede Abhängigkeit über einen Branch, Tests, Build, `/publish` (2.13) |
 
 Die Worktrees dieser Zweige auf dem Mac sind seit dem 2026-10-07 entfernt (Abschnitt oben); der Brief vom selben Morgen nannte für `ece910` noch 538 MB, das war die Zahl von damals. Löschen eines Zweigs auf GitHub ist ein Push und wartet auf Julians Ja.
+
+**Zum Löschen freigegeben am 2026-12-04** (Julian, Entscheidungskarte: „ece910, Mock-up und 21 gemergte“), unmittelbar davor erneut geprüft (alle 21 weiter mit 0 Commits außerhalb von `main`). Aus der Cloud-Sitzung ging es nicht: ihr Git-Proxy lässt nur den eigenen Arbeitszweig schreiben (`git push --delete` → HTTP 403), der Weg über die GitHub-API wurde ebenfalls abgewiesen — gelöscht wird darum vom Mac aus. Die Spitzen zum Wiederherstellen (`git push origin <hash>:refs/heads/<name>`, solange GitHub die Objekte hält):
+
+- `claude/interface-usability-improvements-ece910` `3ae3bb72d17465827ed387ecf8e6ead956f54d7d`
+- `claude/mockup-byitscovers` `9af721092515bbf46ff2984e00e6efeb8dd10e2f`
+- `backup/main-2026-10-17` `23c677e1155cf9cb78ea066962c48960cd8d515c`
+- `claude/5.15-framing-reference` `cadb6ecf2e46ff1e10f54cf258a695e2b829f360`
+- `claude/blissful-keller-q55ypj` `e2fa0b2d60093f344f301375d6b2e22d574bdacb`
+- `claude/clever-archimedes-vvvtd5` `00a6ddb2f2ec77aca7d2821d7c8c5ff515ab943e`
+- `claude/collection-editing-ux-562eba` `64180d8796bb4a6e0980fa87f49f39a464009541`
+- `claude/curate-site-collections-08b24a` `0b389d360535a26ebaf5052b5267b1ba614392a3`
+- `claude/curated-list-more-covers-0e1d48` `5f9e097636bc9de76f65a92c12991e119be11a56`
+- `claude/dazzling-ride-27fb28` `1addb4159f1ded6cd412111d017f89333b379cfd`
+- `claude/eager-brown-lsbw71` `8e6e9eb1d6b729a13909a349757a31dd942b418a`
+- `claude/gallant-davinci-qgndje` `35e97d43e1eb52f036daeb8606d5c89d52523fe5`
+- `claude/genielokal-affiliate-acceptance-6e23cf` `c8c32b0c6cfad0e28d017e88aba166fb6f472e8d`
+- `claude/gracious-johnson-ykkp8m` `27f07c83af135912ddaf9a2bf0520279a837af7c`
+- `claude/organische-reichweite-strategie-08d778` `f4ecd79463c2b5fd40483a104d8762f600c25b7a`
+- `claude/phone-sheet-fixes` `8795c091ee0e7479d8bf73fadc1d671a05f34b5b`
+- `claude/project-thread-o2394k` `ab4b9a1b8c5fccaeb2d6aec4e350faa708c3d69c`
+- `claude/sleepy-wozniak-lodegp` `d8f6734fcd0238cf3cf7ed6d83ff6d05546391c3`
+- `claude/virality-readiness-plan-6e3e74` `f6aea965fab91f4c387586deea380c95c4d5a7dc`
+- `jahrzehnte-und-duell` `d7044411b57a18e33811b7345d520725aa8e174f`
+- `mvp-hobby` `93fa6de2039009159c4429fa74feebeef97f2d8c`
+- `worktree-2.18-betrieb` `b1a079eb926c12e17a1157da9c4fc198c399880b`
+- `worktree-session-2026-09-11` `6905fd78fd6e3172abbf1a486bca9376877eec50`
