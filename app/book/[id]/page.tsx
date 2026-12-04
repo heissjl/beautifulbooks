@@ -46,7 +46,8 @@ interface PageProps {
 async function loadWork(id: string): Promise<{ work: Work; covers: Cover[]; editions: Edition[] } | null> {
   if (!isWorkId(id)) return null;
   try {
-    const page = await getWorkPage(id, { offset: 0, googleBooks: false });
+    // Same year check as the wall's page 0 (6.16, E24), so JSON-LD and the page name one year; both cached a day.
+    const page = await getWorkPage(id, { offset: 0, googleBooks: false, firstYearCheck: true });
     if (!page) return null;
     // Metadata stay English: a title not in Latin script is named after the English editions (6.2, PLAN-6.107 step 3).
     const title = shownTitle(page.work.title, { editions: page.editions, languages: ['en'] }).title;

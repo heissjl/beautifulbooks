@@ -14,7 +14,8 @@
  * SPEC §9.3 step 13a).
  */
 import { workDescriptionPolicy, type WorkDescriptionPolicy } from './blurb';
-import { withCheckedYear } from './firstyears';
+import { withCheckedYear, withSecondSourceYear } from './firstyears';
+import { getWikidataFirstYear, type WikidataYear } from './sources/wikidata';
 import type { Cover, Edition, LanguageGroup, Work } from './model';
 import type { ImageSignature } from './imagesig';
 import type { PageInfo } from './pages';
@@ -102,6 +103,14 @@ export interface WorkPageOptions {
    * work's text (the switch away from Google); `never` leaves it out.
    */
   workDescription?: WorkDescriptionPolicy;
+  /**
+   * Ask Wikidata on page 0 whether it names Open Library's first-publication
+   * year (ROADMAP 6.16 Weg B, SPEC E24). Default false: only a book page's own
+   * page 0 asks — never a search, a mosaic, a sibling, a script or an image
+   * route. Beside the editions page, so it adds no wait unless Wikidata is
+   * slower than Open Library, and never more than `WIKIDATA_TIMEOUT_MS`.
+   */
+  firstYearCheck?: boolean;
 }
 
 export interface WorkDetailOptions {
@@ -168,16 +177,19 @@ export async function getWorkPage(workId: string, options: WorkPageOptions = {})
   // The work's own description: eagerly beside the editions page when the
   // switch says so, otherwise only after the page shows no edition has one.
   const descriptionPolicy = first ? (options.workDescription ?? workDescriptionPolicy()) : 'never';
-  const [page, gb, siblings, eagerDescription] = await Promise.all([
+  // A year from the checked file needs no second opinion, and no year has nothing to confirm.
+  const askWikidata = first && !!options.firstYearCheck && work.firstPublishYearSource !== 'checked' && work.firstPublishYear !== undefined;
+  const [page, gb, siblings, eagerDescription, secondYear] = await Promise.all([
     getEditionsPage(workId, offset, OL_EDITIONS_PAGE),
     askGoogle ? searchEditionCandidatesChecked(work.title, work.authors[0]) : Promise.resolve({ candidates: [], silent: false }),
     askSiblings
       ? searchSiblingWorks(work).then(cs => siblingsOf(work, cs), () => undefined)
       : Promise.resolve(undefined),
     descriptionPolicy === 'always' ? getWorkDescription(workId) : Promise.resolve(undefined),
+    askWikidata ? getWikidataFirstYear(workId) : Promise.resolve<WikidataYear>({ kind: 'none' }),
   ]);
   const olEditions = parseEditions(page.entries, work);
-  const cleanWork = first ? withoutTranslators(work, olEditions) : work;
+  const cleanWork = withSecondSourceYear(first ? withoutTranslators(work, olEditions) : work, secondYear);
 
   const { editions, covers } = assembleEditions([
     ...olEditions,

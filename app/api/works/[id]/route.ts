@@ -136,6 +136,8 @@ export async function GET(request: NextRequest, context: { params: Promise<{ id:
       // A mosaic never spends a Google request (SPEC §8.7, measured 2026-09-07).
       googleBooks: !summary && !sibling && ownPage,
       siblings: !summary && !sibling,
+      // The book page's own page 0 checks the year against Wikidata (6.16, E24); a script calling directly does not.
+      firstYearCheck: !summary && !sibling && ownPage,
     });
     if (!page) {
       return NextResponse.json({ error: 'Work not found' }, { status: 404 });

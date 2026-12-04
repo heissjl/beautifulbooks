@@ -40,12 +40,16 @@ const googleFixture: Route = url => {
   return slug ? { body: fixture(slug, 'googlebooks-search.json') } : { status: 429 };
 };
 let googleBooks: Route = googleFixture;
+/** Wikidata's answer in the shape of the query service; by default it names no item (6.16 Weg B). */
+const noItem = () => ({ body: { results: { bindings: [] } } });
+let wikidata: (url: URL) => { status?: number; body?: unknown } = noItem;
 const calls: string[] = [];
 
 /** Serves Open Library fixtures; Google Books behaviour is pluggable per test. */
 function route(url: URL): { status?: number; body?: unknown } {
   const q = url.searchParams.get('q') ?? '';
   if (url.hostname === 'www.googleapis.com') return googleBooks(url) ?? { status: 429 };
+  if (url.hostname === 'query.wikidata.org') return wikidata(url);
   if (url.pathname === '/search.json' && q.startsWith('key:/works/')) {
     const id = q.replace('key:/works/', '');
     for (const slug of Object.values(SLUG_BY_QUERY)) {
@@ -87,6 +91,7 @@ beforeEach(() => {
   resetGoogleQuota();
   calls.length = 0;
   googleBooks = googleFixture;
+  wikidata = noItem;
   vi.stubGlobal('fetch', vi.fn(async (input: string | URL) => {
     const url = new URL(String(input));
     calls.push(url.toString());
@@ -195,6 +200,38 @@ describe('getWorkPage', () => {
     const p = await getWorkPage(GATSBY, { offset: 100 });
     expect(calls.some(u => u.includes('googleapis'))).toBe(false);
     expect(p!.editions.every(e => e.source === 'openlibrary')).toBe(true);
+  });
+
+  describe('the first-publication year against Wikidata (6.16 Weg B, E24)', () => {
+    const NINETEEN = 'OL1168083W'; // Open Library: 1949; not in data/first-years.json
+    const says = (year: string) => () => ({
+      body: { results: { bindings: [{ item: { value: 'http://www.wikidata.org/entity/Q208460' }, date: { value: `${year}-06-08T00:00:00Z` } }] } },
+    });
+    const wikidataCalls = () => calls.filter(u => u.includes('query.wikidata.org'));
+
+    it('states the year where Wikidata names the same one, with one request on page 0', async () => {
+      wikidata = says('1949');
+      const p = await getWorkPage(NINETEEN, { offset: 0, googleBooks: false, firstYearCheck: true });
+      expect(p!.work.firstPublishYear).toBe(1949);
+      expect(p!.work.firstPublishYearSource).toBe('checked');
+      expect(wikidataCalls()).toHaveLength(1);
+    });
+
+    it('keeps quoting Open Library where Wikidata names another year or fails', async () => {
+      wikidata = says('1950');
+      expect((await getWorkPage(NINETEEN, { offset: 0, googleBooks: false, firstYearCheck: true }))!.work.firstPublishYearSource).toBe('openlibrary');
+      wikidata = () => ({ status: 503 });
+      const silent = await getWorkPage(NINETEEN, { offset: 0, googleBooks: false, firstYearCheck: true });
+      expect(silent!.work).toMatchObject({ firstPublishYear: 1949, firstPublishYearSource: 'openlibrary' });
+    });
+
+    it('asks nobody unless the caller wants it, on a later page, or for a year the file already holds', async () => {
+      wikidata = says('1949');
+      await getWorkPage(NINETEEN, { offset: 0, googleBooks: false });
+      await getWorkPage(NINETEEN, { offset: 100, googleBooks: false, firstYearCheck: true });
+      await getWorkPage(GATSBY, { offset: 0, googleBooks: false, firstYearCheck: true });
+      expect(wikidataCalls()).toHaveLength(0);
+    });
   });
 
   it('marks page 0 as built without Google when Google failed, so the route caches it a minute (2.18e)', async () => {

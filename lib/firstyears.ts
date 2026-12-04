@@ -4,8 +4,9 @@
  * curated books (Lolita 1777, Gatsby 1920, measured 2026-09-08);
  * `lib/firstyear.ts` only drops the absurd outlier. This file holds what two
  * sources agree on, or what Julian confirmed, keyed by work id — proposed
- * once by `lab/first-years/propose.ts` from Wikidata, never asked at run time
- * (E10). Server only: the data file travels with the server bundle, the
+ * once by `lab/first-years/propose.ts` from Wikidata. For every other work
+ * a book page asks Wikidata at run time and states the year only where both
+ * agree (`withSecondSourceYear`, SPEC E24). Server only: the data file travels with the server bundle, the
  * client gets the year on the `Work` it already receives.
  *
  * Applied last — after `mergeWorks`, which takes the smaller of two years and
@@ -16,6 +17,7 @@
  */
 import firstYears from '@/data/first-years.json';
 import type { Work } from './model';
+import type { WikidataYear } from './sources/wikidata';
 
 interface CheckedYear {
   /**
@@ -46,4 +48,22 @@ export function withCheckedYear<T extends Work>(work: T): T {
   if (checked) return { ...work, firstPublishYear: checked.year, firstPublishYearSource: 'checked' };
   if (work.firstPublishYear !== undefined && !work.firstPublishYearSource) return { ...work, firstPublishYearSource: 'openlibrary' };
   return work;
+}
+
+/**
+ * Open Library's year confirmed by a second source at run time (ROADMAP 6.16,
+ * Weg B; SPEC E24): where Wikidata names the same year, the page may state it
+ * ("First published in …"); where it names another, none, or did not answer,
+ * nothing changes and the page keeps quoting Open Library. A row in
+ * `data/first-years.json` is already checked and always wins.
+ *
+ * Agreement, not Wikidata alone: in the October check Wikidata was wrong or
+ * disputed for 3 of 22 differences, Open Library for most of the rest; two
+ * independent records naming one year is what the sentence needs.
+ */
+export function withSecondSourceYear<T extends Work>(work: T, second: WikidataYear): T {
+  if (checkedFirstYear(work.id)) return work;
+  if (second.kind !== 'year' || work.firstPublishYear === undefined) return work;
+  if (second.year !== work.firstPublishYear) return work;
+  return { ...work, firstPublishYearSource: 'checked' };
 }
