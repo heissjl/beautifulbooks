@@ -390,6 +390,11 @@ export default function Versus({ initialPairs = [], walls = false }: { initialPa
                           // An image that will not load cannot be judged. It is skipped for this player only:
                           // archive.org stalls now and then, and a stall must not take a cover out for everyone.
                           onError={() => shown && !leaving && skip(shown)}
+                          // The first pair is in the server's HTML: a picture that failed before hydration
+                          // fired its error before React listened. A callback ref sees it once mounted.
+                          ref={el => {
+                            if (el?.complete && el.naturalWidth === 0 && el.getAttribute('src') && shown && !leaving) skip(shown);
+                          }}
                         />
                       ) : (
                         <span className="absolute inset-0 animate-pulse bg-surface-2" aria-hidden="true" />
