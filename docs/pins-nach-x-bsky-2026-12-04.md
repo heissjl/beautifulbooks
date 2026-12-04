@@ -1,0 +1,37 @@
+# Pinterest-Pins für X und Bluesky, 2026-12-04
+
+Julian, 2026-12-04: „starte einen thread, der die erfolgreichsten 9er pins von pinterest für posts auf x und bsky vorbereitet“. Erst das Briefing, Julian entscheidet die Richtung; dann Entwürfe nach Stilblatt (PLAN-5.6c §4) in `lab/kalender/posts.json`. **Nichts gepostet.**
+
+## 1. Zahlen (Pinterest Analytics, Julians Chrome, gelesen 2026-12-04 gegen 16:10 UTC, „Last 90 days“, nur eigene Pins)
+
+Konto gesamt, letzte 30 Tage (3.11.–3.12.): 10.699 Impressions, 618 Engagements, 110 Saves, **10 ausgehende Klicks**.
+
+| Pin (Neuner-Raster) | Art | Impr. | Pin-Klicks (Rate) | Saves (Rate) | Ausgehend | Link des Pins |
+|---|---|---|---|---|---|---|
+| Brave New World, Jahrzehnte | decades | 2.364 | 86 (3,6 %) | **32** (1,4 %) | 1 | `/book/OL64365W/decades` |
+| Hugo Award, 74 Romane | Sammlung | 1.914 | **104** (5,4 %) | 28 (1,5 %) | **4** | `/collections/hugo-award-novel` |
+| Penguin Clothbound Classics | Sammlung | 1.106 | 59 (5,3 %) | 6 (0,5 %) | 0 | `/collections/penguin-clothbound-classics` |
+| SF Masterworks | Sammlung | 1.070 | 44 (4,1 %) | 3 (0,3 %) | 1 | `/collections/sf-masterworks` |
+| Fahrenheit 451, Jahrzehnte | decades | 779 | 49 (6,3 %) | 5 (0,6 %) | 1 | `/book/OL103123W/decades` |
+| Nineteen Eighty-Four, Jahrzehnte (1. Pin) | decades | 766 | 39 (5,1 %) | 5 (2,2 %) | 1 | `/book/OL1168083W/decades` |
+| It, Jahrzehnte | decades | 759 | 49 (6,5 %) | 5 (0,7 %) | 1 | `/book/OL81613W/decades` |
+| The Shining, Jahrzehnte | decades | 655 | 24 (3,7 %) | 4 (0,6 %) | 0 | `/book/OL81633W/decades` |
+| The Otherwise Award | Sammlung | 462 | 18 (3,9 %) | 10 (**2,2 %**) | 0 | `/collections/tiptree-award` |
+
+Lesart: Pinterest bringt Sichtbarkeit und Saves, kaum Besuche (10 ausgehende Klicks in 30 Tagen). „Erfolgreich auf Pinterest“ heißt also: das Bild wird gemerkt — nicht, dass es auf X oder Bluesky Klicks bringt. Die Übertragung ist eine Hypothese, kein Befund.
+
+## 2. Link-Vorschauen (geprüft 2026-12-04, Julians Chrome, je Seite ein Abruf)
+
+- **Jahrzehnte-Seiten** (`/book/<id>/decades`): Brave New World und It antworten **500** („Open Library did not answer“), Fahrenheit 451 200. Unabhängig vom Ausfall: die Seite hat **kein `og:image`** und `twitter:card` = `summary` — ein Link darauf zieht auf X und Bluesky höchstens eine kleine Karte ohne Bild.
+- **Sammlungen** (hugo-award-novel, penguin-clothbound-classics, sf-masterworks, tiptree-award): 200, `summary_large_image`, 1200 × 630 — aber die Karte zeigt **zurzeit keine Cover**, nur Titel und Zeile auf dunklem Grund (Hugo und Clothbound angesehen). Auch `pin.jpg` der Hugo-Sammlung rendert gerade sechs leere Kacheln. Ursache: der Open-Library-Ausfall (history 2.18u).
+- Folge: **jetzt keinen Link posten.** Bluesky speichert das Vorschaubild beim Posten, X holt die Karte einmal und hält sie tagelang — eine leere Karte bliebe stehen. Vor dem Posten die Karte einmal neu ansehen.
+- Das Bild für den Post selbst hängt nicht an der Produktion: die veröffentlichten Pins liegen fertig gerendert bei Pinterest (`i.pinimg.com/originals/<pfad>.jpg`, 1000 × 1500). Pfade: Brave New World `ed/64/07/ed6407cf251403cde14c5040c7f74345`, Hugo `44/30/bf/4430bffbe8da4322051e63e8866aba5f`, Clothbound `fb/0c/62/fb0c6215131575bf220f47c732d6795b`, SF Masterworks `b7/5d/dc/b75ddc2947354c4707fe1b53447b05f5`, Fahrenheit 451 `b4/d8/54/b4d8548969e3003bdca118fec3d9e8e6`, It `11/d8/6b/11d86b2d3ce210346f45568145149bce`, Otherwise `6a/b0/f2/6ab0f2c04aefc58ab25178f5ed111ba3`. Der Cloud-Container kommt an `i.pinimg.com` nicht heran (Proxy 403); holen auf dem Mac.
+
+## 3. Was beim Link zu beachten ist
+
+- **`?via=bsky` zählt nicht.** `VIA` in `lib/insights/signals.ts` kennt `bluesky`, nicht `bsky`; ein unbekannter Wert wird verworfen. Also `?via=bluesky` und `?via=x`.
+- Pin-Format 2:3 (1000 × 1500). Wie X ein so hohes Einzelbild in der Zeitleiste beschneidet, ist nicht geprüft.
+
+## 4. Offen für Julian
+
+Richtung (Briefing im Thread „Repurpose top Pinterest pins for X and Bluesky“): welche Pins, welches Bild (Pin-Bild 2:3 oder Karte 16:9), wann (nach dem Open-Library-Ausfall).
