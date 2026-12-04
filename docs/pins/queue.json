@@ -88,8 +88,7 @@
       "description": "A selection of 90 book covers of A Game of Thrones by George R. R. Martin, one group per decade from the 1990s to the 2020s, counted from 97 printings with a known year on Open Library. On buyitscovers.com, each cover opens its edition with publisher, year and ISBN.",
       "link": "https://buyitscovers.com/book/OL257943W/decades?via=pinterest",
       "note": "Anmerkung vom 2026-12-03 umgesetzt: fünf Cover herausgenommen — ein Platzhalter „Juego de Tronos (Spanish Edition) … not the actual book cover“, ein Bild mit weißem Rand (E-Book-Ansicht), ein 3D-Buchmodell, dazu *A Storm of Swords* und *Le Trône de fer, l’intégrale 2* (andere Bände). Jetzt neun gedruckte Umschläge (Katalanisch, Portugiesisch, Türkisch, Spanisch, Niederländisch …); zwei spanische Gigamesh-Ausgaben mit verschiedenen Bildern von Jon Snow und Wolf stehen nebeneinander. Neues Bild vom Dev-Server (die Produktion kennt `?without=` erst nach dem nächsten Deploy; im Cockpit „Dev-Server“ wählen). Text am 2026-11-04 in Pinterest auf Julians Wortlaut gebracht („Text ändern“), war zu seinem Termin am 2026-11-04 veröffentlicht worden und wurde abends am veröffentlichten Pin über „Edit Pin“ geändert; das Bild bleibt das alte ohne Mosaik-Grund. Wieder offen: der veröffentlichte Pin wurde von Julian wegen eines doppelten Motivs gelöscht. Neues Bild vom 2026-11-08 mit der Motiv-Prüfung: im Cockpit unter „Dev-Server“. Angesehen: keine Doppel. Vor einem Ja ansehen.",
-      "remark": "ein paar der cover sind keine richtigen, sondern ebooks",
-      "remarkDone": "2026-12-03",
+      "remark": "versuch nochmal andere cover von mehr verschiedenen sprachen",
       "decided": "2026-11-08"
     },
     {
@@ -123,7 +122,7 @@
     {
       "id": "decades-OL893414W",
       "kind": "decades",
-      "status": "entwurf",
+      "status": "ja",
       "board": "Covers through the decades",
       "picture": "https://buyitscovers.com/book/OL893414W/pin.jpg?without=ol:13916320,ol:12981475,ol:12819203,ol:15287376",
       "title": "Dune by Frank Herbert – book covers by decade, 1960s to 2020s",
@@ -132,7 +131,7 @@
       "note": "Anmerkung vom 2026-12-03 umgesetzt: die drei Cover der unteren Zeile (Diuna polnisch, russische Ausgabe, 50th Anniversary) herausgenommen; das nachrückende „Dune Ebook Collection“ ebenfalls. Unten stehen jetzt SF Masterworks (Wurm), Debolsillo (Planet) und die Canyon-Ausgabe; neu im Bild die NEL/Hugo-Ausgabe und eine Ausgabe mit Gestalt in Orange. Neues Bild vom Dev-Server (die Produktion kennt `?without=` erst nach dem nächsten Deploy; im Cockpit „Dev-Server“ wählen). Text am 2026-11-04 in Pinterest auf Julians Wortlaut gebracht („Text ändern“), in der Planung über „Edit this Pin“ geändert; das Bild bleibt das alte ohne Mosaik-Grund. Wieder offen: der veröffentlichte Pin wurde von Julian wegen eines doppelten Motivs gelöscht. Neues Bild vom 2026-11-08 mit der Motiv-Prüfung: im Cockpit unter „Dev-Server“. Angesehen: keine Doppel. Vor einem Ja ansehen.",
       "remark": "suche nochmal drei andere cover in der unteren zeile",
       "remarkDone": "2026-12-03",
-      "decided": "2026-11-08"
+      "decided": "2026-12-04"
     },
     {
       "id": "decades-OL103123W",
@@ -196,8 +195,7 @@
       "description": "A selection of 196 book covers of Pride and Prejudice by Jane Austen, one group per decade from the 1910s to the 2020s, counted from 189 printings with a known year on Open Library. On buyitscovers.com, each cover opens its edition with publisher, year and ISBN.",
       "link": "https://buyitscovers.com/book/OL66554W/decades?via=pinterest",
       "note": "Anmerkung vom 2026-12-03 umgesetzt: das erste (Titelblatt der Fine Editions Press) und das sechste Cover (dunkelgrüner Einband ohne Bild) herausgenommen. Neu: Laurel-Ausgabe vorn, ein gelbes Blumen-Cover, ein Ringe-Muster unten rechts. Weiter im Bild: ein roter Leineneinband mit kleinem Titelschild (Mitte rechts) — sag, wenn der auch raus soll. Neues Bild vom Dev-Server (die Produktion kennt `?without=` erst nach dem nächsten Deploy; im Cockpit „Dev-Server“ wählen). Prüfen: die Seite zeigt zusätzlich eine Gruppe „1810s“ — zwei Cover von Nelson Doubleday und Fine Editions Press, also Nachdrucke mit dem Jahr der Erstausgabe im Katalog. Titel und Text nennen deshalb 1910s als Anfang; wer auf der Seite nach unten scrollt, sieht trotzdem „1810s“. Nehmen oder bis zur Korrektur zurückstellen. Neues Bild vom 2026-11-08 mit der Motiv-Prüfung: im Cockpit unter „Dev-Server“. Zwei Kacheln sind einfarbige Einbände.",
-      "remark": "das erste und das sechste cover müssen überarbeitet werden",
-      "remarkDone": "2026-12-03"
+      "remark": "das sechste cover muss überarbeitet werden"
     },
     {
       "id": "decades-OL3335245W",
@@ -267,16 +265,17 @@
     {
       "id": "decades-OL3140822W",
       "kind": "decades",
-      "status": "entwurf",
+      "status": "ja",
       "slot": "2026-11-15 12:00",
       "board": "Covers through the decades",
       "picture": "https://buyitscovers.com/book/OL3140822W/pin.jpg?without=ol:15153498,ol:15153493,ol:15153360",
       "title": "To Kill a Mockingbird by Harper Lee – book covers by decade, 1960s to 2020s",
-      "description": "A selection of 95 book covers of To Kill a Mockingbird by Harper Lee, one group per decade from the 1960s to the 2020s, counted from 157 printings with a known year on Open Library; 81 of those printings date from the 1960s alone. On buyitscovers.com, each cover opens its edition with publisher, year and ISBN.",
+      "description": "A selection of 95 book covers of To Kill a Mockingbird by Harper Lee. On buyitscovers.com, each cover opens its edition with publisher, year and ISBN.",
       "link": "https://buyitscovers.com/book/OL3140822W/decades?via=pinterest",
       "note": "Anmerkung vom 2026-12-03 umgesetzt: das doppelte Perma-Bound-Cover (rosa, Vogel am Baumloch) zweimal herausgenommen — es stand dreimal in den Kandidaten —, dazu ein Hörbuch (Recorded Books). Jetzt neun verschiedene, darunter die spanische „Matar un ruiseñor“ mit Gregory Peck. Neues Bild vom Dev-Server (die Produktion kennt `?without=` erst nach dem nächsten Deploy; im Cockpit „Dev-Server“ wählen). Neues Bild vom 2026-11-08 mit der Motiv-Prüfung: im Cockpit unter „Dev-Server“.",
       "remark": "zwei gleiche cover",
-      "remarkDone": "2026-12-03"
+      "remarkDone": "2026-12-03",
+      "decided": "2026-12-04"
     },
     {
       "id": "decades-OL81633W",
@@ -294,16 +293,17 @@
     {
       "id": "decades-OL498556W",
       "kind": "decades",
-      "status": "entwurf",
+      "status": "ja",
       "slot": "2026-11-16 12:00",
       "board": "Covers through the decades",
       "picture": "https://buyitscovers.com/book/OL498556W/pin.jpg?without=ol:13250537,ol:1726797",
       "title": "Metamorphosis by Franz Kafka – book covers by decade, 1940s to 2020s",
-      "description": "A selection of 228 book covers of Metamorphosis by Franz Kafka, one group per decade from the 1940s to the 2020s, counted from 225 printings with a known year on Open Library. On buyitscovers.com, each cover opens its edition with publisher, year and ISBN.",
+      "description": "A selection of 228 book covers of Metamorphosis by Franz Kafka. On buyitscovers.com, each cover opens its edition with publisher, year and ISBN.",
       "link": "https://buyitscovers.com/book/OL498556W/decades?via=pinterest",
       "note": "Anmerkung vom 2026-12-03 umgesetzt: das Bild war unvollständig, weil die erste Katalogseite des Werks nur drei Cover hat. Das Pin-Bild liest jetzt bis zu zwei weitere Katalogseiten, wenn die erste zu wenige hat (`app/book/[id]/pin.jpg`, nie Google). Dazu ein EasyRead-Großdruck und ein Hörbuch (Kafka & Maupassant) herausgenommen. Jetzt neun Cover. **Achtung:** Open Library hat das Werk am 2026-12-01 in „Die Verwandlung“ umbenannt — so steht es jetzt im Bild, der Pin-Titel sagt „Metamorphosis“. Neues Bild vom Dev-Server (die Produktion kennt `?without=` erst nach dem nächsten Deploy; im Cockpit „Dev-Server“ wählen). Bild kaputt: drei Cover, drei leere Felder (die Cover luden beim Rendern nicht rechtzeitig). Nicht so posten — erst am Tag des Hochladens das Bild neu abrufen und ansehen, sonst die Reserve unten nehmen. Neues Bild vom 2026-11-08 mit der Motiv-Prüfung: im Cockpit unter „Dev-Server“. Nur drei Cover geladen, drei leere Felder — so nicht hochladen; sonst die Reserve The Hitchhiker’s Guide.",
       "remark": "hier ist das bild unvollständig",
-      "remarkDone": "2026-12-03"
+      "remarkDone": "2026-12-03",
+      "decided": "2026-12-04"
     },
     {
       "id": "decades-OL2163649W",
@@ -392,7 +392,8 @@
       "title": "Fantasy book cover art – the Ballantine Adult Fantasy paperbacks, 1969 to 1974",
       "description": "44 fantasy book covers from Ballantine’s Adult Fantasy series, edited by Lin Carter from 1969 to 1974, many of them painted by Gervasio Gallardo. On buyitscovers.com, each cover opens the other editions of that book, with publisher, year and ISBN.",
       "link": "https://buyitscovers.com/collections/ballantine-adult-fantasy?via=pinterest",
-      "note": "Allgemeiner Name fürs Suchen: Pinnwand und Titel tragen den Suchbegriff, das Bild den Namen der Sammlung. Pinterest schlägt vor: „fantasy book cover art“."
+      "note": "Allgemeiner Name fürs Suchen: Pinnwand und Titel tragen den Suchbegriff, das Bild den Namen der Sammlung. Pinterest schlägt vor: „fantasy book cover art“.",
+      "remark": "alle cover art namensquellen die wir haben für die gezeigten bücher sollten auch auf dem bild stehen. das sollte eine allgemeine regel für die pins sein"
     },
     {
       "id": "general-penguin-classics-the-black-band-years",
@@ -405,8 +406,7 @@
       "description": "98 classic book covers from Penguin Classics between the mid-1980s and the early 2000s: a cream frame, a black panel for author and title, and a period picture chosen for each book. On buyitscovers.com, each cover opens the other editions of that book, with publisher, year and ISBN.",
       "link": "https://buyitscovers.com/collections/penguin-classics-the-black-band-years?via=pinterest",
       "note": "Anmerkung vom 2026-12-03 umgesetzt: die drei unscharfen Cover herausgenommen (Adam Bede, Sybil, Ivanhoe). Neu: Pamela, Jonathan Wild, The Vicar of Wakefield, James Hogg, Burke — alle scharf. Neues Bild vom Dev-Server (die Produktion kennt `?without=` erst nach dem nächsten Deploy; im Cockpit „Dev-Server“ wählen). Allgemeiner Name fürs Suchen: Pinnwand und Titel tragen den Suchbegriff, das Bild den Namen der Sammlung. Pinterest schlägt vor: „vintage penguin paperbacks“, „classic book covers vintage“. Das Bild brauchte auf dem Dev-Server über 50 s; vor dem Hochladen einmal von der Produktion holen, die Funktion hat 30 s.",
-      "remark": "ein paar der cover sind zu unscharf",
-      "remarkDone": "2026-12-03"
+      "remark": "das burke cover ist noch unscharf"
     },
     {
       "id": "general-reihe-hanser-covers-by-heinz-edelmann",
@@ -871,7 +871,7 @@
     {
       "id": "general-nebula-award-best-novel",
       "kind": "wall",
-      "status": "entwurf",
+      "status": "ja",
       "slot": "2026-12-05 12:00",
       "board": "Science fiction book covers",
       "picture": "https://buyitscovers.com/collections/nebula-award-best-novel/pin.jpg?first=ol:6291052,ol:12387587,ol:8515444,ol:13148642,ol:15244952,ol:10190353,ol:5540956,ol:10268213,ol:14920821",
@@ -880,7 +880,8 @@
       "link": "https://buyitscovers.com/collections/nebula-award-best-novel?via=pinterest",
       "note": "Anmerkung vom 2026-12-04 umgesetzt: dieselben neun Cover, neu gelegt (neu: `?first=` bestimmt die Reihenfolge), hell und dunkel im Wechsel — oben Babel-17, Flowers for Algernon, Ringworld; Mitte The Gods Themselves, Dune, Rite of Passage; unten The Einstein Intersection, A Time of Changes, The Left Hand of Darkness. Neues Bild vom Dev-Server; die Produktion kennt `?first=` erst nach dem Deploy. Allgemeiner Name fürs Suchen: Pinnwand und Titel tragen den Suchbegriff, das Bild den Namen der Sammlung. Sammlung am 2026-12-03 auf /collections der Produktion veröffentlicht gesehen, noch kein Pin. Vorgeschlagen, weil die Wände mit Suchnamen im Monat bis 2.12. nach den Jahrzehnten am meisten brachten (Hugo 1.795, Clothbound 780). Gegenstück zur Hugo-Wand, die auf derselben Pinnwand 1.795 Impressions holte. Bild von der Produktion am 2026-12-03 angesehen: neun verschiedene Erstausgaben der ersten Jahre (Dune, Babel-17, Flowers for Algernon, Einstein Intersection, Rite of Passage, Left Hand of Darkness, Ringworld, A Time of Changes, The Gods Themselves), keine leere Kachel, kein Doppel. Im Bild steht der Sammlungsname „Nebula Award – best novel“; Titel und Text des Pins vermeiden „best“ (FORBIDDEN_PIN_WORDS), das Bild trägt es.",
       "remark": "cover sind ok, aber in andere reihenfolge legen",
-      "remarkDone": "2026-12-04"
+      "remarkDone": "2026-12-04",
+      "decided": "2026-12-04"
     },
     {
       "id": "general-library-of-america",
@@ -935,28 +936,30 @@
     {
       "id": "decades-OL2172356W",
       "kind": "decades",
-      "status": "entwurf",
+      "status": "ja",
       "board": "Covers through the decades",
       "picture": "https://buyitscovers.com/book/OL2172356W/pin.jpg?without=ol:12740086,ol:12326879",
       "title": "Do Androids Dream of Electric Sheep? by Philip K. Dick – book covers by decade, 1960s to 2020s",
-      "description": "A selection of 68 book covers of Do Androids Dream of Electric Sheep? by Philip K. Dick, one group per decade from the 1960s to the 2020s, counted from 69 printings with a known year on Open Library. On buyitscovers.com, each cover opens its edition with publisher, year and ISBN.",
+      "description": "A selection of 68 book covers of Do Androids Dream of Electric Sheep? by Philip K. Dick. On buyitscovers.com, each cover opens its edition with publisher, year and ISBN.",
       "link": "https://buyitscovers.com/book/OL2172356W/decades?via=pinterest",
       "note": "Anmerkung vom 2026-12-03 umgesetzt: das letzte Cover (Mondfoto) herausgenommen; das nachrückende war ein unscharfes Foto eines Blade-Runner-Buchrückens und ist ebenfalls raus. Jetzt unten rechts eine blaue Ausgabe mit Sternen. Neues Bild vom Dev-Server (die Produktion kennt `?without=` erst nach dem nächsten Deploy; im Cockpit „Dev-Server“ wählen). Vorgeschlagen, weil die Jahrzehnte-Pins im Monat bis 2.12. 59 % der Impressions trugen (5,75k von 9,81k) und dystopische und SF-Klassiker vorn liegen (Brave New World 2.247). Zahlen von der Zählung der Jahrzehnte-Seite am 2026-12-03 (Open Library, ohne Google). Bild von der Produktion am 2026-12-03 angesehen: rechts unten ist ein Foto des Mondes, kein Buchumschlag (falscher Scan im Katalog); sonst acht verschiedene, darunter der Signet-Kopf und SF Masterworks — Vorschlag Nein.",
       "remark": "das letzte cover ändern",
-      "remarkDone": "2026-12-03"
+      "remarkDone": "2026-12-03",
+      "decided": "2026-12-04"
     },
     {
       "id": "decades-OL98459W",
       "kind": "decades",
-      "status": "entwurf",
+      "status": "ja",
       "board": "Covers through the decades",
       "picture": "https://buyitscovers.com/book/OL98459W/pin.jpg?without=ol:12277916,ol:15241037",
       "title": "Slaughterhouse-Five by Kurt Vonnegut – book covers by decade, 1950s to 2020s",
-      "description": "A selection of 46 book covers of Slaughterhouse-Five by Kurt Vonnegut, one group per decade from the 1950s to the 2020s, counted from 54 printings with a known year on Open Library. On buyitscovers.com, each cover opens its edition with publisher, year and ISBN.",
+      "description": "A selection of 46 book covers of Slaughterhouse-Five by Kurt Vonnegut. On buyitscovers.com, each cover opens its edition with publisher, year and ISBN.",
       "link": "https://buyitscovers.com/book/OL98459W/decades?via=pinterest",
       "note": "Anmerkung vom 2026-12-03 umgesetzt: das letzte Cover (kleines Bild mit großem weißem Rand) herausgenommen, dazu die Monarch Notes (ein Lernführer, nicht der Roman). Neu: ein zweites türkisches Cover und „Schlachthof 5“ (Hoffmann und Campe). Der Sammelband mit fünf Romanen (rot) steht weiter im Bild. Die Zählung beginnt weiter in den 1950s (Katalogjahr eines Nachdrucks, der Roman ist von 1969). Neues Bild vom Dev-Server (die Produktion kennt `?without=` erst nach dem nächsten Deploy; im Cockpit „Dev-Server“ wählen). Vorgeschlagen, weil die Jahrzehnte-Pins im Monat bis 2.12. 59 % der Impressions trugen (5,75k von 9,81k) und dystopische und SF-Klassiker vorn liegen (Brave New World 2.247). Zahlen von der Zählung der Jahrzehnte-Seite am 2026-12-03 (Open Library, ohne Google). Bild von der Produktion am 2026-12-03 angesehen: rechts oben die Monarch Notes, ein Lernführer, nicht der Roman; links unten ein Sammelband mit fünf weiteren Romanen; rechts unten ein kleines Bild mit großem weißem Rand. Dazu beginnt die Zählung in den 1950s, der Roman erschien 1969 (Katalogjahr eines Nachdrucks) — Vorschlag Nein.",
       "remark": "das letzte cover ändern",
-      "remarkDone": "2026-12-03"
+      "remarkDone": "2026-12-03",
+      "decided": "2026-12-04"
     },
     {
       "id": "decades-OL52114W",
@@ -974,7 +977,7 @@
     {
       "id": "decades-OL103134W",
       "kind": "decades",
-      "status": "entwurf",
+      "status": "ja",
       "board": "Covers through the decades",
       "picture": "https://buyitscovers.com/book/OL103134W/pin.jpg?without=ol:14828020,ol:12970820",
       "title": "The Martian Chronicles by Ray Bradbury – book covers by decade, 1950s to 2020s",
@@ -982,7 +985,8 @@
       "link": "https://buyitscovers.com/book/OL103134W/decades?via=pinterest",
       "note": "Anmerkung vom 2026-12-03 umgesetzt: das dritte Cover (blauer Einband ohne Bild) herausgenommen, dazu „Otras crónicas marcianas“ (ein anderes Buch). Neu: zwei spanische Ausgaben (Cátedra, Planeta). Jetzt neun Umschläge, Italienisch, Englisch, Spanisch, Katalanisch. Neues Bild vom Dev-Server (die Produktion kennt `?without=` erst nach dem nächsten Deploy; im Cockpit „Dev-Server“ wählen). Vorgeschlagen, weil die Jahrzehnte-Pins im Monat bis 2.12. 59 % der Impressions trugen (5,75k von 9,81k) und dystopische und SF-Klassiker vorn liegen (Brave New World 2.247). Zahlen von der Zählung der Jahrzehnte-Seite am 2026-12-03 (Open Library, ohne Google). Bild von der Produktion am 2026-12-03 angesehen: Mitte Mitte ist „Otras crónicas marcianas“, ein anderes Buch; rechts oben ein einfarbiger blauer Einband ohne Umschlag (französisch) — Vorschlag Nein.",
       "remark": "das dritte cover ändern",
-      "remarkDone": "2026-12-03"
+      "remarkDone": "2026-12-03",
+      "decided": "2026-12-04"
     },
     {
       "id": "decades-OL1095427W",
@@ -1049,26 +1053,28 @@
     {
       "id": "general-sf-masterworks-relaunch-international",
       "kind": "wall",
-      "status": "entwurf",
+      "status": "ja",
       "slot": "2026-12-08 12:00",
       "board": "Science fiction book covers",
       "picture": "https://buyitscovers.com/collections/sf-masterworks-relaunch-international/pin.jpg",
       "title": "Science fiction book covers – SF Masterworks in translation, 165 novels",
       "description": "165 science fiction book covers of the SF Masterworks in other languages: the novels of Gollancz’s relaunch as French, German, Spanish, Russian, Italian, Polish or Japanese publishers dressed them, from Babel-17 and Cities in Flight to I Am Legend. On buyitscovers.com, each cover opens the other editions of that book, with publisher, year and ISBN.",
       "link": "https://buyitscovers.com/collections/sf-masterworks-relaunch-international?via=pinterest",
-      "note": "Stand 2026-12-04: Julian wollte die Originale („ich wollte noch ein sf masterworks mit den originalen“) — der Pin dafür ist collection-sf-masterworks-2. Dieser hier bleibt ein eigener Vorschlag, offen. Julian (2026-12-03): „bau auch nochmal einen neuen pin mit anderen sf masterworks covern als davor“. Allgemeiner Name fürs Suchen, Pinnwand Science fiction book covers. Sammlung am 2026-12-03 auf /collections der Produktion veröffentlicht. Bild von der Produktion angesehen: neun Übersetzungen mit eigenen Bildern (Babel-17 italienisch gelb, Blish französisch, Dick russisch, Wolfe spanisch, Haldeman portugiesisch, Pohl spanisch, Matheson italienisch, Zelazny französisch, Cordwainer Smith französisch); kein Cover und kein Motiv aus dem alten SF-Masterworks-Pin (dort die englischen Gollancz-Bilder von Moore, Harris, Thiesen). Verworfen: die Relaunch-Sammlung — dieselben Gemälde wie im alten Pin, nur neu eingefärbt; ohne die acht Bücher des alten Pins wären fünf von neun Philip K. Dick. **Fehler im Bild:** in der Zeile „Cover art“ ist das „š“ von s.BENeš als Ersatzzeichen gesetzt (die Bildschrift hat das Zeichen nicht; im Datensatz steht es richtig). Vor einem Ja entscheiden, ob das stört."
+      "note": "Stand 2026-12-04: Julian wollte die Originale („ich wollte noch ein sf masterworks mit den originalen“) — der Pin dafür ist collection-sf-masterworks-2. Dieser hier bleibt ein eigener Vorschlag, offen. Julian (2026-12-03): „bau auch nochmal einen neuen pin mit anderen sf masterworks covern als davor“. Allgemeiner Name fürs Suchen, Pinnwand Science fiction book covers. Sammlung am 2026-12-03 auf /collections der Produktion veröffentlicht. Bild von der Produktion angesehen: neun Übersetzungen mit eigenen Bildern (Babel-17 italienisch gelb, Blish französisch, Dick russisch, Wolfe spanisch, Haldeman portugiesisch, Pohl spanisch, Matheson italienisch, Zelazny französisch, Cordwainer Smith französisch); kein Cover und kein Motiv aus dem alten SF-Masterworks-Pin (dort die englischen Gollancz-Bilder von Moore, Harris, Thiesen). Verworfen: die Relaunch-Sammlung — dieselben Gemälde wie im alten Pin, nur neu eingefärbt; ohne die acht Bücher des alten Pins wären fünf von neun Philip K. Dick. **Fehler im Bild:** in der Zeile „Cover art“ ist das „š“ von s.BENeš als Ersatzzeichen gesetzt (die Bildschrift hat das Zeichen nicht; im Datensatz steht es richtig). Vor einem Ja entscheiden, ob das stört.",
+      "decided": "2026-12-04"
     },
     {
       "id": "collection-sf-masterworks-2",
       "kind": "wall",
-      "status": "entwurf",
+      "status": "ja",
       "slot": "2026-12-08 19:00",
       "board": "SF Masterworks",
       "picture": "https://buyitscovers.com/collections/sf-masterworks/pin.jpg?without=ol:15263131,ol:911108,ol:6451288,ol:15258698,ol:15258699,ol:911114,ol:911105,ol:911120,ol:911117",
       "title": "SF Masterworks – science fiction book covers from Gateway to The Drowned World",
       "description": "75 science fiction book covers of the original SF Masterworks on one wall: Gateway, The Rediscovery of Man, Last and First Men, The Dispossessed and more, with cover art by Boris Vallejo, Chris Moore, Les Edwards and Jim Burns and others where ISFDB names the artist. On buyitscovers.com, each cover opens the other editions of that book, with publisher, year and ISBN.",
       "link": "https://buyitscovers.com/collections/sf-masterworks?via=pinterest",
-      "note": "Julian (2026-12-04): „ich wollte noch ein sf masterworks mit den originalen, nur andere 9 cover als auf dem pin am anfang“. Dieselbe Sammlung wie der veröffentlichte Pin vom 1.11., das Bild lässt dessen neun Cover weg (`?without=` mit den neun Cover-Ids: zweimal The Forever War, I Am Legend, Cities in Flight, Do Androids Dream, The Stars My Destination, Babel-17, Lord of Light, The Fifth Head of Cerberus). Bild vom Dev-Server am 2026-12-04 angesehen: Gateway, The Rediscovery of Man, Last and First Men, Earth Abides, Martian Time-Slip, The Demolished Man, Stand on Zanzibar, The Dispossessed, The Drowned World — neun verschiedene Originalumschläge mit dem SF-Masterworks-Kopf, keine leere Kachel, kein Buch und kein Motiv aus dem ersten Pin; Credits Boris Vallejo, Chris Moore, Les Edwards, Jim Burns (ISFDB). Pinnwand SF Masterworks, weil das Bild ein anderes ist. Die Produktion liefert das Bild erst nach dem nächsten Deploy (`?without=`); im Cockpit „Dev-Server“ wählen."
+      "note": "Julian (2026-12-04): „ich wollte noch ein sf masterworks mit den originalen, nur andere 9 cover als auf dem pin am anfang“. Dieselbe Sammlung wie der veröffentlichte Pin vom 1.11., das Bild lässt dessen neun Cover weg (`?without=` mit den neun Cover-Ids: zweimal The Forever War, I Am Legend, Cities in Flight, Do Androids Dream, The Stars My Destination, Babel-17, Lord of Light, The Fifth Head of Cerberus). Bild vom Dev-Server am 2026-12-04 angesehen: Gateway, The Rediscovery of Man, Last and First Men, Earth Abides, Martian Time-Slip, The Demolished Man, Stand on Zanzibar, The Dispossessed, The Drowned World — neun verschiedene Originalumschläge mit dem SF-Masterworks-Kopf, keine leere Kachel, kein Buch und kein Motiv aus dem ersten Pin; Credits Boris Vallejo, Chris Moore, Les Edwards, Jim Burns (ISFDB). Pinnwand SF Masterworks, weil das Bild ein anderes ist. Die Produktion liefert das Bild erst nach dem nächsten Deploy (`?without=`); im Cockpit „Dev-Server“ wählen.",
+      "decided": "2026-12-04"
     }
   ]
 }
