@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { collectionPin, comparePin, coverPin, decadePin, FORBIDDEN_PIN_WORDS, onSite, parsePinWithout, pinCoverKey, PIN_WITHOUT_MAX, PIN_ALT_MAX, PIN_DESCRIPTION_MAX, PIN_TITLE_MAX, pinLink, sameTitle, type Pin } from '../pins';
+import { collectionPin, comparePin, coverPin, decadePin, FORBIDDEN_PIN_WORDS, onSite, orderPinCovers, parsePinFirst, parsePinWithout, pinCoverKey, PIN_WITHOUT_MAX, PIN_ALT_MAX, PIN_DESCRIPTION_MAX, PIN_TITLE_MAX, pinLink, sameTitle, type Pin } from '../pins';
 
 const LIVE = 'https://buyitscovers.com';
 
@@ -209,5 +209,13 @@ describe('swapping a cover in a pin picture (2026-12-03)', () => {
     expect([...parsePinWithout('ol:1, ol:2,,<script>,gb-x')]).toEqual(['ol:1', 'ol:2', 'gb-x']);
     expect(parsePinWithout(null).size).toBe(0);
     expect(parsePinWithout(Array.from({ length: 40 }, (_, i) => `ol:${i}`).join(',')).size).toBe(PIN_WITHOUT_MAX);
+  });
+});
+
+describe('ordering a pin picture (?first=, 2026-12-04)', () => {
+  it('moves the named covers to the front in the order given and keeps the rest', () => {
+    const covers = ['ol:1', 'ol:2', 'ol:3', 'ol:4'];
+    expect(orderPinCovers(covers, c => c, parsePinFirst('ol:3,ol:9,ol:1'))).toEqual(['ol:3', 'ol:1', 'ol:2', 'ol:4']);
+    expect(orderPinCovers(covers, c => c, parsePinFirst(null))).toEqual(covers);
   });
 });

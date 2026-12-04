@@ -3,7 +3,7 @@ import { measure } from '@/app/api/measure';
 import { rateLimited } from '@/app/api/rate';
 import { pinPicture } from '@/app/pin';
 import { indexSignatures } from '@/lib/coverindex';
-import { parsePinWithout } from '@/lib/pins';
+import { parsePinFirst, parsePinWithout } from '@/lib/pins';
 import { authorLine, coverImages } from '@/lib/seo';
 import { getWorkPage, isWorkId } from '@/lib/work';
 import { foldDuplicateCovers } from '@/lib/works';
@@ -24,7 +24,8 @@ import { foldDuplicateCovers } from '@/lib/works';
  *
  * `?without=ol:1,ol:2` leaves those covers out (the keys the picture names in
  * `X-Pin-Tiles`), and the next candidates take their places — how a cover
- * Julian strikes in the Cockpit is swapped (2026-12-03).
+ * Julian strikes in the Cockpit is swapped (2026-12-03). `?first=` puts the
+ * covers named first, in that order.
  */
 export const maxDuration = 30;
 
@@ -65,5 +66,5 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
   }
   const folded = foldDuplicateCovers(covers, indexSignatures(covers.map(c => c.id)), editions);
   const urls = coverImages(folded, wanted, editions);
-  return pinPicture({ title: page.work.title, line: authorLine(page.work.authors), covers: urls.map(url => ({ url })), seed: page.work.id, distinctArtwork: true, without });
+  return pinPicture({ title: page.work.title, line: authorLine(page.work.authors), covers: urls.map(url => ({ url })), seed: page.work.id, distinctArtwork: true, without, first: parsePinFirst(request.nextUrl.searchParams.get('first')) });
 }

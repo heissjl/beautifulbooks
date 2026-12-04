@@ -143,6 +143,22 @@ export function parsePinWithout(param: string | null | undefined): Set<string> {
   return new Set(keys.slice(0, PIN_WITHOUT_MAX));
 }
 
+/**
+ * `?first=ol:3,ol:1` as keys in the order given: those covers stand first in the picture, the rest follow in the wall's
+ * order (Julian, 2026-12-03: „cover sind ok, aber in andere reihenfolge legen"). Same rules as `?without=`.
+ */
+export function parsePinFirst(param: string | null | undefined): string[] {
+  return [...parsePinWithout(param)];
+}
+
+/** Candidates with the keys named in `first` moved to the front, in that order; nothing added, nothing dropped. */
+export function orderPinCovers<T>(covers: readonly T[], keyOf: (c: T) => string, first: readonly string[]): T[] {
+  if (first.length === 0) return [...covers];
+  const rank = new Map(first.map((k, i) => [k, i]));
+  const front = covers.filter(c => rank.has(keyOf(c))).sort((a, b) => rank.get(keyOf(a))! - rank.get(keyOf(b))!);
+  return [...front, ...covers.filter(c => !rank.has(keyOf(c)))];
+}
+
 /** The words a pin must not carry: completeness (CLAUDE.md) and ranking (PLAN-5 §2). */
 export const FORBIDDEN_PIN_WORDS = /\b(all|every|complete|best|greatest|ugliest|most beautiful|top \d+)\b/i;
 

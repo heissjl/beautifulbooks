@@ -3,7 +3,7 @@ import sharp from 'sharp';
 import { asJpeg, DISPLAY, loadCovers, OG, ogFonts, TEXT, Wordmark } from '@/app/og';
 import { ARTWORK_HEIGHT, ARTWORK_WIDTH, distinctArtwork } from '@/lib/artwork';
 import { mosaicGround } from '@/lib/inspiration/mosaicground';
-import { pinCoverKey } from '@/lib/pins';
+import { orderPinCovers, pinCoverKey } from '@/lib/pins';
 import { PIN_SIZE, pinCount, pinLayout, pinTitleLines, pinTitleSize, type PinCount, type Rect } from '@/lib/pinlayout';
 import { SITE_URL } from '@/lib/seo';
 
@@ -76,6 +76,8 @@ export interface PinInput {
   distinctArtwork?: boolean;
   /** Covers left out by key (`pinCoverKey`, `?without=`): the next candidates take their places. */
   without?: ReadonlySet<string>;
+  /** Covers moved to the front by key (`?first=`), in that order; the others keep theirs. */
+  first?: readonly string[];
 }
 
 /** How dark the mosaic is where no word stands (the poster's board picture uses half). */
@@ -157,7 +159,8 @@ export function creditsLine(credits: readonly (string | undefined)[], source?: s
 
 export async function pinPicture(given: PinInput): Promise<Response> {
   const without = given.without ?? new Set<string>();
-  const input = without.size > 0 ? { ...given, covers: given.covers.filter(c => !without.has(pinCoverKey(c.url))) } : given;
+  const kept = without.size > 0 ? given.covers.filter(c => !without.has(pinCoverKey(c.url))) : given.covers;
+  const input = { ...given, covers: orderPinCovers(kept, c => pinCoverKey(c.url), given.first ?? []) };
   const wanted: PinCount = input.covers.length >= 9 ? 9 : 6;
   const titleSize = pinTitleSize(input.title);
   const titleLines = pinTitleLines(input.title, titleSize);

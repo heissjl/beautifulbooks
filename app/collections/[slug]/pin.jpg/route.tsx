@@ -5,7 +5,7 @@ import { absoluteCover, pinPicture } from '@/app/pin';
 import { authorsShown } from '@/lib/collections';
 import { liveCollectionBySlug } from '@/lib/collections-live';
 import { wallCover } from '@/lib/curated';
-import { parsePinWithout } from '@/lib/pins';
+import { parsePinFirst, parsePinWithout } from '@/lib/pins';
 
 /**
  * GET /collections/<slug>/pin.jpg — the Pinterest pin of a published
@@ -19,7 +19,7 @@ import { parsePinWithout } from '@/lib/pins';
  * attribution (PLAN-5.6c §9), and the line under the covers is that
  * attribution for the printings the file knows the artist of.
  *
- * `?without=` leaves covers out by key, as on a work's pin.
+ * `?without=` leaves covers out by key and `?first=` puts covers first, as on a work's pin.
  */
 export const maxDuration = 30;
 
@@ -47,5 +47,6 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
     creditSource: c.coverCredits === 'isfdb' ? 'ISFDB' : undefined,
     seed: slug,
     without: parsePinWithout(request.nextUrl.searchParams.get('without')),
+    first: parsePinFirst(request.nextUrl.searchParams.get('first')),
   });
 }

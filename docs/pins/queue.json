@@ -874,12 +874,13 @@
       "status": "entwurf",
       "slot": "2026-12-05 12:00",
       "board": "Science fiction book covers",
-      "picture": "https://buyitscovers.com/collections/nebula-award-best-novel/pin.jpg",
+      "picture": "https://buyitscovers.com/collections/nebula-award-best-novel/pin.jpg?first=ol:6291052,ol:12387587,ol:8515444,ol:13148642,ol:15244952,ol:10190353,ol:5540956,ol:10268213,ol:14920821",
       "title": "Science fiction book covers – 62 Nebula Award winning novels",
       "description": "Science fiction book covers of 62 Nebula Award winning novels in year order, from Dune, Babel-17 and The Left Hand of Darkness to The Buffalo Hunter Hunter, mostly the first edition’s cover. On buyitscovers.com, each cover opens the other editions of that book, with publisher, year and ISBN.",
       "link": "https://buyitscovers.com/collections/nebula-award-best-novel?via=pinterest",
-      "note": "Allgemeiner Name fürs Suchen: Pinnwand und Titel tragen den Suchbegriff, das Bild den Namen der Sammlung. Sammlung am 2026-12-03 auf /collections der Produktion veröffentlicht gesehen, noch kein Pin. Vorgeschlagen, weil die Wände mit Suchnamen im Monat bis 2.12. nach den Jahrzehnten am meisten brachten (Hugo 1.795, Clothbound 780). Gegenstück zur Hugo-Wand, die auf derselben Pinnwand 1.795 Impressions holte. Bild von der Produktion am 2026-12-03 angesehen: neun verschiedene Erstausgaben der ersten Jahre (Dune, Babel-17, Flowers for Algernon, Einstein Intersection, Rite of Passage, Left Hand of Darkness, Ringworld, A Time of Changes, The Gods Themselves), keine leere Kachel, kein Doppel. Im Bild steht der Sammlungsname „Nebula Award – best novel“; Titel und Text des Pins vermeiden „best“ (FORBIDDEN_PIN_WORDS), das Bild trägt es.",
-      "remark": "cover sind ok, aber in andere reihenfolge legen"
+      "note": "Anmerkung vom 2026-12-04 umgesetzt: dieselben neun Cover, neu gelegt (neu: `?first=` bestimmt die Reihenfolge), hell und dunkel im Wechsel — oben Babel-17, Flowers for Algernon, Ringworld; Mitte The Gods Themselves, Dune, Rite of Passage; unten The Einstein Intersection, A Time of Changes, The Left Hand of Darkness. Neues Bild vom Dev-Server; die Produktion kennt `?first=` erst nach dem Deploy. Allgemeiner Name fürs Suchen: Pinnwand und Titel tragen den Suchbegriff, das Bild den Namen der Sammlung. Sammlung am 2026-12-03 auf /collections der Produktion veröffentlicht gesehen, noch kein Pin. Vorgeschlagen, weil die Wände mit Suchnamen im Monat bis 2.12. nach den Jahrzehnten am meisten brachten (Hugo 1.795, Clothbound 780). Gegenstück zur Hugo-Wand, die auf derselben Pinnwand 1.795 Impressions holte. Bild von der Produktion am 2026-12-03 angesehen: neun verschiedene Erstausgaben der ersten Jahre (Dune, Babel-17, Flowers for Algernon, Einstein Intersection, Rite of Passage, Left Hand of Darkness, Ringworld, A Time of Changes, The Gods Themselves), keine leere Kachel, kein Doppel. Im Bild steht der Sammlungsname „Nebula Award – best novel“; Titel und Text des Pins vermeiden „best“ (FORBIDDEN_PIN_WORDS), das Bild trägt es.",
+      "remark": "cover sind ok, aber in andere reihenfolge legen",
+      "remarkDone": "2026-12-04"
     },
     {
       "id": "general-library-of-america",
@@ -1001,12 +1002,13 @@
       "kind": "decades",
       "status": "entwurf",
       "board": "Covers through the decades",
-      "picture": "https://buyitscovers.com/book/OL138052W/pin.jpg",
+      "picture": "https://buyitscovers.com/book/OL138052W/pin.jpg?without=ol:15222709,ol:14187815,ol:14134394,ol:14144071,ol:13986201,ol:13912161,ol:13886898,ol:13779705,ol:14553551,ol:14651246&first=ol:15277649,ol:13571889,ol:14572004",
       "title": "Alice's Adventures in Wonderland by Lewis Carroll – book covers by decade, 1860s to 2020s",
       "description": "A selection of 180 book covers of Alice's Adventures in Wonderland by Lewis Carroll, one group per decade from the 1860s to the 2020s, counted from 187 printings with a known year on Open Library. On buyitscovers.com, each cover opens its edition with publisher, year and ISBN.",
       "link": "https://buyitscovers.com/book/OL138052W/decades?via=pinterest",
-      "note": "Vorgeschlagen, weil die Jahrzehnte-Pins im Monat bis 2.12. 59 % der Impressions trugen (5,75k von 9,81k) und dystopische und SF-Klassiker vorn liegen (Brave New World 2.247). Zahlen von der Zählung der Jahrzehnte-Seite am 2026-12-03 (Open Library, ohne Google). Bild von der Produktion am 2026-12-03 angesehen: links oben (Puffin) und links unten (deutsche illustrierte Ausgabe) zeigen dieselbe Tenniel-Zeichnung der Teegesellschaft; fünf von neun deutsch, zwei davon fast leere Print-on-Demand-Umschläge (Dogma, GRIN) — Vorschlag Nein.",
-      "remark": "platz 1 und 3 behalten, sonst andere cover wählen"
+      "note": "Anmerkung vom 2026-12-04 umgesetzt: Platz 1 (Puffin, Tenniels Teegesellschaft) und Platz 3 (Justin Todd) behalten, die anderen sieben ersetzt; drei Nachrücker waren fast leer (gelber Umschlag, blauer und schwarzer Leineneinband) und sind ebenfalls raus. Neu: Margaret Tarrant (Pook Press), Tür im Garten (deutsch, gelb), René Cloke (Teegesellschaft in Farbe), Alice mit Herzkönigin, Grinsekatze von Tenniel, eine Ausgabe mit Medaillon, Tenniels Figuren auf Weiß. Tenniel steht damit dreimal im Bild, aber mit drei verschiedenen Zeichnungen. Neues Bild vom Dev-Server; die Produktion kennt `?first=` erst nach dem Deploy. Vorgeschlagen, weil die Jahrzehnte-Pins im Monat bis 2.12. 59 % der Impressions trugen (5,75k von 9,81k) und dystopische und SF-Klassiker vorn liegen (Brave New World 2.247). Zahlen von der Zählung der Jahrzehnte-Seite am 2026-12-03 (Open Library, ohne Google). Bild von der Produktion am 2026-12-03 angesehen: links oben (Puffin) und links unten (deutsche illustrierte Ausgabe) zeigen dieselbe Tenniel-Zeichnung der Teegesellschaft; fünf von neun deutsch, zwei davon fast leere Print-on-Demand-Umschläge (Dogma, GRIN) — Vorschlag Nein.",
+      "remark": "platz 1 und 3 behalten, sonst andere cover wählen",
+      "remarkDone": "2026-12-04"
     },
     {
       "id": "decades-OL1865528W",
