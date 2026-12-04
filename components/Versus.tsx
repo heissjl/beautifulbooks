@@ -377,8 +377,8 @@ export default function Versus({ initialPairs = [], walls = false }: { initialPa
                         /*
                           A plain img, not next/image (6.82a): with `unoptimized`, next/image appends
                           `dpl=<deployment>` to every local address, so the browser's preload (which asks
-                          for `src` as it is) and the tile fetched each cover twice under two cache keys,
-                          and every deploy made every cover cold at the edge again.
+                          for `src` as it is) and the tile fetched each cover twice. (Vercel's image cache
+                          ignores `dpl`, measured 2026-12-04; the browser's cache does not.)
                         */
                         // eslint-disable-next-line @next/next/no-img-element -- see above: the address must stay the one preloaded
                         <img
