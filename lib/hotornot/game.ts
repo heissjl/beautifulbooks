@@ -20,6 +20,8 @@ import { coverPathSegment, coverProxyPath } from '../coverurl';
 import { isHiddenCover } from '../hiddencovers';
 import { rng } from '../loading';
 import type { PoolCover } from './pool';
+import startersFile from '@/data/versus-starters.json';
+import { starterSources, type StartersFile } from './starters';
 import {
   CROWN_HOLD, applyVote, crowns, favouriteRate, newElo, nextPair, verdictFor,
   type Crown, type EloState, type Standing,
@@ -71,6 +73,13 @@ function activeIds(pool: VersusPool, flags: readonly CoverFlag[]): string[] {
 }
 
 export const POOL = poolFile as VersusPool;
+
+/**
+ * Covers whose L picture is a file of the site (`public/versus-start/`, 6.82a):
+ * the pairs that come with the page are drawn from them. Empty when the set was
+ * built for another pool — then the game starts from the whole pool, as before.
+ */
+const STARTERS = starterSources(startersFile as StartersFile, POOL.name);
 
 /**
  * How many covers and books are in play, the number the header shows with
@@ -285,7 +294,8 @@ function side(pool: VersusPool, id: string): PairSide {
   return {
     id,
     workId: cover?.workId ?? '',
-    src: coverSrc(cover, id, 'L'),
+    // A starter's own file wherever it plays, also when the server deals it later: it is warm everywhere.
+    src: (pool === POOL ? STARTERS.get(id) : undefined) ?? coverSrc(cover, id, 'L'),
     title: cover?.title ?? '',
     author: cover?.author ?? '',
     href: cover ? coverHref(cover, id) : '',
@@ -343,13 +353,36 @@ export async function nextPairFor(
  * these, the game asks the server as before, and the Elo pairing takes over.
  * A cover someone reported can appear in these first pairs; the next ones
  * leave it out again.
+ *
+ * Since 2026-12-04 (6.82a) they are drawn from the starter set, whose pictures
+ * are files of the deployment: the pairs came with the page, but their covers
+ * still went optimizer → `/img` → archive.org, 1.2–3 s each when cold, and
+ * with five thousand covers the first pair was almost always cold. Every pair
+ * after these comes from the whole pool again.
  */
 export function readyPairs(
   secret: Buffer,
   count: number,
-  { pool = POOL, random = rng(Date.now() >>> 0), now = Date.now(), store = 'redis' }: { pool?: VersusPool; random?: () => number; now?: number; store?: VoteStore['kind'] } = {},
+  {
+    pool = POOL,
+    random = rng(Date.now() >>> 0),
+    now = Date.now(),
+    store = 'redis',
+    starters = pool === POOL ? [...STARTERS.keys()] : [],
+  }: {
+    pool?: VersusPool;
+    random?: () => number;
+    now?: number;
+    store?: VoteStore['kind'];
+    /** Covers to draw these pairs from (6.82a): the starter set, when it can fill them. */
+    starters?: readonly string[];
+  } = {},
 ): PairResponse[] {
-  const ids = activeIds(pool, []);
+  const active = activeIds(pool, []);
+  const live = new Set(active);
+  const fromStarters = starters.filter(id => live.has(id));
+  // Two covers a pair, and room to spare so `nextPair` still has a choice at the last pair.
+  const ids = fromStarters.length >= count * 2 + 2 ? fromStarters : active;
   const book = new Map(pool.covers.map(c => [c.id, c.workId]));
   const elo = newElo(ids);
   const out: PairResponse[] = [];
@@ -359,7 +392,7 @@ export function readyPairs(
     if (!pair) break;
     const [a, b] = pair;
     recent.push(a, b);
-    out.push({ pool: pool.name, store, votes: null, covers: ids.length, a: side(pool, a), b: side(pool, b), token: signPair(secret, pool.name, a, b, now) });
+    out.push({ pool: pool.name, store, votes: null, covers: active.length, a: side(pool, a), b: side(pool, b), token: signPair(secret, pool.name, a, b, now) });
   }
   return out;
 }

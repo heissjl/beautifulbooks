@@ -13,9 +13,10 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
   MAX_DISTANCE, SAME_DESIGN_BITS, STRUCTURE_WEIGHT,
-  bitsApart, coverUrlFor, indexBuiltAt, indexSignatures, indexSize, lookDistance, similarTo,
+  bitsApart, coverIdsOfWork, coverUrlFor, indexBuiltAt, indexSignatures, indexSize, lookDistance, similarTo,
 } from '../coverindex';
 import { looksLikeScannedPage, type ImageSignature } from '../imagesig';
+import { setHiddenCoversForTest } from '../hiddencovers';
 
 const sig = (saturation: number, hues: number[]): ImageSignature => ({
   hash: '', contrast: 0, saturation,
@@ -201,5 +202,26 @@ describe('how large the index may get', () => {
   it('stays under the 10 MB ceiling', () => {
     const bytes = statSync(path.join(process.cwd(), 'data', 'cover-index.json')).size;
     expect(bytes).toBeLessThan(MAX_BYTES);
+  });
+});
+
+describe('coverIdsOfWork (6.107 Teil C, the image sitemap)', () => {
+  const raw = JSON.parse(readFileSync(path.join(__dirname, '../../data/cover-index.json'), 'utf8')) as { works: [string, string, string][]; covers: [number, string][] };
+  const orwell = raw.works.findIndex(w => w[0] === 'OL1168083W');
+  const expected = raw.covers.filter(c => c[0] === orwell).map(c => c[1]);
+
+  it('lists the work\'s covers in index order, and nothing for an unknown work', () => {
+    expect(orwell).toBeGreaterThanOrEqual(0);
+    expect(coverIdsOfWork('OL1168083W')).toEqual(expected);
+    expect(coverIdsOfWork('OL0W')).toEqual([]);
+  });
+
+  it('leaves out a cover withdrawn on request', () => {
+    setHiddenCoversForTest([expected[0]]);
+    try {
+      expect(coverIdsOfWork('OL1168083W')).toEqual(expected.slice(1));
+    } finally {
+      setHiddenCoversForTest(null);
+    }
   });
 });

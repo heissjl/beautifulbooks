@@ -1,0 +1,846 @@
+{
+ "pool": "mix-2000-paperwhite-collections",
+ "builtAt": "2026-12-04",
+ "covers": [
+  {
+   "id": "ol:525391",
+   "src": "/versus-start/ol-525391.webp",
+   "width": 309,
+   "height": 500,
+   "bytes": 17926
+  },
+  {
+   "id": "ol:11559140",
+   "src": "/versus-start/ol-11559140.webp",
+   "width": 331,
+   "height": 500,
+   "bytes": 14786
+  },
+  {
+   "id": "ol:10085378",
+   "src": "/versus-start/ol-10085378.webp",
+   "width": 336,
+   "height": 500,
+   "bytes": 24778
+  },
+  {
+   "id": "ol:15137458",
+   "src": "/versus-start/ol-15137458.webp",
+   "width": 331,
+   "height": 500,
+   "bytes": 36608
+  },
+  {
+   "id": "ol:15259979",
+   "src": "/versus-start/ol-15259979.webp",
+   "width": 368,
+   "height": 500,
+   "bytes": 28152
+  },
+  {
+   "id": "ol:10197650",
+   "src": "/versus-start/ol-10197650.webp",
+   "width": 302,
+   "height": 500,
+   "bytes": 14292
+  },
+  {
+   "id": "ol:11239045",
+   "src": "/versus-start/ol-11239045.webp",
+   "width": 310,
+   "height": 500,
+   "bytes": 14584
+  },
+  {
+   "id": "ol:9262671",
+   "src": "/versus-start/ol-9262671.webp",
+   "width": 310,
+   "height": 500,
+   "bytes": 41870
+  },
+  {
+   "id": "ol:7906457",
+   "src": "/versus-start/ol-7906457.webp",
+   "width": 317,
+   "height": 500,
+   "bytes": 22510
+  },
+  {
+   "id": "ol:14616054",
+   "src": "/versus-start/ol-14616054.webp",
+   "width": 305,
+   "height": 500,
+   "bytes": 14386
+  },
+  {
+   "id": "ol:9755370",
+   "src": "/versus-start/ol-9755370.webp",
+   "width": 316,
+   "height": 500,
+   "bytes": 24656
+  },
+  {
+   "id": "ol:15258991",
+   "src": "/versus-start/ol-15258991.webp",
+   "width": 312,
+   "height": 500,
+   "bytes": 18772
+  },
+  {
+   "id": "ol:8541241",
+   "src": "/versus-start/ol-8541241.webp",
+   "width": 309,
+   "height": 500,
+   "bytes": 12012
+  },
+  {
+   "id": "ol:15138695",
+   "src": "/versus-start/ol-15138695.webp",
+   "width": 336,
+   "height": 500,
+   "bytes": 33208
+  },
+  {
+   "id": "ol:12346610",
+   "src": "/versus-start/ol-12346610.webp",
+   "width": 301,
+   "height": 500,
+   "bytes": 15000
+  },
+  {
+   "id": "ol:1286944",
+   "src": "/versus-start/ol-1286944.webp",
+   "width": 326,
+   "height": 500,
+   "bytes": 33348
+  },
+  {
+   "id": "ol:10771156",
+   "src": "/versus-start/ol-10771156.webp",
+   "width": 325,
+   "height": 500,
+   "bytes": 23580
+  },
+  {
+   "id": "ol:13177282",
+   "src": "/versus-start/ol-13177282.webp",
+   "width": 331,
+   "height": 500,
+   "bytes": 49320
+  },
+  {
+   "id": "ol:911080",
+   "src": "/versus-start/ol-911080.webp",
+   "width": 326,
+   "height": 500,
+   "bytes": 47478
+  },
+  {
+   "id": "ol:15259925",
+   "src": "/versus-start/ol-15259925.webp",
+   "width": 314,
+   "height": 500,
+   "bytes": 24774
+  },
+  {
+   "id": "ol:13561341",
+   "src": "/versus-start/ol-13561341.webp",
+   "width": 333,
+   "height": 500,
+   "bytes": 29196
+  },
+  {
+   "id": "ol:14360849",
+   "src": "/versus-start/ol-14360849.webp",
+   "width": 300,
+   "height": 500,
+   "bytes": 13264
+  },
+  {
+   "id": "ol:15260267",
+   "src": "/versus-start/ol-15260267.webp",
+   "width": 320,
+   "height": 500,
+   "bytes": 35404
+  },
+  {
+   "id": "ol:15260235",
+   "src": "/versus-start/ol-15260235.webp",
+   "width": 311,
+   "height": 500,
+   "bytes": 9186
+  },
+  {
+   "id": "ol:15244476",
+   "src": "/versus-start/ol-15244476.webp",
+   "width": 325,
+   "height": 500,
+   "bytes": 24350
+  },
+  {
+   "id": "ol:14241131",
+   "src": "/versus-start/ol-14241131.webp",
+   "width": 333,
+   "height": 500,
+   "bytes": 27822
+  },
+  {
+   "id": "ol:12289623",
+   "src": "/versus-start/ol-12289623.webp",
+   "width": 312,
+   "height": 500,
+   "bytes": 60466
+  },
+  {
+   "id": "ol:9424523",
+   "src": "/versus-start/ol-9424523.webp",
+   "width": 338,
+   "height": 500,
+   "bytes": 37514
+  },
+  {
+   "id": "ol:14155494",
+   "src": "/versus-start/ol-14155494.webp",
+   "width": 375,
+   "height": 500,
+   "bytes": 20176
+  },
+  {
+   "id": "ol:8093840",
+   "src": "/versus-start/ol-8093840.webp",
+   "width": 325,
+   "height": 500,
+   "bytes": 28938
+  },
+  {
+   "id": "ol:10847908",
+   "src": "/versus-start/ol-10847908.webp",
+   "width": 331,
+   "height": 500,
+   "bytes": 36030
+  },
+  {
+   "id": "ol:13527094",
+   "src": "/versus-start/ol-13527094.webp",
+   "width": 344,
+   "height": 500,
+   "bytes": 28792
+  },
+  {
+   "id": "ol:15245124",
+   "src": "/versus-start/ol-15245124.webp",
+   "width": 330,
+   "height": 500,
+   "bytes": 35168
+  },
+  {
+   "id": "ol:11669020",
+   "src": "/versus-start/ol-11669020.webp",
+   "width": 308,
+   "height": 500,
+   "bytes": 12664
+  },
+  {
+   "id": "ol:15259695",
+   "src": "/versus-start/ol-15259695.webp",
+   "width": 300,
+   "height": 500,
+   "bytes": 21236
+  },
+  {
+   "id": "ol:15116678",
+   "src": "/versus-start/ol-15116678.webp",
+   "width": 333,
+   "height": 500,
+   "bytes": 36276
+  },
+  {
+   "id": "ol:10871428",
+   "src": "/versus-start/ol-10871428.webp",
+   "width": 328,
+   "height": 500,
+   "bytes": 31174
+  },
+  {
+   "id": "ol:15258754",
+   "src": "/versus-start/ol-15258754.webp",
+   "width": 325,
+   "height": 500,
+   "bytes": 31606
+  },
+  {
+   "id": "ol:15259951",
+   "src": "/versus-start/ol-15259951.webp",
+   "width": 327,
+   "height": 500,
+   "bytes": 29066
+  },
+  {
+   "id": "ol:15050027",
+   "src": "/versus-start/ol-15050027.webp",
+   "width": 311,
+   "height": 500,
+   "bytes": 17268
+  },
+  {
+   "id": "ol:8866725",
+   "src": "/versus-start/ol-8866725.webp",
+   "width": 326,
+   "height": 500,
+   "bytes": 12404
+  },
+  {
+   "id": "ol:7265318",
+   "src": "/versus-start/ol-7265318.webp",
+   "width": 326,
+   "height": 500,
+   "bytes": 20546
+  },
+  {
+   "id": "ol:10516253",
+   "src": "/versus-start/ol-10516253.webp",
+   "width": 321,
+   "height": 500,
+   "bytes": 16384
+  },
+  {
+   "id": "ol:911065",
+   "src": "/versus-start/ol-911065.webp",
+   "width": 312,
+   "height": 500,
+   "bytes": 22624
+  },
+  {
+   "id": "ol:12235285",
+   "src": "/versus-start/ol-12235285.webp",
+   "width": 317,
+   "height": 500,
+   "bytes": 14488
+  },
+  {
+   "id": "ol:7998617",
+   "src": "/versus-start/ol-7998617.webp",
+   "width": 326,
+   "height": 500,
+   "bytes": 22868
+  },
+  {
+   "id": "ol:14645535",
+   "src": "/versus-start/ol-14645535.webp",
+   "width": 317,
+   "height": 500,
+   "bytes": 22560
+  },
+  {
+   "id": "ol:15249521",
+   "src": "/versus-start/ol-15249521.webp",
+   "width": 337,
+   "height": 500,
+   "bytes": 23118
+  },
+  {
+   "id": "ol:8761562",
+   "src": "/versus-start/ol-8761562.webp",
+   "width": 330,
+   "height": 500,
+   "bytes": 38788
+  },
+  {
+   "id": "ol:8753111",
+   "src": "/versus-start/ol-8753111.webp",
+   "width": 315,
+   "height": 500,
+   "bytes": 16892
+  },
+  {
+   "id": "ol:15142433",
+   "src": "/versus-start/ol-15142433.webp",
+   "width": 332,
+   "height": 500,
+   "bytes": 15514
+  },
+  {
+   "id": "ol:11206075",
+   "src": "/versus-start/ol-11206075.webp",
+   "width": 355,
+   "height": 500,
+   "bytes": 11830
+  },
+  {
+   "id": "ol:8184308",
+   "src": "/versus-start/ol-8184308.webp",
+   "width": 322,
+   "height": 500,
+   "bytes": 67238
+  },
+  {
+   "id": "ol:15034167",
+   "src": "/versus-start/ol-15034167.webp",
+   "width": 309,
+   "height": 500,
+   "bytes": 15106
+  },
+  {
+   "id": "ol:13504465",
+   "src": "/versus-start/ol-13504465.webp",
+   "width": 309,
+   "height": 500,
+   "bytes": 37528
+  },
+  {
+   "id": "ol:8647605",
+   "src": "/versus-start/ol-8647605.webp",
+   "width": 321,
+   "height": 500,
+   "bytes": 25184
+  },
+  {
+   "id": "ol:11671711",
+   "src": "/versus-start/ol-11671711.webp",
+   "width": 333,
+   "height": 500,
+   "bytes": 2602
+  },
+  {
+   "id": "ol:13240247",
+   "src": "/versus-start/ol-13240247.webp",
+   "width": 322,
+   "height": 500,
+   "bytes": 35196
+  },
+  {
+   "id": "ol:15112510",
+   "src": "/versus-start/ol-15112510.webp",
+   "width": 336,
+   "height": 500,
+   "bytes": 19104
+  },
+  {
+   "id": "ol:11366820",
+   "src": "/versus-start/ol-11366820.webp",
+   "width": 312,
+   "height": 500,
+   "bytes": 15108
+  },
+  {
+   "id": "ol:2994463",
+   "src": "/versus-start/ol-2994463.webp",
+   "width": 323,
+   "height": 500,
+   "bytes": 10188
+  },
+  {
+   "id": "ol:10379484",
+   "src": "/versus-start/ol-10379484.webp",
+   "width": 304,
+   "height": 500,
+   "bytes": 13698
+  },
+  {
+   "id": "ol:12361233",
+   "src": "/versus-start/ol-12361233.webp",
+   "width": 322,
+   "height": 499,
+   "bytes": 27064
+  },
+  {
+   "id": "ol:15258997",
+   "src": "/versus-start/ol-15258997.webp",
+   "width": 341,
+   "height": 500,
+   "bytes": 40254
+  },
+  {
+   "id": "ol:7901586",
+   "src": "/versus-start/ol-7901586.webp",
+   "width": 324,
+   "height": 499,
+   "bytes": 15142
+  },
+  {
+   "id": "ol:13501577",
+   "src": "/versus-start/ol-13501577.webp",
+   "width": 325,
+   "height": 500,
+   "bytes": 26186
+  },
+  {
+   "id": "ol:15259645",
+   "src": "/versus-start/ol-15259645.webp",
+   "width": 300,
+   "height": 500,
+   "bytes": 21254
+  },
+  {
+   "id": "ol:14020771",
+   "src": "/versus-start/ol-14020771.webp",
+   "width": 310,
+   "height": 500,
+   "bytes": 32852
+  },
+  {
+   "id": "ol:15260241",
+   "src": "/versus-start/ol-15260241.webp",
+   "width": 311,
+   "height": 500,
+   "bytes": 7574
+  },
+  {
+   "id": "ol:15101895",
+   "src": "/versus-start/ol-15101895.webp",
+   "width": 326,
+   "height": 500,
+   "bytes": 10388
+  },
+  {
+   "id": "ol:15207062",
+   "src": "/versus-start/ol-15207062.webp",
+   "width": 302,
+   "height": 500,
+   "bytes": 16688
+  },
+  {
+   "id": "ol:12366091",
+   "src": "/versus-start/ol-12366091.webp",
+   "width": 333,
+   "height": 500,
+   "bytes": 14020
+  },
+  {
+   "id": "ol:14573310",
+   "src": "/versus-start/ol-14573310.webp",
+   "width": 338,
+   "height": 500,
+   "bytes": 51320
+  },
+  {
+   "id": "ol:15176378",
+   "src": "/versus-start/ol-15176378.webp",
+   "width": 347,
+   "height": 500,
+   "bytes": 19026
+  },
+  {
+   "id": "ol:15260261",
+   "src": "/versus-start/ol-15260261.webp",
+   "width": 324,
+   "height": 500,
+   "bytes": 56238
+  },
+  {
+   "id": "ol:14625981",
+   "src": "/versus-start/ol-14625981.webp",
+   "width": 309,
+   "height": 500,
+   "bytes": 27520
+  },
+  {
+   "id": "ol:9255640",
+   "src": "/versus-start/ol-9255640.webp",
+   "width": 303,
+   "height": 500,
+   "bytes": 56518
+  },
+  {
+   "id": "ol:13227532",
+   "src": "/versus-start/ol-13227532.webp",
+   "width": 342,
+   "height": 500,
+   "bytes": 21072
+  },
+  {
+   "id": "ol:8431207",
+   "src": "/versus-start/ol-8431207.webp",
+   "width": 325,
+   "height": 500,
+   "bytes": 50468
+  },
+  {
+   "id": "ol:9842773",
+   "src": "/versus-start/ol-9842773.webp",
+   "width": 300,
+   "height": 500,
+   "bytes": 9212
+  },
+  {
+   "id": "ol:12129236",
+   "src": "/versus-start/ol-12129236.webp",
+   "width": 322,
+   "height": 500,
+   "bytes": 26476
+  },
+  {
+   "id": "ol:8455453",
+   "src": "/versus-start/ol-8455453.webp",
+   "width": 330,
+   "height": 500,
+   "bytes": 20586
+  },
+  {
+   "id": "ol:8762084",
+   "src": "/versus-start/ol-8762084.webp",
+   "width": 311,
+   "height": 500,
+   "bytes": 25102
+  },
+  {
+   "id": "ol:10291008",
+   "src": "/versus-start/ol-10291008.webp",
+   "width": 327,
+   "height": 500,
+   "bytes": 24112
+  },
+  {
+   "id": "ol:9060452",
+   "src": "/versus-start/ol-9060452.webp",
+   "width": 333,
+   "height": 500,
+   "bytes": 60546
+  },
+  {
+   "id": "ol:15260250",
+   "src": "/versus-start/ol-15260250.webp",
+   "width": 311,
+   "height": 500,
+   "bytes": 13438
+  },
+  {
+   "id": "ol:9035555",
+   "src": "/versus-start/ol-9035555.webp",
+   "width": 324,
+   "height": 500,
+   "bytes": 29350
+  },
+  {
+   "id": "ol:10584873",
+   "src": "/versus-start/ol-10584873.webp",
+   "width": 340,
+   "height": 499,
+   "bytes": 27950
+  },
+  {
+   "id": "ol:15259454",
+   "src": "/versus-start/ol-15259454.webp",
+   "width": 323,
+   "height": 500,
+   "bytes": 28730
+  },
+  {
+   "id": "ol:8431703",
+   "src": "/versus-start/ol-8431703.webp",
+   "width": 325,
+   "height": 500,
+   "bytes": 13730
+  },
+  {
+   "id": "ol:1881622",
+   "src": "/versus-start/ol-1881622.webp",
+   "width": 315,
+   "height": 500,
+   "bytes": 16200
+  },
+  {
+   "id": "ol:3204999",
+   "src": "/versus-start/ol-3204999.webp",
+   "width": 301,
+   "height": 500,
+   "bytes": 20946
+  },
+  {
+   "id": "ol:8757118",
+   "src": "/versus-start/ol-8757118.webp",
+   "width": 318,
+   "height": 500,
+   "bytes": 24006
+  },
+  {
+   "id": "ol:14817659",
+   "src": "/versus-start/ol-14817659.webp",
+   "width": 303,
+   "height": 500,
+   "bytes": 21664
+  },
+  {
+   "id": "ol:2404583",
+   "src": "/versus-start/ol-2404583.webp",
+   "width": 303,
+   "height": 500,
+   "bytes": 33622
+  },
+  {
+   "id": "ol:6634325",
+   "src": "/versus-start/ol-6634325.webp",
+   "width": 329,
+   "height": 500,
+   "bytes": 34148
+  },
+  {
+   "id": "ol:12919316",
+   "src": "/versus-start/ol-12919316.webp",
+   "width": 300,
+   "height": 500,
+   "bytes": 15326
+  },
+  {
+   "id": "ol:9317292",
+   "src": "/versus-start/ol-9317292.webp",
+   "width": 309,
+   "height": 500,
+   "bytes": 10040
+  },
+  {
+   "id": "ol:9946794",
+   "src": "/versus-start/ol-9946794.webp",
+   "width": 301,
+   "height": 500,
+   "bytes": 43932
+  },
+  {
+   "id": "ol:13697879",
+   "src": "/versus-start/ol-13697879.webp",
+   "width": 307,
+   "height": 500,
+   "bytes": 44802
+  },
+  {
+   "id": "ol:15259625",
+   "src": "/versus-start/ol-15259625.webp",
+   "width": 300,
+   "height": 500,
+   "bytes": 21288
+  },
+  {
+   "id": "ol:12622194",
+   "src": "/versus-start/ol-12622194.webp",
+   "width": 333,
+   "height": 500,
+   "bytes": 18720
+  },
+  {
+   "id": "ol:902245",
+   "src": "/versus-start/ol-902245.webp",
+   "width": 300,
+   "height": 500,
+   "bytes": 28360
+  },
+  {
+   "id": "ol:8774341",
+   "src": "/versus-start/ol-8774341.webp",
+   "width": 375,
+   "height": 500,
+   "bytes": 28842
+  },
+  {
+   "id": "ol:766977",
+   "src": "/versus-start/ol-766977.webp",
+   "width": 333,
+   "height": 500,
+   "bytes": 15906
+  },
+  {
+   "id": "ol:7355949",
+   "src": "/versus-start/ol-7355949.webp",
+   "width": 319,
+   "height": 500,
+   "bytes": 25500
+  },
+  {
+   "id": "ol:13070736",
+   "src": "/versus-start/ol-13070736.webp",
+   "width": 362,
+   "height": 500,
+   "bytes": 26316
+  },
+  {
+   "id": "ol:14619264",
+   "src": "/versus-start/ol-14619264.webp",
+   "width": 355,
+   "height": 500,
+   "bytes": 35044
+  },
+  {
+   "id": "ol:15259850",
+   "src": "/versus-start/ol-15259850.webp",
+   "width": 303,
+   "height": 500,
+   "bytes": 16386
+  },
+  {
+   "id": "ol:10379958",
+   "src": "/versus-start/ol-10379958.webp",
+   "width": 318,
+   "height": 500,
+   "bytes": 21474
+  },
+  {
+   "id": "ol:15259953",
+   "src": "/versus-start/ol-15259953.webp",
+   "width": 315,
+   "height": 500,
+   "bytes": 17186
+  },
+  {
+   "id": "ol:10203056",
+   "src": "/versus-start/ol-10203056.webp",
+   "width": 326,
+   "height": 500,
+   "bytes": 25196
+  },
+  {
+   "id": "ol:14415996",
+   "src": "/versus-start/ol-14415996.webp",
+   "width": 302,
+   "height": 500,
+   "bytes": 27726
+  },
+  {
+   "id": "ol:6640045",
+   "src": "/versus-start/ol-6640045.webp",
+   "width": 331,
+   "height": 500,
+   "bytes": 26744
+  },
+  {
+   "id": "ol:910982",
+   "src": "/versus-start/ol-910982.webp",
+   "width": 327,
+   "height": 500,
+   "bytes": 42900
+  },
+  {
+   "id": "ol:10535430",
+   "src": "/versus-start/ol-10535430.webp",
+   "width": 323,
+   "height": 480,
+   "bytes": 27274
+  },
+  {
+   "id": "ol:15260273",
+   "src": "/versus-start/ol-15260273.webp",
+   "width": 324,
+   "height": 500,
+   "bytes": 29524
+  },
+  {
+   "id": "ol:15259683",
+   "src": "/versus-start/ol-15259683.webp",
+   "width": 300,
+   "height": 500,
+   "bytes": 27216
+  },
+  {
+   "id": "ol:15107573",
+   "src": "/versus-start/ol-15107573.webp",
+   "width": 336,
+   "height": 500,
+   "bytes": 15256
+  },
+  {
+   "id": "ol:9469976",
+   "src": "/versus-start/ol-9469976.webp",
+   "width": 304,
+   "height": 500,
+   "bytes": 28316
+  }
+ ]
+}

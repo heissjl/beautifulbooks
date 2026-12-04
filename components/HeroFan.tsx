@@ -10,6 +10,7 @@ import { pickHeroPick } from '@/lib/herofan';
 import type { CollectionRing, HeroRing } from '@/lib/heroring';
 import { tileTitle } from '@/lib/normalize';
 import { rich, useT } from './i18n';
+import { coverHref } from '@/lib/coverlink';
 
 /**
  * Seven covers on a turning ring beside the headline (ROADMAP 1.9). It began
@@ -69,7 +70,7 @@ function WorkRing({ ring: { workId, title: fullTitle, author, coverIds }, classN
 /**
  * One collection (ROADMAP 6.59). Each cover is its own link and opens that
  * cover on its book's wall, as a tile of the collection wall does
- * (`/book/<id>?cover=`); the caption, and a click anywhere else on the ring,
+ * (`/book/<id>#cover=`, `lib/coverlink.ts`); the caption, and a click anywhere else on the ring,
  * open the collection. Links cannot nest, so the ring's own click goes
  * through the router, and the caption is the link a keyboard reaches.
  */
@@ -88,7 +89,7 @@ function CollectionRingView({ ring: { slug, title, covers }, className }: { ring
           faces={covers.map(c => (
             <Link
               key={c.coverId}
-              href={`/book/${c.workId}?cover=${encodeURIComponent(c.coverId)}`}
+              href={coverHref(c.workId, c.coverId)}
               aria-label={t('{title} by {author}', { title: tileTitle(c.title), author: c.author })}
               title={t('{title} by {author}', { title: tileTitle(c.title), author: c.author })}
               className="block h-full w-full rounded-[4px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"

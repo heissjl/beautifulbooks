@@ -29,6 +29,7 @@ import { SCENE_FIRST_ROW, useLoadingScene } from '@/components/useLoadingScene';
 import { useIsDesktop } from '@/components/useIsDesktop';
 import { useMarket } from '@/components/useMarket';
 import { useIsbnCovers } from '@/components/useIsbnCovers';
+import { useCoverFromHash } from '@/components/useCoverFromHash';
 import { useWorkPages } from '@/components/useWorkPages';
 import { useSimilarCovers } from '@/components/useSimilarCovers';
 import { useWorkPreview } from '@/components/useWorkPreview';
@@ -40,6 +41,7 @@ import { useBookSignal, useReportVerdict, VerdictReport } from './useInsights';
 import { buyLinksIn, commissionNote, isWordsProvider, searchFacts, searchLinksFor, titleSearchLinksIn, trackedBuyHref, trackedSearchHref, type WordsQuery } from '@/lib/buylinks';
 import { linkPlan, orderEditionsForMarket } from '@/lib/linkplan';
 import { coverIdFromSegment, coverUrlFor } from '@/lib/coverurl';
+import { coverFragment, coverHref } from '@/lib/coverlink';
 import type { WorkCollectionLink } from '@/lib/collections';
 import decadePages from '@/data/decade-pages.json';
 import { VERDICT_LEAD } from '@/lib/verdicts';
@@ -228,6 +230,12 @@ function BookDetail({ collections }: { collections: WorkCollectionLink[] }) {
     path kept winning.
   */
   const routeCover = coverIdFromSegment(typeof params.coverId === 'string' ? params.coverId : undefined);
+  /*
+    Internal links name the cover in the fragment (`#cover=`, ROADMAP 6.107
+    Teil B: a query made every tile a separate address for Google). The hook
+    moves it into `?cover=` at once; until then it selects as the query would.
+  */
+  const hashCover = useCoverFromHash();
 
   const editionIdsByIsbn = useMemo(() => {
     const map = new Map<string, string[]>();
@@ -270,11 +278,18 @@ function BookDetail({ collections }: { collections: WorkCollectionLink[] }) {
     return pages.merged.covers.find(c => c.editionIds.some(id => wanted.has(id)))?.id ?? null;
   }, [isbnWanted, pages.merged, editionIdsByIsbn]);
 
-  const selectedId = searchParams.get('cover') ?? routeCover ?? coverForIsbn;
+  const selectedId = searchParams.get('cover') ?? hashCover ?? routeCover ?? coverForIsbn;
   // The cover the page was opened with leads its fold group (a collection tile,
   // a shared link). Only that one: a later click picks among the tiles already
   // there, so the wall is not folded again on every selection.
-  const [openedWith] = useState<string | null>(() => searchParams.get('cover') ?? routeCover);
+  const [openedWith, setOpenedWith] = useState<string | null>(() => searchParams.get('cover') ?? routeCover);
+  /*
+    A fragment is read only after hydration (the server never sees one), so the cover it names
+    takes the lead on that render — derived state, set during render, not in an effect. Only
+    while nothing is selected in the query: a `#cover=` clicked later in the visit (the verdict
+    preview) is a selection like any other and must not refold the wall.
+  */
+  if (openedWith === null && hashCover && !searchParams.get('cover')) setOpenedWith(hashCover);
 
   // Which ISBN to ask about is decided on the catalogue alone. Retail covers
   // never change *which edition* is being looked at, and deriving the
@@ -714,7 +729,7 @@ function SimilarCovers({ coverId, query }: { coverId: string; query: string }) {
         {similar.map(match => (
           <li key={match.coverId} className="min-w-0">
             <Link
-              href={`/book/${match.workId}?cover=${encodeURIComponent(match.coverId)}${query ? `&q=${encodeURIComponent(query)}` : ''}`}
+              href={coverHref(match.workId, match.coverId, query ? new URLSearchParams({ q: query }) : undefined)}
               className="group block"
               title={`${match.title} — ${match.author}`}
             >
@@ -1258,7 +1273,7 @@ function VerdictNote({ verdict, hint }: {
   return (
     <div className="mb-4 flex items-start gap-3">
       <a
-        href={`?cover=${encodeURIComponent(verdict.cover.id)}`}
+        href={coverFragment(verdict.cover.id)}
         className="shrink-0"
         aria-label={catalogue ? t('See Open Library’s cover for this ISBN') : t('See the publisher’s current image for this ISBN')}
       >
