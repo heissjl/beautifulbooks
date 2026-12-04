@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { PIN_MARGIN, PIN_SIZE, pinCount, pinLayout, pinTitleLines, pinTitleSize, type Rect } from '../pinlayout';
+import { PIN_CREDIT_CHARS, PIN_CREDIT_LINES_MAX, PIN_MARGIN, PIN_SIZE, pinCount, pinCredits, pinLayout, pinTitleLines, pinTitleSize, type Rect } from '../pinlayout';
 
 const overlaps = (a: Rect, b: Rect) =>
   a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height;
@@ -94,5 +94,32 @@ describe('pinCount', () => {
     expect(pinCount(6)).toBe(6);
     expect(pinCount(5)).toBe(0);
     expect(pinCount(0)).toBe(0);
+  });
+});
+
+describe('the credits on a pin picture name every artist of the covers shown (Julian, 2026-12-04)', () => {
+  const nine = ['Ron Walotsky', 'Robert Pepper', 'Gervasio Gallardo', 'Gervasio Gallardo', 'Sheryl Slavitt', undefined, 'Ray Cruz', 'Donna Violetti', 'Bob Pepper'];
+  it('lists each name once, all of them, with the source, and wraps instead of cutting', () => {
+    const c = pinCredits(nine, 'ISFDB');
+    expect(c.text).toBe('Cover art: Ron Walotsky, Robert Pepper, Gervasio Gallardo, Sheryl Slavitt, Ray Cruz, Donna Violetti and Bob Pepper (ISFDB)');
+    expect(c.text).not.toContain('and others');
+    expect(c.lines).toBe(2);
+  });
+  it('says nothing when no cover has a credit, one line for one name', () => {
+    expect(pinCredits([undefined, undefined])).toEqual({ text: '', lines: 0 });
+    expect(pinCredits(['Chris Moore'], 'ISFDB')).toEqual({ text: 'Cover art: Chris Moore (ISFDB)', lines: 1 });
+  });
+  it('gives the covers less room for every further line of credits', () => {
+    const one = pinLayout(9, { credits: true, creditLines: 1, titleLines: 1 });
+    const two = pinLayout(9, { credits: true, creditLines: 2, titleLines: 1 });
+    expect(two.tiles[0].height).toBeLessThan(one.tiles[0].height);
+    expect(two.foot.height).toBeGreaterThan(one.foot.height);
+  });
+  it('ends in "and others" only past three lines', () => {
+    const many = Array.from({ length: 20 }, (_, i) => `Artist Number ${i + 1}`);
+    const c = pinCredits(many, 'ISFDB');
+    expect(c.lines).toBe(PIN_CREDIT_LINES_MAX);
+    expect(c.text).toMatch(/and others \(ISFDB\)$/);
+    expect(c.text.length).toBeLessThanOrEqual(PIN_CREDIT_CHARS * PIN_CREDIT_LINES_MAX);
   });
 });

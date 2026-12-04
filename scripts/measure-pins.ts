@@ -63,11 +63,13 @@ async function probe(url: string): Promise<Probe> {
   if (!res.ok || !type.startsWith('image/')) throw new Error(`${url}: ${res.status} ${type} ${bytes.toString('utf8').slice(0, 200)}`);
 
   const covers = Number(res.headers.get('x-pin-covers') ?? 0);
-  const credits = res.headers.get('x-pin-credits') === '1';
+  // The number of credit lines (2026-12-04; before, 1 meant one line).
+  const creditLines = Number(res.headers.get('x-pin-credits') ?? 0);
+  const credits = creditLines > 0;
   const titleLines = res.headers.get('x-pin-title-lines') ?? '?';
   const compare = res.headers.get('x-pin-format') === 'compare';
   const C = compare ? compareLayoutSized(Number(res.headers.get('x-pin-title-size') ?? 60), titleLines === '1' ? 1 : 2) : null;
-  const L = C ?? pinLayout((covers >= 9 ? 9 : 6) as PinCount, { credits, titleLines: titleLines === '1' ? 1 : 2 });
+  const L = C ?? pinLayout((covers >= 9 ? 9 : 6) as PinCount, { credits, creditLines, titleLines: titleLines === '1' ? 1 : 2 });
   const { data, info } = await sharp(bytes).removeAlpha().raw().toBuffer({ resolveWithObject: true });
   const px = new Uint8Array(data.buffer, data.byteOffset, data.byteLength);
   const w = info.width;
