@@ -4,7 +4,7 @@ import { asJpeg, DISPLAY, loadCovers, OG, ogFonts, TEXT, Wordmark } from '@/app/
 import { ARTWORK_HEIGHT, ARTWORK_WIDTH, distinctArtwork } from '@/lib/artwork';
 import { mosaicGround } from '@/lib/inspiration/mosaicground';
 import { orderPinCovers, pinCoverKey } from '@/lib/pins';
-import { isSoft, sharpFirst, sharpnessRatio } from '@/lib/sharpness';
+import { isSoft, sharpFirst, sharpnessRatio } from '@/lib/coversharpness';
 import { PIN_SIZE, pinCount, pinCredits, pinLayout, pinTitleLines, pinTitleSize, type PinCount, type Rect } from '@/lib/pinlayout';
 import { SITE_URL } from '@/lib/seo';
 
@@ -110,14 +110,14 @@ async function loadTiles(covers: readonly PinCover[], want: number, tile: Rect, 
     if (!src) return null;
     return { src: await cut(src, tile), credit: c.credit, key: pinCoverKey(c.url), raster: distinct ? await artworkRaster(src) : undefined, soft: await softScan(src) };
   }));
-  // A soft scan stands back behind the sharp ones and is drawn only when too few sharp ones came (lib/sharpness.ts).
+  // A soft scan stands back behind the sharp ones and is drawn only when too few sharp ones came (lib/coversharpness.ts).
   const tiles = sharpFirst(got.filter((g): g is Tile => g !== null), t => t.soft);
   return { tiles: (distinct ? distinctArtwork(tiles, t => t.raster, 6) : tiles).slice(0, want), failed: asked.length - tiles.length };
 }
 
 interface Tile { src: string; credit?: string; key: string; raster?: Uint8Array; soft: boolean }
 
-/** Whether a scan is blurred (`lib/sharpness.ts`): its detail at 200 × 300 against 100 × 150; a scan that does not decode is not called soft. */
+/** Whether a scan is blurred (`lib/coversharpness.ts`): its detail at 200 × 300 against 100 × 150; a scan that does not decode is not called soft. */
 async function softScan(dataUrl: string): Promise<boolean> {
   try {
     const bytes = Buffer.from(dataUrl.slice(dataUrl.indexOf(',') + 1), 'base64');
