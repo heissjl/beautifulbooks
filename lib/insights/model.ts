@@ -222,13 +222,98 @@ export const KNOWN_BOT_DAYS: Readonly<Record<string, ReadonlyArray<GuardRoute>>>
  */
 export const BOT_DAY_MIN_REJECTED = 50;
 
+/**
+ * A scraper that passes the guard (a real browser clicking real links, 19/20
+ * Oct and 4 Nov: 38,000 to 93,000 `/go/` requests) still leaves one trace: it
+ * clicks shop links without opening book pages, and only a book page carries
+ * them. A day's clicks are left out when there are at least
+ * BOT_DAY_MIN_CLICKS of them and more than CLICKS_PER_VISIT_BOT for every
+ * book page visit the browser signal counted. Measured before (2026-11-08):
+ * every other day since 21 Oct had at most 19 clicks; the floor keeps a reader
+ * whose blocker stops the signal from erasing their own clicks, the ratio
+ * keeps a real rush of readers (a Reddit post) in the count.
+ */
+export const BOT_DAY_MIN_CLICKS = 100;
+export const CLICKS_PER_VISIT_BOT = 10;
+
+/**
+ * A scraper whose browser runs the page's script would also pass the guard on
+ * `/api/seen` (its beacon is same-origin) and fill the visits, searches and
+ * channels. Its trace there is the size of the day: the one measured (16–18
+ * Oct, before the guard) sent 974 to 1,800 signals a day against 2 to 52 on
+ * readers' days. A day's signals are left out when there are at least
+ * SIGNAL_SPIKE_MIN of them and more than SIGNAL_SPIKE_FACTOR times the median
+ * day of the range. The day stays named under the tiles, so a real rush that
+ * trips this is seen, not lost.
+ */
+export const SIGNAL_SPIKE_MIN = 300;
+export const SIGNAL_SPIKE_FACTOR = 15;
+
+/** The median of the counts, 0 for none. */
+export function median(values: ReadonlyArray<number>): number {
+  if (values.length === 0) return 0;
+  const sorted = [...values].sort((a, b) => a - b);
+  const mid = Math.floor(sorted.length / 2);
+  return sorted.length % 2 === 1 ? (sorted[mid] ?? 0) : ((sorted[mid - 1] ?? 0) + (sorted[mid] ?? 0)) / 2;
+}
+
+/** One day as the baseline for `signalsSpike` sees it. */
+export interface SignalDay {
+  day: string;
+  /** Signals counted that day. */
+  seen: number;
+  /** Signals the guard turned away that day. */
+  rejected: number;
+}
+
+/**
+ * The usual day the signal spikes are held against: the median of the days
+ * that hold signals and are not bot days already (turned away more than
+ * counted, or in KNOWN_BOT_DAYS). Empty days are left out, so a range from
+ * before the counting began does not make every busy day a spike; known bot
+ * days are left out, so a scraper that ran for days does not raise the bar it
+ * is measured against. The report passes the range and the range before it
+ * together, so a scraper needs more than half of both to hide.
+ */
+export function usualSignalDay(days: ReadonlyArray<SignalDay>): number {
+  return median(days.filter(d => d.seen > 0 && !seenFlooded(d.rejected, d.seen) && !KNOWN_BOT_DAYS[d.day]?.includes('seen')).map(d => d.seen));
+}
+
+function seenFlooded(rejected: number, counted: number): boolean {
+  return rejected >= BOT_DAY_MIN_REJECTED && rejected > counted;
+}
+
+/** The signals the guard turned away on a day, from its guard hash. */
+export function seenRejected(hash: DayHash | null | undefined): number {
+  let total = 0;
+  for (const [field, value] of Object.entries(hash ?? {})) if (parseGuardField(field)?.route === 'seen') total += count(value);
+  return total;
+}
+
+/** Whether a day's signals stand too far above the range's usual day to be readers'. */
+export function signalsSpike(signals: number, usual: number): boolean {
+  return signals >= SIGNAL_SPIKE_MIN && signals > SIGNAL_SPIKE_FACTOR * usual;
+}
+
+/** Whether a day's clicks outrun its book page visits too far to be readers'. */
+export function clicksOutrunVisits(clicks: number, visits: number): boolean {
+  return clicks >= BOT_DAY_MIN_CLICKS && clicks > CLICKS_PER_VISIT_BOT * visits;
+}
+
 export interface GuardDay {
   day: string;
   /** Requests the guard turned away, per route. */
   rejected: Record<GuardRoute, number>;
   /** What was counted that day: clicks through `/go/`, signals through `/api/seen`. */
   counted: Record<GuardRoute, number>;
-  /** At least BOT_DAY_MIN_REJECTED turned away and more than counted on either route, or a day in KNOWN_BOT_DAYS. */
+  /** Book page visits the browser signal counted: the measure the clicks are held against. */
+  visits: number;
+  /**
+   * At least BOT_DAY_MIN_REJECTED turned away and more than counted on either
+   * route, clicks that outrun the book page visits (`clicksOutrunVisits`),
+   * signals far above the range's median day (`signalsSpike`), or a day in
+   * KNOWN_BOT_DAYS.
+   */
   bot: boolean;
 }
 
@@ -245,12 +330,22 @@ export interface GuardSummary {
 /**
  * Adds up the guard hashes of the given days against what was counted on
  * them. `counted` is per day, in the order of `days` — the clicks' and the
- * signals' totals the report has already summed.
+ * signals' totals the report has already summed — and `visits`, the book
+ * page visits among those signals, in the same order. `usual` is the
+ * baseline for the signal spikes (`usualSignalDay`); left out, it comes from
+ * these days alone.
  */
-export function summarizeGuard(days: string[], hashes: ReadonlyArray<DayHash | null>, counted: ReadonlyArray<Record<GuardRoute, number>>): GuardSummary {
+export function summarizeGuard(
+  days: string[],
+  hashes: ReadonlyArray<DayHash | null>,
+  counted: ReadonlyArray<Record<GuardRoute, number>>,
+  visits: ReadonlyArray<number> = [],
+  usual?: number,
+): GuardSummary {
   const rejected: Record<GuardRoute, number> = { go: 0, seen: 0 };
   const byReason = Object.fromEntries(REJECTIONS.map(r => [r, 0])) as Record<Rejection, number>;
   const botDaysOn: Record<GuardRoute, string[]> = { go: [], seen: [] };
+  const usualSignals = usual ?? usualSignalDay(days.map((day, i) => ({ day, seen: counted[i]?.seen ?? 0, rejected: seenRejected(hashes[i]) })));
   const perDay = days.map((day, i) => {
     const dayRejected: Record<GuardRoute, number> = { go: 0, seen: 0 };
     for (const [field, value] of Object.entries(hashes[i] ?? {})) {
@@ -262,12 +357,17 @@ export function summarizeGuard(days: string[], hashes: ReadonlyArray<DayHash | n
       byReason[f.reason] += k;
     }
     const dayCounted = counted[i] ?? { go: 0, seen: 0 };
-    for (const route of ['go', 'seen'] as const) {
+    const dayVisits = visits[i] ?? 0;
+    // Signals first: when they are a bot's, its book visits cannot vouch for the clicks.
+    for (const route of ['seen', 'go'] as const) {
       const flooded = dayRejected[route] >= BOT_DAY_MIN_REJECTED && dayRejected[route] > dayCounted[route];
-      if (flooded || KNOWN_BOT_DAYS[day]?.includes(route)) botDaysOn[route].push(day);
+      const outrun = route === 'go'
+        ? clicksOutrunVisits(dayCounted.go, botDaysOn.seen.includes(day) ? 0 : dayVisits)
+        : signalsSpike(dayCounted.seen, usualSignals);
+      if (flooded || outrun || KNOWN_BOT_DAYS[day]?.includes(route)) botDaysOn[route].push(day);
     }
     const bot = botDaysOn.go.includes(day) || botDaysOn.seen.includes(day);
-    return { day, rejected: dayRejected, counted: dayCounted, bot };
+    return { day, rejected: dayRejected, counted: dayCounted, visits: dayVisits, bot };
   });
   return { perDay, rejected, byReason, botDays: perDay.filter(d => d.bot).map(d => d.day), botDaysOn };
 }
