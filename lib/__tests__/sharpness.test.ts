@@ -1,38 +1,30 @@
 import { describe, expect, it } from 'vitest';
-import { BLURRED_BELOW, sharpness } from '../sharpness';
+import { isSoft, laplacianVariance, sharpFirst, sharpnessRatio, SOFT_RATIO } from '../sharpness';
 
-/** Vertical stripes `period` px wide whose edges are `ramp` px wide (1 = a hard edge), optionally only in the left half. */
-function stripes(size: number, period: number, ramp: number, leftOnly = false) {
-  const rgba = new Uint8Array(size * size * 4);
-  for (let y = 0; y < size; y++) {
-    for (let x = 0; x < size; x++) {
-      const inStripe = !leftOnly || x < size / 2;
-      const pos = x % (2 * period);
-      // 0 → 255 over `ramp` px at each stripe boundary.
-      const up = Math.min(1, pos / ramp);
-      const down = Math.min(1, Math.max(0, (pos - period) / ramp));
-      const v = inStripe ? Math.round(255 * (up - down)) : 120;
-      const i = (y * size + x) * 4;
-      rgba[i] = v; rgba[i + 1] = v; rgba[i + 2] = v; rgba[i + 3] = 255;
-    }
-  }
-  return { width: size, height: size, rgba };
-}
+const W = 20;
+const H = 30;
+/** A checkerboard of 1-pixel squares: all detail sits at full scale. */
+const fine = Array.from({ length: W * H }, (_, i) => ((i % W) + Math.floor(i / W)) % 2 ? 255 : 0);
+/** Its half-scale raster: the squares average out to grey. */
+const fineHalf = Array.from({ length: (W / 2) * (H / 2) }, () => 128);
+/** A smooth ramp: little detail at either scale. */
+const ramp = (w: number, h: number) => Array.from({ length: w * h }, (_, i) => Math.floor(((i % w) / w) * 255));
 
-describe('sharpness (5.11a): is the photo shaken, without asking a model', () => {
-  it('scores hard edges high and edges spread over eight pixels low', () => {
-    expect(sharpness(stripes(240, 20, 1))).toBeGreaterThan(0.9);
-    const soft = sharpness(stripes(240, 20, 8));
-    expect(soft).toBeLessThan(BLURRED_BELOW);
-    expect(soft).toBeGreaterThan(0.2);
+describe('soft scans (2026-12-04)', () => {
+  it('measures no detail in a flat raster', () => {
+    expect(laplacianVariance(new Array(W * H).fill(90), W, H)).toBe(0);
   });
-
-  it('judges a photo by its sharpest tiles: sharp in one half is sharp', () => {
-    expect(sharpness(stripes(240, 20, 1, true))).toBeGreaterThan(0.9);
+  it('does not call a raster with detail only at full scale soft, nor one with no detail at half scale', () => {
+    expect(sharpnessRatio(fine, fineHalf, W, H)).toBe(Infinity);
+    expect(isSoft(sharpnessRatio(fine, fineHalf, W, H))).toBe(false);
   });
-
-  it('says 1 where there is no edge to judge by', () => {
-    const flat = { width: 240, height: 240, rgba: new Uint8Array(240 * 240 * 4).fill(128) };
-    expect(sharpness(flat)).toBe(1);
+  it('calls a raster soft when half scale holds far more detail than full scale', () => {
+    const coarse = Array.from({ length: (W / 2) * (H / 2) }, (_, i) => ((i % (W / 2)) + Math.floor(i / (W / 2))) % 2 ? 255 : 0);
+    const r = sharpnessRatio(ramp(W, H), coarse, W, H);
+    expect(r).toBeLessThan(SOFT_RATIO);
+    expect(isSoft(r)).toBe(true);
+  });
+  it('puts sharp candidates first and keeps soft ones as a fallback, in order', () => {
+    expect(sharpFirst(['a', 'B', 'c', 'D'], s => s === s.toUpperCase())).toEqual(['a', 'c', 'B', 'D']);
   });
 });

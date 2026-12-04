@@ -1,79 +1,44 @@
 /**
- * How sharp a photo is, without a model (ROADMAP 5.11a). Pure; works on a
- * decoded image.
- *
- * A sharp edge changes brightness within a pixel or two; a blurred one
- * spreads the same change over several. So the strongest changes between
- * direct neighbours are compared with the strongest changes four pixels
- * apart: sharp, the two are close (a ratio of 0.5 and more); blurred, the
- * neighbour changes are a fraction of the wider ones (towards 0.25).
- * Strongest, not mean — the mean is the same for both, a ramp merely has
- * more pixels that change a little.
- *
- * Measured tile by tile, and the photo is as sharp as its sharpest tiles
- * (the 90th percentile): a cover held in the hand in front of an unsharp
- * shop is a sharp photo, and over the whole picture it scored lower than the
- * shaken shelf (0.28 against 0.31, test set 2026-10-04). A shaken photo is
- * the one where even the best tiles are soft.
+ * Is a cover scan soft? (Julian, 2026-12-04, in the Cockpit: „cover 7 ist sehr unscharf … allgemein checken wie das
+ * verhindert werden kann".) A blurred scan has little detail at full scale compared with half scale: the variance of
+ * the Laplacian at 200 × 300 divided by the same at 100 × 150. Measured that day on Open Library's L images: the six
+ * Penguin black-band scans Julian called blurry gave 0.22–0.27, sharp scans 0.57–1.04, and flat designs that are not
+ * blurred (a plain green Penguin, an empty yellow cover) 1.28 and 5.0 — so a flat cover is not taken for a soft one,
+ * which a plain Laplacian threshold would do. Pure; the picture code hands in the two greyscale rasters.
  */
-import type { RgbaImage } from './imagehash';
 
-/**
- * Below this a photo counts as blurred. On the test set the one shaken photo
- * scores 0.33 and the other thirteen 0.44–0.74; 0.38 lies between. One
- * blurred example is thin evidence, so this may warn a reader and must not
- * turn a photo away.
- */
-export const BLURRED_BELOW = 0.38;
+/** Below this ratio a scan counts as soft: midway between the blurry (≤ 0.27) and the sharp (≥ 0.57) scans measured. */
+export const SOFT_RATIO = 0.4;
 
-const GRID = 12;
-/** A tile needs a real edge in it to say anything: the strongest wide change at least this (of 255). */
-const MIN_CONTRAST = 40;
-
-/** The 99th percentile of 0..255 values, from a histogram. */
-function top(hist: Uint32Array, count: number): number {
-  let left = Math.ceil(count * 0.01);
-  for (let v = 255; v >= 0; v--) {
-    left -= hist[v];
-    if (left <= 0) return v;
-  }
-  return 0;
-}
-
-/** Between about 0.25 (blurred) and 1 (sharp); 1 for a picture with no edge to judge by. */
-export function sharpness(img: RgbaImage): number {
-  const { width, height, rgba } = img;
-  const lum = new Uint8Array(width * height);
-  for (let i = 0; i < width * height; i++) lum[i] = (rgba[i * 4] * 299 + rgba[i * 4 + 1] * 587 + rgba[i * 4 + 2] * 114) / 1000;
-  const bw = Math.floor(width / GRID);
-  const bh = Math.floor(height / GRID);
-  if (bw < 8 || bh < 8) return 1;
-  const tiles: number[] = [];
-  const near = new Uint32Array(256);
-  const far = new Uint32Array(256);
-  for (let by = 0; by < GRID; by++) {
-    for (let bx = 0; bx < GRID; bx++) {
-      let worst = Infinity;
-      // Across and down: a shaken hand blurs along one direction, and the weaker one counts.
-      for (const [dx, dy] of [[1, 0], [0, 1]] as const) {
-        near.fill(0);
-        far.fill(0);
-        let count = 0;
-        for (let y = by * bh; y < (by + 1) * bh - 4 * dy; y++) {
-          for (let x = bx * bw; x < (bx + 1) * bw - 4 * dx; x++) {
-            const i = y * width + x;
-            near[Math.abs(lum[i + dy * width + dx] - lum[i])]++;
-            far[Math.abs(lum[i + 4 * (dy * width + dx)] - lum[i])]++;
-            count++;
-          }
-        }
-        const wide = top(far, count);
-        if (wide >= MIN_CONTRAST) worst = Math.min(worst, top(near, count) / wide);
-      }
-      if (worst !== Infinity) tiles.push(worst);
+/** Variance of the 4-neighbour Laplacian over a greyscale raster, the border left out. */
+export function laplacianVariance(grey: ArrayLike<number>, width: number, height: number): number {
+  let sum = 0;
+  let sum2 = 0;
+  let n = 0;
+  for (let y = 1; y < height - 1; y++) {
+    for (let x = 1; x < width - 1; x++) {
+      const i = y * width + x;
+      const l = 4 * grey[i] - grey[i - 1] - grey[i + 1] - grey[i - width] - grey[i + width];
+      sum += l;
+      sum2 += l * l;
+      n++;
     }
   }
-  if (tiles.length === 0) return 1;
-  tiles.sort((a, b) => a - b);
-  return tiles[Math.min(tiles.length - 1, Math.floor(tiles.length * 0.9))];
+  return n === 0 ? 0 : sum2 / n - (sum / n) ** 2;
+}
+
+/** Detail at full scale over detail at half scale; a scan without any detail at half scale is not called soft. */
+export function sharpnessRatio(full: ArrayLike<number>, half: ArrayLike<number>, width: number, height: number): number {
+  const a = laplacianVariance(full, width, height);
+  const b = laplacianVariance(half, Math.floor(width / 2), Math.floor(height / 2));
+  return b <= 0 ? Infinity : a / b;
+}
+
+export function isSoft(ratio: number): boolean {
+  return ratio < SOFT_RATIO;
+}
+
+/** Sharp candidates first, soft ones after them, each group in its own order: a soft scan is drawn only when too few sharp ones came. */
+export function sharpFirst<T>(items: readonly T[], soft: (t: T) => boolean): T[] {
+  return [...items.filter(t => !soft(t)), ...items.filter(t => soft(t))];
 }

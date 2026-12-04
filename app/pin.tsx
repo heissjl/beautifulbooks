@@ -4,6 +4,7 @@ import { asJpeg, DISPLAY, loadCovers, OG, ogFonts, TEXT, Wordmark } from '@/app/
 import { ARTWORK_HEIGHT, ARTWORK_WIDTH, distinctArtwork } from '@/lib/artwork';
 import { mosaicGround } from '@/lib/inspiration/mosaicground';
 import { orderPinCovers, pinCoverKey } from '@/lib/pins';
+import { isSoft, sharpFirst, sharpnessRatio } from '@/lib/sharpness';
 import { PIN_SIZE, pinCount, pinCredits, pinLayout, pinTitleLines, pinTitleSize, type PinCount, type Rect } from '@/lib/pinlayout';
 import { SITE_URL } from '@/lib/seo';
 
@@ -42,11 +43,12 @@ export const PIN_ADDRESS = 'BuyItsCovers.com';
  * candidate is asked at once, each with the whole budget, and the first
  * `want` that came are drawn in the wall's order; the picture is then drawn
  * at 16 s at the latest, inside the function's 30 s with the generator and
- * `sharp` after it. Twelve candidates for nine tiles: the wall card asks
- * fourteen at once, the poster nine.
+ * `sharp` after it. Fifteen candidates for nine tiles (twelve until
+ * 2026-12-04, when soft scans began to stand back and the black-band wall ran
+ * out of sharp ones): the wall card asks fourteen at once, the poster nine.
  */
 const BUDGET_MS = 16000;
-const CANDIDATES = 12;
+const CANDIDATES = 15;
 /** A work's pin drops repeated pictures, so it asks for more: the route hands eighteen. */
 const DISTINCT_CANDIDATES = 18;
 
@@ -106,13 +108,26 @@ async function loadTiles(covers: readonly PinCover[], want: number, tile: Rect, 
   const got = await Promise.all(asked.map(async (c): Promise<Tile | null> => {
     const [src] = await loadCovers([c.url], 1, BUDGET_MS);
     if (!src) return null;
-    return { src: await cut(src, tile), credit: c.credit, key: pinCoverKey(c.url), raster: distinct ? await artworkRaster(src) : undefined };
+    return { src: await cut(src, tile), credit: c.credit, key: pinCoverKey(c.url), raster: distinct ? await artworkRaster(src) : undefined, soft: await softScan(src) };
   }));
-  const tiles = got.filter((g): g is Tile => g !== null);
+  // A soft scan stands back behind the sharp ones and is drawn only when too few sharp ones came (lib/sharpness.ts).
+  const tiles = sharpFirst(got.filter((g): g is Tile => g !== null), t => t.soft);
   return { tiles: (distinct ? distinctArtwork(tiles, t => t.raster, 6) : tiles).slice(0, want), failed: asked.length - tiles.length };
 }
 
-interface Tile { src: string; credit?: string; key: string; raster?: Uint8Array }
+interface Tile { src: string; credit?: string; key: string; raster?: Uint8Array; soft: boolean }
+
+/** Whether a scan is blurred (`lib/sharpness.ts`): its detail at 200 × 300 against 100 × 150; a scan that does not decode is not called soft. */
+async function softScan(dataUrl: string): Promise<boolean> {
+  try {
+    const bytes = Buffer.from(dataUrl.slice(dataUrl.indexOf(',') + 1), 'base64');
+    const grey = (w: number, h: number) => sharp(bytes).removeAlpha().greyscale().resize(w, h, { fit: 'cover' }).raw().toBuffer();
+    const [full, half] = await Promise.all([grey(200, 300), grey(100, 150)]);
+    return isSoft(sharpnessRatio(full, half, 200, 300));
+  } catch {
+    return false;
+  }
+}
 
 /** The small raster `lib/artwork.ts` compares, a scan's plain margin trimmed first; none when the picture does not decode. */
 async function artworkRaster(dataUrl: string): Promise<Uint8Array | undefined> {
@@ -196,6 +211,8 @@ export async function pinPicture(given: PinInput): Promise<Response> {
   picture.headers.set('X-Pin-Covers', String(tiles.length));
   // Which covers stand in the tiles, left to right and top to bottom: the keys `?without=` takes.
   picture.headers.set('X-Pin-Tiles', tiles.map(t => t.key).join(','));
+  // Soft scans drawn anyway, because too few sharp ones came: the Cockpit and the probe can name them.
+  picture.headers.set('X-Pin-Soft', tiles.filter(t => t.soft).map(t => t.key).join(','));
   picture.headers.set('X-Pin-Credits', String(credits ? creditLines : 0));
   picture.headers.set('X-Pin-Title-Lines', String(titleLines));
   return picture;
