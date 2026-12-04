@@ -1,7 +1,6 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import Image from 'next/image';
 import AddToWall from '@/components/AddToWall';
 import Link from '@/components/Link';
 import ShareMenu from '@/components/ShareMenu';
@@ -205,7 +204,14 @@ export default function Versus({ initialPairs = [], walls = false }: { initialPa
   */
   const [lastPair, setLastPair] = useState<Pair | null>(null);
   const [seen, setSeen] = useState<readonly string[]>([]);
-  const [loaded, setLoaded] = useState<Loaded | null>(null);
+  /*
+    The first pair that came with the page is on screen from the first render (6.82a), so the
+    server's HTML carries its two pictures and the browser asks for them while it reads the page.
+    It used to wait for the effect below, after hydration: measured 2026-12-04, the covers were
+    first asked for at 1.0 s on a page that had arrived in 0.14 s. The effect then finds the same
+    pair in the seeded cache and sets it again, which changes nothing on screen.
+  */
+  const [loaded, setLoaded] = useState<Loaded | null>(() => (initialPairs[0] ? { pair: initialPairs[0], request: 0 } : null));
   const [sending, setSending] = useState(false);
   const [leaving, setLeaving] = useState<Leaving | null>(null);
   const [lastPick, setLastPick] = useState<(Chosen & { src: string }) | null>(null);
@@ -368,14 +374,19 @@ export default function Versus({ initialPairs = [], walls = false }: { initialPa
                       } ${lost ? 'scale-95 opacity-25 motion-reduce:scale-100' : ''}`}
                     >
                       {side ? (
-                        <Image
+                        /*
+                          A plain img, not next/image (6.82a): with `unoptimized`, next/image appends
+                          `dpl=<deployment>` to every local address, so the browser's preload (which asks
+                          for `src` as it is) and the tile fetched each cover twice under two cache keys,
+                          and every deploy made every cover cold at the edge again.
+                        */
+                        // eslint-disable-next-line @next/next/no-img-element -- see above: the address must stay the one preloaded
+                        <img
                           src={side.src}
                           alt=""
-                          fill
-                          unoptimized
-                          priority
-                          sizes="(min-width: 640px) 360px, 46vw"
-                          className="object-contain"
+                          fetchPriority="high"
+                          decoding="async"
+                          className="absolute inset-0 h-full w-full object-contain"
                           // An image that will not load cannot be judged. It is skipped for this player only:
                           // archive.org stalls now and then, and a stall must not take a cover out for everyone.
                           onError={() => shown && !leaving && skip(shown)}
@@ -460,7 +471,8 @@ export default function Versus({ initialPairs = [], walls = false }: { initialPa
             </p>
             {lastPick && (
               <div className="flex max-w-md items-center gap-3 rounded-card border border-line px-3 py-2">
-                <Image src={lastPick.src} alt="" width={28} height={42} unoptimized className="h-[42px] w-[28px] shrink-0 object-contain" />
+                {/* eslint-disable-next-line @next/next/no-img-element -- the address the tile above already loaded (6.82a) */}
+                <img src={lastPick.src} alt="" width={28} height={42} className="h-[42px] w-[28px] shrink-0 object-contain" />
                 <p className="min-w-0 text-[13px] leading-snug text-ink-2" aria-live="polite">
                   {/* What the vote did, in words that are true for every vote: no figure for this pair, which has hardly ever been played (ROADMAP 6.66). */}
                   <span className="block text-ink">{t('Counted: one vote for this cover in the standings.')}</span>
@@ -488,7 +500,8 @@ export default function Versus({ initialPairs = [], walls = false }: { initialPa
                 <div className="mt-2 grid grid-cols-2 gap-3">
                   {[lastPair.a, lastPair.b].map(side => (
                     <div key={side.id} className="flex min-w-0 items-center gap-2">
-                      <Image src={side.src} alt="" width={28} height={42} unoptimized className="h-[42px] w-[28px] shrink-0 object-contain" />
+                      {/* eslint-disable-next-line @next/next/no-img-element -- the address the tile above already loaded (6.82a) */}
+                      <img src={side.src} alt="" width={28} height={42} className="h-[42px] w-[28px] shrink-0 object-contain" />
                       <div className="min-w-0">
                         <p className="truncate text-[13px] leading-snug text-ink" title={side.title}>{side.title}</p>
                         {side.workId && (
