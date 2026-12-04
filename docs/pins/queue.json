@@ -88,8 +88,7 @@
       "description": "A selection of 90 book covers of A Game of Thrones by George R. R. Martin, one group per decade from the 1990s to the 2020s, counted from 97 printings with a known year on Open Library. On buyitscovers.com, each cover opens its edition with publisher, year and ISBN.",
       "link": "https://buyitscovers.com/book/OL257943W/decades?via=pinterest",
       "note": "Anmerkung vom 2026-12-04 umgesetzt: mehr Sprachen: drei der vier spanischen Ausgaben, eine von zwei niederländischen und ein roter Ledereinband ohne Bild herausgenommen. Jetzt sieben Sprachen in neun Covern — Englisch (Wolf, Voyager-Erstausgabe, goldener Löwe), Katalanisch, Portugiesisch, Türkisch, Spanisch, Niederländisch, Ukrainisch („Гра престолів“). Neues Bild vom Dev-Server, nach dem Deploy auch von der Produktion. Anmerkung vom 2026-12-03 umgesetzt: fünf Cover herausgenommen — ein Platzhalter „Juego de Tronos (Spanish Edition) … not the actual book cover“, ein Bild mit weißem Rand (E-Book-Ansicht), ein 3D-Buchmodell, dazu *A Storm of Swords* und *Le Trône de fer, l’intégrale 2* (andere Bände). Jetzt neun gedruckte Umschläge (Katalanisch, Portugiesisch, Türkisch, Spanisch, Niederländisch …); zwei spanische Gigamesh-Ausgaben mit verschiedenen Bildern von Jon Snow und Wolf stehen nebeneinander. Neues Bild vom Dev-Server (die Produktion kennt `?without=` erst nach dem nächsten Deploy; im Cockpit „Dev-Server“ wählen). Text am 2026-11-04 in Pinterest auf Julians Wortlaut gebracht („Text ändern“), war zu seinem Termin am 2026-11-04 veröffentlicht worden und wurde abends am veröffentlichten Pin über „Edit Pin“ geändert; das Bild bleibt das alte ohne Mosaik-Grund. Wieder offen: der veröffentlichte Pin wurde von Julian wegen eines doppelten Motivs gelöscht. Neues Bild vom 2026-11-08 mit der Motiv-Prüfung: im Cockpit unter „Dev-Server“. Angesehen: keine Doppel. Vor einem Ja ansehen.",
-      "remark": "versuch nochmal andere cover von mehr verschiedenen sprachen",
-      "remarkDone": "2026-12-04",
+      "remark": "das letzte cover nochmal tauschen",
       "decided": "2026-11-08"
     },
     {
@@ -189,16 +188,17 @@
     {
       "id": "decades-OL66554W",
       "kind": "decades",
-      "status": "entwurf",
+      "status": "ja",
       "slot": "2026-11-09 19:00",
       "board": "Covers through the decades",
       "picture": "https://buyitscovers.com/book/OL66554W/pin.jpg?without=ol:15043406,ol:14554089,ol:14553953,ol:8748572",
       "title": "Pride and Prejudice by Jane Austen – book covers by decade, 1910s to 2020s",
-      "description": "A selection of 196 book covers of Pride and Prejudice by Jane Austen, one group per decade from the 1910s to the 2020s, counted from 189 printings with a known year on Open Library. On buyitscovers.com, each cover opens its edition with publisher, year and ISBN.",
+      "description": "A selection of 196 book covers of Pride and Prejudice by Jane Austen. On buyitscovers.com, each cover opens its edition with publisher, year and ISBN.",
       "link": "https://buyitscovers.com/book/OL66554W/decades?via=pinterest",
       "note": "Anmerkung vom 2026-12-04 umgesetzt: das sechste Cover (roter Leineneinband) herausgenommen; das nachrückende Pearson-English-Readers-Heft (vereinfachte Fassung) ebenfalls. Jetzt unten rechts eine Ausgabe mit Austen-Porträt. Neues Bild vom Dev-Server, nach dem Deploy auch von der Produktion. Anmerkung vom 2026-12-03 umgesetzt: das erste (Titelblatt der Fine Editions Press) und das sechste Cover (dunkelgrüner Einband ohne Bild) herausgenommen. Neu: Laurel-Ausgabe vorn, ein gelbes Blumen-Cover, ein Ringe-Muster unten rechts. Weiter im Bild: ein roter Leineneinband mit kleinem Titelschild (Mitte rechts) — sag, wenn der auch raus soll. Neues Bild vom Dev-Server (die Produktion kennt `?without=` erst nach dem nächsten Deploy; im Cockpit „Dev-Server“ wählen). Prüfen: die Seite zeigt zusätzlich eine Gruppe „1810s“ — zwei Cover von Nelson Doubleday und Fine Editions Press, also Nachdrucke mit dem Jahr der Erstausgabe im Katalog. Titel und Text nennen deshalb 1910s als Anfang; wer auf der Seite nach unten scrollt, sieht trotzdem „1810s“. Nehmen oder bis zur Korrektur zurückstellen. Neues Bild vom 2026-11-08 mit der Motiv-Prüfung: im Cockpit unter „Dev-Server“. Zwei Kacheln sind einfarbige Einbände.",
       "remark": "das sechste cover muss überarbeitet werden",
-      "remarkDone": "2026-12-04"
+      "remarkDone": "2026-12-04",
+      "decided": "2026-12-04"
     },
     {
       "id": "decades-OL3335245W",
@@ -389,7 +389,7 @@
     {
       "id": "general-ballantine-adult-fantasy",
       "kind": "wall",
-      "status": "entwurf",
+      "status": "ja",
       "slot": "2026-11-12 12:00",
       "board": "Fantasy book covers",
       "picture": "https://buyitscovers.com/collections/ballantine-adult-fantasy/pin.jpg",
@@ -398,7 +398,8 @@
       "link": "https://buyitscovers.com/collections/ballantine-adult-fantasy?via=pinterest",
       "note": "Anmerkung vom 2026-12-04 umgesetzt: als allgemeine Regel umgesetzt (`pinCredits` in `lib/pinlayout.ts`): die Zeile „Cover art“ nennt jeden Künstler, den die Sammlung für die gezeigten Cover kennt, mit der Quelle, und bricht um statt abzuschneiden (bis vier Zeilen, die Cover rücken dafür etwas zusammen). Hier: Ron Walotsky, Robert Pepper, Gervasio Gallardo, Sheryl Slavitt, Ray Cruz und Donna Violetti (ISFDB) — alle sechs, die ISFDB für die neun gezeigten Cover nennt; drei Cover haben keinen Credit. Gilt für alle Pin-Bilder nach dem Deploy. Wo die Sammlung keine Künstler führt (Tom Adams, viele Jahrzehnte-Pins), steht weiter keine Zeile. Neues Bild vom Dev-Server, nach dem Deploy auch von der Produktion. Allgemeiner Name fürs Suchen: Pinnwand und Titel tragen den Suchbegriff, das Bild den Namen der Sammlung. Pinterest schlägt vor: „fantasy book cover art“.",
       "remark": "alle cover art namensquellen die wir haben für die gezeigten bücher sollten auch auf dem bild stehen. das sollte eine allgemeine regel für die pins sein",
-      "remarkDone": "2026-12-04"
+      "remarkDone": "2026-12-04",
+      "decided": "2026-12-04"
     },
     {
       "id": "general-penguin-classics-the-black-band-years",
@@ -411,8 +412,7 @@
       "description": "98 classic book covers from Penguin Classics between the mid-1980s and the early 2000s: a cream frame, a black panel for author and title, and a period picture chosen for each book. On buyitscovers.com, each cover opens the other editions of that book, with publisher, year and ISBN.",
       "link": "https://buyitscovers.com/collections/penguin-classics-the-black-band-years?via=pinterest",
       "note": "Anmerkung vom 2026-12-04 umgesetzt: das Burke-Cover herausgenommen; neu unten rechts John Stuart Mill, *On Liberty*, scharf. Die Zeile „Cover art“ nennt jetzt alle vier Gemälde, die die Sammlung für die gezeigten Cover kennt (vorher „… and others“). Neues Bild vom Dev-Server, nach dem Deploy auch von der Produktion. Anmerkung vom 2026-12-03 umgesetzt: die drei unscharfen Cover herausgenommen (Adam Bede, Sybil, Ivanhoe). Neu: Pamela, Jonathan Wild, The Vicar of Wakefield, James Hogg, Burke — alle scharf. Neues Bild vom Dev-Server (die Produktion kennt `?without=` erst nach dem nächsten Deploy; im Cockpit „Dev-Server“ wählen). Allgemeiner Name fürs Suchen: Pinnwand und Titel tragen den Suchbegriff, das Bild den Namen der Sammlung. Pinterest schlägt vor: „vintage penguin paperbacks“, „classic book covers vintage“. Das Bild brauchte auf dem Dev-Server über 50 s; vor dem Hochladen einmal von der Produktion holen, die Funktion hat 30 s.",
-      "remark": "das burke cover ist noch unscharf",
-      "remarkDone": "2026-12-04"
+      "remark": "cover 1, 6 und 8 sind unscharf. bitte austauschen"
     },
     {
       "id": "general-reihe-hanser-covers-by-heinz-edelmann",
@@ -1002,28 +1002,30 @@
     {
       "id": "decades-OL1095427W",
       "kind": "decades",
-      "status": "entwurf",
+      "status": "ja",
       "board": "Covers through the decades",
       "picture": "https://buyitscovers.com/book/OL1095427W/pin.jpg?without=ol:13792328,ol:11203105",
       "title": "Jane Eyre by Charlotte Brontë – book covers by decade, 1840s to 2020s",
-      "description": "A selection of 336 book covers of Jane Eyre by Charlotte Brontë, one group per decade from the 1840s to the 2020s, counted from 324 printings with a known year on Open Library. On buyitscovers.com, each cover opens its edition with publisher, year and ISBN.",
+      "description": "A selection of 336 book covers of Jane Eyre by Charlotte Brontë. On buyitscovers.com, each cover opens its edition with publisher, year and ISBN.",
       "link": "https://buyitscovers.com/book/OL1095427W/decades?via=pinterest",
       "note": "Anmerkung vom 2026-12-03 umgesetzt: neue Cover: das Bild liest jetzt bis zu zwei weitere Katalogseiten, wenn die erste zu wenige hat (vorher nur fünf Cover und eine leere Kachel); das fast leere Penguin-Popular-Classics-Cover und Karen Swallow Priors Lesebegleiter herausgenommen. Jetzt neun verschiedene: Hand mit rotem Tuch, Silhouette, Waterhouse-Gemälde, Tarnmuster, zwei Ornament-Ausgaben. Neues Bild vom Dev-Server (die Produktion kennt `?without=` erst nach dem nächsten Deploy; im Cockpit „Dev-Server“ wählen). Vorgeschlagen, weil die Jahrzehnte-Pins im Monat bis 2.12. 59 % der Impressions trugen (5,75k von 9,81k) und dystopische und SF-Klassiker vorn liegen (Brave New World 2.247). Zahlen von der Zählung der Jahrzehnte-Seite am 2026-12-03 (Open Library, ohne Google). Bild von der Produktion am 2026-12-03 angesehen: nur fünf Cover und eine leere Kachel; links unten ist Karen Swallow Priors Lesebegleiter, nicht der Roman; dazu zählt die Seite 336 Cover aus 324 datierten Drucken — Vorschlag Nein.",
       "remark": "neue cover aussuchen, die heir sind fast leer",
-      "remarkDone": "2026-12-03"
+      "remarkDone": "2026-12-03",
+      "decided": "2026-12-04"
     },
     {
       "id": "decades-OL138052W",
       "kind": "decades",
-      "status": "entwurf",
+      "status": "ja",
       "board": "Covers through the decades",
       "picture": "https://buyitscovers.com/book/OL138052W/pin.jpg?without=ol:15222709,ol:14187815,ol:14134394,ol:14144071,ol:13986201,ol:13912161,ol:13886898,ol:13779705,ol:14553551,ol:14651246&first=ol:15277649,ol:13571889,ol:14572004",
       "title": "Alice's Adventures in Wonderland by Lewis Carroll – book covers by decade, 1860s to 2020s",
-      "description": "A selection of 180 book covers of Alice's Adventures in Wonderland by Lewis Carroll, one group per decade from the 1860s to the 2020s, counted from 187 printings with a known year on Open Library. On buyitscovers.com, each cover opens its edition with publisher, year and ISBN.",
+      "description": "A selection of 180 book covers of Alice's Adventures in Wonderland by Lewis Carroll. On buyitscovers.com, each cover opens its edition with publisher, year and ISBN.",
       "link": "https://buyitscovers.com/book/OL138052W/decades?via=pinterest",
       "note": "Anmerkung vom 2026-12-04 umgesetzt: Platz 1 (Puffin, Tenniels Teegesellschaft) und Platz 3 (Justin Todd) behalten, die anderen sieben ersetzt; drei Nachrücker waren fast leer (gelber Umschlag, blauer und schwarzer Leineneinband) und sind ebenfalls raus. Neu: Margaret Tarrant (Pook Press), Tür im Garten (deutsch, gelb), René Cloke (Teegesellschaft in Farbe), Alice mit Herzkönigin, Grinsekatze von Tenniel, eine Ausgabe mit Medaillon, Tenniels Figuren auf Weiß. Tenniel steht damit dreimal im Bild, aber mit drei verschiedenen Zeichnungen. Neues Bild vom Dev-Server; die Produktion kennt `?first=` erst nach dem Deploy. Vorgeschlagen, weil die Jahrzehnte-Pins im Monat bis 2.12. 59 % der Impressions trugen (5,75k von 9,81k) und dystopische und SF-Klassiker vorn liegen (Brave New World 2.247). Zahlen von der Zählung der Jahrzehnte-Seite am 2026-12-03 (Open Library, ohne Google). Bild von der Produktion am 2026-12-03 angesehen: links oben (Puffin) und links unten (deutsche illustrierte Ausgabe) zeigen dieselbe Tenniel-Zeichnung der Teegesellschaft; fünf von neun deutsch, zwei davon fast leere Print-on-Demand-Umschläge (Dogma, GRIN) — Vorschlag Nein.",
       "remark": "platz 1 und 3 behalten, sonst andere cover wählen",
-      "remarkDone": "2026-12-04"
+      "remarkDone": "2026-12-04",
+      "decided": "2026-12-04"
     },
     {
       "id": "decades-OL1865528W",
@@ -1047,7 +1049,8 @@
       "title": "The Lion, the Witch and the Wardrobe by C. S. Lewis – book covers by decade, 1950s to 2010s",
       "description": "A selection of 65 book covers of The Lion, the Witch and the Wardrobe by C. S. Lewis, one group per decade from the 1950s to the 2010s, counted from 80 printings with a known year on Open Library. On buyitscovers.com, each cover opens its edition with publisher, year and ISBN.",
       "link": "https://buyitscovers.com/book/OL71037W/decades?via=pinterest",
-      "note": "Vorgeschlagen, weil die Jahrzehnte-Pins im Monat bis 2.12. 59 % der Impressions trugen (5,75k von 9,81k) und dystopische und SF-Klassiker vorn liegen (Brave New World 2.247). Zahlen von der Zählung der Jahrzehnte-Seite am 2026-12-03 (Open Library, ohne Google). Bild von der Produktion am 2026-12-03 angesehen: rechts oben (deutsch, „Der König von Narnia“) und links unten (spanisch) zeigen dasselbe Eisschloss aus dem Film von 2005; links unten und links Mitte unscharf — Vorschlag Nein."
+      "note": "Vorgeschlagen, weil die Jahrzehnte-Pins im Monat bis 2.12. 59 % der Impressions trugen (5,75k von 9,81k) und dystopische und SF-Klassiker vorn liegen (Brave New World 2.247). Zahlen von der Zählung der Jahrzehnte-Seite am 2026-12-03 (Open Library, ohne Google). Bild von der Produktion am 2026-12-03 angesehen: rechts oben (deutsch, „Der König von Narnia“) und links unten (spanisch) zeigen dasselbe Eisschloss aus dem Film von 2005; links unten und links Mitte unscharf — Vorschlag Nein.",
+      "remark": "cover 7 ist sehr unscharf. noch tauschen und allgemein checken wie das verhindert weden kann"
     },
     {
       "id": "decades-OL24156W",
