@@ -248,3 +248,68 @@ html:has(.pinbox[open]){overflow:hidden}
 .pill.pin-st-nein{background:var(--warn-bg);color:var(--warn)}
 .pill.pin-st-geplant,.pill.pin-st-veröffentlicht{background:var(--s-open-bg);color:var(--s-open)}
 @media (max-width:700px){.pin-card{grid-template-columns:1fr}.pin-pic{max-width:260px}}
+
+/* The phone (Julian, 2026-12-05: „ich will mehr vom Handy aus arbeiten“; reached through tailscale serve).
+   The views are one sticky row that scrolls sideways instead of a block of 386 px above every view;
+   the board is a list; buttons are 44 px for a thumb; fields are 16 px, below which Safari zooms in on focus. */
+.lanes{display:flex;flex-direction:column;gap:1rem}
+.lane h3{margin:0 0 .15rem}
+.lane-cards{display:flex;flex-direction:column;gap:.45rem;margin-top:.45rem}
+@media (max-width: 900px){
+  nav.side{position:sticky;top:0;z-index:4;flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;gap:.25rem;padding:.4rem 10px;border-right:0;border-bottom:1px solid var(--line);align-items:center;-webkit-overflow-scrolling:touch}
+  nav.side::-webkit-scrollbar{display:none}
+  nav.side .brand{display:none}
+  nav.side button{flex:none;white-space:nowrap;gap:.35rem;padding:.5rem .75rem;border:1px solid var(--line);border-radius:999px}
+  nav.side button.on{border-color:var(--accent)}
+  .side-foot{width:auto;flex:none;margin:0}
+  .side-foot p{display:none}
+  .side-foot div{font-size:0}
+  .side-foot #theme{font-size:.85rem;padding:.5rem .75rem;border-radius:999px;white-space:nowrap}
+  main{padding:.8rem 12px 5rem}
+  h1{font-size:1.35rem}
+  .topbar{gap:.5rem}
+  .topbar > div{min-width:0}
+  .stamp{overflow-wrap:anywhere}
+  .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .toolbar{gap:.4rem}
+  .seg{max-width:100%;overflow-x:auto;scrollbar-width:none;flex-wrap:nowrap}
+  .seg::-webkit-scrollbar{display:none}
+  .seg button{flex:none;white-space:nowrap}
+  .drawer{width:100vw;height:100dvh;padding:0 14px 4rem;border-left:0}
+  .drawer .close{position:sticky;top:0;float:none;display:block;margin:0 -14px .6rem auto;width:calc(100% + 28px);text-align:right;border-width:0 0 1px;border-radius:0;padding:.7rem 14px;z-index:1}
+  .box{padding:.75rem .8rem}
+  .pin-bar{flex-direction:column;align-items:stretch;gap:.5rem}
+  .pin-bar .seg{align-self:flex-start}
+  .pin-bar > .btn{align-self:flex-start}
+}
+@media (max-width:700px){
+  .pin-card{grid-template-columns:minmax(0,1fr);padding:.8rem;gap:.8rem}
+  .pin-pic{max-width:none}
+  .pin-pic .pin-zoom,.pin-pic .pin-noimg{width:min(100%,240px);margin:0 auto}
+  .pin-fetch{flex-direction:row;flex-wrap:wrap}
+  /* Ja/Nein/Offen stay under the thumb while the card is on screen. */
+  .pin-card .pin-acts{position:sticky;bottom:0;background:var(--panel);margin:.8rem -.8rem -.8rem;padding:.6rem .8rem calc(.6rem + env(safe-area-inset-bottom));border-top:1px solid var(--line);border-radius:0 0 12px 12px;z-index:2}
+  .pin-card .pin-acts .btn.yes,.pin-card .pin-acts .btn.no{flex:1 1 30%}
+  .pinbox,.pinbox[open]{height:100dvh}
+  .pinbox-stage{flex:0 0 52dvh;touch-action:pan-y pinch-zoom}
+  .pinbox-stage img{max-height:calc(52dvh - 1rem)}
+  .pinbox-stage.full{touch-action:auto}
+  .pinbox-side{padding:.7rem 12px calc(1.5rem + env(safe-area-inset-bottom))}
+  .pinbox-top{position:sticky;top:-.7rem;background:var(--panel);margin:-.7rem -12px .6rem;padding:.5rem 12px;border-bottom:1px solid var(--line);z-index:2}
+  .pinbox .pin-acts .btn.yes,.pinbox .pin-acts .btn.no{flex:1 1 30%}
+  .pinbox kbd{display:none}
+  /* Typing a remark: the picture shrinks, so the field stays above the keyboard. */
+  .pinbox:has(textarea:focus) .pinbox-stage{flex-basis:20dvh}
+  .pinbox:has(textarea:focus) .pinbox-stage img{max-height:calc(20dvh - 1rem)}
+  /* Claude's notes grow with every remark worked off: four lines, a tap shows the rest. */
+  .pin-note{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden;cursor:pointer;position:relative}
+  .pin-note.open{display:block;-webkit-line-clamp:unset}
+  .toast{bottom:calc(1.2rem + env(safe-area-inset-bottom))}
+}
+@media (pointer: coarse){
+  .btn,.seg button,.pin-src button,.pinbox .btn,.pin-card .btn,.pin-bar .btn,nav.side button,.side-foot #theme{min-height:44px}
+  .btn{padding:.45rem .8rem;font-size:.9rem}
+  .collapsed{padding:.6rem .3rem}
+  .search,input,textarea,select,.pin-field input,.pin-field textarea{font-size:16px}
+  .linklist li{padding:.5rem 0}
+}

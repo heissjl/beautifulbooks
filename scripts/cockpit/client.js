@@ -23,6 +23,8 @@
   const itemA = n => BYNUM[n] ? `<a href="#item/${esc(n)}" class="num" title="${esc(BYNUM[n].title)}">${esc(n)}</a>` : `<span class="num">${esc(n)}</span>`;
   const sortNum = (a, b) => a.num.localeCompare(b.num, undefined, { numeric: true });
 
+  // The phone (Julian, 2026-12-05: „ich will mehr vom Handy aus arbeiten“): below 700 px the board is a list, not a wide grid.
+  const NARROW = matchMedia('(max-width: 700px)');
   let view = 'home', boardMode = 'theme', boardOwner = 'alle', showDone = false, q = '';
   const toolState = {}; // id -> {running, output, exit}
   let ports = Object.assign({}, D.ports);
@@ -102,16 +104,23 @@
   }
 
   /* -------------------------------------------------------------------- Brett */
-  function cardH(x, withTheme) {
+  function cardH(x, withTheme, withStatus) {
     const a = x.assessment;
     return `<div class="card c-${x.status}" data-item="${esc(x.num)}"><span class="num">${esc(x.num)}</span> ${esc(x.title)}
-      <div class="meta">${who(x.owner)}${a && a.effort ? `<span class="tag">${esc(a.effort)}</span>` : ''}${x.openWaits.map(w => `<span class="tag" title="aus dem Mermaid-Graphen">wartet auf ${esc(w)}</span>`).join('')}${x.work.length ? '<span class="tag">⎇ Branch</span>' : ''}${!x.done && !a ? '<span class="tag warn">unbewertet</span>' : ''}${withTheme ? `<span class="tag">${esc(thName(x.theme))}</span>` : ''}</div></div>`;
+      <div class="meta">${withStatus ? pill(x.status) : ''}${who(x.owner)}${a && a.effort ? `<span class="tag">${esc(a.effort)}</span>` : ''}${x.openWaits.map(w => `<span class="tag" title="aus dem Mermaid-Graphen">wartet auf ${esc(w)}</span>`).join('')}${x.work.length ? '<span class="tag">⎇ Branch</span>' : ''}${!x.done && !a ? '<span class="tag warn">unbewertet</span>' : ''}${withTheme ? `<span class="tag">${esc(thName(x.theme))}</span>` : ''}</div></div>`;
   }
   function vBoard() {
     const filt = x => itemMatches(x) && (boardOwner === 'alle' || x.owner === boardOwner || (boardOwner === 'Julian' && x.owner === 'beide'));
     const items = D.items.filter(filt).sort(sortNum);
     let body = '';
-    if (boardMode === 'theme') {
+    if (NARROW.matches) {
+      // One column: a heading per theme (or status) and its cards; the status shows as a pill on each card.
+      const cols = D.statuses.filter(s => showDone || s.id !== 'done');
+      const groups = boardMode === 'theme'
+        ? D.themes.map(th => ({ id: 'th-' + th.id, name: th.name, sub: th.hint, xs: items.filter(x => x.theme === th.id && (showDone || x.status !== 'done')), done: showDone ? 0 : items.filter(x => x.theme === th.id && x.status === 'done').length }))
+        : cols.map(s => ({ id: 'st-' + s.id, name: s.name, sub: s.sub, xs: items.filter(x => x.status === s.id), done: 0 }));
+      body = `<div class="lanes">${groups.filter(g => g.xs.length || g.done).map(g => `<section class="lane" id="${esc(g.id)}"><h3>${esc(g.name)} <span class="muted small">${g.xs.length}</span></h3>${g.sub ? `<div class="muted small">${esc(g.sub)}</div>` : ''}<div class="lane-cards">${g.xs.map(x => cardH(x, boardMode !== 'theme', boardMode === 'theme')).join('')}${g.done ? `<div class="collapsed" data-showdone>${g.done} erledigt ▸</div>` : ''}</div></section>`).join('')}</div>`;
+    } else if (boardMode === 'theme') {
       body = `<div class="board-wrap"><div class="board"><div class="hd">Thema</div>${D.statuses.map(s => `<div class="hd">${esc(s.name)}<div class="muted" style="font-weight:400">${esc(s.sub)}</div></div>`).join('')}`;
       for (const th of D.themes) {
         const xs = items.filter(x => x.theme === th.id);
@@ -551,6 +560,8 @@
     if (big && size) { const show = () => { if (big.naturalWidth) size.textContent = `${big.naturalWidth} × ${big.naturalHeight} px`; }; if (big.complete) show(); else big.addEventListener('load', show, { once: true }); }
   }
   document.addEventListener('click', e => {
+    const note = NARROW.matches && !e.target.closest('a') && e.target.closest('.pin-note');
+    if (note) { note.classList.toggle('open'); return; }
     const o = e.target.closest('[data-pin-open]');
     if (o) { e.preventDefault(); openPinBox(o.dataset.pinOpen); return; }
     const d = document.getElementById('pinbox');
@@ -559,6 +570,18 @@
     const st = e.target.closest('[data-pinbox-step]');
     if (st) { stepPinBox(Number(st.dataset.pinboxStep)); return; }
     if (e.target.closest('[data-pinbox-zoom]')) { pinBox.full = !pinBox.full; renderPinBox(); }
+  });
+  // On the phone: swipe the picture left or right for the next or previous pin (not while it is shown at 100 %).
+  let swipe = null;
+  document.addEventListener('touchstart', e => {
+    const st = e.target.closest('#pinbox .pinbox-stage');
+    swipe = st && !pinBox.full && e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null;
+  }, { passive: true });
+  document.addEventListener('touchend', e => {
+    if (!swipe) return;
+    const t = e.changedTouches[0], dx = t.clientX - swipe.x, dy = t.clientY - swipe.y;
+    swipe = null;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > 2 * Math.abs(dy)) { e.preventDefault(); stepPinBox(dx < 0 ? 1 : -1); }
   });
   document.addEventListener('keydown', e => {
     const d = document.getElementById('pinbox');
@@ -576,6 +599,9 @@
     $('#main').innerHTML = VIEWS[view]();
     if (pinBox.ids) renderPinBox();
     document.querySelectorAll('nav.side button[data-v]').forEach(b => b.classList.toggle('on', b.dataset.v === view));
+    // On the phone the views are one scrolling row: keep the chosen one in sight.
+    const on = document.querySelector('nav.side button.on');
+    if (on && NARROW.matches) { const nav = on.parentElement; nav.scrollLeft = Math.max(0, on.offsetLeft - (nav.clientWidth - on.offsetWidth) / 2); }
     const qi = $('#q');
     if (qi) qi.oninput = e => { q = e.target.value.toLowerCase().trim(); const pos = e.target.selectionStart; render(); const n = $('#q'); n.focus(); n.setSelectionRange(pos, pos); };
   }
@@ -718,6 +744,8 @@
     else render();
   }
   window.addEventListener('hashchange', fromHash);
+  // Turning the phone or resizing the window across 700 px: re-render the board, never while someone types.
+  NARROW.addEventListener('change', () => { if (view === 'board' && !document.activeElement.matches('input, textarea')) render(); });
   try { const th = localStorage.getItem('cockpit-theme'); if (th) document.documentElement.dataset.theme = th; } catch { /* private mode */ }
   counts();
   fromHash();
