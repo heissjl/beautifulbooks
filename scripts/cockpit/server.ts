@@ -20,7 +20,10 @@
  *     through `applyEdit`: text, remark and Julian's three states; a pin
  *     picture is fetched on a click only — from production at most one every
  *     five seconds, or from the local dev server — and kept in the git-ignored
- *     `docs/cockpit/pins/`, so looking at the view asks nobody.
+ *     `docs/cockpit/pins/`, so looking at the view asks nobody;
+ *   - the reply lists (zettel.ts) are read per request from the main folder's
+ *     git-ignored `docs/antwortzettel/` and never written; their pictures are
+ *     served behind the token, only raster files inside that folder.
  */
 import { spawn, type ChildProcess } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, statSync, watch, writeFileSync } from 'node:fs';
@@ -32,6 +35,8 @@ import { hostAllowed, makeToken, originAllowed, shotFileName, tailnetHost, token
 import { applyEdit, pictureFile, pictureUrl, QUEUE_FILE, readQueue, writeQueue, type Edit, type PinStatus } from './pins';
 import { SERVER_SLOT } from './render';
 import type { Tool } from './tools';
+import { readZettel, zettelFile } from './zettel';
+import { mainRoot } from './git';
 
 export interface ServerDeps {
   root: string;
@@ -84,6 +89,8 @@ export async function startServer(deps: ServerDeps, first: { data: CockpitData; 
   const procs = new Map<string, Proc>();
   const shotsDir = path.join(deps.root, 'docs', 'cockpit', 'shots');
   const pinsDir = path.join(deps.root, 'docs', 'cockpit', 'pins');
+  // The reply lists live only in the main folder (git-ignored), whichever worktree the Cockpit runs from.
+  const zettelRoot = mainRoot(deps.root);
   let lastProdPicture = 0;
   const today = () => new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Berlin' }).format(new Date());
   const pictures = () => {
@@ -135,6 +142,14 @@ export async function startServer(deps: ServerDeps, first: { data: CockpitData; 
       res.end(readFileSync(file));
       return;
     }
+    if (url.pathname.startsWith('/zettel-files/') && req.method === 'GET') {
+      const file = tokenMatches(url.searchParams.get('t'), token) ? zettelFile(zettelRoot, url.pathname.slice('/zettel-files/'.length)) : null;
+      if (!file) { res.writeHead(404); res.end(); return; }
+      const ext = path.extname(file).toLowerCase();
+      res.writeHead(200, { 'content-type': ext === '.png' ? 'image/png' : ext === '.webp' ? 'image/webp' : ext === '.gif' ? 'image/gif' : 'image/jpeg', 'cache-control': 'no-store' });
+      res.end(readFileSync(file));
+      return;
+    }
     if (!url.pathname.startsWith('/api/')) { res.writeHead(404); res.end(); return; }
     if (!tokenMatches(req.headers['x-cockpit-token'] as string | undefined, token)) return send(res, 403, { error: 'Token fehlt' });
 
@@ -148,6 +163,7 @@ export async function startServer(deps: ServerDeps, first: { data: CockpitData; 
       const value = deps.readLocalEnv()?.get(name);
       return value === undefined ? send(res, 404, { error: `${name} steht nicht in der .env.local des Hauptordners` }) : send(res, 200, { value });
     }
+    if (url.pathname === '/api/zettel' && req.method === 'GET') return send(res, 200, readZettel(zettelRoot));
     if (url.pathname === '/api/pins' && req.method === 'GET') {
       try {
         const queue = readQueue(deps.root);

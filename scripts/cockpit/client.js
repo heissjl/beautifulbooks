@@ -594,7 +594,89 @@
     }
   });
 
-  const VIEWS = { home: vHome, board: vBoard, sync: vSync, tools: vTools, services: vServices, features: vFeatures, site: vSite, lab: vLab, identity: vIdentity, artefacts: vArtefacts, hints: vHints, pins: vPins };
+  /* ---------------------------------------------------------------- Antwortzettel (docs/antwortzettel/, zettel.ts) */
+  // Julian, 2026-12-05: „Die Antwortzettel für x und bsky sollen eine eigene Rubrik im Cockpit bekommen.“
+  // Read only, from the server: the folder is git-ignored (other people's handles) and never enters docs/cockpit.html.
+  // On the phone the work is: open the thread, copy the caption, share the picture to the app, copy the link.
+  let zData = null, zSel = null, zPlat = 'alle', zLoading = false;
+  async function loadZettel() {
+    if (!S || zLoading) return;
+    zLoading = true;
+    try { zData = await api('/api/zettel'); } catch (err) { zData = { error: err.message }; }
+    zLoading = false;
+    const first = zData && zData.lists && zData.lists[0];
+    const open = first ? first.sections.filter(x => x.entry && !x.entry.struck && !x.entry.posted).length : 0;
+    $('#c-zettel').textContent = open || '';
+    if (view === 'zettel') render();
+  }
+  const zPic = rel => `/zettel-files/${rel.split('/').map(encodeURIComponent).join('/')}?t=${S ? S.token : ''}`;
+  const canShareFiles = () => { try { return !!(navigator.canShare && navigator.canShare({ files: [new File([''], 'x.png', { type: 'image/png' })] })); } catch { return false; } };
+  function zEntry(sec, i) {
+    const e = sec.entry;
+    const x = e.platform === 'x';
+    const state = e.struck ? '<span class="pill st-deferred">gestrichen</span>' : e.posted ? '<span class="pill st-done">gepostet</span>' : '<span class="pill st-julian">offen</span>';
+    const link = e.second ? (/^https?:/.test(e.second) ? e.second : 'https://' + e.second) : '';
+    const reply = x ? e.caption : [e.caption, link].filter(Boolean).join(' ');
+    const pics = e.pictures.length ? `<div class="z-pics">${e.pictures.map(p => `<a href="${esc(zPic(p))}" target="_blank" rel="noopener" title="groß öffnen"><img src="${esc(zPic(p))}" alt="${esc(p)}" loading="lazy"></a>`).join('')}</div>` : '<p class="small muted">Kein Bild im Ordner gefunden.</p>';
+    const acts = [
+      e.url ? `<a class="btn primary" href="${esc(e.url)}" target="_blank" rel="noopener">Thread öffnen ↗</a>` : '',
+      reply ? `<button class="btn" data-copy="${esc(reply)}">${x ? 'Unterschrift kopieren' : 'Antwort kopieren'}</button>` : '',
+      e.pictures.length && canShareFiles() ? `<button class="btn" data-zshare="${i}">Bild teilen</button>` : '',
+      x && link ? `<button class="btn" data-copy="${esc(link)}">Link kopieren</button>` : '',
+    ].join('');
+    return `<article class="z-entry${e.struck ? ' struck' : ''}" id="z-${esc(e.label)}">
+      <div class="z-head"><span class="pill z-${e.platform}">${x ? 'X' : 'Bluesky'} ${esc(e.label.slice(1))}</span> ${state}</div>
+      <h3 class="z-title">${sec.title.replace(/^(<del>)?\s*[XB]\d+\s*·\s*/, '$1')}</h3>
+      ${pics}
+      ${e.caption ? `<div class="z-cap"><div class="small muted">Unterschrift${x ? '' : ' (mit Link)'}</div><p>${esc(e.caption)}</p>${link ? `<div class="small muted">${x ? 'Zweite Antwort, allein' : 'dahinter'}: <code>${esc(e.second)}</code></div>` : ''}</div>` : '<p class="small muted">Keine Unterschrift im Zettel.</p>'}
+      <div class="btnrow z-acts">${acts}</div>
+      <details class="z-more"><summary>Fakten und Notizen</summary><div class="z-body">${sec.html}</div></details>
+    </article>`;
+  }
+  function vZettel() {
+    if (!S) return topbar('Antwortzettel', 'docs/antwortzettel/ · git-ignoriert', false) + '<div class="box"><p>Die Antwortzettel enthalten fremde Handles und liegen deshalb git-ignoriert im Hauptordner; die Ansicht liest sie nur über <code>npm run cockpit</code> (mit Server), nie in diese Datei.</p></div>';
+    if (!zData) { loadZettel(); return topbar('Antwortzettel', 'lädt …', false); }
+    if (zData.error || !zData.lists) return topbar('Antwortzettel', '', false) + `<div class="box"><p>${esc(zData.error || 'nicht lesbar')}</p></div>`;
+    if (!zData.lists.length) return topbar('Antwortzettel', esc(zData.dir), false) + '<p class="muted">Noch kein Zettel.</p>';
+    const z = zData.lists.find(l => l.name === zSel) || zData.lists[0];
+    zSel = z.name;
+    const entries = z.sections.map((sec, i) => ({ sec, i })).filter(({ sec }) => sec.entry);
+    const n = k => entries.filter(({ sec }) => k === 'alle' || sec.entry.platform === k).length;
+    const shown = entries.filter(({ sec }) => zPlat === 'alle' || sec.entry.platform === zPlat);
+    const pick = `<select id="zsel" class="search z-pick" aria-label="Zettel wählen">${zData.lists.map(l => `<option value="${esc(l.name)}" ${l.name === z.name ? 'selected' : ''}>${esc(l.date || l.name)} · ${(k => k === 1 ? '1 Eintrag' : k + ' Einträge')(l.sections.filter(x => x.entry).length)}${l.name.replace(/\.md$/, '') !== l.date ? ' · ' + esc(l.name.replace(/\.md$/, '').replace(/^\d{4}-\d{2}-\d{2}-?/, '')) : ''}</option>`).join('')}</select>`;
+    const plat = `<div class="seg" data-zplat>${[['alle', 'Alle'], ['x', 'X'], ['bsky', 'Bluesky']].map(([k, l]) => `<button data-val="${k}" class="${zPlat === k ? 'on' : ''}">${l} <span class="count">${n(k)}</span></button>`).join('')}</div>`;
+    const rest = z.sections.map((sec, i) => ({ sec, i })).filter(({ sec }) => !sec.entry);
+    const restHtml = rest.map(({ sec }) => `<details class="box z-sec"${entries.length ? '' : ' open'}><summary>${sec.title}</summary><div class="z-body">${sec.html}</div></details>`).join('');
+    return topbar('Antwortzettel', `${esc(zData.dir)}/${esc(z.name)} · geändert ${esc(when(z.modified))} · lesen, kopieren, teilen; gepostet wird von dir, nie von hier`, false) +
+      `<div class="pin-bar">${pick}${plat}<button class="btn ghost" data-zreload>neu laden</button></div>` +
+      `<h2 class="z-list-title">${z.title}</h2>` +
+      (z.intro ? `<details class="box z-sec"${entries.length ? '' : ' open'}><summary>Kopf: wie gesucht, Befund</summary><div class="z-body">${z.intro}</div></details>` : '') +
+      (shown.length ? shown.map(({ sec, i }) => zEntry(sec, i)).join('') : entries.length ? '<p class="muted">Nichts in dieser Auswahl.</p>' : '<p class="muted small">Dieser Zettel hat keine Einträge in der Form „X1 · …“; er steht unten als Text.</p>') +
+      (restHtml ? `<h3>Weitere Abschnitte</h3>${restHtml}` : '');
+  }
+  document.addEventListener('change', e => {
+    if (e.target.id === 'zsel') { zSel = e.target.value; render(); window.scrollTo(0, 0); }
+  });
+  document.addEventListener('click', async e => {
+    const p = e.target.closest('[data-zplat] button');
+    if (p) { e.preventDefault(); zPlat = p.dataset.val; render(); return; }
+    if (e.target.closest('[data-zreload]')) { e.preventDefault(); zData = null; render(); return; }
+    const sh = e.target.closest('[data-zshare]');
+    if (!sh || !zData) return;
+    e.preventDefault();
+    const z = zData.lists.find(l => l.name === zSel);
+    const ent = z && z.sections[Number(sh.dataset.zshare)].entry;
+    if (!ent) return;
+    try {
+      const files = await Promise.all(ent.pictures.map(async rel => {
+        const blob = await (await fetch(zPic(rel))).blob();
+        return new File([blob], rel.split('/').pop(), { type: blob.type || 'image/jpeg' });
+      }));
+      await navigator.share({ files });
+    } catch (err) { if (err && err.name !== 'AbortError') toast('Teilen ging nicht: ' + err.message); }
+  });
+
+  const VIEWS = { home: vHome, board: vBoard, sync: vSync, tools: vTools, services: vServices, features: vFeatures, site: vSite, lab: vLab, identity: vIdentity, artefacts: vArtefacts, hints: vHints, pins: vPins, zettel: vZettel };
   function render() {
     $('#main').innerHTML = VIEWS[view]();
     if (pinBox.ids) renderPinBox();
@@ -749,6 +831,7 @@
   try { const th = localStorage.getItem('cockpit-theme'); if (th) document.documentElement.dataset.theme = th; } catch { /* private mode */ }
   counts();
   fromHash();
+  if (S && view !== 'zettel') loadZettel(); // only for the count beside the view's name
 
   /* With the server: ports, tool output, and a reload when the files changed. */
   if (S) {
