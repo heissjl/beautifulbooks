@@ -1339,8 +1339,9 @@
       "title": "Classic book covers – Virago Modern Classics, green band and painting",
       "description": "141 classic book covers from the Virago Modern Classics: from 1978 the paperbacks shared one design, a dark green band with author and title above a painting chosen for the book. On buyitscovers.com, each cover opens the other editions of that book, with publisher, year and ISBN.",
       "link": "https://buyitscovers.com/collections/virago-modern-classics?via=pinterest",
-      "note": "Neue Wand mit Suchnamen (Julian, 2026-12-05: „schlage neue Pins vor“); Sammlung live auf /collections (Stand 2026-12-04), noch kein Pin. Bild unter `next dev` gerechnet und angesehen: neun verschiedene Gemälde (Alcott, von Arnim, Atwood, zweimal Bawden, Benson, Boake, zweimal Bowles), keine leere Kachel. Die Zeile „Cover art“ nennt alle belegten Gemälde und Maler und braucht vier Zeilen — ansehen, ob sie zu lang wirkt.",
-      "remark": "wie schwierig wäre es einen mechanismus zu bauen, der diese cover auf eine ähnliche helligkeit bringt?"
+      "note": "Antwort vom 2026-12-05 auf „wie schwierig wäre es einen mechanismus zu bauen, der diese cover auf eine ähnliche helligkeit bringt?“: nicht schwer — beim Zuschneiden jeder Kachel (`cut()` in `app/pin.tsx`) die mittlere Helligkeit messen und per Gamma auf einen Zielwert ziehen, begrenzt, damit nichts ausbleicht; etwa eine Stunde mit Ansehen an zwei, drei Wänden. Aber: die Cover sähen dann anders aus als die Bücher — eine Bearbeitung der Scans, die du entscheiden solltest. Vorschlag: nur als Schalter je Pin, nicht als Regel. Bild unverändert. Neue Wand mit Suchnamen (Julian, 2026-12-05: „schlage neue Pins vor“); Sammlung live auf /collections (Stand 2026-12-04), noch kein Pin. Bild unter `next dev` gerechnet und angesehen: neun verschiedene Gemälde (Alcott, von Arnim, Atwood, zweimal Bawden, Benson, Boake, zweimal Bowles), keine leere Kachel. Die Zeile „Cover art“ nennt alle belegten Gemälde und Maler und braucht vier Zeilen — ansehen, ob sie zu lang wirkt.",
+      "remark": "wie schwierig wäre es einen mechanismus zu bauen, der diese cover auf eine ähnliche helligkeit bringt?",
+      "remarkDone": "2026-12-05"
     },
     {
       "id": "general-kipling-at-haffmans-covers-by-nikolaus-heidelbach",
@@ -1348,12 +1349,13 @@
       "status": "entwurf",
       "slot": "2026-12-29 12:00",
       "board": "Book cover design",
-      "picture": "https://buyitscovers.com/collections/kipling-at-haffmans-covers-by-nikolaus-heidelbach/pin.jpg?first=ol:15259906,ol:15259908,ol:15259905,ol:15259907,ol:15259911,ol:15259910,ol:15259914,ol:15259909,ol:15259912",
+      "picture": "https://buyitscovers.com/collections/kipling-at-haffmans-covers-by-nikolaus-heidelbach/pin.jpg?first=ol:15259906,ol:15259905,ol:15259908,ol:15259907,ol:15259911,ol:15259910,ol:15259914,ol:15259909,ol:15259912",
       "title": "Illustrated book covers – Kipling by Nikolaus Heidelbach",
       "description": "10 book covers of Haffmans’ German Kipling, each with a black-and-white picture by Nikolaus Heidelbach in the panel. On buyitscovers.com, each cover opens the other editions of that book, with publisher, year and ISBN.",
       "link": "https://buyitscovers.com/collections/kipling-at-haffmans-covers-by-nikolaus-heidelbach?via=pinterest",
-      "note": "Anmerkung vom 2026-12-05 umgesetzt: der *Kipling Companion* steht jetzt auf Platz 1, das *Dschungelbuch* dafür auf Platz 3; *Kim* bleibt in der Mitte. Neues Bild vom Dev-Server. Anmerkung vom 2026-12-05 umgesetzt: das blaue Cover (*Kim*) steht jetzt in der Mitte (Platz 5), *Vielerlei Schliche* ist dafür auf Platz 8. Neues Bild vom Dev-Server. Neue Wand mit Suchnamen (Julian, 2026-12-05: „schlage neue Pins vor“); Sammlung live auf /collections (Stand 2026-12-04), noch kein Pin. Bild unter `next dev` gerechnet und angesehen: neun verschiedene Zeichnungen (Tiger, Panther, Kipling-Porträt, Elefant, Schuljungen, Frau, Nashorn, Kim in Blau, Weltkugel), keine leere Kachel; einheitlicher roter Rahmen.",
-      "remark": "tausche platz 2 und 3 mtieinadner aus"
+      "note": "Anmerkung vom 2026-12-05 umgesetzt: Platz 2 und 3 getauscht: jetzt *Dschungelbuch* auf 2, *Das II. Dschungelbuch* auf 3. Neues Bild vom Dev-Server. Anmerkung vom 2026-12-05 umgesetzt: der *Kipling Companion* steht jetzt auf Platz 1, das *Dschungelbuch* dafür auf Platz 3; *Kim* bleibt in der Mitte. Neues Bild vom Dev-Server. Anmerkung vom 2026-12-05 umgesetzt: das blaue Cover (*Kim*) steht jetzt in der Mitte (Platz 5), *Vielerlei Schliche* ist dafür auf Platz 8. Neues Bild vom Dev-Server. Neue Wand mit Suchnamen (Julian, 2026-12-05: „schlage neue Pins vor“); Sammlung live auf /collections (Stand 2026-12-04), noch kein Pin. Bild unter `next dev` gerechnet und angesehen: neun verschiedene Zeichnungen (Tiger, Panther, Kipling-Porträt, Elefant, Schuljungen, Frau, Nashorn, Kim in Blau, Weltkugel), keine leere Kachel; einheitlicher roter Rahmen.",
+      "remark": "tausche platz 2 und 3 mtieinadner aus",
+      "remarkDone": "2026-12-05"
     },
     {
       "id": "general-insel-taschenbuch",
@@ -1389,12 +1391,13 @@
       "status": "entwurf",
       "slot": "2026-12-24 19:00",
       "board": "Covers through the decades",
-      "picture": "https://buyitscovers.com/book/OL102749W/pin.jpg",
+      "picture": "https://buyitscovers.com/book/OL102749W/pin.jpg?without=ol:15182221&first=ol:15185902,ol:14597625,ol:15018624,ol:13859423,ol:15130719,ol:14828198,ol:10860984,ol:11098834,ol:11978426",
       "title": "Moby Dick by Herman Melville – book covers by decade, 1850s to 2020s",
       "description": "A selection of 294 book covers of Moby Dick by Herman Melville, one group per decade from the 1850s to the 2020s, counted from 296 printings with a known year on Open Library. On buyitscovers.com, each cover opens its edition with publisher, year and ISBN.",
       "link": "https://buyitscovers.com/book/OL102749W/decades?via=pinterest",
-      "note": "Neuer Jahrzehnte-Pin (Julian, 2026-12-05: „schlage neue Pins vor“); Zahlen von der Zählung der Jahrzehnte-Seite am 2026-12-05 (Open Library, ohne Google). Bild unter `next dev` gerechnet und angesehen: neun verschiedene Cover (Modern Library, ein Comic-Cover, Melvilles Porträt, ein Wal-Stich, Moby Dick spanisch, ein Aquarell-Wal, Salim, eine amharische Ausgabe, blaue Ausgabe), keine leere Kachel, kein Motiv doppelt.",
-      "remark": "cover 4 austauschen"
+      "note": "Anmerkung vom 2026-12-05 umgesetzt: Cover 4 ersetzt durch eine gelbliche *Moby Dick*-Ausgabe mit Holzstich; die übrigen an ihrem Platz. Neues Bild vom Dev-Server. Neuer Jahrzehnte-Pin (Julian, 2026-12-05: „schlage neue Pins vor“); Zahlen von der Zählung der Jahrzehnte-Seite am 2026-12-05 (Open Library, ohne Google). Bild unter `next dev` gerechnet und angesehen: neun verschiedene Cover (Modern Library, ein Comic-Cover, Melvilles Porträt, ein Wal-Stich, Moby Dick spanisch, ein Aquarell-Wal, Salim, eine amharische Ausgabe, blaue Ausgabe), keine leere Kachel, kein Motiv doppelt.",
+      "remark": "cover 4 austauschen",
+      "remarkDone": "2026-12-05"
     },
     {
       "id": "decades-OL63073W",
@@ -1441,12 +1444,13 @@
       "status": "entwurf",
       "slot": "2026-12-28 19:00",
       "board": "Covers through the decades",
-      "picture": "https://buyitscovers.com/book/OL46241W/pin.jpg",
+      "picture": "https://buyitscovers.com/book/OL46241W/pin.jpg?without=ol:14620616,ol:7449753&first=ol:15232438,ol:15154462,ol:15106264,ol:14830246,ol:14009130,ol:14552634,ol:13882177,ol:11195098,ol:14534444",
       "title": "I, Robot by Isaac Asimov – book covers by decade, 1950s to 2020s",
       "description": "A selection of 54 book covers of I, Robot by Isaac Asimov, one group per decade from the 1950s to the 2020s, counted from 54 printings with a known year on Open Library. On buyitscovers.com, each cover opens its edition with publisher, year and ISBN.",
       "link": "https://buyitscovers.com/book/OL46241W/decades?via=pinterest",
-      "note": "Neuer Jahrzehnte-Pin (Julian, 2026-12-05: „schlage neue Pins vor“); Zahlen von der Zählung der Jahrzehnte-Seite am 2026-12-05 (Open Library, ohne Google). Bild unter `next dev` gerechnet und angesehen: neun verschiedene (schwarzes Schriftcover, *Les robots*, ein Robot-Comic, gelbe italienische Hand, Asimov-Klassiker, Macmillan-Reader, drei verschiedene Englischausgaben), keine leere Kachel.",
-      "remark": "andere cover für platz 5 und 6"
+      "note": "Anmerkung vom 2026-12-05 umgesetzt: Platz 5 und 6 ersetzt durch zwei französische Ausgaben des *Cycle des robots* (Œuvre culte, Gesicht mit Maske); die übrigen an ihrem Platz. Französisch steht damit dreimal im Bild, mit drei verschiedenen Bildern. Neues Bild vom Dev-Server. Neuer Jahrzehnte-Pin (Julian, 2026-12-05: „schlage neue Pins vor“); Zahlen von der Zählung der Jahrzehnte-Seite am 2026-12-05 (Open Library, ohne Google). Bild unter `next dev` gerechnet und angesehen: neun verschiedene (schwarzes Schriftcover, *Les robots*, ein Robot-Comic, gelbe italienische Hand, Asimov-Klassiker, Macmillan-Reader, drei verschiedene Englischausgaben), keine leere Kachel.",
+      "remark": "andere cover für platz 5 und 6",
+      "remarkDone": "2026-12-05"
     },
     {
       "id": "decades-OL59800W",
@@ -1454,12 +1458,13 @@
       "status": "entwurf",
       "slot": "2026-12-29 19:00",
       "board": "Covers through the decades",
-      "picture": "https://buyitscovers.com/book/OL59800W/pin.jpg",
+      "picture": "https://buyitscovers.com/book/OL59800W/pin.jpg?without=ol:14577488,ol:12366088,ol:13148613&first=ol:15265232,ol:15286571,ol:14920821,ol:14847273,ol:14638342,ol:11218115,ol:13656442,ol:13955546,ol:8512913",
       "title": "The Left Hand of Darkness by Ursula K. Le Guin – book covers by decade, 1960s to 2020s",
       "description": "A selection of 60 book covers of The Left Hand of Darkness by Ursula K. Le Guin, one group per decade from the 1960s to the 2020s, counted from 65 printings with a known year on Open Library. On buyitscovers.com, each cover opens its edition with publisher, year and ISBN.",
       "link": "https://buyitscovers.com/book/OL59800W/decades?via=pinterest",
-      "note": "Neuer Jahrzehnte-Pin (Julian, 2026-12-05: „schlage neue Pins vor“); Zahlen von der Zählung der Jahrzehnte-Seite am 2026-12-05 (Open Library, ohne Google). Bild unter `next dev` gerechnet und angesehen: neun verschiedene (Le Guin Gollancz, französisch zweimal mit verschiedenen Bildern, die Ace-Erstausgabe — dieselbe wie im Nebula-Pin, andere Pinnwand —, italienisch, hebräisch, polnisch, englisch hell, türkisch), keine leere Kachel.",
-      "remark": "anderes cover für platz 7 und 8"
+      "note": "Anmerkung vom 2026-12-05 umgesetzt: Platz 7 und 8 ersetzt: auf 7 die katalanische *La mà esquerra de la foscor* (Mond), auf 8 die spanische Booket-Ausgabe (Gesicht in Blau) — eine zweite katalanische mit sehr ähnlichem Aufbau habe ich ausgelassen; die übrigen an ihrem Platz. Neues Bild vom Dev-Server. Neuer Jahrzehnte-Pin (Julian, 2026-12-05: „schlage neue Pins vor“); Zahlen von der Zählung der Jahrzehnte-Seite am 2026-12-05 (Open Library, ohne Google). Bild unter `next dev` gerechnet und angesehen: neun verschiedene (Le Guin Gollancz, französisch zweimal mit verschiedenen Bildern, die Ace-Erstausgabe — dieselbe wie im Nebula-Pin, andere Pinnwand —, italienisch, hebräisch, polnisch, englisch hell, türkisch), keine leere Kachel.",
+      "remark": "anderes cover für platz 7 und 8",
+      "remarkDone": "2026-12-05"
     }
   ]
 }
