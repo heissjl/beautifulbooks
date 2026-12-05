@@ -405,7 +405,7 @@
     {
       "id": "general-penguin-classics-the-black-band-years",
       "kind": "wall",
-      "status": "entwurf",
+      "status": "ja",
       "slot": "2026-11-13 12:00",
       "board": "Classic book covers",
       "picture": "https://buyitscovers.com/collections/penguin-classics-the-black-band-years/pin.jpg?without=ol:103087,ol:103097,ol:103105,ol:103124&first=ol:102996,ol:102940,ol:102937,ol:103104,ol:103127,ol:103110,ol:103131,ol:103139,ol:103144",
@@ -414,7 +414,8 @@
       "link": "https://buyitscovers.com/collections/penguin-classics-the-black-band-years?via=pinterest",
       "note": "Anmerkung vom 2026-12-05 umgesetzt: Cover 1 und 3 getauscht (jetzt Johnson vorn, Ronsard oben rechts) und 5 und 6 (jetzt Mill in der Mitte, Goldsmith rechts); dieselben neun Cover. Neues Bild vom Dev-Server; die Produktion liefert es nach dem nächsten Deploy. Anmerkung vom 2026-12-04 umgesetzt: Cover 1, 6 und 8 (Tennyson, Jonathan Wild, Hogg) waren unscharf und stehen nicht mehr im Bild. Neu ist eine allgemeine Prüfung (`lib/coversharpness.ts`): ein Scan, der bei voller Größe kaum mehr Feinheit hat als bei halber, gilt als unscharf und rückt hinter die scharfen; gezeichnet wird er nur, wenn zu wenige scharfe kamen (Header `X-Pin-Soft` nennt ihn dann). Gemessen an dieser Wand: die sechs Scans, die du unscharf nanntest, 0,22–0,27, die scharfen 0,57–1,04. Jetzt neun scharfe: Ronsard, Coleridge, Johnson, Pamela, Goldsmith, Mill, Trollope, Gay, Henry James. Neues Bild vom Dev-Server; die Produktion liefert es erst nach dem nächsten Deploy (neue Unschärfe-Prüfung). Anmerkung vom 2026-12-04 umgesetzt: das Burke-Cover herausgenommen; neu unten rechts John Stuart Mill, *On Liberty*, scharf. Die Zeile „Cover art“ nennt jetzt alle vier Gemälde, die die Sammlung für die gezeigten Cover kennt (vorher „… and others“). Neues Bild vom Dev-Server, nach dem Deploy auch von der Produktion. Anmerkung vom 2026-12-03 umgesetzt: die drei unscharfen Cover herausgenommen (Adam Bede, Sybil, Ivanhoe). Neu: Pamela, Jonathan Wild, The Vicar of Wakefield, James Hogg, Burke — alle scharf. Neues Bild vom Dev-Server (die Produktion kennt `?without=` erst nach dem nächsten Deploy; im Cockpit „Dev-Server“ wählen). Allgemeiner Name fürs Suchen: Pinnwand und Titel tragen den Suchbegriff, das Bild den Namen der Sammlung. Pinterest schlägt vor: „vintage penguin paperbacks“, „classic book covers vintage“. Das Bild brauchte auf dem Dev-Server über 50 s; vor dem Hochladen einmal von der Produktion holen, die Funktion hat 30 s.",
       "remark": "Tausche Cover 1 und 3 miteinander und 5 und 6 miteinander",
-      "remarkDone": "2026-12-05"
+      "remarkDone": "2026-12-05",
+      "decided": "2026-12-05"
     },
     {
       "id": "general-reihe-hanser-covers-by-heinz-edelmann",
@@ -927,6 +928,7 @@
       "description": "A selection of 78 book covers of A Clockwork Orange by Anthony Burgess, one group per decade from the 1960s to the 2020s, counted from 89 printings with a known year on Open Library. On buyitscovers.com, each cover opens its edition with publisher, year and ISBN.",
       "link": "https://buyitscovers.com/book/OL261794W/decades?via=pinterest",
       "note": "Am 2026-12-05 auf Julians Wort aus Pinterest gelöscht (Pin 1106337464753451018, veröffentlicht 5.12. 09:00, 1 Impression; Julian: „der clockwork orange pin muss nochmal zurückgenommen werden“); zurück in der Warteschlange zum Ansehen, ohne Termin. Eingeplant am 2026-12-04 in Pinterest (Julian: „push und einplanen“), Termin 2026-12-05 09:00, Bild von der Produktion nach Deploy 3e50dddc; Formular vor „Schedule“ gegen die Datei verglichen. Vorgeschlagen, weil die Jahrzehnte-Pins im Monat bis 2.12. 59 % der Impressions trugen (5,75k von 9,81k) und dystopische und SF-Klassiker vorn liegen (Brave New World 2.247). Zahlen von der Zählung der Jahrzehnte-Seite am 2026-12-03 (Open Library, ohne Google). Bild von der Produktion am 2026-12-03 angesehen: neun verschiedene Ausgaben (Türkisch, Deutsch, zwei Spanisch, Polnisch, Englisch), aber links oben und links Mitte stehen zwei Ballantine-Ausgaben mit derselben schrägen Titelschrift, einmal orange auf weiß, einmal orange auf schwarz — derselbe Entwurf in anderen Farben wie bei Charlotte’s Web; links oben dazu ein schräg fotografiertes Buch — Vorschlag Nein.",
+      "remark": "Cover 1 austauschen",
       "decided": "2026-12-05"
     },
     {
@@ -1097,7 +1099,7 @@
     {
       "id": "general-virago-designer-collection",
       "kind": "wall",
-      "status": "entwurf",
+      "status": "ja",
       "slot": "2026-12-12 12:00",
       "board": "Book cover design",
       "picture": "https://buyitscovers.com/collections/virago-designer-collection/pin.jpg",
@@ -1106,12 +1108,13 @@
       "link": "https://buyitscovers.com/collections/virago-designer-collection?via=pinterest",
       "note": "Stand 2026-12-05: Gestalterinnen eingetragen (15 von 17, Quelle Sammlerführer beautifulbooks.info; Excellent Women zurückgehalten, weil Virago selbst Neisha Crosland nennt, der Führer Orla Kiely; Edith Wharton ohne Angabe). Bild vom Dev-Server zeigt „Cover art: Jacqueline Groag, Loïs Mailou Jones, Lucienne Day, Angie Lewin and Neisha Crosland (beautifulbooks.info)“. Auf der Website erst nach einem Deploy. Anmerkung vom 2026-12-05 umgesetzt: noch nicht möglich: die Sammlung führt für diese Cover keine Gestalter (anders als ISFDB bei den SF-Reihen), und die Regel nennt nur, was die Daten haben; erfunden wird nichts. Dafür müssten die Designer je Buch (Orla Kiely, Cath Kidston u. a.) aus einer Quelle — Virago selbst oder die Ausgabenseiten — in die Sammlung eingetragen werden, über `lab/collections/` und danach veröffentlicht. Sag ja, dann recherchiere ich sie und lege dir die Liste mit Quellen vor; die Zeile erscheint dann von selbst. Neue Wand mit Suchnamen (Julian, 2026-12-04: „bereite außerdem neue entwürfe für andere sammlungen vor“); Sammlung am 2026-12-04 auf /collections der Produktion veröffentlicht gesehen, noch kein Pin. Bild unter `next dev` gerechnet (mit Credit-Regel und Unschärfe-Prüfung) und angesehen: neun verschiedene Muster (The Magic Toyshop bis Rebecca), keine leere Kachel, kein Motiv doppelt; ruhige, sehr pinterest-typische Bilder.",
       "remark": "Können wir unten alle bekannten Cover artists angeben?",
-      "remarkDone": "2026-12-05"
+      "remarkDone": "2026-12-05",
+      "decided": "2026-12-05"
     },
     {
       "id": "general-presence-du-futur",
       "kind": "wall",
-      "status": "entwurf",
+      "status": "ja",
       "slot": "2026-12-13 12:00",
       "board": "Science fiction book covers",
       "picture": "https://buyitscovers.com/collections/presence-du-futur/pin.jpg?without=ol:7255660",
@@ -1120,21 +1123,23 @@
       "link": "https://buyitscovers.com/collections/presence-du-futur?via=pinterest",
       "note": "Anmerkung vom 2026-12-05 umgesetzt: die beiden Asimov-Bände (Fondation et Empire, Seconde Fondation) standen nebeneinander; Seconde Fondation ist raus, unten rechts steht jetzt Ballard, *La forêt de cristal*. Neues Bild vom Dev-Server; die Produktion liefert es nach dem nächsten Deploy. Neue Wand mit Suchnamen (Julian, 2026-12-04: „bereite außerdem neue entwürfe für andere sammlungen vor“); Sammlung am 2026-12-04 auf /collections der Produktion veröffentlicht gesehen, noch kein Pin. Bild unter `next dev` gerechnet (mit Credit-Regel und Unschärfe-Prüfung) und angesehen: neun verschiedene Kreisbilder (Bradbury, Brown, Klein, Véry, Simak, Brown, Miller, zweimal Asimov), kein Motiv doppelt, keine leere Kachel. Die Reihe ist einheitlich, die Bilder darin sehr verschieden.",
       "remark": "Die letzten beiden Cover sind zu ähnlich",
-      "remarkDone": "2026-12-05"
+      "remarkDone": "2026-12-05",
+      "decided": "2026-12-05"
     },
     {
       "id": "general-fischer-bucherei-covers-by-kurt-wirth",
       "kind": "wall",
-      "status": "entwurf",
+      "status": "ja",
       "slot": "2026-12-14 12:00",
       "board": "Book cover design",
       "picture": "https://buyitscovers.com/collections/fischer-bucherei-covers-by-kurt-wirth/pin.jpg?without=ol:15259622",
       "title": "Mid-century book cover design – Kurt Wirth for the Fischer Bücherei",
-      "description": "85 book covers the Swiss graphic artist Kurt Wirth drew for the Fischer Bücherei from the early 1950s to the late 1960s: cut paper, collage, brush and ink, a different picture for each book under the coloured band. On buyitscovers.com, each cover opens the other editions of that book, with publisher, year and ISBN.",
+      "description": "85 book covers the Swiss graphic artist Kurt Wirth drew for the Fischer Bücherei from the early 1950s to the late 1960s: cut paper, collage, brush and ink. On buyitscovers.com, each cover opens the other editions of that book, with publisher, year and ISBN.",
       "link": "https://buyitscovers.com/collections/fischer-bucherei-covers-by-kurt-wirth?via=pinterest",
       "note": "Anmerkung vom 2026-12-05 umgesetzt: Cover 2 (Pearl S. Buck, *Die Frauen des Hauses Wu*) ist raus; neu unten rechts *Der tolle Bomberg*. Neues Bild vom Dev-Server; die Produktion liefert es nach dem nächsten Deploy. Neue Wand mit Suchnamen (Julian, 2026-12-04: „bereite außerdem neue entwürfe für andere sammlungen vor“); Sammlung am 2026-12-04 auf /collections der Produktion veröffentlicht gesehen, noch kein Pin. Bild unter `next dev` gerechnet (mit Credit-Regel und Unschärfe-Prüfung) und angesehen: neun verschiedene Zeichnungen (Wilder, Buck, Kafka, Zweig, Mann, Gide, Morgan, zweimal Saint-Exupéry), keine leere Kachel; viel Weiß, das gehört zum Entwurf.",
       "remark": "cover 2 tauschen",
-      "remarkDone": "2026-12-05"
+      "remarkDone": "2026-12-05",
+      "decided": "2026-12-05"
     },
     {
       "id": "general-bad-sf-covers",
@@ -1165,7 +1170,7 @@
     {
       "id": "general-national-book-award-fiction",
       "kind": "wall",
-      "status": "entwurf",
+      "status": "ja",
       "slot": "2026-12-17 12:00",
       "board": "Classic book covers",
       "picture": "https://buyitscovers.com/collections/national-book-award-fiction/pin.jpg?without=ol:8357120,ol:9256244&first=ol:14361915,ol:15147260,ol:12959487,ol:15185410,ol:6636741,ol:15076189,ol:6643397,ol:6574211,ol:14421126",
@@ -1174,7 +1179,8 @@
       "link": "https://buyitscovers.com/collections/national-book-award-fiction?via=pinterest",
       "note": "Anmerkung vom 2026-12-05 umgesetzt: Cover 2 (Faulkners Collected Stories, ein schlichter Schriftumschlag) ist raus; auf Platz 2 steht jetzt Philip Roth, *Goodbye, Columbus*, die übrigen bleiben an ihrem Platz. Neues Bild vom Dev-Server, im Cockpit unter „Dev-Server“. Anmerkung vom 2026-12-05 umgesetzt: im Pin ist *A Fable* jetzt draußen, neu unten rechts Malamud, *The Magic Barrel*. Ein **anderes** Cover von *A Fable* geht nicht über das Pin-Bild — es zeigt, was die Sammlung für das Buch gewählt hat; dafür müsste das Cover in der Sammlung getauscht werden (`lab/collections/`, dann veröffentlichen). Sag ja, dann suche ich Kandidaten (Erstausgabe Random House 1954) und lege sie dir vor. Neues Bild vom Dev-Server; die Produktion liefert es nach dem nächsten Deploy. Neue Wand mit Suchnamen (Julian, 2026-12-04: „bereite außerdem neue entwürfe für andere sammlungen vor“); Sammlung am 2026-12-04 auf /collections der Produktion veröffentlicht gesehen, noch kein Pin. Bild unter `next dev` gerechnet (mit Credit-Regel und Unschärfe-Prüfung) und angesehen: neun verschiedene Erstausgaben-Umschläge der 1950er (Algren, Faulkner zweimal, Jones, Ellison, Bellow, O’Hara, Morris, Cheever), keine leere Kachel; Faulkners Collected Stories ist ein schlichter Schriftumschlag.",
       "remark": "Cover 2 ist zu langweilig",
-      "remarkDone": "2026-12-05"
+      "remarkDone": "2026-12-05",
+      "decided": "2026-12-05"
     },
     {
       "id": "general-rivages-noir",
@@ -1194,30 +1200,32 @@
     {
       "id": "general-heyne-bibliothek-sf",
       "kind": "wall",
-      "status": "entwurf",
+      "status": "ja",
       "slot": "2026-12-19 12:00",
       "board": "Science fiction book covers",
       "picture": "https://buyitscovers.com/collections/heyne-bibliothek-sf/pin.jpg?without=ol:10147290,ol:8827692,ol:8791856,ol:12392846&first=ol:10080998,ol:8757118,ol:15178167,ol:8753111,ol:10188714,ol:15159661,ol:10301515,ol:15178217,ol:11996709",
       "title": "German science fiction book covers – Heyne’s white series",
-      "description": "34 German science fiction book covers from Heyne’s Bibliothek der Science Fiction Literatur, edited by Wolfgang Jeschke from 1981 to 2001: a white cover, the series header at the top and one square colour picture. On buyitscovers.com, each cover opens the other editions of that book, with publisher, year and ISBN.",
+      "description": "34 German science fiction book covers from Heyne’s Bibliothek der Science Fiction Literatur, edited by Wolfgang Jeschke from 1981 to 2001. On buyitscovers.com, each cover opens the other editions of that book, with publisher, year and ISBN.",
       "link": "https://buyitscovers.com/collections/heyne-bibliothek-sf?via=pinterest",
       "note": "Anmerkung vom 2026-12-05 umgesetzt: Cover 3 (Matheson, *Ich bin Legende*) und 6 (Disch, *Angoulême*) sind ersetzt, die übrigen bleiben an ihrem Platz: neu auf 3 Siodmak, *Donovans Gehirn*, auf 6 Amery, *Das Königsprojekt*. Siodmak steht damit zweimal im Bild (mit *Das dritte Ohr*), zwei verschiedene Bücher. Neues Bild vom Dev-Server, im Cockpit unter „Dev-Server“. Anmerkung vom 2026-12-05 umgesetzt: die beiden Fotos (Hier sangen früher Vögel, Schwere Welten) sind raus; jetzt neun Scans, neu Siodmak, *Das dritte Ohr*, und Le Guin, *Die zwölf Striche der Windrose*. Neues Bild vom Dev-Server; die Produktion liefert es nach dem nächsten Deploy. Neue Wand mit Suchnamen (Julian, 2026-12-04: „bereite außerdem neue entwürfe für andere sammlungen vor“); Sammlung am 2026-12-04 auf /collections der Produktion veröffentlicht gesehen, noch kein Pin. Bild unter `next dev` gerechnet (mit Credit-Regel und Unschärfe-Prüfung) und angesehen: neun verschiedene Bilder (Wilhelm, Clement, Pohl/Kornbluth, Campbell, Matheson, Asimov, Compton, Disch, Stapledon), keine leere Kachel. **Achtung:** unter `next dev` zählt das Bild 37, die Produktion 34 — vor dem Hochladen das Produktionsbild holen und ansehen.",
       "remark": "Cover drei und sechs austauschen",
-      "remarkDone": "2026-12-05"
+      "remarkDone": "2026-12-05",
+      "decided": "2026-12-05"
     },
     {
       "id": "general-haffmans-covers-by-nikolaus-heidelbach",
       "kind": "wall",
-      "status": "entwurf",
+      "status": "ja",
       "slot": "2026-12-20 12:00",
       "board": "German book covers",
       "picture": "https://buyitscovers.com/collections/haffmans-covers-by-nikolaus-heidelbach/pin.jpg?without=ol:15259853,ol:15259854&first=ol:15259852,ol:15259855,ol:15259850,ol:13801475,ol:15259851,ol:15259856,ol:13323715,ol:15259857,ol:15259858",
       "title": "Illustrated book covers – Nikolaus Heidelbach for Haffmans",
-      "description": "65 book covers Nikolaus Heidelbach painted for the Zurich publisher Haffmans from the late 1980s: one strange, exactly painted object on black — a lipstick with a nail through it, a cigar, a swan with a red hood in its beak. On buyitscovers.com, each cover opens the other editions of that book, with publisher, year and ISBN.",
+      "description": "65 book covers Nikolaus Heidelbach painted for the Zurich publisher Haffmans from the late 1980s: On buyitscovers.com, each cover opens the other editions of that book, with publisher, year and ISBN.",
       "link": "https://buyitscovers.com/collections/haffmans-covers-by-nikolaus-heidelbach?via=pinterest",
       "note": "Anmerkung vom 2026-12-05 umgesetzt: Platz 2 und 5 getauscht: jetzt *Mörder & Marder* auf 2, *Löwe in Aspik* auf 5. Neues Bild vom Dev-Server, im Cockpit unter „Dev-Server“. Stand 2026-12-05: „Der Bauch der schönen Schwarzen“ ist aus der Sammlungsdatei genommen (jetzt 64); live erst nach einem Deploy, weil die Sammlung über ihren Schalter aus der Datei veröffentlicht ist. Anmerkung vom 2026-12-05 umgesetzt: im Pin sind das erste (Vom Äussersten) und das sechste Cover (*Der Bauch der schönen Schwarzen*) raus; neu Mörderquartett und Das brennende Labyrinth. Weiter im Bild: das Gesäß auf *Duffy* (oben links) — sag, wenn das auch raus soll. **Offen:** das Buch aus der Sammlung selbst zu nehmen ist ein Schritt an der Sammlung (`lab/collections/` bzw. Entwurf online, dann veröffentlichen), nicht am Pin — sag ja, dann mache ich das als eigenen Schritt. Neues Bild vom Dev-Server; die Produktion liefert es nach dem nächsten Deploy. Neue Wand mit Suchnamen (Julian, 2026-12-04: „bereite außerdem neue entwürfe für andere sammlungen vor“); Sammlung am 2026-12-04 auf /collections der Produktion veröffentlicht gesehen, noch kein Pin. Bild unter `next dev` gerechnet (mit Credit-Regel und Unschärfe-Prüfung) und angesehen: neun verschiedene Bilder, keine leere Kachel. **Ansehen:** zwei Kacheln zeigen Nacktheit (ein Gesäß mit Bikinistreifen, „Duffy“; eine nackte Frau, „Der Bauch der schönen Schwarzen“) — Pinterest erlaubt Kunst mit Nacktheit, verteilt sie aber womöglich schlechter. Ggf. mit `?without=` tauschen.",
       "remark": "Tausche die Plätze von Cover 2 und 5",
-      "remarkDone": "2026-12-05"
+      "remarkDone": "2026-12-05",
+      "decided": "2026-12-05"
     },
     {
       "id": "general-jai-lu-sf",
@@ -1230,8 +1238,7 @@
       "description": "105 French science fiction book covers from J’ai Lu’s line launched in 1970 with Jacques Sadoul as editor: painted covers under the round J’ai Lu logo, in the 1970s with the big lowercase title. On buyitscovers.com, each cover opens the other editions of that book, with publisher, year and ISBN.",
       "link": "https://buyitscovers.com/collections/jai-lu-sf?via=pinterest",
       "note": "Anmerkung vom 2026-12-05 umgesetzt: Cover 2 und 4 sind raus, und jetzt nur Cover **ohne** den grauen S-F-Seitenstreifen der 1980er: fünf Streifen-Cover herausgenommen (Killdozer, Lovecraft, L’empire de l’atome, Shambleau, Les fabricants d’armes). Neun: 2001, Le monde des Ā, Les Slans, Les joueurs du Ā, Les cavernes d’acier, Les rois des étoiles, Levin, Les armureries d’Isher, Les robots. Neues Bild vom Dev-Server; die Produktion liefert es nach dem nächsten Deploy. Neue Wand mit Suchnamen (Julian, 2026-12-04: „bereite außerdem neue entwürfe für andere sammlungen vor“); Sammlung am 2026-12-04 auf /collections der Produktion veröffentlicht gesehen, noch kein Pin. Bild unter `next dev` gerechnet (mit Credit-Regel und Unschärfe-Prüfung) und angesehen: neun verschiedene (2001, Sturgeon, van Vogt dreimal, Asimov, Sturgeon, Lovecraft), keine leere Kachel; zwei Kacheln sind schräg fotografierte Bücher (Mitte links, unten Mitte) statt flacher Scans.",
-      "remark": "schau mal dass du nur cover mit oder nur ohen seitenstreifen nimmst. cover 2 und 4 nicht benutzen",
-      "remarkDone": "2026-12-05"
+      "remark": "Platz 8 noch anderes Cover"
     },
     {
       "id": "general-herder-bucherei-covers-by-walter-grieder",
@@ -1249,7 +1256,7 @@
     {
       "id": "general-decouvertes-gallimard",
       "kind": "wall",
-      "status": "entwurf",
+      "status": "ja",
       "slot": "2026-12-23 12:00",
       "board": "Book cover design",
       "picture": "https://buyitscovers.com/collections/decouvertes-gallimard/pin.jpg?without=ol:969350,ol:969349&first=ol:11664997,ol:11419171,ol:969348,ol:2137522,ol:11663833,ol:3077253,ol:13103826,ol:969351,ol:11738315",
@@ -1258,7 +1265,8 @@
       "link": "https://buyitscovers.com/collections/decouvertes-gallimard?via=pinterest",
       "note": "Anmerkung vom 2026-12-05 umgesetzt: Cover 8 (*Esclaves et négriers*) ist ersetzt durch *Alexandre Dumas*; Verdi bleibt auf Platz 9. Neues Bild vom Dev-Server, im Cockpit unter „Dev-Server“. Anmerkung vom 2026-12-05 umgesetzt: Cover 8 (Verdi) steht jetzt auf Platz 9, das bisherige 9er (Galilei, mit dem weißen Fleck) ist raus; neu auf Platz 8 *Esclaves et négriers*. Neues Bild vom Dev-Server; die Produktion liefert es nach dem nächsten Deploy. Neue Wand mit Suchnamen (Julian, 2026-12-04: „bereite außerdem neue entwürfe für andere sammlungen vor“); Sammlung am 2026-12-04 auf /collections der Produktion veröffentlicht gesehen, noch kein Pin. Bild unter `next dev` gerechnet (mit Credit-Regel und Unschärfe-Prüfung) und angesehen: neun verschiedene Bilder (Ägypten, Raumfahrt, Picasso, Mont Blanc, China, Goya, Vendée, Verdi, Galilei), keine leere Kachel; auf dem Galilei-Cover (unten rechts) ein weißer runder Fleck im Scan.",
       "remark": "cover 8 austauschen",
-      "remarkDone": "2026-12-05"
+      "remarkDone": "2026-12-05",
+      "decided": "2026-12-05"
     }
   ]
 }
