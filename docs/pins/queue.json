@@ -923,12 +923,13 @@
       "kind": "decades",
       "status": "entwurf",
       "board": "Covers through the decades",
-      "picture": "https://buyitscovers.com/book/OL261794W/pin.jpg",
+      "picture": "https://buyitscovers.com/book/OL261794W/pin.jpg?first=ol:14430715,ol:15254565,ol:15254533,ol:15254524,ol:15253217,ol:14557751,ol:14122256,ol:12338379,ol:13950736",
       "title": "A Clockwork Orange by Anthony Burgess – book covers by decade, 1960s to 2020s",
       "description": "A selection of 78 book covers of A Clockwork Orange by Anthony Burgess, one group per decade from the 1960s to the 2020s, counted from 89 printings with a known year on Open Library. On buyitscovers.com, each cover opens its edition with publisher, year and ISBN.",
       "link": "https://buyitscovers.com/book/OL261794W/decades?via=pinterest",
-      "note": "Am 2026-12-05 auf Julians Wort aus Pinterest gelöscht (Pin 1106337464753451018, veröffentlicht 5.12. 09:00, 1 Impression; Julian: „der clockwork orange pin muss nochmal zurückgenommen werden“); zurück in der Warteschlange zum Ansehen, ohne Termin. Eingeplant am 2026-12-04 in Pinterest (Julian: „push und einplanen“), Termin 2026-12-05 09:00, Bild von der Produktion nach Deploy 3e50dddc; Formular vor „Schedule“ gegen die Datei verglichen. Vorgeschlagen, weil die Jahrzehnte-Pins im Monat bis 2.12. 59 % der Impressions trugen (5,75k von 9,81k) und dystopische und SF-Klassiker vorn liegen (Brave New World 2.247). Zahlen von der Zählung der Jahrzehnte-Seite am 2026-12-03 (Open Library, ohne Google). Bild von der Produktion am 2026-12-03 angesehen: neun verschiedene Ausgaben (Türkisch, Deutsch, zwei Spanisch, Polnisch, Englisch), aber links oben und links Mitte stehen zwei Ballantine-Ausgaben mit derselben schrägen Titelschrift, einmal orange auf weiß, einmal orange auf schwarz — derselbe Entwurf in anderen Farben wie bei Charlotte’s Web; links oben dazu ein schräg fotografiertes Buch — Vorschlag Nein.",
+      "note": "Anmerkung vom 2026-12-05 umgesetzt: Cover 1 (die orange Ballantine-Ausgabe, schräg fotografiert) ist ersetzt durch die Penguin-Ausgabe mit dem Milchglas; die übrigen acht bleiben an ihrem Platz. Damit steht auch nur noch eine der beiden Ballantine-Farbfassungen im Bild (die schwarze), mein früherer Einwand ist erledigt. Neues Bild vom Dev-Server, im Cockpit unter „Dev-Server“. Am 2026-12-05 auf Julians Wort aus Pinterest gelöscht (Pin 1106337464753451018, veröffentlicht 5.12. 09:00, 1 Impression; Julian: „der clockwork orange pin muss nochmal zurückgenommen werden“); zurück in der Warteschlange zum Ansehen, ohne Termin. Eingeplant am 2026-12-04 in Pinterest (Julian: „push und einplanen“), Termin 2026-12-05 09:00, Bild von der Produktion nach Deploy 3e50dddc; Formular vor „Schedule“ gegen die Datei verglichen. Vorgeschlagen, weil die Jahrzehnte-Pins im Monat bis 2.12. 59 % der Impressions trugen (5,75k von 9,81k) und dystopische und SF-Klassiker vorn liegen (Brave New World 2.247). Zahlen von der Zählung der Jahrzehnte-Seite am 2026-12-03 (Open Library, ohne Google). Bild von der Produktion am 2026-12-03 angesehen: neun verschiedene Ausgaben (Türkisch, Deutsch, zwei Spanisch, Polnisch, Englisch), aber links oben und links Mitte stehen zwei Ballantine-Ausgaben mit derselben schrägen Titelschrift, einmal orange auf weiß, einmal orange auf schwarz — derselbe Entwurf in anderen Farben wie bei Charlotte’s Web; links oben dazu ein schräg fotografiertes Buch — Vorschlag Nein.",
       "remark": "Cover 1 austauschen",
+      "remarkDone": "2026-12-05",
       "decided": "2026-12-05"
     },
     {
@@ -1230,15 +1231,17 @@
     {
       "id": "general-jai-lu-sf",
       "kind": "wall",
-      "status": "entwurf",
+      "status": "ja",
       "slot": "2026-12-21 12:00",
       "board": "Science fiction book covers",
-      "picture": "https://buyitscovers.com/collections/jai-lu-sf/pin.jpg?without=ol:8541241,ol:981204,ol:10132905,ol:10715855,ol:981210,ol:8599307,ol:2155850",
+      "picture": "https://buyitscovers.com/collections/jai-lu-sf/pin.jpg?without=ol:8541241,ol:981204,ol:10132905,ol:10715855,ol:981210,ol:8599307,ol:2155850,ol:9862625,ol:981212&first=ol:13083245,ol:8753595,ol:6998050,ol:7255049,ol:10618253,ol:8536173,ol:8771488,ol:8770786,ol:15154462",
       "title": "French science fiction paperbacks – J’ai Lu science-fiction",
       "description": "105 French science fiction book covers from J’ai Lu’s line launched in 1970 with Jacques Sadoul as editor: painted covers under the round J’ai Lu logo, in the 1970s with the big lowercase title. On buyitscovers.com, each cover opens the other editions of that book, with publisher, year and ISBN.",
       "link": "https://buyitscovers.com/collections/jai-lu-sf?via=pinterest",
-      "note": "Anmerkung vom 2026-12-05 umgesetzt: Cover 2 und 4 sind raus, und jetzt nur Cover **ohne** den grauen S-F-Seitenstreifen der 1980er: fünf Streifen-Cover herausgenommen (Killdozer, Lovecraft, L’empire de l’atome, Shambleau, Les fabricants d’armes). Neun: 2001, Le monde des Ā, Les Slans, Les joueurs du Ā, Les cavernes d’acier, Les rois des étoiles, Levin, Les armureries d’Isher, Les robots. Neues Bild vom Dev-Server; die Produktion liefert es nach dem nächsten Deploy. Neue Wand mit Suchnamen (Julian, 2026-12-04: „bereite außerdem neue entwürfe für andere sammlungen vor“); Sammlung am 2026-12-04 auf /collections der Produktion veröffentlicht gesehen, noch kein Pin. Bild unter `next dev` gerechnet (mit Credit-Regel und Unschärfe-Prüfung) und angesehen: neun verschiedene (2001, Sturgeon, van Vogt dreimal, Asimov, Sturgeon, Lovecraft), keine leere Kachel; zwei Kacheln sind schräg fotografierte Bücher (Mitte links, unten Mitte) statt flacher Scans.",
-      "remark": "Platz 8 noch anderes Cover"
+      "note": "Anmerkung vom 2026-12-05 umgesetzt: Platz 8 (Les armureries d’Isher) ist ersetzt durch Asimov, *Face aux feux du soleil*; das nachrückende Le livre de Ptath trug den S-F-Streifen und ist ebenfalls raus. *Les robots* bleibt auf 9. Neues Bild vom Dev-Server, im Cockpit unter „Dev-Server“. Anmerkung vom 2026-12-05 umgesetzt: Cover 2 und 4 sind raus, und jetzt nur Cover **ohne** den grauen S-F-Seitenstreifen der 1980er: fünf Streifen-Cover herausgenommen (Killdozer, Lovecraft, L’empire de l’atome, Shambleau, Les fabricants d’armes). Neun: 2001, Le monde des Ā, Les Slans, Les joueurs du Ā, Les cavernes d’acier, Les rois des étoiles, Levin, Les armureries d’Isher, Les robots. Neues Bild vom Dev-Server; die Produktion liefert es nach dem nächsten Deploy. Neue Wand mit Suchnamen (Julian, 2026-12-04: „bereite außerdem neue entwürfe für andere sammlungen vor“); Sammlung am 2026-12-04 auf /collections der Produktion veröffentlicht gesehen, noch kein Pin. Bild unter `next dev` gerechnet (mit Credit-Regel und Unschärfe-Prüfung) und angesehen: neun verschiedene (2001, Sturgeon, van Vogt dreimal, Asimov, Sturgeon, Lovecraft), keine leere Kachel; zwei Kacheln sind schräg fotografierte Bücher (Mitte links, unten Mitte) statt flacher Scans.",
+      "remark": "Platz 8 noch anderes Cover",
+      "remarkDone": "2026-12-05",
+      "decided": "2026-12-05"
     },
     {
       "id": "general-herder-bucherei-covers-by-walter-grieder",

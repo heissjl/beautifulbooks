@@ -7665,3 +7665,7 @@ Julian, 2026-12-04: Im Spiel fehlten 13 veröffentlichte Sammlungen. „bad sf e
 ## 2026-12-05 — *A Clockwork Orange* zurückgenommen (ROADMAP 5.5)
 
 Julian: „der clockwork orange pin muss nochmal zurückgenommen werden. lösche ihn falls er auf pinterest war und leite ihn zurück in die cockpit warteschlange“. Der Pin war zu seinem Termin (5.12. 09:00) erschienen, 1 Impression; in Julians Chrome über „Edit Pin“ → „Delete“ → Bestätigung gelöscht (Pin 1106337464753451018), danach auf der Pinnwand „Covers through the decades“ nicht mehr zu finden. In der Warteschlange wieder `entwurf`, ohne Termin. Nachrücker für 5.12. 09:00 gibt es keinen. **Analytik:** nicht betroffen.
+
+## 2026-12-05 (mittags) — zwei Anmerkungen (ROADMAP 5.5)
+
+*A Clockwork Orange*: Cover 1 (orange Ballantine, schräg fotografiert) → Penguin mit Milchglas, die übrigen an ihrem Platz (`?first=`); nur noch eine Ballantine-Farbfassung im Bild. J'ai Lu: Platz 8 → Asimov, *Face aux feux du soleil*, ohne S-F-Streifen; *Les robots* bleibt auf 9. Beide unter `next dev` angesehen. **Analytik:** nicht betroffen.
