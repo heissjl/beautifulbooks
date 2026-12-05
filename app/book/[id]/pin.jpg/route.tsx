@@ -66,5 +66,5 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
   }
   const folded = foldDuplicateCovers(covers, indexSignatures(covers.map(c => c.id)), editions);
   const urls = coverImages(folded, wanted, editions);
-  return pinPicture({ title: page.work.title, line: authorLine(page.work.authors), covers: urls.map(url => ({ url })), seed: page.work.id, distinctArtwork: true, without, first: parsePinFirst(request.nextUrl.searchParams.get('first')) });
+  return pinPicture({ title: page.work.title, line: authorLine(page.work.authors), covers: urls.map(url => ({ url })), seed: page.work.id, distinctArtwork: true, without, first: parsePinFirst(request.nextUrl.searchParams.get('first')), evenLight: request.nextUrl.searchParams.get('even') === '1' });
 }

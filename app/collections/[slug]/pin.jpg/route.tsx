@@ -51,5 +51,6 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
     seed: slug,
     without: parsePinWithout(request.nextUrl.searchParams.get('without')),
     first: parsePinFirst(request.nextUrl.searchParams.get('first')),
+    evenLight: request.nextUrl.searchParams.get('even') === '1',
   });
 }

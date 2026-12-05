@@ -1335,12 +1335,13 @@
       "status": "entwurf",
       "slot": "2026-12-28 12:00",
       "board": "Classic book covers",
-      "picture": "https://buyitscovers.com/collections/virago-modern-classics/pin.jpg",
+      "picture": "https://buyitscovers.com/collections/virago-modern-classics/pin.jpg?even=1",
       "title": "Classic book covers – Virago Modern Classics, green band and painting",
       "description": "141 classic book covers from the Virago Modern Classics: from 1978 the paperbacks shared one design, a dark green band with author and title above a painting chosen for the book. On buyitscovers.com, each cover opens the other editions of that book, with publisher, year and ISBN.",
       "link": "https://buyitscovers.com/collections/virago-modern-classics?via=pinterest",
-      "note": "Antwort vom 2026-12-05 auf „wie schwierig wäre es einen mechanismus zu bauen, der diese cover auf eine ähnliche helligkeit bringt?“: nicht schwer — beim Zuschneiden jeder Kachel (`cut()` in `app/pin.tsx`) die mittlere Helligkeit messen und per Gamma auf einen Zielwert ziehen, begrenzt, damit nichts ausbleicht; etwa eine Stunde mit Ansehen an zwei, drei Wänden. Aber: die Cover sähen dann anders aus als die Bücher — eine Bearbeitung der Scans, die du entscheiden solltest. Vorschlag: nur als Schalter je Pin, nicht als Regel. Bild unverändert. Neue Wand mit Suchnamen (Julian, 2026-12-05: „schlage neue Pins vor“); Sammlung live auf /collections (Stand 2026-12-04), noch kein Pin. Bild unter `next dev` gerechnet und angesehen: neun verschiedene Gemälde (Alcott, von Arnim, Atwood, zweimal Bawden, Benson, Boake, zweimal Bowles), keine leere Kachel. Die Zeile „Cover art“ nennt alle belegten Gemälde und Maler und braucht vier Zeilen — ansehen, ob sie zu lang wirkt.",
-      "remark": "baue den mechanismus als schalter hier und als tool für andere stellen in der website falls benötigt"
+      "note": "Anmerkung vom 2026-12-05 umgesetzt: gebaut als Schalter `?even=1` für Pin-Bilder (Werke und Sammlungen) und als Werkzeug `lib/evenlight.ts` für andere Stellen: jede Kachel wird einen Teil des Wegs (60 %) zu einer mittleren Helligkeit gezogen, höchstens 0,8- bis 1,45-fach, damit nichts ausbleicht. Dieses Bild nutzt ihn jetzt: Alcott, Atwood und Benson heller, *The Caravaners* und *Walking Naked* etwas dunkler. Wirkung bewusst zurückhaltend; stärker ginge über `EVEN_STRENGTH`. Neues Bild vom Dev-Server, die Produktion kennt `?even=1` erst nach einem Deploy (für Pinterest nicht nötig). Antwort vom 2026-12-05 auf „wie schwierig wäre es einen mechanismus zu bauen, der diese cover auf eine ähnliche helligkeit bringt?“: nicht schwer — beim Zuschneiden jeder Kachel (`cut()` in `app/pin.tsx`) die mittlere Helligkeit messen und per Gamma auf einen Zielwert ziehen, begrenzt, damit nichts ausbleicht; etwa eine Stunde mit Ansehen an zwei, drei Wänden. Aber: die Cover sähen dann anders aus als die Bücher — eine Bearbeitung der Scans, die du entscheiden solltest. Vorschlag: nur als Schalter je Pin, nicht als Regel. Bild unverändert. Neue Wand mit Suchnamen (Julian, 2026-12-05: „schlage neue Pins vor“); Sammlung live auf /collections (Stand 2026-12-04), noch kein Pin. Bild unter `next dev` gerechnet und angesehen: neun verschiedene Gemälde (Alcott, von Arnim, Atwood, zweimal Bawden, Benson, Boake, zweimal Bowles), keine leere Kachel. Die Zeile „Cover art“ nennt alle belegten Gemälde und Maler und braucht vier Zeilen — ansehen, ob sie zu lang wirkt.",
+      "remark": "baue den mechanismus als schalter hier und als tool für andere stellen in der website falls benötigt",
+      "remarkDone": "2026-12-05"
     },
     {
       "id": "general-kipling-at-haffmans-covers-by-nikolaus-heidelbach",
@@ -1391,12 +1392,13 @@
       "status": "entwurf",
       "slot": "2026-12-24 19:00",
       "board": "Covers through the decades",
-      "picture": "https://buyitscovers.com/book/OL102749W/pin.jpg?without=ol:15182221&first=ol:15185902,ol:14597625,ol:15018624,ol:13859423,ol:15130719,ol:14828198,ol:10860984,ol:11098834,ol:11978426",
+      "picture": "https://buyitscovers.com/book/OL102749W/pin.jpg?without=ol:15182221,ol:15185902,ol:15014445&first=ol:11825374,ol:14597625,ol:15018624,ol:13859423,ol:15130719,ol:14828198,ol:10860984,ol:11098834,ol:11978426",
       "title": "Moby Dick by Herman Melville – book covers by decade, 1850s to 2020s",
       "description": "A selection of 294 book covers of Moby Dick by Herman Melville, one group per decade from the 1850s to the 2020s, counted from 296 printings with a known year on Open Library. On buyitscovers.com, each cover opens its edition with publisher, year and ISBN.",
       "link": "https://buyitscovers.com/book/OL102749W/decades?via=pinterest",
-      "note": "Anmerkung vom 2026-12-05 umgesetzt: Cover 4 ersetzt durch eine gelbliche *Moby Dick*-Ausgabe mit Holzstich; die übrigen an ihrem Platz. Neues Bild vom Dev-Server. Neuer Jahrzehnte-Pin (Julian, 2026-12-05: „schlage neue Pins vor“); Zahlen von der Zählung der Jahrzehnte-Seite am 2026-12-05 (Open Library, ohne Google). Bild unter `next dev` gerechnet und angesehen: neun verschiedene Cover (Modern Library, ein Comic-Cover, Melvilles Porträt, ein Wal-Stich, Moby Dick spanisch, ein Aquarell-Wal, Salim, eine amharische Ausgabe, blaue Ausgabe), keine leere Kachel, kein Motiv doppelt.",
-      "remark": "cover 1 austauschen"
+      "note": "Anmerkung vom 2026-12-05 umgesetzt: Cover 1 (Modern Library, schlicht) ersetzt; der erste Nachrücker war ein Leineneinband ohne Titel und ist ebenfalls raus. Jetzt auf 1 ein schwarz-weißes Cover mit Tauwerk („MOBY-DICK“); die übrigen an ihrem Platz. Neues Bild vom Dev-Server. Anmerkung vom 2026-12-05 umgesetzt: Cover 4 ersetzt durch eine gelbliche *Moby Dick*-Ausgabe mit Holzstich; die übrigen an ihrem Platz. Neues Bild vom Dev-Server. Neuer Jahrzehnte-Pin (Julian, 2026-12-05: „schlage neue Pins vor“); Zahlen von der Zählung der Jahrzehnte-Seite am 2026-12-05 (Open Library, ohne Google). Bild unter `next dev` gerechnet und angesehen: neun verschiedene Cover (Modern Library, ein Comic-Cover, Melvilles Porträt, ein Wal-Stich, Moby Dick spanisch, ein Aquarell-Wal, Salim, eine amharische Ausgabe, blaue Ausgabe), keine leere Kachel, kein Motiv doppelt.",
+      "remark": "cover 1 austauschen",
+      "remarkDone": "2026-12-05"
     },
     {
       "id": "decades-OL63073W",

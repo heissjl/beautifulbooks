@@ -7689,3 +7689,7 @@ Steinbeck/Piatti: Cover 6 war ein Foto → *Tortilla Flat*. L'Imaginaire: Cover 
 ## 2026-12-05 (spätabends) — fünf Anmerkungen (ROADMAP 5.5)
 
 *Moby Dick* Cover 4, *I, Robot* Platz 5 und 6, *The Left Hand of Darkness* Platz 7 und 8 ersetzt (übrige an ihrem Platz; bei Le Guin eine zweite katalanische Ausgabe mit gleichem Aufbau ausgelassen), Kipling Platz 2↔3. Virago Modern Classics: Frage nach angeglichener Helligkeit beantwortet (machbar in `cut()`, aber eine Bearbeitung der Scans — Julians Entscheidung, Vorschlag nur als Schalter je Pin). Bilder angesehen, Warteschlangen-Test. **Analytik:** nicht betroffen.
+
+## 2026-12-05 (nachts) — Helligkeit angleichen, *Moby Dick* (ROADMAP 5.5)
+
+Julian (Virago Modern Classics): „baue den mechanismus als schalter hier und als tool für andere stellen in der website falls benötigt“. `lib/evenlight.ts` (rein, getestet): aus der mittleren Helligkeit eines Bilds ein Faktor, der es 60 % des Wegs zu 128 zieht, begrenzt auf 0,8–1,45. Pin-Bilder nehmen ihn mit `?even=1` (`app/pin.tsx`, in `cut()` über sharp `stats()` und `modulate`); andere Bildrouten können ihn genauso nutzen. Unter `next dev` an der Virago-Wand verglichen: dunkle Gemälde heller, helle etwas dunkler, die Cover bleiben erkennbar sie selbst. *Moby Dick*: Cover 1 ersetzt (zwei Nachrücker angesehen, einer ohne Titel verworfen). Code geändert, darum voller Lauf. **Analytik:** nicht betroffen — Pin-Bilder sind keine Leserseiten.

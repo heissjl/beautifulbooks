@@ -5,6 +5,7 @@ import { ARTWORK_HEIGHT, ARTWORK_WIDTH, distinctArtwork } from '@/lib/artwork';
 import { mosaicGround } from '@/lib/inspiration/mosaicground';
 import { orderPinCovers, pinCoverKey } from '@/lib/pins';
 import { isSoft, sharpFirst, sharpnessRatio } from '@/lib/coversharpness';
+import { evenLightFactor, meanLuminance } from '@/lib/evenlight';
 import { PIN_SIZE, pinCount, pinCredits, pinLayout, pinTitleLines, pinTitleSize, type PinCount, type Rect } from '@/lib/pinlayout';
 import { SITE_URL } from '@/lib/seo';
 
@@ -78,6 +79,8 @@ export interface PinInput {
   distinctArtwork?: boolean;
   /** Covers left out by key (`pinCoverKey`, `?without=`): the next candidates take their places. */
   without?: ReadonlySet<string>;
+  /** Tiles pulled towards one brightness (`?even=1`, lib/evenlight.ts); off unless asked for. */
+  evenLight?: boolean;
   /** Covers moved to the front by key (`?first=`), in that order; the others keep theirs. */
   first?: readonly string[];
 }
@@ -103,12 +106,12 @@ export async function pinGround(seed: string, width: number, height: number, wor
 }
 
 /** The covers in the wall's order, each cut to its tile: every candidate asked at once (see `BUDGET_MS`), a credit staying with its cover. */
-async function loadTiles(covers: readonly PinCover[], want: number, tile: Rect, distinct: boolean): Promise<{ tiles: Tile[]; failed: number }> {
+async function loadTiles(covers: readonly PinCover[], want: number, tile: Rect, distinct: boolean, even = false): Promise<{ tiles: Tile[]; failed: number }> {
   const asked = covers.slice(0, distinct ? DISTINCT_CANDIDATES : CANDIDATES);
   const got = await Promise.all(asked.map(async (c): Promise<Tile | null> => {
     const [src] = await loadCovers([c.url], 1, BUDGET_MS);
     if (!src) return null;
-    return { src: await cut(src, tile), credit: c.credit, key: pinCoverKey(c.url), raster: distinct ? await artworkRaster(src) : undefined, soft: await softScan(src) };
+    return { src: await cut(src, tile, even), credit: c.credit, key: pinCoverKey(c.url), raster: distinct ? await artworkRaster(src) : undefined, soft: await softScan(src) };
   }));
   // A soft scan stands back behind the sharp ones and is drawn only when too few sharp ones came (lib/coversharpness.ts).
   const tiles = sharpFirst(got.filter((g): g is Tile => g !== null), t => t.soft);
@@ -146,10 +149,16 @@ async function artworkRaster(dataUrl: string): Promise<Uint8Array | undefined> {
 }
 
 /** A cover scaled to its tile before the generator sees it: a smaller picture to draw, and a scan that is not exactly 2:3 trimmed rather than letterboxed. */
-async function cut(dataUrl: string, tile: Rect): Promise<string> {
+async function cut(dataUrl: string, tile: Rect, even = false): Promise<string> {
   try {
     const bytes = Buffer.from(dataUrl.slice(dataUrl.indexOf(',') + 1), 'base64');
-    const jpeg = await sharp(bytes).resize(tile.width, tile.height, { fit: 'cover', position: 'centre' }).jpeg({ quality: 88 }).toBuffer();
+    let img = sharp(bytes).resize(tile.width, tile.height, { fit: 'cover', position: 'centre' });
+    if (even) {
+      // `?even=1` (lib/evenlight.ts): each tile pulled part of the way towards one brightness, bounded.
+      const { channels } = await sharp(await img.clone().removeAlpha().toBuffer()).stats();
+      img = img.modulate({ brightness: evenLightFactor(meanLuminance(channels)) });
+    }
+    const jpeg = await img.jpeg({ quality: 88 }).toBuffer();
     return `data:image/jpeg;base64,${jpeg.toString('base64')}`;
   } catch {
     return dataUrl;
@@ -166,7 +175,7 @@ export async function pinPicture(given: PinInput): Promise<Response> {
   const titleLines = pinTitleLines(input.title, titleSize);
   const guess = pinCredits(input.covers.slice(0, wanted).map(c => c.credit), input.creditSource);
   const probe = pinLayout(wanted, { credits: guess.lines > 0, creditLines: guess.lines, titleLines });
-  const { tiles: loaded, failed } = await loadTiles(input.covers, wanted, probe.tiles[0], input.distinctArtwork === true);
+  const { tiles: loaded, failed } = await loadTiles(input.covers, wanted, probe.tiles[0], input.distinctArtwork === true, input.evenLight === true);
   const count = pinCount(loaded.length);
   const { text: credits, lines: creditLines } = pinCredits(loaded.map(t => t.credit), input.creditSource);
   // Fewer than six: the six-layout with what came, and a short hold.
