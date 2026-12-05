@@ -7685,3 +7685,7 @@ Julian: „Die Antwortzettel für x und bsky sollen eine eigene Rubrik im Cockpi
 ## 2026-12-05 (abends) — drei Anmerkungen (ROADMAP 5.5)
 
 Steinbeck/Piatti: Cover 6 war ein Foto → *Tortilla Flat*. L'Imaginaire: Cover 1 → Leiris, *Le ruban au cou d'Olympia*. Kipling/Heidelbach: *Kipling Companion* auf Platz 1. Übrige Kacheln an ihrem Platz; Bilder angesehen, Warteschlangen-Test. **Analytik:** nicht betroffen.
+
+## 2026-12-05 (spätabends) — fünf Anmerkungen (ROADMAP 5.5)
+
+*Moby Dick* Cover 4, *I, Robot* Platz 5 und 6, *The Left Hand of Darkness* Platz 7 und 8 ersetzt (übrige an ihrem Platz; bei Le Guin eine zweite katalanische Ausgabe mit gleichem Aufbau ausgelassen), Kipling Platz 2↔3. Virago Modern Classics: Frage nach angeglichener Helligkeit beantwortet (machbar in `cut()`, aber eine Bearbeitung der Scans — Julians Entscheidung, Vorschlag nur als Schalter je Pin). Bilder angesehen, Warteschlangen-Test. **Analytik:** nicht betroffen.
