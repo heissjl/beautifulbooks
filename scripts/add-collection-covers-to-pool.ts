@@ -25,6 +25,11 @@
  * random draw from the index against title pages, and every collection cover
  * was chosen by eye. A Poésie/Gallimard cover is white by design.
  *
+ * **A cover in `EXCLUDED`** (scripts/versus-excluded.ts) is never added, and a
+ * run takes it out of the pool if it is there (2026-12-05: six collection covers
+ * out of the game, not off the site). `--keep-earlier` without `--add` does only
+ * that.
+ *
  * Run again after a collection changes: the covers this script added last time
  * are taken out and chosen afresh, the measures are cached.
  *
@@ -51,6 +56,7 @@ import { decode, signature } from '../lib/imagehash';
 import type { CollectionRecord } from '../lib/collections';
 import { crispEnough, sameJacket, sharpEnough, type DesignSignature, type PoolCover, type RawIndex } from '../lib/hotornot/pool';
 import { measureCover, type CoverMeasure } from '../lib/hotornot/quality';
+import { EXCLUDED } from './versus-excluded';
 
 const ROOT = join(import.meta.dirname, '..');
 const POOL_FILE = join(ROOT, 'data', 'versus-pool.json');
@@ -91,7 +97,9 @@ const sigsFile = existsSync(SIGS_FILE)
 const KEEP = process.argv.includes('--keep-earlier');
 // A second run starts from the pool as it was before the first, unless it keeps what is there.
 const earlierIds = new Set(pool.collections?.ids ?? []);
-const base = KEEP ? pool.covers : pool.covers.filter(c => !earlierIds.has(c.id));
+const excludedIds = new Set(EXCLUDED.map(e => e.id));
+const dropped = pool.covers.filter(c => excludedIds.has(c.id));
+const base = (KEEP ? pool.covers : pool.covers.filter(c => !earlierIds.has(c.id))).filter(c => !excludedIds.has(c.id));
 const baseName = pool.name.endsWith(SUFFIX) ? pool.name.slice(0, -SUFFIX.length) : pool.name;
 const inherits = pool.name.endsWith(SUFFIX) ? (pool.inherits ?? []) : [...(pool.inherits ?? []), pool.name];
 
@@ -106,7 +114,7 @@ const candidates: PoolCover[] = [];
 const seen = new Set<string>();
 const ADD = (process.argv.find(a => a.startsWith('--add='))?.slice('--add='.length) ?? '').split(',').filter(Boolean);
 const earlierFrom = pool.collections?.from;
-if (KEEP && ADD.length === 0) throw new Error('--keep-earlier needs --add=<slug,…>: without it there is nothing to look at.');
+if (KEEP && ADD.length === 0 && dropped.length === 0) throw new Error('--keep-earlier needs --add=<slug,…>: without it there is nothing to look at, and no cover of EXCLUDED is in the pool.');
 const wanted = KEEP ? new Set(ADD) : earlierFrom ? new Set([...earlierFrom, ...ADD]) : null;
 const from = records.filter(r => (wanted ? wanted.has(r.slug) : !LEFT_OUT.includes(r.slug)) && !LEFT_OUT.includes(r.slug));
 for (const slug of ADD) if (!from.some(r => r.slug === slug)) throw new Error(`--add names ${slug}, which is not a collection of this file (or stands in LEFT_OUT).`);
@@ -115,7 +123,7 @@ for (const r of from) {
     // A site-served picture (the Jules Verne and Tolkien stopgap) plays under an id naming its file.
     const local = !/^ol:\d+$/.test(w.coverId) && w.image ? `local:${w.image.replace('/collection-covers/', '').replace(/\.jpg$/, '')}` : null;
     const id = local ?? w.coverId;
-    if ((!local && !/^ol:\d+$/.test(w.coverId)) || inPool.has(id) || seen.has(id)) continue;
+    if ((!local && !/^ol:\d+$/.test(w.coverId)) || inPool.has(id) || seen.has(id) || excludedIds.has(id)) continue;
     seen.add(id);
     candidates.push({ id, workId: w.coverWork ?? w.id, title: w.title, author: w.author, ...(local ? { image: w.image } : {}) });
   }
@@ -222,17 +230,19 @@ async function main() {
     name: `${baseName}${SUFFIX}`,
     builtAt: new Date().toISOString().slice(0, 10),
     inherits,
+    excluded: EXCLUDED,
     collections: {
       addedAt: new Date().toISOString().slice(0, 10),
       // `--keep-earlier` adds to what the last run chose instead of replacing it.
       from: KEEP ? [...(earlierFrom ?? []), ...ADD.filter(s => !earlierFrom?.includes(s))] : from.map(r => r.slug),
       leftOut: LEFT_OUT,
-      ids: KEEP ? [...earlierIds, ...added.map(c => c.id)] : added.map(c => c.id),
+      ids: KEEP ? [...[...earlierIds].filter(id => !excludedIds.has(id)), ...added.map(c => c.id)] : added.map(c => c.id),
     },
     covers: [...base, ...added],
   };
   writeFileSync(POOL_FILE, `${JSON.stringify(out, null, 1)}\n`);
   console.log(`${out.name}: ${base.length} + ${added.length} from ${from.length} ${KEEP ? 'added' : ''} collections = ${out.covers.length} covers (${out.collections?.from.length} in all)`);
+  if (dropped.length > 0) console.log(`${dropped.length} covers of EXCLUDED taken out: ${dropped.map(c => c.id).join(', ')}`);
   console.log(`${candidates.length} candidates; left out: ${why.soft} too small or soft, ${why.sameDesign} a design the pool has, ${why.silent} did not answer`);
 }
 

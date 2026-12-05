@@ -7633,3 +7633,31 @@ Julian: „Starte noch einen thread der die ux des Cockpits für mobile anpasst.
 ## 2026-12-05 (morgens) — vier Anmerkungen (ROADMAP 5.5)
 
 Julians Stand zuerst committet (`8f2ed62d`). Unter `next dev` neu gerechnet und angesehen, die übrigen Kacheln bleiben über `?first=` an ihrem Platz: National Book Award (Cover 2, Faulkners Schriftumschlag → Roth, *Goodbye, Columbus*), Heyne (Cover 3 und 6 ersetzt → Siodmak, *Donovans Gehirn*; Amery, *Das Königsprojekt*), Heidelbach (Platz 2 und 5 getauscht), Découvertes (Cover 8 → *Alexandre Dumas*, Verdi bleibt auf 9). Tests 1.871, tsc, eslint, `next build` grün. **Analytik:** nicht betroffen.
+
+## 2026-12-05 · Zwölf veröffentlichte Sammlungen mehr im Cover-Spiel (ROADMAP 5.8a)
+
+Julian, 2026-12-04: Im Spiel fehlten 13 veröffentlichte Sammlungen. „bad sf erstmal nicht, die anderen schon“. Aufgenommen sind also: Virago Modern Classics, Penguin Classics — die schwarzen Bänder, Gene Szafran, National Book Award, Herder Bücherei — Grieder, Dalkey Archive Essentials, Hemingway's Reading List, Shelves from a House Tour, Knopf und Random House — Scudellari, SF Masterworks 2022 (gelb), Fischer Bücherei — Edelmann, Clarice Lispector — de Chirico. `bad-sf-covers` bleibt draußen.
+
+**Der Lauf wartete einen halben Tag auf Open Library.** Am 2026-12-04 ab 15:40 UTC antworteten `openlibrary.org`, `covers.openlibrary.org` und `archive.org` nicht: die Verbindung lief nach 20 bis 75 s ins Timeout. Die Live-Seite und Google antworteten. Ein Abruf aus der Cloud bekam für beide Adressen `ECONNREFUSED`. Das spricht eher für einen Ausfall beim Internet Archive als für eine Sperre von Julians Adresse (die war am 2026-10-04 eine Abweisung binnen Millisekunden). Es wurde nicht weiter gefragt. Am 2026-12-05 um 00:01 UTC antwortete eine einzelne Anfrage mit 302 in 0,8 s.
+
+**Der Lauf.** Live-Stand einmal aus der Produktion (`scripts/live-collections.ts`: 65 Sammlungen, 62 veröffentlicht, alle zwölf darunter). Dann `COLLECTIONS_FILE=<Live-Stand> npx tsx scripts/add-collection-covers-to-pool.ts --keep-earlier --add=<die zwölf> --images=../bb-lab-cache/versus-pool-images`.
+
+- **609 Kandidaten, 531 aufgenommen.** 77 waren zu klein oder unscharf. Eines zeigt ein Design, das das Spiel für dasselbe Buch schon hat: *Double Star* von Gene Szafran (`ol:15263686`). Jede Anfrage wurde beantwortet. 657 Bilder geholt, für die 609 Kandidaten und 56 Cover, die der Vorrat schon hält und die sich ein Buch mit einem Kandidaten teilen. Für 8 davon lagen Maß und Signatur schon vor, sie wurden nicht geholt. Die Bilder liegen in `../bb-lab-cache/versus-pool-images/`, 637 neue Signaturen in `data/cover-signatures.json`.
+- **Je Sammlung** (neu aufgenommen / jetzt im Spiel / Werke der Sammlung): Virago Modern Classics 119 / 119 / 141; Penguin Classics — schwarze Bänder 78 / 78 / 98; Gene Szafran 78 / 78 / 88; National Book Award 71 / 75 / 83; Herder Bücherei — Grieder 44 / 44 / 44; Dalkey Archive Essentials 37 / 37 / 39; Hemingway's Reading List 33 / 35 / 36; Shelves from a House Tour 29 / 29 / 35; Scudellari 19 / 21 / 23; SF Masterworks 2022 14 / 14 / 21; Clarice Lispector 9 / 9 / 10; Fischer Bücherei — Edelmann 0 / 10 / 10 (alle zehn waren schon drin).
+- **Der Vorrat** `mix-2000-paperwhite-collections` wächst von 5.018 Covern aus 2.896 Büchern auf **5.549 Cover aus 3.371 Büchern**, aus 58 Sammlungen. **Der Name bleibt, und keines der 5.018 alten Cover ging heraus.** Jede bisherige Stimme zählt weiter. Das Startset `data/versus-starters.json` (6.82a) nennt denselben Vorrat, und alle 120 Starter sind weiter darin.
+
+**Kontaktbogen der 531 neuen Cover, angesehen.** Fast alle sind gestaltete Umschläge. Auffällig, drin gelassen und für Julian notiert:
+
+- *Titelseite statt Umschlag:* `ol:8164214` (*African Hunting*, Hemingway's Reading List), `ol:8033374` (*Jewish Pirates of the Caribbean*, Shelves from a House Tour).
+- *Schlichte Einbände, kaum ein Cover:* `ol:9715269` (*The Republic*, blaues Leinen), `ol:762302` (*Hail and Farewell!*, schlichte Druck-auf-Bestellung-Vorlage), `ol:8157718` (*Huckleberry Finn*, fotografiertes Leinen).
+- *Aufkleber, Barcodes, Stempel:* `ol:15128679` (Barcode), `ol:12915158` (Bibliotheksetikett), `ol:10603445` (Barcode), `ol:11326818` (Barcode), `ol:12915140` (Preisschild), `ol:10050913` (Preisaufkleber „50¢“).
+- *Sehr dunkel, Titel kaum lesbar:* `ol:6821488` (Szafran).
+- Die Penguin-Classics-Scans tragen am Rand ein blasses „Copyrighted Material“ aus Google Books. Das gilt für die ganze Reihe, nicht für einzelne Cover.
+
+**Geprüft:** 1.864 Tests, `tsc` und `npm run build` grün. Der erste Build brach im Nachlauf `check-prerender` ab (16 von 18 Buchseiten mit Katalogdaten, Open Library war beim Bau still), der zweite bestand mit 18 von 18. **Nicht deployt, nicht gepusht.**
+
+**Sechs Cover gehen wieder raus, nur aus dem Spiel** (Julian, 2026-12-05 00:18, nach dem Kontaktbogen): `ol:8164214` (*African Hunting*, Titelseite), `ol:8033374` (*Jewish Pirates of the Caribbean*, Titelseite), `ol:9715269` (*The Republic*, schlichtes Leinen), `ol:762302` (*Hail and Farewell!*, Textvorlage), `ol:15128679` (Molly Keane, *Full House*, Virago, Barcode) und `ol:6821488` (Silverberg, *Those Who Watch*, sehr dunkel). In ihren Sammlungen auf der Seite bleiben sie; `scripts/hide-cover.ts` wäre die seitenweite Sperre und wurde nicht benutzt.
+
+- Die Handliste `EXCLUDED` steht jetzt in `scripts/versus-excluded.ts` und gilt für beide Skripte: `build-versus-pool.ts` zieht diese Cover nie aus dem Index, `add-collection-covers-to-pool.ts` nimmt sie nie aus einer Sammlung auf und wirft sie aus dem Vorrat, wenn er sie hält. Bisher prüfte nur das erste Skript die Liste; ein späterer voller Lauf des zweiten hätte die sechs zurückgebracht. `--keep-earlier` ohne `--add` tut nur das Herausnehmen, ohne Netz.
+- Gelaufen: `npx tsx scripts/add-collection-covers-to-pool.ts --keep-earlier`. Genau die sechs sind weg, die Reihenfolge der übrigen unverändert, `excluded` hat 204 Einträge. Der Vorrat heißt weiter `mix-2000-paperwhite-collections` und hat **5.543 Cover aus 3.365 Büchern**. Keiner der sechs war Starter; alle 120 Starter sind weiter im Vorrat. Die Stimmen der sechs bleiben im Speicher, das Spiel zieht sie nur nicht mehr.
+

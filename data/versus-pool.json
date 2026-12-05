@@ -1,6 +1,6 @@
 {
  "name": "mix-2000-paperwhite-collections",
- "builtAt": "2026-10-10",
+ "builtAt": "2026-12-05",
  "indexBuiltAt": "2026-09-26",
  "inherits": [
   "mix-200-paperwhite",
@@ -814,6 +814,30 @@
   {
    "id": "ol:8235468",
    "reason": "Milton's Paradise Lost, Books I & II: the title page of an 1879 Toronto school edition, not a cover."
+  },
+  {
+   "id": "ol:8164214",
+   "reason": "African Hunting (Hemingway's Reading List): a title page, not a cover."
+  },
+  {
+   "id": "ol:8033374",
+   "reason": "Jewish Pirates of the Caribbean (Shelves from a House Tour): a title page, not a cover."
+  },
+  {
+   "id": "ol:9715269",
+   "reason": "The Republic: plain blue cloth, hardly a cover."
+  },
+  {
+   "id": "ol:762302",
+   "reason": "Hail and Farewell!: a plain print-on-demand text template."
+  },
+  {
+   "id": "ol:15128679",
+   "reason": "Molly Keane, Full House (Virago): a barcode on the cover."
+  },
+  {
+   "id": "ol:6821488",
+   "reason": "Silverberg, Those Who Watch (Gene Szafran): very dark, the title hardly legible."
   }
  ],
  "covers": [
@@ -30927,10 +30951,3160 @@
    "workId": "OL472159W",
    "title": "Passenger to Frankfurt",
    "author": "Agatha Christie"
+  },
+  {
+   "id": "ol:11707644",
+   "workId": "OL30020W",
+   "title": "Rose in Bloom",
+   "author": "Louisa May Alcott"
+  },
+  {
+   "id": "ol:903502",
+   "workId": "OL1972838W",
+   "title": "The caravaners",
+   "author": "Elizabeth von Arnim"
+  },
+  {
+   "id": "ol:903590",
+   "workId": "OL8202749W",
+   "title": "The Solitary Summer",
+   "author": "Elizabeth von Arnim"
+  },
+  {
+   "id": "ol:10781074",
+   "workId": "OL675788W",
+   "title": "Life Before Man",
+   "author": "Margaret Atwood"
+  },
+  {
+   "id": "ol:903554",
+   "workId": "OL1647692W",
+   "title": "The birds on the trees",
+   "author": "Nina Bawden"
+  },
+  {
+   "id": "ol:10598705",
+   "workId": "OL1647696W",
+   "title": "The grain of truth",
+   "author": "Nina Bawden"
+  },
+  {
+   "id": "ol:903568",
+   "workId": "OL1647682W",
+   "title": "Walking naked",
+   "author": "Nina Bawden"
+  },
+  {
+   "id": "ol:10442409",
+   "workId": "OL2891734W",
+   "title": "At the still point",
+   "author": "Mary Benson"
+  },
+  {
+   "id": "ol:8523872",
+   "workId": "OL5001428W",
+   "title": "Painted clay",
+   "author": "Capel Boake"
+  },
+  {
+   "id": "ol:10594018",
+   "workId": "OL12958929W",
+   "title": "Plain Pleasures, Other Stories and From the Notebooks",
+   "author": "Jane Bowles"
+  },
+  {
+   "id": "ol:8523840",
+   "workId": "OL120601W",
+   "title": "Two Serious Ladies",
+   "author": "Jane Bowles"
+  },
+  {
+   "id": "ol:11729262",
+   "workId": "OL4556846W",
+   "title": "The three Miss Kings",
+   "author": "Ada Cambridge"
+  },
+  {
+   "id": "ol:13051495",
+   "workId": "OL11888695W",
+   "title": "Her son's wife",
+   "author": "Dorothy Canfield"
+  },
+  {
+   "id": "ol:9903011",
+   "workId": "OL4666328W",
+   "title": "Open the door",
+   "author": "Catherine Carswell"
+  },
+  {
+   "id": "ol:903524",
+   "workId": "OL1206486W",
+   "title": "Two worlds and their ways",
+   "author": "Ivy Compton-Burnett"
+  },
+  {
+   "id": "ol:11517706",
+   "workId": "OL8664833W",
+   "title": "Fenny",
+   "author": "Lettice Cooper"
+  },
+  {
+   "id": "ol:11685327",
+   "workId": "OL4684367W",
+   "title": "The new house",
+   "author": "Lettice Ulpha Cooper"
+  },
+  {
+   "id": "ol:12185586",
+   "workId": "OL4916783W",
+   "title": "Lantana Lane",
+   "author": "Eleanor Dark"
+  },
+  {
+   "id": "ol:12157526",
+   "workId": "OL4916786W",
+   "title": "The little company",
+   "author": "Eleanor Dark"
+  },
+  {
+   "id": "ol:9736910",
+   "workId": "OL4458122W",
+   "title": "The way things are",
+   "author": "E. M. Delafield"
+  },
+  {
+   "id": "ol:13562438",
+   "workId": "OL1215136W",
+   "title": "Cindie",
+   "author": "Jean Devanny"
+  },
+  {
+   "id": "ol:9707269",
+   "workId": "OL6910335W",
+   "title": "Keynotes ; &, Discords",
+   "author": "George Egerton"
+  },
+  {
+   "id": "ol:10256081",
+   "workId": "OL20916W",
+   "title": "Brother Jacob",
+   "author": "George Eliot"
+  },
+  {
+   "id": "ol:10160683",
+   "workId": "OL4392781W",
+   "title": "The Brontës went to Woolworth's",
+   "author": "Rachel Ferguson"
+  },
+  {
+   "id": "ol:9500751",
+   "workId": "OL2649047W",
+   "title": "Marriage",
+   "author": "Susan Ferrier"
+  },
+  {
+   "id": "ol:11012372",
+   "workId": "OL10451036W",
+   "title": "Crossriggs",
+   "author": "Mary Findlater"
+  },
+  {
+   "id": "ol:10608212",
+   "workId": "OL8664761W",
+   "title": "MY CAREER GOES BUNG",
+   "author": "Miles Franklin"
+  },
+  {
+   "id": "ol:12151290",
+   "workId": "OL3489695W",
+   "title": "Liana",
+   "author": "Martha Gellhorn"
+  },
+  {
+   "id": "ol:14606241",
+   "workId": "OL4387014W",
+   "title": "What's it like out? and other stories",
+   "author": "Penelope Gilliatt"
+  },
+  {
+   "id": "ol:11712854",
+   "workId": "OL94451W",
+   "title": "The sheltered life",
+   "author": "Ellen Anderson Gholson Glasgow"
+  },
+  {
+   "id": "ol:6533741",
+   "workId": "OL118273W",
+   "title": "The Lying Days",
+   "author": "Nadine Gordimer"
+  },
+  {
+   "id": "ol:13067036",
+   "workId": "OL3297450W",
+   "title": "Adam's breed",
+   "author": "Radclyffe Hall"
+  },
+  {
+   "id": "ol:13056041",
+   "workId": "OL2414307W",
+   "title": "Bobbin up",
+   "author": "Dorothy Hewett"
+  },
+  {
+   "id": "ol:13576053",
+   "workId": "OL11248731W",
+   "title": "A particular place",
+   "author": "Mary Hocking"
+  },
+  {
+   "id": "ol:12590225",
+   "workId": "OL11248723W",
+   "title": "Good daughters",
+   "author": "Mary Hocking"
+  },
+  {
+   "id": "ol:903659",
+   "workId": "OL9039960W",
+   "title": "Indifferent Heroes",
+   "author": "M. Hocking"
+  },
+  {
+   "id": "ol:8523849",
+   "workId": "OL5303714W",
+   "title": "Anderby Wold",
+   "author": "Winifred Holtby"
+  },
+  {
+   "id": "ol:11697006",
+   "workId": "OL5303716W",
+   "title": "Poor Caroline",
+   "author": "Winifred Holtby"
+  },
+  {
+   "id": "ol:8523850",
+   "workId": "OL5303718W",
+   "title": "The crowded street",
+   "author": "Winifred Holtby"
+  },
+  {
+   "id": "ol:13061505",
+   "workId": "OL1890344W",
+   "title": "Jonah's gourd vine",
+   "author": "Zora Neale Hurston"
+  },
+  {
+   "id": "ol:10375267",
+   "workId": "OL3864089W",
+   "title": "Love in winter",
+   "author": "Storm Jameson"
+  },
+  {
+   "id": "ol:10251261",
+   "workId": "OL3864061W",
+   "title": "Women Against Men",
+   "author": "Storm Jameson"
+  },
+  {
+   "id": "ol:651989",
+   "workId": "OL1178347W",
+   "title": "A Pin to See the Peep Show",
+   "author": "F. Tennyson Jesse"
+  },
+  {
+   "id": "ol:10406599",
+   "workId": "OL3631350W",
+   "title": "Another time, another place",
+   "author": "Kesson, Jessie"
+  },
+  {
+   "id": "ol:11645250",
+   "workId": "OL1117842W",
+   "title": "The history of Susan Spray",
+   "author": "Sheila Kaye-Smith"
+  },
+  {
+   "id": "ol:652162",
+   "workId": "OL3996910W",
+   "title": "Loving without tears",
+   "author": "Molly Keane"
+  },
+  {
+   "id": "ol:10598409",
+   "workId": "OL3996911W",
+   "title": "Mad Puppetstown",
+   "author": "Molly Keane"
+  },
+  {
+   "id": "ol:11733791",
+   "workId": "OL3996907W",
+   "title": "Two days in Aragon",
+   "author": "Molly Keane"
+  },
+  {
+   "id": "ol:11743712",
+   "workId": "OL9039942W",
+   "title": "THE WHITE BIRD PASSES",
+   "author": "JESSIE KESSON"
+  },
+  {
+   "id": "ol:9472595",
+   "workId": "OL10612115W",
+   "title": "A Jest of God",
+   "author": "Margaret Laurence"
+  },
+  {
+   "id": "ol:7231940",
+   "workId": "OL10612112W",
+   "title": "The Diviners",
+   "author": "Margaret Laurence"
+  },
+  {
+   "id": "ol:9578442",
+   "workId": "OL10612114W",
+   "title": "The Fire-Dwellers",
+   "author": "Margaret Laurence"
+  },
+  {
+   "id": "ol:11677321",
+   "workId": "OL8664808W",
+   "title": "MARY O'GRADY",
+   "author": "MARY LAVIN"
+  },
+  {
+   "id": "ol:11517043",
+   "workId": "OL3129619W",
+   "title": "The house in Clewe Street",
+   "author": "Mary Lavin"
+  },
+  {
+   "id": "ol:12579668",
+   "workId": "OL4745551W",
+   "title": "A note in music",
+   "author": "Rosamond Lehmann"
+  },
+  {
+   "id": "ol:11710419",
+   "workId": "OL4745561W",
+   "title": "A sea-grape tree",
+   "author": "Rosamond Lehmann"
+  },
+  {
+   "id": "ol:10608875",
+   "workId": "OL5913718W",
+   "title": "The little Ottleys",
+   "author": "Ada Leverson"
+  },
+  {
+   "id": "ol:903515",
+   "workId": "OL549702W",
+   "title": "Dust Falls on Eugene Schlumberger",
+   "author": "Shena Mackay"
+  },
+  {
+   "id": "ol:11393832",
+   "workId": "OL4476635W",
+   "title": "The doves of Venus",
+   "author": "Olivia Manning"
+  },
+  {
+   "id": "ol:11695935",
+   "workId": "OL4476628W",
+   "title": "The play room",
+   "author": "Olivia Manning"
+  },
+  {
+   "id": "ol:13970474",
+   "workId": "OL788147W",
+   "title": "The aloe",
+   "author": "Katherine Mansfield"
+  },
+  {
+   "id": "ol:11383020",
+   "workId": "OL754563W",
+   "title": "That's how it was",
+   "author": "Duffy, Maureen."
+  },
+  {
+   "id": "ol:10237518",
+   "workId": "OL754562W",
+   "title": "The microcosm",
+   "author": "Duffy, Maureen."
+  },
+  {
+   "id": "ol:14604578",
+   "workId": "OL4668903W",
+   "title": "The Squire's Daughter",
+   "author": "F. M. Mayor"
+  },
+  {
+   "id": "ol:11726066",
+   "workId": "OL4477035W",
+   "title": "Tea at four o'clock",
+   "author": "Janet McNeill"
+  },
+  {
+   "id": "ol:9656285",
+   "workId": "OL5293162W",
+   "title": "On the side of the angels",
+   "author": "Betty Miller"
+  },
+  {
+   "id": "ol:11322239",
+   "workId": "OL683095W",
+   "title": "The Corn King and the Spring Queen",
+   "author": "Naomi Mitchison"
+  },
+  {
+   "id": "ol:10816481",
+   "workId": "OL890478W",
+   "title": "Miss Marjoribanks",
+   "author": "Margaret Oliphant"
+  },
+  {
+   "id": "ol:893938",
+   "workId": "OL890457W",
+   "title": "Phoebe, junior",
+   "author": "Margaret Oliphant"
+  },
+  {
+   "id": "ol:13074580",
+   "workId": "OL4835486W",
+   "title": "Golden miles",
+   "author": "Katharine Susannah Prichard"
+  },
+  {
+   "id": "ol:12183950",
+   "workId": "OL4835484W",
+   "title": "Winged seeds",
+   "author": "Katharine Susannah Prichard"
+  },
+  {
+   "id": "ol:8523880",
+   "workId": "OL13567485W",
+   "title": "We that were young",
+   "author": "Irene Rathbone"
+  },
+  {
+   "id": "ol:903508",
+   "workId": "OL8400508W",
+   "title": "Journey to Paradise",
+   "author": "Dorothy Richardson"
+  },
+  {
+   "id": "ol:9803007",
+   "workId": "OL2271458W",
+   "title": "Maurice Guest",
+   "author": "Ethel Florence Lindesay Richardson"
+  },
+  {
+   "id": "ol:13299529",
+   "workId": "OL3045989W",
+   "title": "Pilgrimage",
+   "author": "Dorothy Richardson"
+  },
+  {
+   "id": "ol:11491284",
+   "workId": "OL4790454W",
+   "title": "Cullum",
+   "author": "E. Arnot Robertson"
+  },
+  {
+   "id": "ol:893937",
+   "workId": "OL9028370W",
+   "title": "Four Frightened People",
+   "author": "E, Arnout Robertson"
+  },
+  {
+   "id": "ol:10410520",
+   "workId": "OL1347415W",
+   "title": "All Passion Spent",
+   "author": "Vita Sackville-West"
+  },
+  {
+   "id": "ol:12684216",
+   "workId": "OL1347365W",
+   "title": "Family history",
+   "author": "Vita Sackville-West"
+  },
+  {
+   "id": "ol:6627943",
+   "workId": "OL1347354W",
+   "title": "Seducers in Ecuador and Gottfried Künstler",
+   "author": "Vita Sackville-West"
+  },
+  {
+   "id": "ol:15158797",
+   "workId": "OL1347414W",
+   "title": "The Edwardians",
+   "author": "Vita Sackville-West"
+  },
+  {
+   "id": "ol:13754342",
+   "workId": "OL890567W",
+   "title": "From man to man, or, perhaps only",
+   "author": "Olive Schreiner"
+  },
+  {
+   "id": "ol:13056904",
+   "workId": "OL1652913W",
+   "title": "A description of Millenium Hall and the country adjacent ..",
+   "author": "Sarah Scott"
+  },
+  {
+   "id": "ol:10442719",
+   "workId": "OL1066453W",
+   "title": "An Unsocial Socialist",
+   "author": "George Bernard Shaw"
+  },
+  {
+   "id": "ol:8523844",
+   "workId": "OL199995W",
+   "title": "Mary Olivier, a life",
+   "author": "May Sinclair"
+  },
+  {
+   "id": "ol:10608325",
+   "workId": "OL199998W",
+   "title": "Life and death of Harriett Frean",
+   "author": "May Sinclair"
+  },
+  {
+   "id": "ol:652006",
+   "workId": "OL3741148W",
+   "title": "Over the frontier",
+   "author": "Stevie Smith"
+  },
+  {
+   "id": "ol:9766597",
+   "workId": "OL3648111W",
+   "title": "A little tea, a little chat",
+   "author": "Christina Stead"
+  },
+  {
+   "id": "ol:652020",
+   "workId": "OL3648106W",
+   "title": "The beauties and furies",
+   "author": "Christina Stead"
+  },
+  {
+   "id": "ol:652021",
+   "workId": "OL3648114W",
+   "title": "The people with the dogs",
+   "author": "Christina Stead"
+  },
+  {
+   "id": "ol:652151",
+   "workId": "OL3648124W",
+   "title": "The Salzburg tales",
+   "author": "Christina Stead"
+  },
+  {
+   "id": "ol:13748058",
+   "workId": "OL1161528W",
+   "title": "Try anything twice",
+   "author": "Jan Struther"
+  },
+  {
+   "id": "ol:13238316",
+   "workId": "OL2435535W",
+   "title": "A dedicated man, and other stories",
+   "author": "Elizabeth Taylor"
+  },
+  {
+   "id": "ol:11376635",
+   "workId": "OL2435544W",
+   "title": "A game of hide-and-seek",
+   "author": "Elizabeth Taylor"
+  },
+  {
+   "id": "ol:10393088",
+   "workId": "OL2435543W",
+   "title": "At Mrs. Lippincote's",
+   "author": "Elizabeth Taylor"
+  },
+  {
+   "id": "ol:10442798",
+   "workId": "OL2435546W",
+   "title": "In a summer season",
+   "author": "Elizabeth Taylor"
+  },
+  {
+   "id": "ol:13755947",
+   "workId": "OL2435534W",
+   "title": "The blush",
+   "author": "Elizabeth Taylor"
+  },
+  {
+   "id": "ol:10965313",
+   "workId": "OL18390434W",
+   "title": "The sleeping beauty",
+   "author": "Elizabeth Taylor"
+  },
+  {
+   "id": "ol:12732262",
+   "workId": "OL157476W",
+   "title": "A fine of two hundred francs",
+   "author": "Elsa Triolet"
+  },
+  {
+   "id": "ol:903518",
+   "workId": "OL112764W",
+   "title": "Short stories",
+   "author": "Sylvia Townsend Warner"
+  },
+  {
+   "id": "ol:9438497",
+   "workId": "OL3496351W",
+   "title": "Precious Bane",
+   "author": "Mary Gladys Meredith Webb"
+  },
+  {
+   "id": "ol:10594256",
+   "workId": "OL3496359W",
+   "title": "Golden Arrow",
+   "author": "Mary Gladys Meredith Webb"
+  },
+  {
+   "id": "ol:12164274",
+   "workId": "OL3496361W",
+   "title": "The house in Dormer Forest",
+   "author": "Mary Gladys Meredith Webb"
+  },
+  {
+   "id": "ol:11589372",
+   "workId": "OL52258W",
+   "title": "Ann Veronica",
+   "author": "H. G. Wells"
+  },
+  {
+   "id": "ol:11696967",
+   "workId": "OL113979W",
+   "title": "The Ponder heart",
+   "author": "Eudora Welty"
+  },
+  {
+   "id": "ol:6509201",
+   "workId": "OL55276W",
+   "title": "Harriet Hume",
+   "author": "Rebecca West"
+  },
+  {
+   "id": "ol:652011",
+   "workId": "OL27834207W",
+   "title": "The Return of the Soldier",
+   "author": "Rebecca West"
+  },
+  {
+   "id": "ol:9329547",
+   "workId": "OL98574W",
+   "title": "Old New York (False Dawn / New Year's Day / Old Maid / Spark)",
+   "author": "Edith Wharton"
+  },
+  {
+   "id": "ol:10172986",
+   "workId": "OL98552W",
+   "title": "Roman Fever and other stories",
+   "author": "Edith Wharton"
+  },
+  {
+   "id": "ol:11393918",
+   "workId": "OL98495W",
+   "title": "The Children",
+   "author": "Edith Wharton"
+  },
+  {
+   "id": "ol:11323852",
+   "workId": "OL98505W",
+   "title": "The Fruit of the Tree",
+   "author": "Edith Wharton"
+  },
+  {
+   "id": "ol:11417091",
+   "workId": "OL98547W",
+   "title": "The Gods Arrive",
+   "author": "Edith Wharton"
+  },
+  {
+   "id": "ol:10589457",
+   "workId": "OL98515W",
+   "title": "The Reef",
+   "author": "Edith Wharton"
+  },
+  {
+   "id": "ol:652033",
+   "workId": "OL751404W",
+   "title": "Nachdenken über Christa T.",
+   "author": "Christa Wolf"
+  },
+  {
+   "id": "ol:10972959",
+   "workId": "OL3366100W",
+   "title": "One Way of Love",
+   "author": "Gamel Woolsey"
+  },
+  {
+   "id": "ol:8523867",
+   "workId": "OL3979510W",
+   "title": "Chatterton Square",
+   "author": "E. H. Young"
+  },
+  {
+   "id": "ol:652099",
+   "workId": "OL3979512W",
+   "title": "Miss Mole",
+   "author": "E. H. Young"
+  },
+  {
+   "id": "ol:11001964",
+   "workId": "OL3979506W",
+   "title": "The curate's wife",
+   "author": "E. H. Young"
+  },
+  {
+   "id": "ol:102937",
+   "workId": "OL7980538W",
+   "title": "Selected Poems",
+   "author": "Pierre de Ronsard"
+  },
+  {
+   "id": "ol:102940",
+   "workId": "OL26131W",
+   "title": "Poems",
+   "author": "Samuel Taylor Coleridge"
+  },
+  {
+   "id": "ol:102996",
+   "workId": "OL17744026W",
+   "title": "Selected writings",
+   "author": "Samuel Johnson"
+  },
+  {
+   "id": "ol:103087",
+   "workId": "OL20935W",
+   "title": "Adam Bede",
+   "author": "George Eliot"
+  },
+  {
+   "id": "ol:103097",
+   "workId": "OL1104332W",
+   "title": "Sybil, or, The Two Nations",
+   "author": "Benjamin Disraeli"
+  },
+  {
+   "id": "ol:103104",
+   "workId": "OL1150772W",
+   "title": "Pamela",
+   "author": "Samuel Richardson"
+  },
+  {
+   "id": "ol:103110",
+   "workId": "OL890896W",
+   "title": "Goldsmith's The vicar of Wakefield",
+   "author": "Oliver Goldsmith"
+  },
+  {
+   "id": "ol:103122",
+   "workId": "OL240077W",
+   "title": "The Private Memoirs and Confessions of A Justified Sinner (With A Detail of Curious Traditionary Facts, And Other Evidence, By The Editor)",
+   "author": "James Hogg"
+  },
+  {
+   "id": "ol:103127",
+   "workId": "OL1068091W",
+   "title": "On Liberty",
+   "author": "John Stuart Mill"
+  },
+  {
+   "id": "ol:103131",
+   "workId": "OL109880W",
+   "title": "Framley Parsonage",
+   "author": "Anthony Trollope"
+  },
+  {
+   "id": "ol:103139",
+   "workId": "OL1152115W",
+   "title": "Beggar's opera",
+   "author": "John Gay"
+  },
+  {
+   "id": "ol:103144",
+   "workId": "OL8721349W",
+   "title": "The Aspern Papers / The Turn of the Screw",
+   "author": "Henry James"
+  },
+  {
+   "id": "ol:103145",
+   "workId": "OL276321W",
+   "title": "The Bostonians",
+   "author": "Henry James"
+  },
+  {
+   "id": "ol:103148",
+   "workId": "OL1365243W",
+   "title": "William Congreve",
+   "author": "William Congreve"
+  },
+  {
+   "id": "ol:103150",
+   "workId": "OL276470W",
+   "title": "The Ambassadors",
+   "author": "Henry James"
+  },
+  {
+   "id": "ol:103151",
+   "workId": "OL276338W",
+   "title": "The Golden Bowl",
+   "author": "Henry James"
+  },
+  {
+   "id": "ol:103155",
+   "workId": "OL1062576W",
+   "title": "The Rivals / The School for Scandal / The Critic",
+   "author": "Richard Brinsley Sheridan"
+  },
+  {
+   "id": "ol:103163",
+   "workId": "OL18157600W",
+   "title": "Divine right and democracy : an anthology of political writing in Stuart England",
+   "author": "David Wootton"
+  },
+  {
+   "id": "ol:103168",
+   "workId": "OL13109699W",
+   "title": "The Adventures of Caleb Williams",
+   "author": "William Godwin"
+  },
+  {
+   "id": "ol:103172",
+   "workId": "OL276397W",
+   "title": "The Wings of the Dove",
+   "author": "Henry James"
+  },
+  {
+   "id": "ol:103174",
+   "workId": "OL44987W",
+   "title": "A Pair of Blue Eyes",
+   "author": "Thomas Hardy"
+  },
+  {
+   "id": "ol:103194",
+   "workId": "OL45139W",
+   "title": "Moll Flanders",
+   "author": "Daniel Defoe"
+  },
+  {
+   "id": "ol:103208",
+   "workId": "OL678366W",
+   "title": "Introductory lectures on aesthetics",
+   "author": "Georg Wilhelm Friedrich Hegel"
+  },
+  {
+   "id": "ol:103209",
+   "workId": "OL695483W",
+   "title": "Oroonoko, The rover, and other works",
+   "author": "Aphra Behn"
+  },
+  {
+   "id": "ol:103212",
+   "workId": "OL98152W",
+   "title": "Die Geburt der Tragödie",
+   "author": "Friedrich Nietzsche"
+  },
+  {
+   "id": "ol:103235",
+   "workId": "OL1112413W",
+   "title": "The description of a new world",
+   "author": "Margaret Cavendish, Duchess of Newcastle"
+  },
+  {
+   "id": "ol:103247",
+   "workId": "OL45709W",
+   "title": "The History of the Adventures of Joseph Andrews",
+   "author": "Henry Fielding"
+  },
+  {
+   "id": "ol:103250",
+   "workId": "OL276385W",
+   "title": "The tragic muse",
+   "author": "Henry James"
+  },
+  {
+   "id": "ol:103261",
+   "workId": "OL176090W",
+   "title": "No name",
+   "author": "Wilkie Collins"
+  },
+  {
+   "id": "ol:103266",
+   "workId": "OL1095427W",
+   "title": "Jane Eyre",
+   "author": "Charlotte Brontë"
+  },
+  {
+   "id": "ol:103273",
+   "workId": "OL176092W",
+   "title": "The Moonstone",
+   "author": "Wilkie Collins"
+  },
+  {
+   "id": "ol:103284",
+   "workId": "OL21177W",
+   "title": "Wuthering Heights",
+   "author": "Emily Brontë"
+  },
+  {
+   "id": "ol:103289",
+   "workId": "OL66562W",
+   "title": "Sense and Sensibility",
+   "author": "Jane Austen"
+  },
+  {
+   "id": "ol:103291",
+   "workId": "OL20933W",
+   "title": "Daniel Deronda",
+   "author": "George Eliot"
+  },
+  {
+   "id": "ol:103301",
+   "workId": "OL24164W",
+   "title": "The master of Ballantrae",
+   "author": "Robert Louis Stevenson"
+  },
+  {
+   "id": "ol:103310",
+   "workId": "OL1103204W",
+   "title": "Mary Barton",
+   "author": "Elizabeth Cleghorn Gaskell"
+  },
+  {
+   "id": "ol:103326",
+   "workId": "OL880201W",
+   "title": "Essay concerning human understanding",
+   "author": "John Locke"
+  },
+  {
+   "id": "ol:103330",
+   "workId": "OL743333W",
+   "title": "The life of Olaudah Equiano, or Gustavus Vassa, the African",
+   "author": "Olaudah Equiano"
+  },
+  {
+   "id": "ol:103333",
+   "workId": "OL102748W",
+   "title": "Typee",
+   "author": "Herman Melville"
+  },
+  {
+   "id": "ol:103351",
+   "workId": "OL8193406W",
+   "title": "The Mayor of Casterbridge",
+   "author": "Thomas Hardy"
+  },
+  {
+   "id": "ol:103357",
+   "workId": "OL44994W",
+   "title": "The Return of the Native",
+   "author": "Thomas Hardy"
+  },
+  {
+   "id": "ol:103360",
+   "workId": "OL44995W",
+   "title": "Far from the Madding Crowd",
+   "author": "Thomas Hardy"
+  },
+  {
+   "id": "ol:103379",
+   "workId": "OL44973W",
+   "title": "Under the Greenwood Tree or, The Mellstock quire",
+   "author": "Thomas Hardy"
+  },
+  {
+   "id": "ol:103384",
+   "workId": "OL24144W",
+   "title": "Weir of Hermiston",
+   "author": "Robert Louis Stevenson"
+  },
+  {
+   "id": "ol:103400",
+   "workId": "OL1490133W",
+   "title": "Lady Audley's secret",
+   "author": "Mary Elizabeth Braddon"
+  },
+  {
+   "id": "ol:103405",
+   "workId": "OL658250W",
+   "title": "Metamorphoses",
+   "author": "Lucius Apuleius"
+  },
+  {
+   "id": "ol:103414",
+   "workId": "OL176081W",
+   "title": "The Law and the Lady",
+   "author": "Wilkie Collins"
+  },
+  {
+   "id": "ol:103418",
+   "workId": "OL8763776W",
+   "title": "The Pickwick Papers",
+   "author": "Charles Dickens"
+  },
+  {
+   "id": "ol:103453",
+   "workId": "OL863790W",
+   "title": "The Antiquary",
+   "author": "Sir Walter Scott"
+  },
+  {
+   "id": "ol:103457",
+   "workId": "OL863796W",
+   "title": "The Bride of Lammermoor",
+   "author": "Sir Walter Scott"
+  },
+  {
+   "id": "ol:103463",
+   "workId": "OL53994W",
+   "title": "The Prince and the Pauper",
+   "author": "Mark Twain"
+  },
+  {
+   "id": "ol:103491",
+   "workId": "OL1455259W",
+   "title": "Poems by John Keats",
+   "author": "John Keats"
+  },
+  {
+   "id": "ol:103509",
+   "workId": "OL2751501W",
+   "title": "The adventures of David Simple",
+   "author": "Sarah Fielding"
+  },
+  {
+   "id": "ol:103514",
+   "workId": "OL116052W",
+   "title": "A Texas cowboy; or, Fifteen years on the hurricane deck of a Spanish pony, taken from real life",
+   "author": "Charles A. Siringo"
+  },
+  {
+   "id": "ol:103515",
+   "workId": "OL109876W",
+   "title": "The Last Chronicle of Barset",
+   "author": "Anthony Trollope"
+  },
+  {
+   "id": "ol:103516",
+   "workId": "OL16313W",
+   "title": "Vanity Fair",
+   "author": "William Makepeace Thackeray"
+  },
+  {
+   "id": "ol:103518",
+   "workId": "OL7981646W",
+   "title": "The Italian",
+   "author": "Ann Radcliffe"
+  },
+  {
+   "id": "ol:103520",
+   "workId": "OL245401W",
+   "title": "The Prisoner of Zenda",
+   "author": "Anthony Hope"
+  },
+  {
+   "id": "ol:103529",
+   "workId": "OL17453W",
+   "title": "She",
+   "author": "H. Rider Haggard"
+  },
+  {
+   "id": "ol:103538",
+   "workId": "OL679217W",
+   "title": "A sentimental journey through France and Italy, by Mr. Yorick",
+   "author": "Laurence Sterne"
+  },
+  {
+   "id": "ol:103552",
+   "workId": "OL28623W",
+   "title": "Incidents in the Life of a Slave Girl",
+   "author": "Harriet A. Jacobs"
+  },
+  {
+   "id": "ol:103566",
+   "workId": "OL152165W",
+   "title": "Dred",
+   "author": "Harriet Beecher Stowe"
+  },
+  {
+   "id": "ol:103570",
+   "workId": "OL15211716W",
+   "title": "The strange case of Dr Jekyll and Mr Hyde and other tales of terror",
+   "author": "Robert Louis Stevenson"
+  },
+  {
+   "id": "ol:103643",
+   "workId": "OL15584860W",
+   "title": "The Travels of Marco Polo",
+   "author": "Marco Polo"
+  },
+  {
+   "id": "ol:103717",
+   "workId": "OL16200776W",
+   "title": "Historiae",
+   "author": "P. Cornelius Tacitus"
+  },
+  {
+   "id": "ol:103742",
+   "workId": "OL136693W",
+   "title": "The Secret History",
+   "author": "Procopius"
+  },
+  {
+   "id": "ol:103755",
+   "workId": "OL1151362W",
+   "title": "Discourse on Method And The Meditations",
+   "author": "René Descartes"
+  },
+  {
+   "id": "ol:103757",
+   "workId": "OL853729W",
+   "title": "The Odes",
+   "author": "Pindar"
+  },
+  {
+   "id": "ol:103833",
+   "workId": "OL644246W",
+   "title": "I promessi sposi",
+   "author": "Alessandro Manzoni"
+  },
+  {
+   "id": "ol:103903",
+   "workId": "OL9056207W",
+   "title": "Lunyu",
+   "author": "Confucius"
+  },
+  {
+   "id": "ol:103910",
+   "workId": "OL441955W",
+   "title": "The erotic poems",
+   "author": "Ovid"
+  },
+  {
+   "id": "ol:103931",
+   "workId": "OL1261079W",
+   "title": "Rome and Italy",
+   "author": "Titus Livius"
+  },
+  {
+   "id": "ol:103964",
+   "workId": "OL16247898W",
+   "title": "Πολιτικά (Politiká)",
+   "author": "Aristotle"
+  },
+  {
+   "id": "ol:103970",
+   "workId": "OL8793006W",
+   "title": "City of God",
+   "author": "Augustine of Hippo"
+  },
+  {
+   "id": "ol:103972",
+   "workId": "OL1089260W",
+   "title": "Discourses on Livy",
+   "author": "Niccolò Machiavelli"
+  },
+  {
+   "id": "ol:103976",
+   "workId": "OL1150510W",
+   "title": "The Conquest of Gaul",
+   "author": "Gaius Julius Caesar"
+  },
+  {
+   "id": "ol:104141",
+   "workId": "OL112661W",
+   "title": "Papers and Journals",
+   "author": "Søren Kierkegaard"
+  },
+  {
+   "id": "ol:104159",
+   "workId": "OL679791W",
+   "title": "Praise of folly ; and, Letter to Maarten Van Dorp, 1515",
+   "author": "Desiderius Erasmus"
+  },
+  {
+   "id": "ol:15259762",
+   "workId": "OL2037552W",
+   "title": "Die rote Donau",
+   "author": "Bruce Marshall"
+  },
+  {
+   "id": "ol:15259763",
+   "workId": "OL76468W",
+   "title": "Der Mann, der zuviel wusste",
+   "author": "Gilbert Keith Chesterton"
+  },
+  {
+   "id": "ol:15259765",
+   "workId": "OL46029083W",
+   "title": "Rotschilds Geige",
+   "author": "Антон Павлович Чехов"
+  },
+  {
+   "id": "ol:15259764",
+   "workId": "OL71165W",
+   "title": "Die böse Macht",
+   "author": "C. S. Lewis"
+  },
+  {
+   "id": "ol:15259769",
+   "workId": "OL1236062W",
+   "title": "Papst Cölestin VI.",
+   "author": "Papini, Giovanni"
+  },
+  {
+   "id": "ol:15259767",
+   "workId": "OL24674994W",
+   "title": "Spiel mit dem Phantom",
+   "author": "N. S. Leskov"
+  },
+  {
+   "id": "ol:15259766",
+   "workId": "OL46029084W",
+   "title": "Der Teufel und der Pfarrvikar",
+   "author": "J. F. Powers"
+  },
+  {
+   "id": "ol:15259768",
+   "workId": "OL19969W",
+   "title": "Staaks und Genossen",
+   "author": "Rudyard Kipling"
+  },
+  {
+   "id": "ol:8373395",
+   "workId": "OL4940436W",
+   "title": "Vom unbekannten Judentum",
+   "author": "Robert Raphael Geis"
+  },
+  {
+   "id": "ol:15259772",
+   "workId": "OL76325W",
+   "title": "Der geheimnisvolle Klub",
+   "author": "Gilbert Keith Chesterton"
+  },
+  {
+   "id": "ol:15259773",
+   "workId": "OL46029087W",
+   "title": "Gespenstergeschichten",
+   "author": "Karlheinz Schmidthüs"
+  },
+  {
+   "id": "ol:15259770",
+   "workId": "OL76448W",
+   "title": "Der Dichter und die Verrückten",
+   "author": "Gilbert Keith Chesterton"
+  },
+  {
+   "id": "ol:15259771",
+   "workId": "OL46029086W",
+   "title": "Kriminalgeschichten",
+   "author": "Karlheinz Schmidthüs"
+  },
+  {
+   "id": "ol:15259776",
+   "workId": "OL76475W",
+   "title": "Menschenskind",
+   "author": "Gilbert Keith Chesterton"
+  },
+  {
+   "id": "ol:15259775",
+   "workId": "OL46029089W",
+   "title": "Ballspiel mit Ideen",
+   "author": "Gilbert Keith Chesterton"
+  },
+  {
+   "id": "ol:15259774",
+   "workId": "OL38702543W",
+   "title": "Führer zur Kunst",
+   "author": "Heinrich Lützeler"
+  },
+  {
+   "id": "ol:15259777",
+   "workId": "OL258926W",
+   "title": "Die Lebensalter",
+   "author": "William Shakespeare"
+  },
+  {
+   "id": "ol:15259778",
+   "workId": "OL46029090W",
+   "title": "Die Zeit im Spiegel",
+   "author": "Rochus Spiecker"
+  },
+  {
+   "id": "ol:15259779",
+   "workId": "OL38701167W",
+   "title": "Als ob das immer so weiterginge …",
+   "author": "Sigismund von Radecki"
+  },
+  {
+   "id": "ol:15259780",
+   "workId": "OL1245223W",
+   "title": "Die Flamme im Säulenholz",
+   "author": "Werner Bergengruen"
+  },
+  {
+   "id": "ol:15259781",
+   "workId": "OL46029091W",
+   "title": "365mal Guten Morgen",
+   "author": "Benedikt Reetz"
+  },
+  {
+   "id": "ol:15259782",
+   "workId": "OL7094346W",
+   "title": "Psychoanalyse der Liebe",
+   "author": "Lepp, Ignace"
+  },
+  {
+   "id": "ol:15259783",
+   "workId": "OL46029093W",
+   "title": "Deine Sprache und Du",
+   "author": "Wilhelm Schneider"
+  },
+  {
+   "id": "ol:15259784",
+   "workId": "OL22471696W",
+   "title": "Über Leben, Lüge und Liebe",
+   "author": "Fritz Leist"
+  },
+  {
+   "id": "ol:15259785",
+   "workId": "OL5721436W",
+   "title": "Tod in Hollywood",
+   "author": "Evelyn Waugh"
+  },
+  {
+   "id": "ol:15259786",
+   "workId": "OL11303569W",
+   "title": "Gesundheit in der technischen Welt",
+   "author": "Joachim Bodamer"
+  },
+  {
+   "id": "ol:15259787",
+   "workId": "OL46029092W",
+   "title": "Geistlicher Humor",
+   "author": "Karl Rauch"
+  },
+  {
+   "id": "ol:15259788",
+   "workId": "OL6611421W",
+   "title": "Father Bredder weiß zuviel",
+   "author": "Leonard Wibberley"
+  },
+  {
+   "id": "ol:15259789",
+   "workId": "OL1265048W",
+   "title": "Wege zur Kunst",
+   "author": "Heinrich Lützeler"
+  },
+  {
+   "id": "ol:15259792",
+   "workId": "OL46029095W",
+   "title": "Gesundheit und Krankheit der Seele",
+   "author": "Fritz Leist"
+  },
+  {
+   "id": "ol:15259791",
+   "workId": "OL1171769W",
+   "title": "Die Pharisäerin",
+   "author": "François Mauriac"
+  },
+  {
+   "id": "ol:15259793",
+   "workId": "OL46029096W",
+   "title": "Revolution der Nächstenliebe",
+   "author": "Raoul Follereau"
+  },
+  {
+   "id": "ol:15259794",
+   "workId": "OL22557417W",
+   "title": "Herders kleines Lexikon der Heiligen",
+   "author": ""
+  },
+  {
+   "id": "ol:15259796",
+   "workId": "OL46029099W",
+   "title": "Gesund leben – gesund bleiben",
+   "author": "Leonhard Reinisch"
+  },
+  {
+   "id": "ol:15259795",
+   "workId": "OL6842781W",
+   "title": "Der Verlust der Seele",
+   "author": "Bitter, Wilhelm"
+  },
+  {
+   "id": "ol:15259797",
+   "workId": "OL4590428W",
+   "title": "Allein kannst Du nicht glücklich sein",
+   "author": "Raoul Follereau"
+  },
+  {
+   "id": "ol:15259801",
+   "workId": "OL46029098W",
+   "title": "Keiner kann aus seiner Haut",
+   "author": ""
+  },
+  {
+   "id": "ol:15259798",
+   "workId": "OL46029097W",
+   "title": "Politiker sind auch Menschen",
+   "author": ""
+  },
+  {
+   "id": "ol:15259799",
+   "workId": "OL6835038W",
+   "title": "Wir Glaubenszweifler",
+   "author": "Bernard Basset"
+  },
+  {
+   "id": "ol:15259800",
+   "workId": "OL46029102W",
+   "title": "Liebe und Geschlecht",
+   "author": "Fritz Leist"
+  },
+  {
+   "id": "ol:15259802",
+   "workId": "OL46029101W",
+   "title": "Aus der Sprechstunde eines Psychiaters",
+   "author": "Hermann Dobbelstein"
+  },
+  {
+   "id": "ol:15259803",
+   "workId": "OL4481173W",
+   "title": "Geborgenheit – Sehnsucht des Menschen",
+   "author": "Paul Tournier"
+  },
+  {
+   "id": "ol:15259804",
+   "workId": "OL46029130W",
+   "title": "So lacht Germania",
+   "author": "Eugen Skasa-Weiss"
+  },
+  {
+   "id": "ol:15259805",
+   "workId": "OL46029129W",
+   "title": "Schöpferischer Lebensstil",
+   "author": "Lepp, Ignace"
+  },
+  {
+   "id": "ol:14361915",
+   "workId": "OL102384W",
+   "title": "The Man with the Golden Arm",
+   "author": "Nelson Algren"
+  },
+  {
+   "id": "ol:9256244",
+   "workId": "OL82851W",
+   "title": "Collected Stories of William Faulkner",
+   "author": "William Faulkner"
+  },
+  {
+   "id": "ol:12959487",
+   "workId": "OL3000715W",
+   "title": "From Here to Eternity",
+   "author": "James Jones"
+  },
+  {
+   "id": "ol:15185410",
+   "workId": "OL17724488W",
+   "title": "Invisible Man",
+   "author": "Ralph Ellison"
+  },
+  {
+   "id": "ol:8357120",
+   "workId": "OL82911W",
+   "title": "A Fable",
+   "author": "William Faulkner"
+  },
+  {
+   "id": "ol:15076189",
+   "workId": "OL1952567W",
+   "title": "Ten North Frederick",
+   "author": "John O'Hara"
+  },
+  {
+   "id": "ol:6643397",
+   "workId": "OL176276W",
+   "title": "The Field of Vision",
+   "author": "Wright Morris"
+  },
+  {
+   "id": "ol:6574211",
+   "workId": "OL1992159W",
+   "title": "The Wapshot Chronicle",
+   "author": "John Cheever"
+  },
+  {
+   "id": "ol:14421126",
+   "workId": "OL1937851W",
+   "title": "The Magic Barrel",
+   "author": "Bernard Malamud"
+  },
+  {
+   "id": "ol:6939046",
+   "workId": "OL1960071W",
+   "title": "The Waters of Kronos",
+   "author": "Conrad Richter"
+  },
+  {
+   "id": "ol:9822064",
+   "workId": "OL38282W",
+   "title": "The Moviegoer",
+   "author": "Walker Percy"
+  },
+  {
+   "id": "ol:12564770",
+   "workId": "OL463611W",
+   "title": "The Centaur",
+   "author": "John Updike"
+  },
+  {
+   "id": "ol:6956577",
+   "workId": "OL15859552W",
+   "title": "Herzog",
+   "author": "Saul Bellow"
+  },
+  {
+   "id": "ol:6637800",
+   "workId": "OL1446690W",
+   "title": "The Collected Stories of Katherine Anne Porter",
+   "author": "Katherine Anne Porter"
+  },
+  {
+   "id": "ol:14918776",
+   "workId": "OL1937854W",
+   "title": "The Fixer",
+   "author": "Bernard Malamud"
+  },
+  {
+   "id": "ol:6565737",
+   "workId": "OL104658W",
+   "title": "Steps",
+   "author": "Jerzy N. Kosinski"
+  },
+  {
+   "id": "ol:6569052",
+   "workId": "OL14958468W",
+   "title": "them",
+   "author": "Joyce Carol Oates"
+  },
+  {
+   "id": "ol:6780472",
+   "workId": "OL15690126W",
+   "title": "Mr. Sammler's Planet",
+   "author": "Saul Bellow"
+  },
+  {
+   "id": "ol:10323293",
+   "workId": "OL65292W",
+   "title": "The Complete Stories",
+   "author": "Flannery O'Connor"
+  },
+  {
+   "id": "ol:6719011",
+   "workId": "OL2974552W",
+   "title": "Chimera",
+   "author": "John Barth"
+  },
+  {
+   "id": "ol:6817587",
+   "workId": "OL3511458W",
+   "title": "Augustus",
+   "author": "John Williams"
+  },
+  {
+   "id": "ol:6655247",
+   "workId": "OL15429909W",
+   "title": "A Crown of Feathers and Other Stories",
+   "author": "Isaac Bashevis Singer"
+  },
+  {
+   "id": "ol:13850573",
+   "workId": "OL3523036W",
+   "title": "The Hair of Harold Roux",
+   "author": "Thomas Williams"
+  },
+  {
+   "id": "ol:97726",
+   "workId": "OL3412515W",
+   "title": "J R",
+   "author": "William Gaddis"
+  },
+  {
+   "id": "ol:11960329",
+   "workId": "OL478207W",
+   "title": "The Spectator Bird",
+   "author": "Wallace Stegner"
+  },
+  {
+   "id": "ol:7127182",
+   "workId": "OL1908637W",
+   "title": "Blood Tie",
+   "author": "Mary Lee Settle"
+  },
+  {
+   "id": "ol:11794322",
+   "workId": "OL22435W",
+   "title": "Going After Cacciato",
+   "author": "Tim O'Brien"
+  },
+  {
+   "id": "ol:10407122",
+   "workId": "OL86543W",
+   "title": "Sophie's Choice",
+   "author": "William Styron"
+  },
+  {
+   "id": "ol:7317048",
+   "workId": "OL8035564W",
+   "title": "The World According to Garp",
+   "author": "John Irving"
+  },
+  {
+   "id": "ol:15110339",
+   "workId": "OL176265W",
+   "title": "Plains Song",
+   "author": "Wright Morris"
+  },
+  {
+   "id": "ol:253672",
+   "workId": "OL1992157W",
+   "title": "The Stories of John Cheever",
+   "author": "John Cheever"
+  },
+  {
+   "id": "ol:291193",
+   "workId": "OL463820W",
+   "title": "Rabbit is Rich",
+   "author": "John Updike"
+  },
+  {
+   "id": "ol:8260474",
+   "workId": "OL1503900W",
+   "title": "So Long, See You Tomorrow",
+   "author": "William Maxwell"
+  },
+  {
+   "id": "ol:15172750",
+   "workId": "OL273644W",
+   "title": "The Color Purple",
+   "author": "Alice Walker"
+  },
+  {
+   "id": "ol:112480",
+   "workId": "OL113973W",
+   "title": "The Collected Stories of Eudora Welty",
+   "author": "Eudora Welty"
+  },
+  {
+   "id": "ol:6573452",
+   "workId": "OL41587W",
+   "title": "Victory Over Japan",
+   "author": "Ellen Gilchrist"
+  },
+  {
+   "id": "ol:7148947",
+   "workId": "OL1921196W",
+   "title": "White Noise",
+   "author": "Don DeLillo"
+  },
+  {
+   "id": "ol:10600529",
+   "workId": "OL55236W",
+   "title": "World's Fair",
+   "author": "E. L. Doctorow"
+  },
+  {
+   "id": "ol:12463592",
+   "workId": "OL4119177W",
+   "title": "Paco's Story",
+   "author": "Larry Heinemann"
+  },
+  {
+   "id": "ol:12915158",
+   "workId": "OL261852W",
+   "title": "Paris Trout",
+   "author": "Pete Dexter"
+  },
+  {
+   "id": "ol:6564391",
+   "workId": "OL4801793W",
+   "title": "Spartina",
+   "author": "John Casey"
+  },
+  {
+   "id": "ol:8261266",
+   "workId": "OL1839971W",
+   "title": "Middle Passage",
+   "author": "Charles Richard Johnson"
+  },
+  {
+   "id": "ol:6255652",
+   "workId": "OL4320012W",
+   "title": "Mating",
+   "author": "Norman Rush"
+  },
+  {
+   "id": "ol:253875",
+   "workId": "OL40882W",
+   "title": "All the Pretty Horses",
+   "author": "Cormac McCarthy"
+  },
+  {
+   "id": "ol:10522593",
+   "workId": "OL456089W",
+   "title": "The Shipping News",
+   "author": "Annie Proulx"
+  },
+  {
+   "id": "ol:9322636",
+   "workId": "OL74653W",
+   "title": "Sabbath's Theater",
+   "author": "Philip Roth"
+  },
+  {
+   "id": "ol:246952",
+   "workId": "OL1845087W",
+   "title": "Ship Fever and Other Stories",
+   "author": "Andrea Barrett"
+  },
+  {
+   "id": "ol:10603445",
+   "workId": "OL21385580W",
+   "title": "Cold Mountain",
+   "author": "Charles Frazier"
+  },
+  {
+   "id": "ol:222814",
+   "workId": "OL1980257W",
+   "title": "Charming Billy",
+   "author": "Alice McDermott"
+  },
+  {
+   "id": "ol:12728280",
+   "workId": "OL14557W",
+   "title": "Waiting",
+   "author": "Ha Jin"
+  },
+  {
+   "id": "ol:6515457",
+   "workId": "OL496475W",
+   "title": "In America",
+   "author": "Susan Sontag"
+  },
+  {
+   "id": "ol:226794",
+   "workId": "OL5851112W",
+   "title": "Three Junes",
+   "author": "Julia Glass"
+  },
+  {
+   "id": "ol:8261200",
+   "workId": "OL103065W",
+   "title": "The Great Fire",
+   "author": "Shirley Hazzard"
+  },
+  {
+   "id": "ol:52516",
+   "workId": "OL58928W",
+   "title": "The News from Paraguay",
+   "author": "Lily Tuck"
+  },
+  {
+   "id": "ol:400524",
+   "workId": "OL506904W",
+   "title": "Europe Central",
+   "author": "William T. Vollmann"
+  },
+  {
+   "id": "ol:10591714",
+   "workId": "OL138011W",
+   "title": "The Echo Maker",
+   "author": "Richard Powers"
+  },
+  {
+   "id": "ol:10142167",
+   "workId": "OL545415W",
+   "title": "Tree of Smoke",
+   "author": "Denis Johnson"
+  },
+  {
+   "id": "ol:6403786",
+   "workId": "OL12472708W",
+   "title": "Shadow Country",
+   "author": "Peter Matthiessen"
+  },
+  {
+   "id": "ol:6305612",
+   "workId": "OL14873320W",
+   "title": "Let the Great World Spin",
+   "author": "Colum McCann"
+  },
+  {
+   "id": "ol:9384037",
+   "workId": "OL16532040W",
+   "title": "The Round House",
+   "author": "Louise Erdrich"
+  },
+  {
+   "id": "ol:12483815",
+   "workId": "OL17272578W",
+   "title": "The Good Lord Bird",
+   "author": "James McBride"
+  },
+  {
+   "id": "ol:11326739",
+   "workId": "OL17308309W",
+   "title": "Fortune Smiles",
+   "author": "Adam Johnson"
+  },
+  {
+   "id": "ol:10132620",
+   "workId": "OL17826879W",
+   "title": "Sing, Unburied, Sing",
+   "author": "Jesmyn Ward"
+  },
+  {
+   "id": "ol:10464927",
+   "workId": "OL19665493W",
+   "title": "The Friend",
+   "author": "Sigrid Nunez"
+  },
+  {
+   "id": "ol:10144556",
+   "workId": "OL20129824W",
+   "title": "Trust Exercise",
+   "author": "Susan Choi"
+  },
+  {
+   "id": "ol:10716590",
+   "workId": "OL20640520W",
+   "title": "Interior Chinatown",
+   "author": "Charles Yu"
+  },
+  {
+   "id": "ol:10580853",
+   "workId": "OL24166595W",
+   "title": "Hell of a Book",
+   "author": "Jason Mott"
+  },
+  {
+   "id": "ol:13136120",
+   "workId": "OL26846737W",
+   "title": "The Rabbit Hutch",
+   "author": "Tess Gunty"
+  },
+  {
+   "id": "ol:13880917",
+   "workId": "OL34082879W",
+   "title": "Blackouts",
+   "author": "Justin Torres"
+  },
+  {
+   "id": "ol:14619520",
+   "workId": "OL36506504W",
+   "title": "James",
+   "author": "Percival L. Everett"
+  },
+  {
+   "id": "ol:15133619",
+   "workId": "OL44257696W",
+   "title": "The True True Story of Raja the Gullible (and His Mother)",
+   "author": "Rabih Alameddine"
+  },
+  {
+   "id": "ol:8384008",
+   "workId": "OL50567W",
+   "title": "Sula",
+   "author": "Toni Morrison"
+  },
+  {
+   "id": "ol:253664",
+   "workId": "OL15723131W",
+   "title": "Tinker, Tailor, Soldier, Spy",
+   "author": "John le Carré"
+  },
+  {
+   "id": "ol:12452409",
+   "workId": "OL77826W",
+   "title": "Interview with the Vampire",
+   "author": "Anne Rice"
+  },
+  {
+   "id": "ol:14600037",
+   "workId": "OL181823W",
+   "title": "The Honourable Schoolboy",
+   "author": "John le Carré"
+  },
+  {
+   "id": "ol:8261183",
+   "workId": "OL1992161W",
+   "title": "Falconer",
+   "author": "John Cheever"
+  },
+  {
+   "id": "ol:7350106",
+   "workId": "OL10416301W",
+   "title": "The Powers That Be",
+   "author": "David Halberstam"
+  },
+  {
+   "id": "ol:6751545",
+   "workId": "OL15723133W",
+   "title": "Smiley's People",
+   "author": "John le Carré"
+  },
+  {
+   "id": "ol:10620793",
+   "workId": "OL50557W",
+   "title": "Tar Baby",
+   "author": "Toni Morrison"
+  },
+  {
+   "id": "ol:12869907",
+   "workId": "OL4195862W",
+   "title": "The Path to Power",
+   "author": "Robert A. Caro"
+  },
+  {
+   "id": "ol:14600012",
+   "workId": "OL181814W",
+   "title": "The Little Drummer Girl",
+   "author": "John le Carré"
+  },
+  {
+   "id": "ol:6616089",
+   "workId": "OL15723132W",
+   "title": "A Perfect Spy",
+   "author": "John le Carré"
+  },
+  {
+   "id": "ol:9486376",
+   "workId": "OL273581W",
+   "title": "Children of Light",
+   "author": "Robert Stone"
+  },
+  {
+   "id": "ol:8261367",
+   "workId": "OL50548W",
+   "title": "Beloved",
+   "author": "Toni Morrison"
+  },
+  {
+   "id": "ol:253895",
+   "workId": "OL29778W",
+   "title": "The Russia House",
+   "author": "John le Carré"
+  },
+  {
+   "id": "ol:12869917",
+   "workId": "OL4195859W",
+   "title": "Means of Ascent",
+   "author": "Robert A. Caro"
+  },
+  {
+   "id": "ol:253992",
+   "workId": "OL29767W",
+   "title": "The Secret Pilgrim",
+   "author": "John le Carré"
+  },
+  {
+   "id": "ol:12915140",
+   "workId": "OL2915169W",
+   "title": "Brotherly Love",
+   "author": "Pete Dexter"
+  },
+  {
+   "id": "ol:9317241",
+   "workId": "OL50563W",
+   "title": "Jazz",
+   "author": "Toni Morrison"
+  },
+  {
+   "id": "ol:12869915",
+   "workId": "OL4195864W",
+   "title": "Master of the Senate",
+   "author": "Robert A. Caro"
+  },
+  {
+   "id": "ol:9109265",
+   "workId": "OL24317882W",
+   "title": "The Common Reader",
+   "author": "Virginia Woolf"
+  },
+  {
+   "id": "ol:13136639",
+   "workId": "OL86318W",
+   "title": "Ulysses",
+   "author": "James Joyce"
+  },
+  {
+   "id": "ol:13638237",
+   "workId": "OL86343W",
+   "title": "A Portrait of the Artist as a Young Man",
+   "author": "James Joyce"
+  },
+  {
+   "id": "ol:3103279",
+   "workId": "OL893802W",
+   "title": "Sentimental Education",
+   "author": "Gustave Flaubert"
+  },
+  {
+   "id": "ol:2560652",
+   "workId": "OL267096W",
+   "title": "Anna Karenina",
+   "author": "Лев Толстой"
+  },
+  {
+   "id": "ol:10461264",
+   "workId": "OL14867081W",
+   "title": "Buddenbrooks",
+   "author": "Thomas Mann"
+  },
+  {
+   "id": "ol:8245158",
+   "workId": "OL276314W",
+   "title": "The American",
+   "author": "Henry James"
+  },
+  {
+   "id": "ol:12373126",
+   "workId": "OL86320W",
+   "title": "Dubliners",
+   "author": "James Joyce"
+  },
+  {
+   "id": "ol:8157718",
+   "workId": "OL53908W",
+   "title": "Adventures of Huckleberry Finn",
+   "author": "Mark Twain"
+  },
+  {
+   "id": "ol:427652",
+   "workId": "OL38786W",
+   "title": "Autobiographies",
+   "author": "William Butler Yeats"
+  },
+  {
+   "id": "ol:8236420",
+   "workId": "OL43370W",
+   "title": "Fathers and Sons",
+   "author": "Ivan Sergeevich Turgenev"
+  },
+  {
+   "id": "ol:14002129",
+   "workId": "OL15212580W",
+   "title": "Winesburg, Ohio",
+   "author": "Sherwood Anderson"
+  },
+  {
+   "id": "ol:15222761",
+   "workId": "OL15136245W",
+   "title": "Collected Poems",
+   "author": "T. S. Eliot"
+  },
+  {
+   "id": "ol:11431938",
+   "workId": "OL259026W",
+   "title": "King Lear",
+   "author": "William Shakespeare"
+  },
+  {
+   "id": "ol:311292",
+   "workId": "OL20805W",
+   "title": "The Open Boat and Other Stories",
+   "author": "Stephen Crane"
+  },
+  {
+   "id": "ol:1875318",
+   "workId": "OL5912613W",
+   "title": "House Divided",
+   "author": "Ben Ames Williams"
+  },
+  {
+   "id": "ol:12036844",
+   "workId": "OL166775W",
+   "title": "Peter Simple",
+   "author": "Frederick Marryat"
+  },
+  {
+   "id": "ol:11991727",
+   "workId": "OL20844W",
+   "title": "The Red Badge of Courage",
+   "author": "Stephen Crane"
+  },
+  {
+   "id": "ol:11996470",
+   "workId": "OL505781W",
+   "title": "Of Human Bondage",
+   "author": "William Somerset Maugham"
+  },
+  {
+   "id": "ol:6574345",
+   "workId": "OL267171W",
+   "title": "War and Peace",
+   "author": "Лев Толстой"
+  },
+  {
+   "id": "ol:8296626",
+   "workId": "OL10432709W",
+   "title": "The Brothers Karamazov",
+   "author": "Fiódor Dostoievski"
+  },
+  {
+   "id": "ol:15235116",
+   "workId": "OL21077191W",
+   "title": "The Enormous Room",
+   "author": "E. E. Cummings"
+  },
+  {
+   "id": "ol:14839326",
+   "workId": "OL21177W",
+   "title": "Wuthering Heights",
+   "author": "Emily Brontë"
+  },
+  {
+   "id": "ol:13169245",
+   "workId": "OL879152W",
+   "title": "Far Away and Long Ago",
+   "author": "W. H. Hudson"
+  },
+  {
+   "id": "ol:580075",
+   "workId": "OL166779W",
+   "title": "Mr. Midshipman Easy",
+   "author": "Frederick Marryat"
+  },
+  {
+   "id": "ol:2754161",
+   "workId": "OL166766W",
+   "title": "Frank Mildmay",
+   "author": "Frederick Marryat"
+  },
+  {
+   "id": "ol:15166041",
+   "workId": "OL45623W",
+   "title": "Tom Jones",
+   "author": "Henry Fielding"
+  },
+  {
+   "id": "ol:7162518",
+   "workId": "OL45709W",
+   "title": "Joseph Andrews",
+   "author": "Henry Fielding"
+  },
+  {
+   "id": "ol:13275897",
+   "workId": "OL43369W",
+   "title": "A Sportsman's Sketches",
+   "author": "Ivan Sergeevich Turgenev"
+  },
+  {
+   "id": "ol:14564984",
+   "workId": "OL36827W",
+   "title": "Queen Margot",
+   "author": "Alexandre Dumas"
+  },
+  {
+   "id": "ol:10972418",
+   "workId": "OL27415W",
+   "title": "All the Names",
+   "author": "José Saramago"
+  },
+  {
+   "id": "ol:13858227",
+   "workId": "OL865722W",
+   "title": "The Queue",
+   "author": "Vladimir Sorokin"
+  },
+  {
+   "id": "ol:853663",
+   "workId": "OL1846845W",
+   "title": "The Poisonwood Bible",
+   "author": "Barbara Kingsolver"
+  },
+  {
+   "id": "ol:10420065",
+   "workId": "OL1921185W",
+   "title": "Underworld",
+   "author": "Don DeLillo"
+  },
+  {
+   "id": "ol:7153487",
+   "workId": "OL2636648W",
+   "title": "Inherent Vice",
+   "author": "Thomas Pynchon"
+  },
+  {
+   "id": "ol:11326818",
+   "workId": "OL17797130W",
+   "title": "A Gentleman in Moscow",
+   "author": "Amor Towles"
+  },
+  {
+   "id": "ol:11845096",
+   "workId": "OL12472708W",
+   "title": "Shadow Country",
+   "author": "Peter Matthiessen"
+  },
+  {
+   "id": "ol:12947486",
+   "workId": "OL676009W",
+   "title": "The Master and Margarita",
+   "author": "Mikhail Bulgakov"
+  },
+  {
+   "id": "ol:7018468",
+   "workId": "OL1345095W",
+   "title": "The Manor",
+   "author": "Isaac Bashevis Singer"
+  },
+  {
+   "id": "ol:15062456",
+   "workId": "OL1345101W",
+   "title": "Shosha",
+   "author": "Isaac Bashevis Singer"
+  },
+  {
+   "id": "ol:225195",
+   "workId": "OL1345089W",
+   "title": "Scum",
+   "author": "Isaac Bashevis Singer"
+  },
+  {
+   "id": "ol:224568",
+   "workId": "OL1345096W",
+   "title": "The Family Moskat",
+   "author": "Isaac Bashevis Singer"
+  },
+  {
+   "id": "ol:10285512",
+   "workId": "OL20916852W",
+   "title": "The Undying",
+   "author": "Anne Boyer"
+  },
+  {
+   "id": "ol:224580",
+   "workId": "OL1345097W",
+   "title": "In My Father's Court",
+   "author": "Isaac Bashevis Singer"
+  },
+  {
+   "id": "ol:6468653",
+   "workId": "OL276798W",
+   "title": "Catch-22",
+   "author": "Joseph Heller"
+  },
+  {
+   "id": "ol:13152060",
+   "workId": "OL17094387W",
+   "title": "Bleeding Edge",
+   "author": "Thomas Pynchon"
+  },
+  {
+   "id": "ol:6678023",
+   "workId": "OL2636676W",
+   "title": "V.",
+   "author": "Thomas Pynchon"
+  },
+  {
+   "id": "ol:97894",
+   "workId": "OL2636675W",
+   "title": "Gravity's Rainbow",
+   "author": "Thomas Pynchon"
+  },
+  {
+   "id": "ol:95771",
+   "workId": "OL2636662W",
+   "title": "Vineland",
+   "author": "Thomas Pynchon"
+  },
+  {
+   "id": "ol:580213",
+   "workId": "OL2636672W",
+   "title": "Mason & Dixon",
+   "author": "Thomas Pynchon"
+  },
+  {
+   "id": "ol:8669059",
+   "workId": "OL2636670W",
+   "title": "Against the Day",
+   "author": "Thomas Pynchon"
+  },
+  {
+   "id": "ol:15130634",
+   "workId": "OL44220096W",
+   "title": "Shadow Ticket",
+   "author": "Thomas Pynchon"
+  },
+  {
+   "id": "ol:15212082",
+   "workId": "OL3412515W",
+   "title": "J R",
+   "author": "William Gaddis"
+  },
+  {
+   "id": "ol:6386364",
+   "workId": "OL3412502W",
+   "title": "Carpenter's Gothic",
+   "author": "William Gaddis"
+  },
+  {
+   "id": "ol:110588",
+   "workId": "OL3412501W",
+   "title": "Agapē Agape",
+   "author": "William Gaddis"
+  },
+  {
+   "id": "ol:15210253",
+   "workId": "OL712032W",
+   "title": "The Savage Detectives",
+   "author": "Roberto Bolaño"
+  },
+  {
+   "id": "ol:801632",
+   "workId": "OL872223W",
+   "title": "Terra Nostra",
+   "author": "Carlos Fuentes"
+  },
+  {
+   "id": "ol:598261",
+   "workId": "OL46611W",
+   "title": "The Rings of Saturn",
+   "author": "W. G. Sebald"
+  },
+  {
+   "id": "ol:15263695",
+   "workId": "OL497063W",
+   "title": "Beastchild",
+   "author": "Dean R. Koontz"
+  },
+  {
+   "id": "ol:15068796",
+   "workId": "OL34005507W",
+   "title": "The Stars Around Us",
+   "author": "Robert Hoskins"
+  },
+  {
+   "id": "ol:15263685",
+   "workId": "OL59738W",
+   "title": "Orphans of the Sky",
+   "author": "Robert A. Heinlein"
+  },
+  {
+   "id": "ol:14631589",
+   "workId": "OL59725W",
+   "title": "The Menace from Earth",
+   "author": "Robert A. Heinlein"
+  },
+  {
+   "id": "ol:15263684",
+   "workId": "OL59717W",
+   "title": "The Man Who Sold the Moon",
+   "author": "Robert A. Heinlein"
+  },
+  {
+   "id": "ol:1236494",
+   "workId": "OL15072609W",
+   "title": "Swords Against Tomorrow",
+   "author": "Robert Hoskins"
+  },
+  {
+   "id": "ol:15263654",
+   "workId": "OL33070162W",
+   "title": "Third from the Sun",
+   "author": "Richard Matheson"
+  },
+  {
+   "id": "ol:13079865",
+   "workId": "OL1960649W",
+   "title": "Nightwings",
+   "author": "Robert Silverberg"
+  },
+  {
+   "id": "ol:5544518",
+   "workId": "OL59721W",
+   "title": "Assignment in Eternity",
+   "author": "Robert A. Heinlein"
+  },
+  {
+   "id": "ol:15263702",
+   "workId": "OL59737W",
+   "title": "Farnham's Freehold",
+   "author": "Robert A. Heinlein"
+  },
+  {
+   "id": "ol:8389710",
+   "workId": "OL6552297W",
+   "title": "Pstalemate",
+   "author": "Lester del Rey"
+  },
+  {
+   "id": "ol:13565019",
+   "workId": "OL59729W",
+   "title": "The Puppet Masters",
+   "author": "Robert A. Heinlein"
+  },
+  {
+   "id": "ol:10865282",
+   "workId": "OL1960368W",
+   "title": "Downward to the Earth",
+   "author": "Robert Silverberg"
+  },
+  {
+   "id": "ol:14414387",
+   "workId": "OL103156W",
+   "title": "I Sing the Body Electric!",
+   "author": "Ray Bradbury"
+  },
+  {
+   "id": "ol:5541317",
+   "workId": "OL28316W",
+   "title": "This Perfect Day",
+   "author": "Ira Levin"
+  },
+  {
+   "id": "ol:15263691",
+   "workId": "OL90565W",
+   "title": "The Corridors of Time",
+   "author": "Poul Anderson"
+  },
+  {
+   "id": "ol:8759723",
+   "workId": "OL20096506W",
+   "title": "The Book of Stier",
+   "author": "Robin Sanborn"
+  },
+  {
+   "id": "ol:2404587",
+   "workId": "OL1960452W",
+   "title": "Moonferns and Starsongs",
+   "author": "Robert Silverberg"
+  },
+  {
+   "id": "ol:15263660",
+   "workId": "OL2934022W",
+   "title": "Clarion",
+   "author": "Robin Scott Wilson"
+  },
+  {
+   "id": "ol:15263669",
+   "workId": "OL5604995W",
+   "title": "Wasp",
+   "author": "Eric Frank Russell"
+  },
+  {
+   "id": "ol:15263655",
+   "workId": "OL90568W",
+   "title": "The Star Fox",
+   "author": "Poul Anderson"
+  },
+  {
+   "id": "ol:15263658",
+   "workId": "OL43198741W",
+   "title": "The Far-Out People",
+   "author": "Robert Hoskins"
+  },
+  {
+   "id": "ol:15263666",
+   "workId": "OL31352096W",
+   "title": "A Time of Changes",
+   "author": "Robert Silverberg"
+  },
+  {
+   "id": "ol:15183595",
+   "workId": "OL90540W",
+   "title": "The Byworlder",
+   "author": "Poul Anderson"
+  },
+  {
+   "id": "ol:15263674",
+   "workId": "OL37103160W",
+   "title": "Space for Hire",
+   "author": "William F. Nolan"
+  },
+  {
+   "id": "ol:8776064",
+   "workId": "OL20121670W",
+   "title": "The Goat Without Horns",
+   "author": "Thomas Burnett Swann"
+  },
+  {
+   "id": "ol:15263651",
+   "workId": "OL1840382W",
+   "title": "Down in the Black Gang",
+   "author": "Philip Jose Farmer"
+  },
+  {
+   "id": "ol:8035094",
+   "workId": "OL90566W",
+   "title": "The Dancer from Atlantis",
+   "author": "Poul Anderson"
+  },
+  {
+   "id": "ol:15263661",
+   "workId": "OL273070W",
+   "title": "Time's Last Gift",
+   "author": "Philip Jose Farmer"
+  },
+  {
+   "id": "ol:15263707",
+   "workId": "OL35365909W",
+   "title": "The Golden Olive",
+   "author": "Cristabel"
+  },
+  {
+   "id": "ol:8440586",
+   "workId": "OL7214682W",
+   "title": "The Waters of Centaurus",
+   "author": "Rosel George Brown"
+  },
+  {
+   "id": "ol:15263689",
+   "workId": "OL73869W",
+   "title": "Fun with Your New Head",
+   "author": "Thomas M. Disch"
+  },
+  {
+   "id": "ol:14609171",
+   "workId": "OL17961233W",
+   "title": "The Time Masters",
+   "author": "Wilson Tucker"
+  },
+  {
+   "id": "ol:15263700",
+   "workId": "OL6581090W",
+   "title": "The Organ Bank Farm",
+   "author": "John Boyd"
+  },
+  {
+   "id": "ol:15263665",
+   "workId": "OL697438W",
+   "title": "Heroes & Villains",
+   "author": "Angela Carter"
+  },
+  {
+   "id": "ol:15263692",
+   "workId": "OL4125775W",
+   "title": "Saxon's Ghost",
+   "author": "Steve Fisher"
+  },
+  {
+   "id": "ol:15263699",
+   "workId": "OL41904968W",
+   "title": "New Writings in SF 9",
+   "author": "John Carnell"
+  },
+  {
+   "id": "ol:15263664",
+   "workId": "OL2934017W",
+   "title": "Clarion II",
+   "author": "Robin Scott Wilson"
+  },
+  {
+   "id": "ol:15263690",
+   "workId": "OL1960635W",
+   "title": "The Second Trip",
+   "author": "Robert Silverberg"
+  },
+  {
+   "id": "ol:2404588",
+   "workId": "OL2876999W",
+   "title": "Wolfwinter",
+   "author": "Thomas Burnett Swann"
+  },
+  {
+   "id": "ol:15263676",
+   "workId": "OL3468684W",
+   "title": "Gray Matters",
+   "author": "William Hjortsberg"
+  },
+  {
+   "id": "ol:14174520",
+   "workId": "OL10587657W",
+   "title": "Syzygy",
+   "author": "Michael G. Coney"
+  },
+  {
+   "id": "ol:15263668",
+   "workId": "OL8551775W",
+   "title": "The Ice People",
+   "author": "René Barjavel"
+  },
+  {
+   "id": "ol:15263652",
+   "workId": "OL20401767W",
+   "title": "All the Gods of Eisernon",
+   "author": "Simon Lang"
+  },
+  {
+   "id": "ol:8035176",
+   "workId": "OL2071506W",
+   "title": "Trullion: Alastor 2262",
+   "author": "Jack Vance"
+  },
+  {
+   "id": "ol:14866308",
+   "workId": "OL31415208W",
+   "title": "The Alien Way",
+   "author": "Gordon R. Dickson"
+  },
+  {
+   "id": "ol:8535738",
+   "workId": "OL8997643W",
+   "title": "To Ride Pegasus",
+   "author": "Anne McCaffrey"
+  },
+  {
+   "id": "ol:15263653",
+   "workId": "OL175618W",
+   "title": "Walk to the End of the World",
+   "author": "Suzy McKee Charnas"
+  },
+  {
+   "id": "ol:15263659",
+   "workId": "OL1960344W",
+   "title": "Beyond Control",
+   "author": "Robert Silverberg"
+  },
+  {
+   "id": "ol:12680436",
+   "workId": "OL8133326W",
+   "title": "The Legend of Miaree",
+   "author": "Zach Hughes"
+  },
+  {
+   "id": "ol:7284070",
+   "workId": "OL11334034W",
+   "title": "Ice",
+   "author": "Anna Kavan"
+  },
+  {
+   "id": "ol:10050913",
+   "workId": "OL7917330W",
+   "title": "Rule Britannia",
+   "author": "Daphne du Maurier"
+  },
+  {
+   "id": "ol:15263703",
+   "workId": "OL46092724W",
+   "title": "The Mind Masters",
+   "author": "John F. Rossmann"
+  },
+  {
+   "id": "ol:15263656",
+   "workId": "OL19860319W",
+   "title": "Doctor Orient",
+   "author": "Frank Lauria"
+  },
+  {
+   "id": "ol:13828610",
+   "workId": "OL1841637W",
+   "title": "Saturday, the Twelfth of October",
+   "author": "Norma Fox Mazer"
+  },
+  {
+   "id": "ol:15263680",
+   "workId": "OL493301W",
+   "title": "Change",
+   "author": "Ann Maxwell"
+  },
+  {
+   "id": "ol:10043967",
+   "workId": "OL2798253W",
+   "title": "A Funeral for the Eyes of Fire",
+   "author": "Michael Bishop"
+  },
+  {
+   "id": "ol:14607755",
+   "workId": "OL7477968W",
+   "title": "A for Andromeda",
+   "author": "Fred Hoyle"
+  },
+  {
+   "id": "ol:15263704",
+   "workId": "OL46092725W",
+   "title": "Shamballah",
+   "author": "John F. Rossmann"
+  },
+  {
+   "id": "ol:13167000",
+   "workId": "OL90543W",
+   "title": "A Knight of Ghosts and Shadows",
+   "author": "Poul Anderson"
+  },
+  {
+   "id": "ol:15263705",
+   "workId": "OL46092726W",
+   "title": "The Door",
+   "author": "John F. Rossmann"
+  },
+  {
+   "id": "ol:15263687",
+   "workId": "OL59736W",
+   "title": "Revolt in 2100",
+   "author": "Robert A. Heinlein"
+  },
+  {
+   "id": "ol:15263698",
+   "workId": "OL59724W",
+   "title": "Beyond This Horizon",
+   "author": "Robert A. Heinlein"
+  },
+  {
+   "id": "ol:12995957",
+   "workId": "OL1386686W",
+   "title": "The Clockwork Testament",
+   "author": "Anthony Burgess"
+  },
+  {
+   "id": "ol:15263706",
+   "workId": "OL46092727W",
+   "title": "Amazons",
+   "author": "Ian Ross"
+  },
+  {
+   "id": "ol:15263678",
+   "workId": "OL90555W",
+   "title": "The Winter of the World",
+   "author": "Poul Anderson"
+  },
+  {
+   "id": "ol:13238116",
+   "workId": "OL8366271W",
+   "title": "Star of the Unborn",
+   "author": "Franz Werfel"
+  },
+  {
+   "id": "ol:15263677",
+   "workId": "OL13963W",
+   "title": "Bridge of Ashes",
+   "author": "Roger Zelazny"
+  },
+  {
+   "id": "ol:10306557",
+   "workId": "OL20937636W",
+   "title": "Caution! Inflammable!",
+   "author": "Thomas N. Scortia"
+  },
+  {
+   "id": "ol:15263682",
+   "workId": "OL1978136W",
+   "title": "A Small Armageddon",
+   "author": "Mordecai Roshwald"
+  },
+  {
+   "id": "ol:6703604",
+   "workId": "OL15157561W",
+   "title": "Spock, Messiah!",
+   "author": "Theodore R. Cogswell"
+  },
+  {
+   "id": "ol:15263679",
+   "workId": "OL90547W",
+   "title": "Beyond the Beyond",
+   "author": "Poul Anderson"
+  },
+  {
+   "id": "ol:10099936",
+   "workId": "OL59733W",
+   "title": "The Door Into Summer",
+   "author": "Robert A. Heinlein"
+  },
+  {
+   "id": "ol:8742633",
+   "workId": "OL59734W",
+   "title": "The Green Hills of Earth",
+   "author": "Robert A. Heinlein"
+  },
+  {
+   "id": "ol:15263657",
+   "workId": "OL59726W",
+   "title": "Methuselah's Children",
+   "author": "Robert A. Heinlein"
+  },
+  {
+   "id": "ol:15263667",
+   "workId": "OL31963265W",
+   "title": "The Day of the Drones",
+   "author": "A. M. Lightner"
+  },
+  {
+   "id": "ol:13829007",
+   "workId": "OL59691W",
+   "title": "The Day After Tomorrow",
+   "author": "Robert A. Heinlein"
+  },
+  {
+   "id": "ol:15270051",
+   "workId": "OL2172356W",
+   "title": "Do Androids Dream of Electric Sheep?",
+   "author": "Philip K. Dick"
+  },
+  {
+   "id": "ol:15270052",
+   "workId": "OL3332541W",
+   "title": "The Female Man",
+   "author": "Joanna Russ"
+  },
+  {
+   "id": "ol:15270053",
+   "workId": "OL893414W",
+   "title": "Dune",
+   "author": "Frank Herbert"
+  },
+  {
+   "id": "ol:15270054",
+   "workId": "OL27258W",
+   "title": "Neuromancer",
+   "author": "William Gibson"
+  },
+  {
+   "id": "ol:15270055",
+   "workId": "OL271163W",
+   "title": "The Forever War",
+   "author": "Joe Haldeman"
+  },
+  {
+   "id": "ol:15270056",
+   "workId": "OL28018885W",
+   "title": "Revelation Space",
+   "author": "Alastair Reynolds"
+  },
+  {
+   "id": "ol:15270057",
+   "workId": "OL104514W",
+   "title": "Grass",
+   "author": "Sheri S. Tepper"
+  },
+  {
+   "id": "ol:15270058",
+   "workId": "OL83886W",
+   "title": "The Man Who Fell to Earth",
+   "author": "Walter S. Tevis"
+  },
+  {
+   "id": "ol:15270059",
+   "workId": "OL17417W",
+   "title": "Rendezvous with Rama",
+   "author": "Arthur C. Clarke"
+  },
+  {
+   "id": "ol:15270060",
+   "workId": "OL2657126W",
+   "title": "Sarah Canary",
+   "author": "Karen Joy Fowler"
+  },
+  {
+   "id": "ol:15234798",
+   "workId": "OL7967812W",
+   "title": "Roadside Picnic",
+   "author": "Аркадий Стругацкий"
+  },
+  {
+   "id": "ol:15270061",
+   "workId": "OL34339886W",
+   "title": "The Body Snatchers",
+   "author": "George Finney"
+  },
+  {
+   "id": "ol:15270062",
+   "workId": "OL98485W",
+   "title": "The Sirens of Titan",
+   "author": "Kurt Vonnegut"
+  },
+  {
+   "id": "ol:15270063",
+   "workId": "OL34273360W",
+   "title": "The Island of Doctor Moreau",
+   "author": "H. G. Wells"
+  },
+  {
+   "id": "ol:15286455",
+   "workId": "OL1002138W",
+   "title": "The Passion According to G.H.",
+   "author": "Clarice Lispector"
+  },
+  {
+   "id": "ol:15286456",
+   "workId": "OL1002156W",
+   "title": "Água Viva",
+   "author": "Clarice Lispector"
+  },
+  {
+   "id": "ol:15286458",
+   "workId": "OL1002150W",
+   "title": "A Breath of Life",
+   "author": "Clarice Lispector"
+  },
+  {
+   "id": "ol:9151684",
+   "workId": "OL17316448W",
+   "title": "Complete Stories",
+   "author": "Clarice Lispector"
+  },
+  {
+   "id": "ol:15286461",
+   "workId": "OL1002120W",
+   "title": "The Hour of the Star",
+   "author": "Clarice Lispector"
+  },
+  {
+   "id": "ol:15286459",
+   "workId": "OL19738166W",
+   "title": "The Chandelier",
+   "author": "Clarice Lispector"
+  },
+  {
+   "id": "ol:15286462",
+   "workId": "OL1002131W",
+   "title": "The Apple in the Dark",
+   "author": "Clarice Lispector"
+  },
+  {
+   "id": "ol:10876854",
+   "workId": "OL1002105W",
+   "title": "An Apprenticeship or The Book of Pleasures",
+   "author": "Clarice Lispector"
+  },
+  {
+   "id": "ol:15286460",
+   "workId": "OL1002110W",
+   "title": "The Besieged City",
+   "author": "Clarice Lispector"
+  },
+  {
+   "id": "ol:15286464",
+   "workId": "OL1998436W",
+   "title": "Eros the Bittersweet",
+   "author": "Anne Carson"
+  },
+  {
+   "id": "ol:15286465",
+   "workId": "OL17985475W",
+   "title": "The Sot-Weed Factor",
+   "author": "John Barth"
+  },
+  {
+   "id": "ol:15286466",
+   "workId": "OL21589020W",
+   "title": "Trilogy",
+   "author": "Jon Fosse"
+  },
+  {
+   "id": "ol:15286467",
+   "workId": "OL754948W",
+   "title": "Wittgenstein's Mistress",
+   "author": "David Markson"
+  },
+  {
+   "id": "ol:15286469",
+   "workId": "OL1999221W",
+   "title": "The Tunnel",
+   "author": "William H. Gass"
+  },
+  {
+   "id": "ol:15286470",
+   "workId": "OL27849403W",
+   "title": "The Making of Americans",
+   "author": "Gertrude Stein"
+  },
+  {
+   "id": "ol:15286471",
+   "workId": "OL26597981W",
+   "title": "The Planetarium",
+   "author": "Nathalie Sarraute"
+  },
+  {
+   "id": "ol:15286472",
+   "workId": "OL27493184W",
+   "title": "Mulligan Stew",
+   "author": "Gilbert Sorrentino"
+  },
+  {
+   "id": "ol:15286473",
+   "workId": "OL26590000W",
+   "title": "Yellow Back Radio Broke-Down",
+   "author": "Ishmael Reed"
+  },
+  {
+   "id": "ol:15286474",
+   "workId": "OL10105227W",
+   "title": "Europeana",
+   "author": "Patrik Ourednik"
+  },
+  {
+   "id": "ol:15286475",
+   "workId": "OL16261083W",
+   "title": "Suicide",
+   "author": "Edouard Levé"
+  },
+  {
+   "id": "ol:15272973",
+   "workId": "OL20988729W",
+   "title": "At Swim-Two-Birds",
+   "author": "Flann O'Brien"
+  },
+  {
+   "id": "ol:15286476",
+   "workId": "OL12885473W",
+   "title": "Angel in the Forest",
+   "author": "Marguerite Young"
+  },
+  {
+   "id": "ol:15286477",
+   "workId": "OL28848598W",
+   "title": "Zoo, or Letters Not about Love",
+   "author": "Viktor Shklovsky"
+  },
+  {
+   "id": "ol:15286478",
+   "workId": "OL27849176W",
+   "title": "Chimera",
+   "author": "John Barth"
+  },
+  {
+   "id": "ol:15286479",
+   "workId": "OL13427179W",
+   "title": "Phosphor in Dreamland",
+   "author": "Rikki Ducornet"
+  },
+  {
+   "id": "ol:15286480",
+   "workId": "OL1364416W",
+   "title": "Pierrot Mon Ami",
+   "author": "Raymond Queneau"
+  },
+  {
+   "id": "ol:15286481",
+   "workId": "OL23582W",
+   "title": "La Bâtarde",
+   "author": "Violette Leduc"
+  },
+  {
+   "id": "ol:15286482",
+   "workId": "OL37617339W",
+   "title": "Morning & Evening",
+   "author": "Jon Fosse"
+  },
+  {
+   "id": "ol:15286483",
+   "workId": "OL505605W",
+   "title": "Ryder",
+   "author": "Djuna Barnes"
+  },
+  {
+   "id": "ol:15286484",
+   "workId": "OL2407497W",
+   "title": "Log of the S.S. The Mrs Unguentine",
+   "author": "Stanley Crawford"
+  },
+  {
+   "id": "ol:15286485",
+   "workId": "OL11295831W",
+   "title": "The Magic Kingdom",
+   "author": "Stanley Elkin"
+  },
+  {
+   "id": "ol:15286486",
+   "workId": "OL2734428W",
+   "title": "AVA",
+   "author": "Carole Maso"
+  },
+  {
+   "id": "ol:15286487",
+   "workId": "OL11429682W",
+   "title": "Langrishe, Go Down",
+   "author": "Aidan Higgins"
+  },
+  {
+   "id": "ol:15286488",
+   "workId": "OL37327342W",
+   "title": "Cobra",
+   "author": "Severo Sarduy"
+  },
+  {
+   "id": "ol:15286490",
+   "workId": "OL3356334W",
+   "title": "Killoyle",
+   "author": "Roger Boylan"
+  },
+  {
+   "id": "ol:15286491",
+   "workId": "OL37582578W",
+   "title": "Ladies Almanack",
+   "author": "Djuna Barnes"
+  },
+  {
+   "id": "ol:15286492",
+   "workId": "OL2535336W",
+   "title": "The Trick Is to Keep Breathing",
+   "author": "Janice Galloway"
+  },
+  {
+   "id": "ol:15286494",
+   "workId": "OL28848596W",
+   "title": "The Shutter of Snow",
+   "author": "Emily Holmes Coleman"
+  },
+  {
+   "id": "ol:15286496",
+   "workId": "OL944244W",
+   "title": "The Family of Pascual Duarte",
+   "author": "Camilo José Cela"
+  },
+  {
+   "id": "ol:15286497",
+   "workId": "OL25382123W",
+   "title": "Chapel Road",
+   "author": "Louis Paul Boon"
+  },
+  {
+   "id": "ol:15286498",
+   "workId": "OL64465W",
+   "title": "Point Counter Point",
+   "author": "Aldous Huxley"
+  },
+  {
+   "id": "ol:15286499",
+   "workId": "OL28848601W",
+   "title": "Time Must Have a Stop",
+   "author": "Aldous Huxley"
+  },
+  {
+   "id": "ol:15286501",
+   "workId": "OL30774W",
+   "title": "The Franchiser",
+   "author": "Stanley Elkin"
+  },
+  {
+   "id": "ol:15286502",
+   "workId": "OL28848597W",
+   "title": "Billy & Girl",
+   "author": "Deborah Levy"
+  },
+  {
+   "id": "ol:15286504",
+   "workId": "OL8773088W",
+   "title": "Dolly City",
+   "author": "Orly Castel-Bloom"
+  },
+  {
+   "id": "ol:15286505",
+   "workId": "OL28849946W",
+   "title": "Impossible Object",
+   "author": "Nicholas Mosley"
   }
  ],
  "collections": {
-  "addedAt": "2026-10-10",
+  "addedAt": "2026-12-05",
   "from": [
    "feminist-press",
    "sf-masterworks",
@@ -30977,7 +34151,19 @@
    "nebula-award-best-novel",
    "ravensburger-covers-by-grieder-and-schindler",
    "deutscher-buchpreis",
-   "tom-adams-christie"
+   "tom-adams-christie",
+   "virago-modern-classics",
+   "penguin-classics-the-black-band-years",
+   "gene-szafran",
+   "national-book-award-fiction",
+   "herder-bucherei-covers-by-walter-grieder",
+   "dalkey-archive-essentials",
+   "hemingways-reading-list",
+   "shelves-from-a-house-tour",
+   "knopf-and-random-house-jackets-by-r-d-scudellari",
+   "sf-masterworks-2022-yellows",
+   "fischer-bucherei-covers-by-heinz-edelmann",
+   "clarice-lispector-de-chirico"
   ],
   "leftOut": [
    "suhrkamp-taschenbuch-author-portraits",
@@ -34004,7 +37190,532 @@
    "ol:13671197",
    "ol:13918610",
    "ol:14569319",
-   "ol:14571631"
+   "ol:14571631",
+   "ol:11707644",
+   "ol:903502",
+   "ol:903590",
+   "ol:10781074",
+   "ol:903554",
+   "ol:10598705",
+   "ol:903568",
+   "ol:10442409",
+   "ol:8523872",
+   "ol:10594018",
+   "ol:8523840",
+   "ol:11729262",
+   "ol:13051495",
+   "ol:9903011",
+   "ol:903524",
+   "ol:11517706",
+   "ol:11685327",
+   "ol:12185586",
+   "ol:12157526",
+   "ol:9736910",
+   "ol:13562438",
+   "ol:9707269",
+   "ol:10256081",
+   "ol:10160683",
+   "ol:9500751",
+   "ol:11012372",
+   "ol:10608212",
+   "ol:12151290",
+   "ol:14606241",
+   "ol:11712854",
+   "ol:6533741",
+   "ol:13067036",
+   "ol:13056041",
+   "ol:13576053",
+   "ol:12590225",
+   "ol:903659",
+   "ol:8523849",
+   "ol:11697006",
+   "ol:8523850",
+   "ol:13061505",
+   "ol:10375267",
+   "ol:10251261",
+   "ol:651989",
+   "ol:10406599",
+   "ol:11645250",
+   "ol:652162",
+   "ol:10598409",
+   "ol:11733791",
+   "ol:11743712",
+   "ol:9472595",
+   "ol:7231940",
+   "ol:9578442",
+   "ol:11677321",
+   "ol:11517043",
+   "ol:12579668",
+   "ol:11710419",
+   "ol:10608875",
+   "ol:903515",
+   "ol:11393832",
+   "ol:11695935",
+   "ol:13970474",
+   "ol:11383020",
+   "ol:10237518",
+   "ol:14604578",
+   "ol:11726066",
+   "ol:9656285",
+   "ol:11322239",
+   "ol:10816481",
+   "ol:893938",
+   "ol:13074580",
+   "ol:12183950",
+   "ol:8523880",
+   "ol:903508",
+   "ol:9803007",
+   "ol:13299529",
+   "ol:11491284",
+   "ol:893937",
+   "ol:10410520",
+   "ol:12684216",
+   "ol:6627943",
+   "ol:15158797",
+   "ol:13754342",
+   "ol:13056904",
+   "ol:10442719",
+   "ol:8523844",
+   "ol:10608325",
+   "ol:652006",
+   "ol:9766597",
+   "ol:652020",
+   "ol:652021",
+   "ol:652151",
+   "ol:13748058",
+   "ol:13238316",
+   "ol:11376635",
+   "ol:10393088",
+   "ol:10442798",
+   "ol:13755947",
+   "ol:10965313",
+   "ol:12732262",
+   "ol:903518",
+   "ol:9438497",
+   "ol:10594256",
+   "ol:12164274",
+   "ol:11589372",
+   "ol:11696967",
+   "ol:6509201",
+   "ol:652011",
+   "ol:9329547",
+   "ol:10172986",
+   "ol:11393918",
+   "ol:11323852",
+   "ol:11417091",
+   "ol:10589457",
+   "ol:652033",
+   "ol:10972959",
+   "ol:8523867",
+   "ol:652099",
+   "ol:11001964",
+   "ol:102937",
+   "ol:102940",
+   "ol:102996",
+   "ol:103087",
+   "ol:103097",
+   "ol:103104",
+   "ol:103110",
+   "ol:103122",
+   "ol:103127",
+   "ol:103131",
+   "ol:103139",
+   "ol:103144",
+   "ol:103145",
+   "ol:103148",
+   "ol:103150",
+   "ol:103151",
+   "ol:103155",
+   "ol:103163",
+   "ol:103168",
+   "ol:103172",
+   "ol:103174",
+   "ol:103194",
+   "ol:103208",
+   "ol:103209",
+   "ol:103212",
+   "ol:103235",
+   "ol:103247",
+   "ol:103250",
+   "ol:103261",
+   "ol:103266",
+   "ol:103273",
+   "ol:103284",
+   "ol:103289",
+   "ol:103291",
+   "ol:103301",
+   "ol:103310",
+   "ol:103326",
+   "ol:103330",
+   "ol:103333",
+   "ol:103351",
+   "ol:103357",
+   "ol:103360",
+   "ol:103379",
+   "ol:103384",
+   "ol:103400",
+   "ol:103405",
+   "ol:103414",
+   "ol:103418",
+   "ol:103453",
+   "ol:103457",
+   "ol:103463",
+   "ol:103491",
+   "ol:103509",
+   "ol:103514",
+   "ol:103515",
+   "ol:103516",
+   "ol:103518",
+   "ol:103520",
+   "ol:103529",
+   "ol:103538",
+   "ol:103552",
+   "ol:103566",
+   "ol:103570",
+   "ol:103643",
+   "ol:103717",
+   "ol:103742",
+   "ol:103755",
+   "ol:103757",
+   "ol:103833",
+   "ol:103903",
+   "ol:103910",
+   "ol:103931",
+   "ol:103964",
+   "ol:103970",
+   "ol:103972",
+   "ol:103976",
+   "ol:104141",
+   "ol:104159",
+   "ol:15259762",
+   "ol:15259763",
+   "ol:15259765",
+   "ol:15259764",
+   "ol:15259769",
+   "ol:15259767",
+   "ol:15259766",
+   "ol:15259768",
+   "ol:8373395",
+   "ol:15259772",
+   "ol:15259773",
+   "ol:15259770",
+   "ol:15259771",
+   "ol:15259776",
+   "ol:15259775",
+   "ol:15259774",
+   "ol:15259777",
+   "ol:15259778",
+   "ol:15259779",
+   "ol:15259780",
+   "ol:15259781",
+   "ol:15259782",
+   "ol:15259783",
+   "ol:15259784",
+   "ol:15259785",
+   "ol:15259786",
+   "ol:15259787",
+   "ol:15259788",
+   "ol:15259789",
+   "ol:15259792",
+   "ol:15259791",
+   "ol:15259793",
+   "ol:15259794",
+   "ol:15259796",
+   "ol:15259795",
+   "ol:15259797",
+   "ol:15259801",
+   "ol:15259798",
+   "ol:15259799",
+   "ol:15259800",
+   "ol:15259802",
+   "ol:15259803",
+   "ol:15259804",
+   "ol:15259805",
+   "ol:14361915",
+   "ol:9256244",
+   "ol:12959487",
+   "ol:15185410",
+   "ol:8357120",
+   "ol:15076189",
+   "ol:6643397",
+   "ol:6574211",
+   "ol:14421126",
+   "ol:6939046",
+   "ol:9822064",
+   "ol:12564770",
+   "ol:6956577",
+   "ol:6637800",
+   "ol:14918776",
+   "ol:6565737",
+   "ol:6569052",
+   "ol:6780472",
+   "ol:10323293",
+   "ol:6719011",
+   "ol:6817587",
+   "ol:6655247",
+   "ol:13850573",
+   "ol:97726",
+   "ol:11960329",
+   "ol:7127182",
+   "ol:11794322",
+   "ol:10407122",
+   "ol:7317048",
+   "ol:15110339",
+   "ol:253672",
+   "ol:291193",
+   "ol:8260474",
+   "ol:15172750",
+   "ol:112480",
+   "ol:6573452",
+   "ol:7148947",
+   "ol:10600529",
+   "ol:12463592",
+   "ol:12915158",
+   "ol:6564391",
+   "ol:8261266",
+   "ol:6255652",
+   "ol:253875",
+   "ol:10522593",
+   "ol:9322636",
+   "ol:246952",
+   "ol:10603445",
+   "ol:222814",
+   "ol:12728280",
+   "ol:6515457",
+   "ol:226794",
+   "ol:8261200",
+   "ol:52516",
+   "ol:400524",
+   "ol:10591714",
+   "ol:10142167",
+   "ol:6403786",
+   "ol:6305612",
+   "ol:9384037",
+   "ol:12483815",
+   "ol:11326739",
+   "ol:10132620",
+   "ol:10464927",
+   "ol:10144556",
+   "ol:10716590",
+   "ol:10580853",
+   "ol:13136120",
+   "ol:13880917",
+   "ol:14619520",
+   "ol:15133619",
+   "ol:8384008",
+   "ol:253664",
+   "ol:12452409",
+   "ol:14600037",
+   "ol:8261183",
+   "ol:7350106",
+   "ol:6751545",
+   "ol:10620793",
+   "ol:12869907",
+   "ol:14600012",
+   "ol:6616089",
+   "ol:9486376",
+   "ol:8261367",
+   "ol:253895",
+   "ol:12869917",
+   "ol:253992",
+   "ol:12915140",
+   "ol:9317241",
+   "ol:12869915",
+   "ol:9109265",
+   "ol:13136639",
+   "ol:13638237",
+   "ol:3103279",
+   "ol:2560652",
+   "ol:10461264",
+   "ol:8245158",
+   "ol:12373126",
+   "ol:8157718",
+   "ol:427652",
+   "ol:8236420",
+   "ol:14002129",
+   "ol:15222761",
+   "ol:11431938",
+   "ol:311292",
+   "ol:1875318",
+   "ol:12036844",
+   "ol:11991727",
+   "ol:11996470",
+   "ol:6574345",
+   "ol:8296626",
+   "ol:15235116",
+   "ol:14839326",
+   "ol:13169245",
+   "ol:580075",
+   "ol:2754161",
+   "ol:15166041",
+   "ol:7162518",
+   "ol:13275897",
+   "ol:14564984",
+   "ol:10972418",
+   "ol:13858227",
+   "ol:853663",
+   "ol:10420065",
+   "ol:7153487",
+   "ol:11326818",
+   "ol:11845096",
+   "ol:12947486",
+   "ol:7018468",
+   "ol:15062456",
+   "ol:225195",
+   "ol:224568",
+   "ol:10285512",
+   "ol:224580",
+   "ol:6468653",
+   "ol:13152060",
+   "ol:6678023",
+   "ol:97894",
+   "ol:95771",
+   "ol:580213",
+   "ol:8669059",
+   "ol:15130634",
+   "ol:15212082",
+   "ol:6386364",
+   "ol:110588",
+   "ol:15210253",
+   "ol:801632",
+   "ol:598261",
+   "ol:15263695",
+   "ol:15068796",
+   "ol:15263685",
+   "ol:14631589",
+   "ol:15263684",
+   "ol:1236494",
+   "ol:15263654",
+   "ol:13079865",
+   "ol:5544518",
+   "ol:15263702",
+   "ol:8389710",
+   "ol:13565019",
+   "ol:10865282",
+   "ol:14414387",
+   "ol:5541317",
+   "ol:15263691",
+   "ol:8759723",
+   "ol:2404587",
+   "ol:15263660",
+   "ol:15263669",
+   "ol:15263655",
+   "ol:15263658",
+   "ol:15263666",
+   "ol:15183595",
+   "ol:15263674",
+   "ol:8776064",
+   "ol:15263651",
+   "ol:8035094",
+   "ol:15263661",
+   "ol:15263707",
+   "ol:8440586",
+   "ol:15263689",
+   "ol:14609171",
+   "ol:15263700",
+   "ol:15263665",
+   "ol:15263692",
+   "ol:15263699",
+   "ol:15263664",
+   "ol:15263690",
+   "ol:2404588",
+   "ol:15263676",
+   "ol:14174520",
+   "ol:15263668",
+   "ol:15263652",
+   "ol:8035176",
+   "ol:14866308",
+   "ol:8535738",
+   "ol:15263653",
+   "ol:15263659",
+   "ol:12680436",
+   "ol:7284070",
+   "ol:10050913",
+   "ol:15263703",
+   "ol:15263656",
+   "ol:13828610",
+   "ol:15263680",
+   "ol:10043967",
+   "ol:14607755",
+   "ol:15263704",
+   "ol:13167000",
+   "ol:15263705",
+   "ol:15263687",
+   "ol:15263698",
+   "ol:12995957",
+   "ol:15263706",
+   "ol:15263678",
+   "ol:13238116",
+   "ol:15263677",
+   "ol:10306557",
+   "ol:15263682",
+   "ol:6703604",
+   "ol:15263679",
+   "ol:10099936",
+   "ol:8742633",
+   "ol:15263657",
+   "ol:15263667",
+   "ol:13829007",
+   "ol:15270051",
+   "ol:15270052",
+   "ol:15270053",
+   "ol:15270054",
+   "ol:15270055",
+   "ol:15270056",
+   "ol:15270057",
+   "ol:15270058",
+   "ol:15270059",
+   "ol:15270060",
+   "ol:15234798",
+   "ol:15270061",
+   "ol:15270062",
+   "ol:15270063",
+   "ol:15286455",
+   "ol:15286456",
+   "ol:15286458",
+   "ol:9151684",
+   "ol:15286461",
+   "ol:15286459",
+   "ol:15286462",
+   "ol:10876854",
+   "ol:15286460",
+   "ol:15286464",
+   "ol:15286465",
+   "ol:15286466",
+   "ol:15286467",
+   "ol:15286469",
+   "ol:15286470",
+   "ol:15286471",
+   "ol:15286472",
+   "ol:15286473",
+   "ol:15286474",
+   "ol:15286475",
+   "ol:15272973",
+   "ol:15286476",
+   "ol:15286477",
+   "ol:15286478",
+   "ol:15286479",
+   "ol:15286480",
+   "ol:15286481",
+   "ol:15286482",
+   "ol:15286483",
+   "ol:15286484",
+   "ol:15286485",
+   "ol:15286486",
+   "ol:15286487",
+   "ol:15286488",
+   "ol:15286490",
+   "ol:15286491",
+   "ol:15286492",
+   "ol:15286494",
+   "ol:15286496",
+   "ol:15286497",
+   "ol:15286498",
+   "ol:15286499",
+   "ol:15286501",
+   "ol:15286502",
+   "ol:15286504",
+   "ol:15286505"
   ]
  }
 }
