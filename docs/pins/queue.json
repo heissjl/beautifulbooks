@@ -1179,7 +1179,7 @@
     {
       "id": "general-rivages-noir",
       "kind": "wall",
-      "status": "entwurf",
+      "status": "ja",
       "slot": "2026-12-18 12:00",
       "board": "Book cover design",
       "picture": "https://buyitscovers.com/collections/rivages-noir/pin.jpg?without=ol:3152367,ol:3152366,ol:991543,ol:3152370",
@@ -1188,7 +1188,8 @@
       "link": "https://buyitscovers.com/collections/rivages-noir?via=pinterest",
       "note": "Anmerkung vom 2026-12-05 umgesetzt: vier Cover getauscht (Liberté sous condition, Gardénia rouge, Mister Moto, La blonde au coin de la rue); neu u. a. La corrida des pendus, Manhattan Love Song, Le vent sombre, Les eaux mortes. Neues Bild vom Dev-Server; die Produktion liefert es nach dem nächsten Deploy. Neue Wand mit Suchnamen (Julian, 2026-12-04: „bereite außerdem neue entwürfe für andere sammlungen vor“); Sammlung am 2026-12-04 auf /collections der Produktion veröffentlicht gesehen, noch kein Pin. Bild unter `next dev` gerechnet (mit Credit-Regel und Unschärfe-Prüfung) und angesehen: neun verschiedene Filmstills (Thompson, Williams, Latimer, Hansen, Hillerman, Marquand, Goodis, Davis, Thompson), keine leere Kachel; die Reihe ist bewusst einheitlich, die Bilder darin verschieden.",
       "remark": "nimm ein paar andere cover",
-      "remarkDone": "2026-12-05"
+      "remarkDone": "2026-12-05",
+      "decided": "2026-12-05"
     },
     {
       "id": "general-heyne-bibliothek-sf",
@@ -1201,8 +1202,7 @@
       "description": "34 German science fiction book covers from Heyne’s Bibliothek der Science Fiction Literatur, edited by Wolfgang Jeschke from 1981 to 2001: a white cover, the series header at the top and one square colour picture. On buyitscovers.com, each cover opens the other editions of that book, with publisher, year and ISBN.",
       "link": "https://buyitscovers.com/collections/heyne-bibliothek-sf?via=pinterest",
       "note": "Anmerkung vom 2026-12-05 umgesetzt: die beiden Fotos (Hier sangen früher Vögel, Schwere Welten) sind raus; jetzt neun Scans, neu Siodmak, *Das dritte Ohr*, und Le Guin, *Die zwölf Striche der Windrose*. Neues Bild vom Dev-Server; die Produktion liefert es nach dem nächsten Deploy. Neue Wand mit Suchnamen (Julian, 2026-12-04: „bereite außerdem neue entwürfe für andere sammlungen vor“); Sammlung am 2026-12-04 auf /collections der Produktion veröffentlicht gesehen, noch kein Pin. Bild unter `next dev` gerechnet (mit Credit-Regel und Unschärfe-Prüfung) und angesehen: neun verschiedene Bilder (Wilhelm, Clement, Pohl/Kornbluth, Campbell, Matheson, Asimov, Compton, Disch, Stapledon), keine leere Kachel. **Achtung:** unter `next dev` zählt das Bild 37, die Produktion 34 — vor dem Hochladen das Produktionsbild holen und ansehen.",
-      "remark": "die ersten beiden cover sind fotos, keine scans",
-      "remarkDone": "2026-12-05"
+      "remark": "Cover drei und sechs austauschen"
     },
     {
       "id": "general-haffmans-covers-by-nikolaus-heidelbach",
