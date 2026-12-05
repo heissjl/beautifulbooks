@@ -1305,12 +1305,13 @@
       "status": "entwurf",
       "slot": "2026-12-26 12:00",
       "board": "Book cover design",
-      "picture": "https://buyitscovers.com/collections/steinbeck-at-dtv-covers-by-celestino-piatti/pin.jpg?without=ol:10976620,ol:14458677&first=ol:15259714,ol:15259725,ol:15259726,ol:15259715,ol:15259727,ol:14633652,ol:15259730,ol:15259716,ol:15259717",
+      "picture": "https://buyitscovers.com/collections/steinbeck-at-dtv-covers-by-celestino-piatti/pin.jpg?without=ol:10976620,ol:14458677,ol:14633652&first=ol:15259714,ol:15259725,ol:15259726,ol:15259715,ol:15259727,ol:15259728,ol:15259730,ol:15259716,ol:15259717",
       "title": "Book cover illustration – Celestino Piatti’s Steinbeck for dtv",
       "description": "22 book covers the Swiss artist Celestino Piatti drew for dtv’s German Steinbeck from the mid-1980s: one bold black line drawing on a single colour for each book, signed in the corner. On buyitscovers.com, each cover opens the other editions of that book, with publisher, year and ISBN.",
       "link": "https://buyitscovers.com/collections/steinbeck-at-dtv-covers-by-celestino-piatti?via=pinterest",
-      "note": "Anmerkung vom 2026-12-05 umgesetzt: Cover 6 (*Die Straße der Ölsardinen*) und 8 (*Die Perle*) waren zu dunkel; jetzt auf 6 *Tagebuch eines Romans* (rot) und auf 8 *Stürmische Ernte* (rosa), die übrigen an ihrem Platz. Neues Bild vom Dev-Server. Neue Wand mit Suchnamen (Julian, 2026-12-05: „schlage neue Pins vor“); Sammlung live auf /collections (Stand 2026-12-04), noch kein Pin. Bild unter `next dev` gerechnet und angesehen: neun verschiedene Strichzeichnungen auf je einer Farbe (Früchte des Zorns bis Der Mond ging unter), keine leere Kachel; *Die Perle* (unten Mitte) ist dunkelrot und fast ohne Zeichnung.",
-      "remark": "Cover 6 ist ein Foto"
+      "note": "Anmerkung vom 2026-12-05 umgesetzt: Cover 6 (*Tagebuch eines Romans*, ein Foto) ersetzt durch *Tortilla Flat* (Scan, graue Zeichnung); die übrigen an ihrem Platz. Neues Bild vom Dev-Server. Anmerkung vom 2026-12-05 umgesetzt: Cover 6 (*Die Straße der Ölsardinen*) und 8 (*Die Perle*) waren zu dunkel; jetzt auf 6 *Tagebuch eines Romans* (rot) und auf 8 *Stürmische Ernte* (rosa), die übrigen an ihrem Platz. Neues Bild vom Dev-Server. Neue Wand mit Suchnamen (Julian, 2026-12-05: „schlage neue Pins vor“); Sammlung live auf /collections (Stand 2026-12-04), noch kein Pin. Bild unter `next dev` gerechnet und angesehen: neun verschiedene Strichzeichnungen auf je einer Farbe (Früchte des Zorns bis Der Mond ging unter), keine leere Kachel; *Die Perle* (unten Mitte) ist dunkelrot und fast ohne Zeichnung.",
+      "remark": "Cover 6 ist ein Foto",
+      "remarkDone": "2026-12-05"
     },
     {
       "id": "general-knopf-and-random-house-jackets-by-r-d-scudellari",
@@ -1345,12 +1346,13 @@
       "status": "entwurf",
       "slot": "2026-12-29 12:00",
       "board": "Book cover design",
-      "picture": "https://buyitscovers.com/collections/kipling-at-haffmans-covers-by-nikolaus-heidelbach/pin.jpg?first=ol:15259905,ol:15259908,ol:15259906,ol:15259907,ol:15259911,ol:15259910,ol:15259914,ol:15259909,ol:15259912",
+      "picture": "https://buyitscovers.com/collections/kipling-at-haffmans-covers-by-nikolaus-heidelbach/pin.jpg?first=ol:15259906,ol:15259908,ol:15259905,ol:15259907,ol:15259911,ol:15259910,ol:15259914,ol:15259909,ol:15259912",
       "title": "Illustrated book covers – Kipling by Nikolaus Heidelbach",
       "description": "10 book covers of Haffmans’ German Kipling, each with a black-and-white picture by Nikolaus Heidelbach in the panel. On buyitscovers.com, each cover opens the other editions of that book, with publisher, year and ISBN.",
       "link": "https://buyitscovers.com/collections/kipling-at-haffmans-covers-by-nikolaus-heidelbach?via=pinterest",
-      "note": "Anmerkung vom 2026-12-05 umgesetzt: das blaue Cover (*Kim*) steht jetzt in der Mitte (Platz 5), *Vielerlei Schliche* ist dafür auf Platz 8. Neues Bild vom Dev-Server. Neue Wand mit Suchnamen (Julian, 2026-12-05: „schlage neue Pins vor“); Sammlung live auf /collections (Stand 2026-12-04), noch kein Pin. Bild unter `next dev` gerechnet und angesehen: neun verschiedene Zeichnungen (Tiger, Panther, Kipling-Porträt, Elefant, Schuljungen, Frau, Nashorn, Kim in Blau, Weltkugel), keine leere Kachel; einheitlicher roter Rahmen.",
-      "remark": "Setze den Companian auf Platz 1"
+      "note": "Anmerkung vom 2026-12-05 umgesetzt: der *Kipling Companion* steht jetzt auf Platz 1, das *Dschungelbuch* dafür auf Platz 3; *Kim* bleibt in der Mitte. Neues Bild vom Dev-Server. Anmerkung vom 2026-12-05 umgesetzt: das blaue Cover (*Kim*) steht jetzt in der Mitte (Platz 5), *Vielerlei Schliche* ist dafür auf Platz 8. Neues Bild vom Dev-Server. Neue Wand mit Suchnamen (Julian, 2026-12-05: „schlage neue Pins vor“); Sammlung live auf /collections (Stand 2026-12-04), noch kein Pin. Bild unter `next dev` gerechnet und angesehen: neun verschiedene Zeichnungen (Tiger, Panther, Kipling-Porträt, Elefant, Schuljungen, Frau, Nashorn, Kim in Blau, Weltkugel), keine leere Kachel; einheitlicher roter Rahmen.",
+      "remark": "Setze den Companian auf Platz 1",
+      "remarkDone": "2026-12-05"
     },
     {
       "id": "general-insel-taschenbuch",
@@ -1371,12 +1373,13 @@
       "status": "entwurf",
       "slot": "2026-12-31 12:00",
       "board": "Book cover design",
-      "picture": "https://buyitscovers.com/collections/l-imaginaire/pin.jpg?without=ol:6959556",
+      "picture": "https://buyitscovers.com/collections/l-imaginaire/pin.jpg?without=ol:6959556,ol:15095912&first=ol:969768,ol:969750,ol:969752,ol:3078640,ol:2137947,ol:3078645,ol:969757,ol:3078646,ol:3078650",
       "title": "Hand-lettered book covers – Gallimard’s L’Imaginaire",
       "description": "142 book covers from Gallimard’s L’Imaginaire, from 1977: white covers on which each title is lettered in its own way. On buyitscovers.com, each cover opens the other editions of that book, with publisher, year and ISBN.",
       "link": "https://buyitscovers.com/collections/l-imaginaire?via=pinterest",
-      "note": "Anmerkung vom 2026-12-05 umgesetzt: Cover 9 (Perec, sehr blass) ersetzt durch Michel Chaillou, *Le sentiment géographique*. Neues Bild vom Dev-Server. Neue Wand mit Suchnamen (Julian, 2026-12-05: „schlage neue Pins vor“); Sammlung live auf /collections (Stand 2026-12-04), noch kein Pin. Bild unter `next dev` gerechnet und angesehen: neun weiße Cover, jeder Titel anders geschrieben (Kafka, Blanchot, Bowles, Drieu La Rochelle, van Gogh, Thomas Mann, Quignard, Cabrera Infante, Perec); typografisch und ruhig, viel Weiß. Perec (unten rechts) ist sehr blass.",
-      "remark": "Cover 1 tauschen"
+      "note": "Anmerkung vom 2026-12-05 umgesetzt: Cover 1 (Kafka, *Lettres à Milena*) ersetzt durch Michel Leiris, *Le ruban au cou d’Olympia*; die übrigen an ihrem Platz. Neues Bild vom Dev-Server. Anmerkung vom 2026-12-05 umgesetzt: Cover 9 (Perec, sehr blass) ersetzt durch Michel Chaillou, *Le sentiment géographique*. Neues Bild vom Dev-Server. Neue Wand mit Suchnamen (Julian, 2026-12-05: „schlage neue Pins vor“); Sammlung live auf /collections (Stand 2026-12-04), noch kein Pin. Bild unter `next dev` gerechnet und angesehen: neun weiße Cover, jeder Titel anders geschrieben (Kafka, Blanchot, Bowles, Drieu La Rochelle, van Gogh, Thomas Mann, Quignard, Cabrera Infante, Perec); typografisch und ruhig, viel Weiß. Perec (unten rechts) ist sehr blass.",
+      "remark": "Cover 1 tauschen",
+      "remarkDone": "2026-12-05"
     },
     {
       "id": "decades-OL102749W",
