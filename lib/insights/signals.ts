@@ -178,6 +178,33 @@ const PLATFORMS: Array<[Entry, RegExp]> = [
   ['tumblr', /(^|\.)tumblr\.com$/],
   ['discord', /(^|\.)(discord\.com|discord\.gg|discordapp\.com)$/],
 ];
+/**
+ * Android apps that open a link in a Custom Tab send `android-app://<package>/`
+ * as the referrer (2026-12-05, Julian: „ist pinterest kein eigener social media
+ * channel?"): matched by host, the Pinterest app's `com.pinterest` fell into
+ * `social` and Gmail's `com.google.android.gm` into `engine`. The package is
+ * matched here instead; an app not on the list is `other`, never a guess.
+ */
+const APPS: Array<[Entry, RegExp]> = [
+  ['engine', /^com\.google\.android\.googlequicksearchbox$/],
+  ['youtube', /^com\.google\.android\.youtube$/],
+  ['pinterest', /^com\.pinterest(\.|$)/],
+  // Threads is Instagram's package with another name; it is tried first.
+  ['threads', /^com\.instagram\.barcelona$/],
+  ['instagram', /^com\.instagram\./],
+  ['reddit', /^com\.reddit\./],
+  ['x', /^com\.twitter\./],
+  ['linkedin', /^com\.linkedin\./],
+  ['facebook', /^com\.facebook\./],
+  ['tiktok', /^(com\.zhiliaoapp\.musically|com\.ss\.android\.ugc\.)/],
+  ['bluesky', /^xyz\.blueskyweb\./],
+  ['whatsapp', /^com\.whatsapp(\.|$)/],
+  ['telegram', /^org\.telegram\./],
+  ['mastodon', /^org\.joinmastodon\./],
+  ['tumblr', /^com\.tumblr(\.|$)/],
+  ['discord', /^com\.discord(\.|$)/],
+];
+
 const SOCIAL = /(^|\.)(facebook|fb|instagram|t\.co|x\.com|twitter|reddit|pinterest|bsky|threads|linkedin|tiktok|youtube|whatsapp|telegram|mastodon|tumblr|discord)\b/;
 
 /** Which part of this site a path is. */
@@ -207,6 +234,11 @@ function referrerClass(referrer: string, ownHost: string): Entry {
   try {
     url = new URL(referrer);
   } catch {
+    return 'other';
+  }
+  if (url.protocol === 'android-app:') {
+    const app = url.host.toLowerCase();
+    for (const [entry, pattern] of APPS) if (pattern.test(app)) return entry;
     return 'other';
   }
   if (url.host === ownHost) return 'site';

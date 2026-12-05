@@ -309,6 +309,28 @@ describe('each social network its own channel (2026-10-06)', () => {
     for (const [referrer, entry] of cases) expect(entryOf('', referrer, HOST), referrer).toBe(entry);
   });
 
+  it('classes the android-app:// referrer of an app by its package, not its host (2026-12-05)', () => {
+    const cases: Array<[string, Entry]> = [
+      ['android-app://com.pinterest/', 'pinterest'],
+      ['android-app://com.instagram.android/', 'instagram'],
+      ['android-app://com.instagram.barcelona/', 'threads'],
+      ['android-app://com.reddit.frontpage/', 'reddit'],
+      ['android-app://com.twitter.android/', 'x'],
+      ['android-app://com.linkedin.android/', 'linkedin'],
+      ['android-app://com.facebook.katana/', 'facebook'],
+      ['android-app://com.zhiliaoapp.musically/', 'tiktok'],
+      ['android-app://xyz.blueskyweb.app/', 'bluesky'],
+      ['android-app://org.joinmastodon.android/', 'mastodon'],
+      ['android-app://com.google.android.youtube/', 'youtube'],
+      ['android-app://com.google.android.googlequicksearchbox/', 'engine'],
+      // Gmail is not a search engine, which its host `…google…` made it before.
+      ['android-app://com.google.android.gm/', 'other'],
+      ['android-app://com.example.reader/', 'other'],
+    ];
+    for (const [referrer, entry] of cases) expect(entryOf('', referrer, HOST), referrer).toBe(entry);
+    expect(entryOf('?via=blog', 'android-app://com.pinterest/', HOST)).toBe('blog');
+  });
+
   it('takes a ?via= mark for LinkedIn, which its app often sends without a referrer', () => {
     expect(entryOf('?via=linkedin', '', HOST)).toBe('linkedin');
     expect(entryOf('?via=threads', '', HOST)).toBe('threads');
