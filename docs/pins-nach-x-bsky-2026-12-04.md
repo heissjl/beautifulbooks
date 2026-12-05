@@ -41,3 +41,7 @@ Richtung (Briefing im Thread „Repurpose top Pinterest pins for X and Bluesky�
 Julian, 00:03 UTC: „Ohne ‚in year order‘. Ansonsten so vorbereiten auf beiden Plattformen“. Die Vorschaukarte der Sammlung zeigt um 00:10 UTC wieder Cover (14 Kacheln). In Julians Chrome angelegt, **nicht gesendet**: X als @buyitscovers (Inline-Composer auf `/home`, Text, Pin-Bild, Alt-Text), Bluesky als buyitscovers.com (Text mit Link, Pin-Bild, Alt-Text). Der Link auf X kommt nach dem Posten als zweite Antwort: `buyitscovers.com/collections/hugo-award-novel?via=x`. Einträge `x-pin-hugo` und `bsky-pin-hugo` in `lab/kalender/posts.json`.
 
 **Gepostet am 2026-12-05 gegen 00:10 UTC** (Julian: „Schicke beide Posts ab“): X https://x.com/buyitscovers/status/2129005201658982635 mit Link-Antwort …/2129005449106137194 (Karte mit Covern), Bluesky https://bsky.app/profile/buyitscovers.com/post/3n3uzdkci522s (ohne Login geprüft: Bild, Alt-Text, Link). Messen: `via=x` und `via=bluesky` in K16, Vergleich nach einer Woche.
+
+## 6. Als Nächstes eine Sammlung (2026-12-05)
+
+Julian, 00:13 UTC: „Lieber als nächstes eine Sammlung als eine decade wall“. Vorschlag: Penguin Clothbound Classics (Pinterest 90 Tage: 1.106 Impressions, 59 Pin-Klicks, 6 Saves; zweitstärkste Sammlung, anderes Publikum als Hugo). Unterschrift-Entwurf: „Penguin Clothbound Classics, designed by Coralie Bickford-Smith since 2008.“ (Gestalterin und Jahr aus der Sammlungsbeschreibung der Seite). Danach SF Masterworks oder The Otherwise Award (beste Save-Rate, 2,2 %). Wartet auf Julians Ja; Karte vor dem Vorbereiten ansehen.
