@@ -1410,26 +1410,28 @@
    "date": "2026-12-05",
    "channel": "x",
    "kind": "collection",
-   "status": "vorschlag",
+   "status": "gepostet",
    "text": "Hugo Award winners for Best Novel, from The Demolished Man to the Broken Earth books.",
    "image": "Pinterest-Pin der Hugo-Sammlung, i.pinimg.com/originals/44/30/bf/4430bffbe8da4322051e63e8866aba5f.jpg (1000×1500)",
    "needs": [
     "konto:x"
    ],
-   "note": "Aus dem stärksten Neuner-Pin (docs/pins-nach-x-bsky-2026-12-04.md). Julian, 2026-12-05: „Ohne ‚in year order‘. Ansonsten so vorbereiten auf beiden Plattformen“. Am 2026-12-05 gegen 00:15 UTC im Composer von Julians Chrome angelegt (Text, Bild, Alt-Text), nicht gesendet. Vorschaukarte der Sammlung am selben Abend mit Covern geprüft. Alt-Text: Nine covers of Hugo Award winning novels: The Demolished Man, They'd Rather Be Right, Double Star, The Big Time (German edition), A Case of Conscience, Starship Troopers, A Canticle for Leibowitz, Stranger in a Strange Land, The Man in the High Castle. Link als zweite Antwort, allein: buyitscovers.com/collections/hugo-award-novel?via=x"
+   "note": "Aus dem stärksten Neuner-Pin (docs/pins-nach-x-bsky-2026-12-04.md). Julian, 2026-12-05: „Ohne ‚in year order‘. Ansonsten so vorbereiten auf beiden Plattformen“. Am 2026-12-05 gegen 00:15 UTC im Composer von Julians Chrome angelegt (Text, Bild, Alt-Text), nicht gesendet. Vorschaukarte der Sammlung am selben Abend mit Covern geprüft. Alt-Text: Nine covers of Hugo Award winning novels: The Demolished Man, They'd Rather Be Right, Double Star, The Big Time (German edition), A Case of Conscience, Starship Troopers, A Canticle for Leibowitz, Stranger in a Strange Land, The Man in the High Castle. Link als zweite Antwort, allein: buyitscovers.com/collections/hugo-award-novel?via=x Gepostet 2026-12-05 00:09 UTC auf Julians Wort („Schicke beide Posts ab“), Link-Antwort https://x.com/buyitscovers/status/2129005449106137194 (zeigt die Sammlungs-Karte mit Covern).",
+   "postedUrl": "https://x.com/buyitscovers/status/2129005201658982635"
   },
   {
    "id": "bsky-pin-hugo",
    "date": "2026-12-05",
    "channel": "bluesky",
    "kind": "collection",
-   "status": "vorschlag",
+   "status": "gepostet",
    "text": "Hugo Award winners for Best Novel, from The Demolished Man to the Broken Earth books. buyitscovers.com/collections/hugo-award-novel?via=bluesky",
    "image": "Pinterest-Pin der Hugo-Sammlung, i.pinimg.com/originals/44/30/bf/4430bffbe8da4322051e63e8866aba5f.jpg (1000×1500)",
    "needs": [
     "konto:bluesky"
    ],
-   "note": "Aus dem stärksten Neuner-Pin (docs/pins-nach-x-bsky-2026-12-04.md). Julian, 2026-12-05: „Ohne ‚in year order‘. Ansonsten so vorbereiten auf beiden Plattformen“. Am 2026-12-05 gegen 00:15 UTC im Composer von Julians Chrome angelegt (Text, Bild, Alt-Text), nicht gesendet. Vorschaukarte der Sammlung am selben Abend mit Covern geprüft. Alt-Text: Nine covers of Hugo Award winning novels: The Demolished Man, They'd Rather Be Right, Double Star, The Big Time (German edition), A Case of Conscience, Starship Troopers, A Canticle for Leibowitz, Stranger in a Strange Land, The Man in the High Castle. Das Bild verdrängt die Link-Karte; der Link bleibt im Text."
+   "note": "Aus dem stärksten Neuner-Pin (docs/pins-nach-x-bsky-2026-12-04.md). Julian, 2026-12-05: „Ohne ‚in year order‘. Ansonsten so vorbereiten auf beiden Plattformen“. Am 2026-12-05 gegen 00:15 UTC im Composer von Julians Chrome angelegt (Text, Bild, Alt-Text), nicht gesendet. Vorschaukarte der Sammlung am selben Abend mit Covern geprüft. Alt-Text: Nine covers of Hugo Award winning novels: The Demolished Man, They'd Rather Be Right, Double Star, The Big Time (German edition), A Case of Conscience, Starship Troopers, A Canticle for Leibowitz, Stranger in a Strange Land, The Man in the High Castle. Das Bild verdrängt die Link-Karte; der Link bleibt im Text. Gepostet 2026-12-05 00:12 UTC auf Julians Wort; ohne Login geprüft: Bild mit Alt-Text, Link-Facette auf hugo-award-novel?via=bluesky.",
+   "postedUrl": "https://bsky.app/profile/buyitscovers.com/post/3n3uzdkci522s"
   }
  ]
 }
