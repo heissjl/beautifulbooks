@@ -35,3 +35,7 @@ Lesart: Pinterest bringt Sichtbarkeit und Saves, kaum Besuche (10 ausgehende Kli
 ## 4. Offen für Julian
 
 Richtung (Briefing im Thread „Repurpose top Pinterest pins for X and Bluesky“): welche Pins, welches Bild (Pin-Bild 2:3 oder Karte 16:9), wann (nach dem Open-Library-Ausfall).
+
+## 5. Erster Post: Hugo (2026-12-05)
+
+Julian, 00:03 UTC: „Ohne ‚in year order‘. Ansonsten so vorbereiten auf beiden Plattformen“. Die Vorschaukarte der Sammlung zeigt um 00:10 UTC wieder Cover (14 Kacheln). In Julians Chrome angelegt, **nicht gesendet**: X als @buyitscovers (Inline-Composer auf `/home`, Text, Pin-Bild, Alt-Text), Bluesky als buyitscovers.com (Text mit Link, Pin-Bild, Alt-Text). Der Link auf X kommt nach dem Posten als zweite Antwort: `buyitscovers.com/collections/hugo-award-novel?via=x`. Einträge `x-pin-hugo` und `bsky-pin-hugo` in `lab/kalender/posts.json`.
