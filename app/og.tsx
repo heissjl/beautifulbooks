@@ -3,7 +3,7 @@ import { join } from 'node:path';
 import { ImageResponse } from 'next/og';
 import sharp from 'sharp';
 import { SITE_NAME, SITE_URL } from '@/lib/seo';
-import { coverUrlFor } from '@/lib/coverurl';
+import { coverCdnOn, coverUrlFor, optimizedCoverSrc } from '@/lib/coverurl';
 import { isHiddenCoverUrl } from '@/lib/hiddencovers';
 
 /**
@@ -88,11 +88,24 @@ export function Wordmark({ size, color }: { size: number; color: string }) {
 export async function loadCovers(urls: string[], want: number, timeoutMs = 5000): Promise<string[]> {
   const one = async (url: string): Promise<string | null> => {
     try {
-      const res = await fetch(url, { signal: AbortSignal.timeout(timeoutMs), redirect: 'follow' });
-      const type = res.headers.get('content-type') ?? '';
+      // The optimizer keeps one copy per format, and browsers asked it for WebP: a request
+      // without that Accept header misses the cached copy and goes to Open Library (2.18u).
+      const optimizer = url.includes('/_next/image?');
+      const res = await fetch(url, {
+        signal: AbortSignal.timeout(timeoutMs),
+        redirect: 'follow',
+        ...(optimizer ? { headers: { accept: 'image/webp,image/*;q=0.8' } } : {}),
+      });
+      let type = res.headers.get('content-type') ?? '';
       if (!res.ok || !type.startsWith('image/')) return null;
-      const bytes = Buffer.from(await res.arrayBuffer());
-      return bytes.length < 1024 ? null : `data:${type};base64,${bytes.toString('base64')}`;
+      let bytes: Buffer = Buffer.from(await res.arrayBuffer());
+      if (bytes.length < 1024) return null;
+      // The card generator draws JPEG and PNG; anything else is turned into JPEG here.
+      if (type !== 'image/jpeg' && type !== 'image/png') {
+        bytes = await sharp(bytes).jpeg({ quality: 90 }).toBuffer();
+        type = 'image/jpeg';
+      }
+      return `data:${type};base64,${bytes.toString('base64')}`;
     } catch {
       return null;
     }
@@ -143,11 +156,16 @@ const PAIR_TILE = { width: 320, height: 480 };
  */
 export function pairCoverCandidates(coverId: string, origin = SITE_URL): string[] {
   const segment = coverId.replace(':', '-');
-  return [`${origin}/img/L/${segment}`, `${origin}/img/M/${segment}`, coverUrlFor(coverId, 'M')].filter((u): u is string => !!u);
+  // First the optimizer's copy of `/img/M`, the very address every page shows the cover
+  // under (`optimizedCoverSrc`): Vercel's image cache keeps it across deploys, while a
+  // deploy empties the edge cache of `/img` (2.18k). Measured 2026-12-04 (2.18u): with Open
+  // Library down, a reader's collection showed all ten covers on its page and one on its card.
+  const optimized = coverCdnOn() ? [`${origin}${optimizedCoverSrc(`/img/M/${segment}`, 'M')}`] : [];
+  return [...optimized, `${origin}/img/L/${segment}`, `${origin}/img/M/${segment}`, coverUrlFor(coverId, 'M')].filter((u): u is string => !!u);
 }
 
 /** Per try, short: an app that reads a card gives up after a few seconds, and the card is drawn once a month after that. */
-const PAIR_COVER_MS = [4000, 3000, 3000];
+const PAIR_COVER_MS = [4000, 3000, 3000, 3000];
 
 /**
  * The card of a pairing (ROADMAP 6.97, 6.98): two covers side by side and one
