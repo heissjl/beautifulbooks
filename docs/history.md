@@ -7643,3 +7643,9 @@ Julian, 2026-12-04: Im Spiel fehlten 13 veröffentlichte Sammlungen. „bad sf e
 - Die Penguin-Classics-Scans tragen am Rand ein blasses „Copyrighted Material“ aus Google Books. Das gilt für die ganze Reihe, nicht für einzelne Cover.
 
 **Geprüft:** 1.864 Tests, `tsc` und `npm run build` grün. Der erste Build brach im Nachlauf `check-prerender` ab (16 von 18 Buchseiten mit Katalogdaten, Open Library war beim Bau still), der zweite bestand mit 18 von 18. **Nicht deployt, nicht gepusht.**
+
+**Sechs Cover gehen wieder raus, nur aus dem Spiel** (Julian, 2026-12-05 00:18, nach dem Kontaktbogen): `ol:8164214` (*African Hunting*, Titelseite), `ol:8033374` (*Jewish Pirates of the Caribbean*, Titelseite), `ol:9715269` (*The Republic*, schlichtes Leinen), `ol:762302` (*Hail and Farewell!*, Textvorlage), `ol:15128679` (Molly Keane, *Full House*, Virago, Barcode) und `ol:6821488` (Silverberg, *Those Who Watch*, sehr dunkel). In ihren Sammlungen auf der Seite bleiben sie; `scripts/hide-cover.ts` wäre die seitenweite Sperre und wurde nicht benutzt.
+
+- Die Handliste `EXCLUDED` steht jetzt in `scripts/versus-excluded.ts` und gilt für beide Skripte: `build-versus-pool.ts` zieht diese Cover nie aus dem Index, `add-collection-covers-to-pool.ts` nimmt sie nie aus einer Sammlung auf und wirft sie aus dem Vorrat, wenn er sie hält. Bisher prüfte nur das erste Skript die Liste; ein späterer voller Lauf des zweiten hätte die sechs zurückgebracht. `--keep-earlier` ohne `--add` tut nur das Herausnehmen, ohne Netz.
+- Gelaufen: `npx tsx scripts/add-collection-covers-to-pool.ts --keep-earlier`. Genau die sechs sind weg, die Reihenfolge der übrigen unverändert, `excluded` hat 204 Einträge. Der Vorrat heißt weiter `mix-2000-paperwhite-collections` und hat **5.543 Cover aus 3.365 Büchern**. Keiner der sechs war Starter; alle 120 Starter sind weiter im Vorrat. Die Stimmen der sechs bleiben im Speicher, das Spiel zieht sie nur nicht mehr.
+

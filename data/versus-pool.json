@@ -814,6 +814,30 @@
   {
    "id": "ol:8235468",
    "reason": "Milton's Paradise Lost, Books I & II: the title page of an 1879 Toronto school edition, not a cover."
+  },
+  {
+   "id": "ol:8164214",
+   "reason": "African Hunting (Hemingway's Reading List): a title page, not a cover."
+  },
+  {
+   "id": "ol:8033374",
+   "reason": "Jewish Pirates of the Caribbean (Shelves from a House Tour): a title page, not a cover."
+  },
+  {
+   "id": "ol:9715269",
+   "reason": "The Republic: plain blue cloth, hardly a cover."
+  },
+  {
+   "id": "ol:762302",
+   "reason": "Hail and Farewell!: a plain print-on-demand text template."
+  },
+  {
+   "id": "ol:15128679",
+   "reason": "Molly Keane, Full House (Virago): a barcode on the cover."
+  },
+  {
+   "id": "ol:6821488",
+   "reason": "Silverberg, Those Who Watch (Gene Szafran): very dark, the title hardly legible."
   }
  ],
  "covers": [
@@ -31199,12 +31223,6 @@
    "author": "Sheila Kaye-Smith"
   },
   {
-   "id": "ol:15128679",
-   "workId": "OL3996904W",
-   "title": "Full House",
-   "author": "Molly Keane"
-  },
-  {
    "id": "ol:652162",
    "workId": "OL3996910W",
    "title": "Loving without tears",
@@ -32987,22 +33005,10 @@
    "author": "Sherwood Anderson"
   },
   {
-   "id": "ol:9715269",
-   "workId": "OL99611W",
-   "title": "The Republic",
-   "author": "Charles Austin Beard"
-  },
-  {
    "id": "ol:15222761",
    "workId": "OL15136245W",
    "title": "Collected Poems",
    "author": "T. S. Eliot"
-  },
-  {
-   "id": "ol:8164214",
-   "workId": "OL17860766W",
-   "title": "African Hunting",
-   "author": "William Charles Baldwin"
   },
   {
    "id": "ol:11431938",
@@ -33069,12 +33075,6 @@
    "workId": "OL879152W",
    "title": "Far Away and Long Ago",
    "author": "W. H. Hudson"
-  },
-  {
-   "id": "ol:762302",
-   "workId": "OL2060369W",
-   "title": "Hail and Farewell",
-   "author": "George Moore"
   },
   {
    "id": "ol:580075",
@@ -33201,12 +33201,6 @@
    "workId": "OL276798W",
    "title": "Catch-22",
    "author": "Joseph Heller"
-  },
-  {
-   "id": "ol:8033374",
-   "workId": "OL15894505W",
-   "title": "Jewish Pirates of the Caribbean",
-   "author": "Edward Kritzler"
   },
   {
    "id": "ol:13152060",
@@ -33369,12 +33363,6 @@
    "workId": "OL103156W",
    "title": "I Sing the Body Electric!",
    "author": "Ray Bradbury"
-  },
-  {
-   "id": "ol:6821488",
-   "workId": "OL15673050W",
-   "title": "Those Who Watch",
-   "author": "Robert Silverberg"
   },
   {
    "id": "ol:5541317",
@@ -37248,7 +37236,6 @@
    "ol:651989",
    "ol:10406599",
    "ol:11645250",
-   "ol:15128679",
    "ol:652162",
    "ol:10598409",
    "ol:11733791",
@@ -37546,9 +37533,7 @@
    "ol:427652",
    "ol:8236420",
    "ol:14002129",
-   "ol:9715269",
    "ol:15222761",
-   "ol:8164214",
    "ol:11431938",
    "ol:311292",
    "ol:1875318",
@@ -37560,7 +37545,6 @@
    "ol:15235116",
    "ol:14839326",
    "ol:13169245",
-   "ol:762302",
    "ol:580075",
    "ol:2754161",
    "ol:15166041",
@@ -37582,7 +37566,6 @@
    "ol:10285512",
    "ol:224580",
    "ol:6468653",
-   "ol:8033374",
    "ol:13152060",
    "ol:6678023",
    "ol:97894",
@@ -37610,7 +37593,6 @@
    "ol:13565019",
    "ol:10865282",
    "ol:14414387",
-   "ol:6821488",
    "ol:5541317",
    "ol:15263691",
    "ol:8759723",
