@@ -45,3 +45,7 @@ Julian, 00:03 UTC: „Ohne ‚in year order‘. Ansonsten so vorbereiten auf bei
 ## 6. Als Nächstes eine Sammlung (2026-12-05)
 
 Julian, 00:13 UTC: „Lieber als nächstes eine Sammlung als eine decade wall“. Vorschlag: Penguin Clothbound Classics (Pinterest 90 Tage: 1.106 Impressions, 59 Pin-Klicks, 6 Saves; zweitstärkste Sammlung, anderes Publikum als Hugo). Unterschrift-Entwurf: „Penguin Clothbound Classics, designed by Coralie Bickford-Smith since 2008.“ (Gestalterin und Jahr aus der Sammlungsbeschreibung der Seite). Danach SF Masterworks oder The Otherwise Award (beste Save-Rate, 2,2 %). Wartet auf Julians Ja; Karte vor dem Vorbereiten ansehen.
+
+## 7. Zweiter Post: The Hitchhiker's Guide (2026-12-05)
+
+Julian wählte statt Clothbound den Hitchhiker's-Pin (Jahrzehnte-Pin, bei Pinterest noch nicht veröffentlicht, geplant 8.12.) mit kürzerem Satz. Unterschrift „The Hitchhiker's Guide to the Galaxy, in six languages.“ — das Bild zeigt keine Jahrzehnte, aber sechs Sprachen. Bild direkt aus `pin.jpg` der Produktion (vollständig gerendert). In beiden Composern angelegt, nicht gesendet; Einträge `x-pin-hitchhiker`, `bsky-pin-hitchhiker`.

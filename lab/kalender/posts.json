@@ -1432,6 +1432,32 @@
    ],
    "note": "Aus dem stärksten Neuner-Pin (docs/pins-nach-x-bsky-2026-12-04.md). Julian, 2026-12-05: „Ohne ‚in year order‘. Ansonsten so vorbereiten auf beiden Plattformen“. Am 2026-12-05 gegen 00:15 UTC im Composer von Julians Chrome angelegt (Text, Bild, Alt-Text), nicht gesendet. Vorschaukarte der Sammlung am selben Abend mit Covern geprüft. Alt-Text: Nine covers of Hugo Award winning novels: The Demolished Man, They'd Rather Be Right, Double Star, The Big Time (German edition), A Case of Conscience, Starship Troopers, A Canticle for Leibowitz, Stranger in a Strange Land, The Man in the High Castle. Das Bild verdrängt die Link-Karte; der Link bleibt im Text. Gepostet 2026-12-05 00:12 UTC auf Julians Wort; ohne Login geprüft: Bild mit Alt-Text, Link-Facette auf hugo-award-novel?via=bluesky.",
    "postedUrl": "https://bsky.app/profile/buyitscovers.com/post/3n3uzdkci522s"
+  },
+  {
+   "id": "x-pin-hitchhiker",
+   "date": "2026-12-05",
+   "channel": "x",
+   "kind": "decades",
+   "status": "vorschlag",
+   "text": "The Hitchhiker's Guide to the Galaxy, in six languages.",
+   "image": "buyitscovers.com/book/OL2163649W/pin.jpg (1000×1500)",
+   "needs": [
+    "konto:x"
+   ],
+   "note": "Julian, 2026-12-05 15:34 UTC: „nimm den hitchhikers guide pin als nächstes, aber kürze den beschreibugnssatz“ — gelesen als: statt des langen Pin-Texts („A selection of 66 book covers …“) eine kurze Unterschrift. Das Bild zeigt Ausgaben in sechs Sprachen (Titel auf den Covern: polnisch, spanisch ×2, niederländisch, französisch ×2, englisch ×2, deutsch), keine Jahrzehnte — daher „in six languages“. Bild: buyitscovers.com/book/OL2163649W/pin.jpg, am 2026-12-05 gerendert und angesehen (alle neun Kacheln). Die Jahrzehnte-Seite antwortet 200, hat aber kein og:image (kleine Karte ohne Bild). Im Composer von Julians Chrome angelegt, nicht gesendet. Alt-Text: Nine covers of The Hitchhiker's Guide to the Galaxy by Douglas Adams, in Polish, Spanish, Dutch, French, English and German editions, among them the SF Masterworks edition with a whale. Link als zweite Antwort: buyitscovers.com/book/OL2163649W/decades?via=x"
+  },
+  {
+   "id": "bsky-pin-hitchhiker",
+   "date": "2026-12-05",
+   "channel": "bluesky",
+   "kind": "decades",
+   "status": "vorschlag",
+   "text": "The Hitchhiker's Guide to the Galaxy, in six languages. buyitscovers.com/book/OL2163649W/decades?via=bluesky",
+   "image": "buyitscovers.com/book/OL2163649W/pin.jpg (1000×1500)",
+   "needs": [
+    "konto:bluesky"
+   ],
+   "note": "Julian, 2026-12-05 15:34 UTC: „nimm den hitchhikers guide pin als nächstes, aber kürze den beschreibugnssatz“ — gelesen als: statt des langen Pin-Texts („A selection of 66 book covers …“) eine kurze Unterschrift. Das Bild zeigt Ausgaben in sechs Sprachen (Titel auf den Covern: polnisch, spanisch ×2, niederländisch, französisch ×2, englisch ×2, deutsch), keine Jahrzehnte — daher „in six languages“. Bild: buyitscovers.com/book/OL2163649W/pin.jpg, am 2026-12-05 gerendert und angesehen (alle neun Kacheln). Die Jahrzehnte-Seite antwortet 200, hat aber kein og:image (kleine Karte ohne Bild). Im Composer von Julians Chrome angelegt, nicht gesendet. Alt-Text: Nine covers of The Hitchhiker's Guide to the Galaxy by Douglas Adams, in Polish, Spanish, Dutch, French, English and German editions, among them the SF Masterworks edition with a whale."
   }
  ]
 }
