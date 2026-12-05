@@ -921,11 +921,11 @@
     {
       "id": "decades-OL261794W",
       "kind": "decades",
-      "status": "entwurf",
+      "status": "ja",
       "board": "Covers through the decades",
       "picture": "https://buyitscovers.com/book/OL261794W/pin.jpg?without=ol:14430715&first=ol:15254497,ol:15254565,ol:15254533,ol:15254524,ol:15253217,ol:14557751,ol:14122256,ol:12338379,ol:13950736",
       "title": "A Clockwork Orange by Anthony Burgess – book covers by decade, 1960s to 2020s",
-      "description": "A selection of 78 book covers of A Clockwork Orange by Anthony Burgess, one group per decade from the 1960s to the 2020s, counted from 89 printings with a known year on Open Library. On buyitscovers.com, each cover opens its edition with publisher, year and ISBN.",
+      "description": "A selection of 78 book covers of A Clockwork Orange by Anthony Burgess. On buyitscovers.com, each cover opens its edition with publisher, year and ISBN.",
       "link": "https://buyitscovers.com/book/OL261794W/decades?via=pinterest",
       "note": "Anmerkung vom 2026-12-05 umgesetzt: Cover 1 (Penguin mit Milchglas) ersetzt durch die deutsche Klett-Cotta-Ausgabe mit Melone und orangen Spritzern, orange Schrift; die übrigen acht bleiben an ihrem Platz. Neues Bild vom Dev-Server. Anmerkung vom 2026-12-05 umgesetzt: Cover 1 (die orange Ballantine-Ausgabe, schräg fotografiert) ist ersetzt durch die Penguin-Ausgabe mit dem Milchglas; die übrigen acht bleiben an ihrem Platz. Damit steht auch nur noch eine der beiden Ballantine-Farbfassungen im Bild (die schwarze), mein früherer Einwand ist erledigt. Neues Bild vom Dev-Server, im Cockpit unter „Dev-Server“. Am 2026-12-05 auf Julians Wort aus Pinterest gelöscht (Pin 1106337464753451018, veröffentlicht 5.12. 09:00, 1 Impression; Julian: „der clockwork orange pin muss nochmal zurückgenommen werden“); zurück in der Warteschlange zum Ansehen, ohne Termin. Eingeplant am 2026-12-04 in Pinterest (Julian: „push und einplanen“), Termin 2026-12-05 09:00, Bild von der Produktion nach Deploy 3e50dddc; Formular vor „Schedule“ gegen die Datei verglichen. Vorgeschlagen, weil die Jahrzehnte-Pins im Monat bis 2.12. 59 % der Impressions trugen (5,75k von 9,81k) und dystopische und SF-Klassiker vorn liegen (Brave New World 2.247). Zahlen von der Zählung der Jahrzehnte-Seite am 2026-12-03 (Open Library, ohne Google). Bild von der Produktion am 2026-12-03 angesehen: neun verschiedene Ausgaben (Türkisch, Deutsch, zwei Spanisch, Polnisch, Englisch), aber links oben und links Mitte stehen zwei Ballantine-Ausgaben mit derselben schrägen Titelschrift, einmal orange auf weiß, einmal orange auf schwarz — derselbe Entwurf in anderen Farben wie bei Charlotte’s Web; links oben dazu ein schräg fotografiertes Buch — Vorschlag Nein.",
       "remark": "Cover 1 austauschen. Es sollte schon orange Akzente haben",
@@ -1281,19 +1281,21 @@
       "title": "Science fiction book covers – SF Masterworks in yellow, drawn by Autun Purser",
       "description": "21 science fiction book covers from the SF Masterworks Gollancz dressed in yellow in 2022: author and title in black capitals, a black-framed drawing by Autun Purser, the SF roundel at the foot. On buyitscovers.com, each cover opens the other editions of that book, with publisher, year and ISBN.",
       "link": "https://buyitscovers.com/collections/sf-masterworks-2022-yellows?via=pinterest",
-      "note": "Neue Wand mit Suchnamen (Julian, 2026-12-05: „schlage neue Pins vor“); Sammlung live auf /collections (Stand 2026-12-04), noch kein Pin. Bild unter `next dev` gerechnet und angesehen: neun gelbe Cover mit verschiedenen Zeichnungen (I Am Legend, Androids, The Female Man, Flowers for Algernon, Dune als rote Ausgabe, Neuromancer, The Forever War, The Word for World Is Forest, Gateway), Credit „Autun Purser (ISFDB)“. Eine Reihe, aber jedes Bild anders; sehr klar."
+      "note": "Neue Wand mit Suchnamen (Julian, 2026-12-05: „schlage neue Pins vor“); Sammlung live auf /collections (Stand 2026-12-04), noch kein Pin. Bild unter `next dev` gerechnet und angesehen: neun gelbe Cover mit verschiedenen Zeichnungen (I Am Legend, Androids, The Female Man, Flowers for Algernon, Dune als rote Ausgabe, Neuromancer, The Forever War, The Word for World Is Forest, Gateway), Credit „Autun Purser (ISFDB)“. Eine Reihe, aber jedes Bild anders; sehr klar.",
+      "remark": "Erkläre in Text warum eines rot ist"
     },
     {
       "id": "general-jules-verne-covers-by-heinz-edelmann",
       "kind": "wall",
-      "status": "entwurf",
+      "status": "ja",
       "slot": "2026-12-25 12:00",
       "board": "Vintage paperback covers",
       "picture": "https://buyitscovers.com/collections/jules-verne-covers-by-heinz-edelmann/pin.jpg",
       "title": "Jules Verne book covers – Heinz Edelmann’s collages for Fischer",
       "description": "20 Jules Verne book covers Heinz Edelmann designed for Fischer’s paperback edition from 1968: collage and drawing under the yellow band, a different strange picture for each voyage. On buyitscovers.com, each cover opens the other editions of that book, with publisher, year and ISBN.",
       "link": "https://buyitscovers.com/collections/jules-verne-covers-by-heinz-edelmann?via=pinterest",
-      "note": "Neue Wand mit Suchnamen (Julian, 2026-12-05: „schlage neue Pins vor“); Sammlung live auf /collections (Stand 2026-12-04), noch kein Pin. Bild unter `next dev` gerechnet und angesehen: neun verschiedene Collagen (Reise zum Mittelpunkt der Erde, Fünf Wochen im Ballon, 20000 Meilen, In 80 Tagen …), keine leere Kachel."
+      "note": "Neue Wand mit Suchnamen (Julian, 2026-12-05: „schlage neue Pins vor“); Sammlung live auf /collections (Stand 2026-12-04), noch kein Pin. Bild unter `next dev` gerechnet und angesehen: neun verschiedene Collagen (Reise zum Mittelpunkt der Erde, Fünf Wochen im Ballon, 20000 Meilen, In 80 Tagen …), keine leere Kachel.",
+      "decided": "2026-12-05"
     },
     {
       "id": "general-steinbeck-at-dtv-covers-by-celestino-piatti",
@@ -1305,7 +1307,8 @@
       "title": "Book cover illustration – Celestino Piatti’s Steinbeck for dtv",
       "description": "22 book covers the Swiss artist Celestino Piatti drew for dtv’s German Steinbeck from the mid-1980s: one bold black line drawing on a single colour for each book, signed in the corner. On buyitscovers.com, each cover opens the other editions of that book, with publisher, year and ISBN.",
       "link": "https://buyitscovers.com/collections/steinbeck-at-dtv-covers-by-celestino-piatti?via=pinterest",
-      "note": "Neue Wand mit Suchnamen (Julian, 2026-12-05: „schlage neue Pins vor“); Sammlung live auf /collections (Stand 2026-12-04), noch kein Pin. Bild unter `next dev` gerechnet und angesehen: neun verschiedene Strichzeichnungen auf je einer Farbe (Früchte des Zorns bis Der Mond ging unter), keine leere Kachel; *Die Perle* (unten Mitte) ist dunkelrot und fast ohne Zeichnung."
+      "note": "Neue Wand mit Suchnamen (Julian, 2026-12-05: „schlage neue Pins vor“); Sammlung live auf /collections (Stand 2026-12-04), noch kein Pin. Bild unter `next dev` gerechnet und angesehen: neun verschiedene Strichzeichnungen auf je einer Farbe (Früchte des Zorns bis Der Mond ging unter), keine leere Kachel; *Die Perle* (unten Mitte) ist dunkelrot und fast ohne Zeichnung.",
+      "remark": "Cover 6 und 8 sind zu dunkel"
     },
     {
       "id": "general-knopf-and-random-house-jackets-by-r-d-scudellari",
@@ -1317,7 +1320,8 @@
       "title": "Typography book covers – R. D. Scudellari’s jackets for Knopf and Random House",
       "description": "23 first-edition jackets Robert D. Scudellari designed as art director at Random House and Knopf in the 1970s and 80s: title and author set large, in a different hand for each book, from Toni Morrison’s Sula onward. On buyitscovers.com, each cover opens the other editions of that book, with publisher, year and ISBN.",
       "link": "https://buyitscovers.com/collections/knopf-and-random-house-jackets-by-r-d-scudellari?via=pinterest",
-      "note": "Neue Wand mit Suchnamen (Julian, 2026-12-05: „schlage neue Pins vor“); Sammlung live auf /collections (Stand 2026-12-04), noch kein Pin. Bild unter `next dev` gerechnet und angesehen: neun Schriftumschläge (Sula, drei le Carré, Interview with the Vampire, Song of Solomon, Falconer, Cheever, The Powers That Be), keine leere Kachel; drei le-Carré-Bände mit verwandter, aber verschiedener Schrift."
+      "note": "Neue Wand mit Suchnamen (Julian, 2026-12-05: „schlage neue Pins vor“); Sammlung live auf /collections (Stand 2026-12-04), noch kein Pin. Bild unter `next dev` gerechnet und angesehen: neun Schriftumschläge (Sula, drei le Carré, Interview with the Vampire, Song of Solomon, Falconer, Cheever, The Powers That Be), keine leere Kachel; drei le-Carré-Bände mit verwandter, aber verschiedener Schrift.",
+      "remark": "1 und 6 ändern"
     },
     {
       "id": "general-virago-modern-classics",
@@ -1341,19 +1345,21 @@
       "title": "Illustrated book covers – Kipling by Nikolaus Heidelbach",
       "description": "10 book covers of Haffmans’ German Kipling, each with a black-and-white picture by Nikolaus Heidelbach in the panel: a tiger, a panther, an elephant, three schoolboys. On buyitscovers.com, each cover opens the other editions of that book, with publisher, year and ISBN.",
       "link": "https://buyitscovers.com/collections/kipling-at-haffmans-covers-by-nikolaus-heidelbach?via=pinterest",
-      "note": "Neue Wand mit Suchnamen (Julian, 2026-12-05: „schlage neue Pins vor“); Sammlung live auf /collections (Stand 2026-12-04), noch kein Pin. Bild unter `next dev` gerechnet und angesehen: neun verschiedene Zeichnungen (Tiger, Panther, Kipling-Porträt, Elefant, Schuljungen, Frau, Nashorn, Kim in Blau, Weltkugel), keine leere Kachel; einheitlicher roter Rahmen."
+      "note": "Neue Wand mit Suchnamen (Julian, 2026-12-05: „schlage neue Pins vor“); Sammlung live auf /collections (Stand 2026-12-04), noch kein Pin. Bild unter `next dev` gerechnet und angesehen: neun verschiedene Zeichnungen (Tiger, Panther, Kipling-Porträt, Elefant, Schuljungen, Frau, Nashorn, Kim in Blau, Weltkugel), keine leere Kachel; einheitlicher roter Rahmen.",
+      "remark": "Setze das blaue in die Mitte"
     },
     {
       "id": "general-insel-taschenbuch",
       "kind": "wall",
-      "status": "entwurf",
+      "status": "ja",
       "slot": "2026-12-30 12:00",
       "board": "Classic book covers",
       "picture": "https://buyitscovers.com/collections/insel-taschenbuch/pin.jpg",
       "title": "Classic book covers – insel taschenbuch in Willy Fleckhaus’s design",
       "description": "329 classic book covers from the insel taschenbuch, designed by Willy Fleckhaus in 1972: pale card in ten colours, classical type, and a picture from an old book illustration, painting or portrait in a window on the front. On buyitscovers.com, each cover opens the other editions of that book, with publisher, year and ISBN.",
       "link": "https://buyitscovers.com/collections/insel-taschenbuch?via=pinterest",
-      "note": "Neue Wand mit Suchnamen (Julian, 2026-12-05: „schlage neue Pins vor“); Sammlung live auf /collections (Stand 2026-12-04), noch kein Pin. Bild unter `next dev` gerechnet und angesehen: neun verschiedene Bilder auf blassen Farben (Goethe, Rilke, Kaschnitz, Wilde, Boccaccio, Voltaire, Nibelungen, Sophokles, Hebel), keine leere Kachel."
+      "note": "Neue Wand mit Suchnamen (Julian, 2026-12-05: „schlage neue Pins vor“); Sammlung live auf /collections (Stand 2026-12-04), noch kein Pin. Bild unter `next dev` gerechnet und angesehen: neun verschiedene Bilder auf blassen Farben (Goethe, Rilke, Kaschnitz, Wilde, Boccaccio, Voltaire, Nibelungen, Sophokles, Hebel), keine leere Kachel.",
+      "decided": "2026-12-05"
     },
     {
       "id": "general-l-imaginaire",
@@ -1365,7 +1371,8 @@
       "title": "Hand-lettered book covers – Gallimard’s L’Imaginaire",
       "description": "142 book covers from Gallimard’s L’Imaginaire, from 1977: white covers on which each title is lettered in its own way. On buyitscovers.com, each cover opens the other editions of that book, with publisher, year and ISBN.",
       "link": "https://buyitscovers.com/collections/l-imaginaire?via=pinterest",
-      "note": "Neue Wand mit Suchnamen (Julian, 2026-12-05: „schlage neue Pins vor“); Sammlung live auf /collections (Stand 2026-12-04), noch kein Pin. Bild unter `next dev` gerechnet und angesehen: neun weiße Cover, jeder Titel anders geschrieben (Kafka, Blanchot, Bowles, Drieu La Rochelle, van Gogh, Thomas Mann, Quignard, Cabrera Infante, Perec); typografisch und ruhig, viel Weiß. Perec (unten rechts) ist sehr blass."
+      "note": "Neue Wand mit Suchnamen (Julian, 2026-12-05: „schlage neue Pins vor“); Sammlung live auf /collections (Stand 2026-12-04), noch kein Pin. Bild unter `next dev` gerechnet und angesehen: neun weiße Cover, jeder Titel anders geschrieben (Kafka, Blanchot, Bowles, Drieu La Rochelle, van Gogh, Thomas Mann, Quignard, Cabrera Infante, Perec); typografisch und ruhig, viel Weiß. Perec (unten rechts) ist sehr blass.",
+      "remark": "Cover 9 tauschen"
     },
     {
       "id": "decades-OL102749W",
@@ -1394,26 +1401,28 @@
     {
       "id": "decades-OL29983W",
       "kind": "decades",
-      "status": "entwurf",
+      "status": "nein",
       "slot": "2026-12-26 19:00",
       "board": "Covers through the decades",
       "picture": "https://buyitscovers.com/book/OL29983W/pin.jpg",
       "title": "Little Women by Louisa May Alcott – book covers by decade, 1880s to 2020s",
       "description": "A selection of 250 book covers of Little Women by Louisa May Alcott, one group per decade from the 1880s to the 2020s, counted from 246 printings with a known year on Open Library. On buyitscovers.com, each cover opens its edition with publisher, year and ISBN.",
       "link": "https://buyitscovers.com/book/OL29983W/decades?via=pinterest",
-      "note": "Neuer Jahrzehnte-Pin (Julian, 2026-12-05: „schlage neue Pins vor“); Zahlen von der Zählung der Jahrzehnte-Seite am 2026-12-05 (Open Library, ohne Google). Bild unter `next dev` gerechnet und angesehen: neun verschiedene, viele spanische *Mujercitas* mit eigenen Zeichnungen, ein chinesisches Cover, ein Stickmuster-Cover, keine leere Kachel, kein Motiv doppelt."
+      "note": "Neuer Jahrzehnte-Pin (Julian, 2026-12-05: „schlage neue Pins vor“); Zahlen von der Zählung der Jahrzehnte-Seite am 2026-12-05 (Open Library, ohne Google). Bild unter `next dev` gerechnet und angesehen: neun verschiedene, viele spanische *Mujercitas* mit eigenen Zeichnungen, ein chinesisches Cover, ein Stickmuster-Cover, keine leere Kachel, kein Motiv doppelt.",
+      "decided": "2026-12-05"
     },
     {
       "id": "decades-OL52267W",
       "kind": "decades",
-      "status": "entwurf",
+      "status": "ja",
       "slot": "2026-12-27 19:00",
       "board": "Covers through the decades",
       "picture": "https://buyitscovers.com/book/OL52267W/pin.jpg",
       "title": "The Time Machine by H. G. Wells – book covers by decade, 1890s to 2020s",
-      "description": "A selection of 234 book covers of The Time Machine by H. G. Wells, one group per decade from the 1890s to the 2020s, counted from 222 printings with a known year on Open Library. On buyitscovers.com, each cover opens its edition with publisher, year and ISBN.",
+      "description": "A selection of 234 book covers of The Time Machine by H. G. Wells. On buyitscovers.com, each cover opens its edition with publisher, year and ISBN.",
       "link": "https://buyitscovers.com/book/OL52267W/decades?via=pinterest",
-      "note": "Neuer Jahrzehnte-Pin (Julian, 2026-12-05: „schlage neue Pins vor“); Zahlen von der Zählung der Jahrzehnte-Seite am 2026-12-05 (Open Library, ohne Google). Bild unter `next dev` gerechnet und angesehen: neun verschiedene (dtv, Sanduhr, Zeitreisender, portugiesisch zweimal mit verschiedenen Entwürfen, Folio, eine Uhr, ein Jugendstil-Cover, Scholastic), keine leere Kachel."
+      "note": "Neuer Jahrzehnte-Pin (Julian, 2026-12-05: „schlage neue Pins vor“); Zahlen von der Zählung der Jahrzehnte-Seite am 2026-12-05 (Open Library, ohne Google). Bild unter `next dev` gerechnet und angesehen: neun verschiedene (dtv, Sanduhr, Zeitreisender, portugiesisch zweimal mit verschiedenen Entwürfen, Folio, eine Uhr, ein Jugendstil-Cover, Scholastic), keine leere Kachel.",
+      "decided": "2026-12-05"
     },
     {
       "id": "decades-OL46241W",
