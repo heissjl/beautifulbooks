@@ -49,3 +49,7 @@ Julian, 00:13 UTC: „Lieber als nächstes eine Sammlung als eine decade wall“
 ## 7. Zweiter Post: The Hitchhiker's Guide (2026-12-05)
 
 Julian wählte statt Clothbound den Hitchhiker's-Pin (Jahrzehnte-Pin, bei Pinterest noch nicht veröffentlicht, geplant 8.12.) mit kürzerem Satz. Unterschrift „The Hitchhiker's Guide to the Galaxy, in six languages.“ — das Bild zeigt keine Jahrzehnte, aber sechs Sprachen. Bild direkt aus `pin.jpg` der Produktion (vollständig gerendert). In beiden Composern angelegt, nicht gesendet; Einträge `x-pin-hitchhiker`, `bsky-pin-hitchhiker`.
+
+## 8. Kipling-Karussell auf X (2026-12-05)
+
+Auf Julians Wort als Thread-Entwurf in X gespeichert: elf Bilder (zehn Cover, dazu das Pin-Bild), Zeile „Book carousel: Nikolaus Heidelbach's Kipling covers for Haffmans (late 1980s and 1990s)“, Link im zweiten Post. Eintrag `x-carousel-kipling`. Nicht gepostet.
