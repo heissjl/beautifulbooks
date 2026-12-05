@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { envChecks, envNamesInCode, isSecret, parseEnv, parseVercelEnvLs } from '../env';
-import { hostAllowed, originAllowed, shotFileName, tokenMatches } from '../guard';
+import { hostAllowed, originAllowed, shotFileName, tailnetHost, tokenMatches } from '../guard';
 import { parseCwd, scriptOf } from '../listeners';
 import { readProduction } from '../production';
 import { embedJson, renderPage, SERVER_SLOT } from '../render';
@@ -148,5 +148,26 @@ describe('site map', () => {
     expect(by.get('/book/[id]/decades')!.states).toContain('Ladezustand (loading.tsx)');
     expect(by.get('/collections')).toMatchObject({ example: '/collections', shot: true });
     expect(by.get('/api/search')).toMatchObject({ kind: 'api', methods: ['GET'], states: ['antwortet 503'] });
+  });
+});
+
+describe('the one tailnet name (Julian, 2026-12-05)', () => {
+  const name = 'julians-macbook-air-m1.tail565d9d.ts.net';
+  it('is taken only as a bare ts.net host name', () => {
+    expect(tailnetHost(name)).toBe(name);
+    expect(tailnetHost(' Julians-MacBook-Air-M1.tail565d9d.ts.net ')).toBe(name);
+    expect(tailnetHost(undefined)).toBeUndefined();
+    expect(tailnetHost('evil.example')).toBeUndefined();
+    expect(tailnetHost('https://x.ts.net')).toBeUndefined();
+    expect(tailnetHost('x.ts.net.evil.example')).toBeUndefined();
+  });
+  it('lets that host and its https origin in, and nothing else, only when set', () => {
+    expect(hostAllowed(name, 4330, name)).toBe(true);
+    expect(hostAllowed(name, 4330)).toBe(false);
+    expect(hostAllowed('other.tail565d9d.ts.net', 4330, name)).toBe(false);
+    expect(hostAllowed('127.0.0.1:4330', 4330, name)).toBe(true);
+    expect(originAllowed(`https://${name}`, 4330, name)).toBe(true);
+    expect(originAllowed(`http://${name}`, 4330, name)).toBe(false);
+    expect(originAllowed(`https://${name}`, 4330)).toBe(false);
   });
 });

@@ -28,7 +28,7 @@ import { createServer, type IncomingMessage, type ServerResponse } from 'node:ht
 import { connect } from 'node:net';
 import path from 'node:path';
 import type { CockpitData } from './collect';
-import { hostAllowed, makeToken, originAllowed, shotFileName, tokenMatches } from './guard';
+import { hostAllowed, makeToken, originAllowed, shotFileName, tailnetHost, tokenMatches } from './guard';
 import { applyEdit, pictureFile, pictureUrl, QUEUE_FILE, readQueue, writeQueue, type Edit, type PinStatus } from './pins';
 import { SERVER_SLOT } from './render';
 import type { Tool } from './tools';
@@ -76,6 +76,8 @@ function body(req: IncomingMessage): Promise<Record<string, unknown>> {
 
 export async function startServer(deps: ServerDeps, first: { data: CockpitData; html: string }): Promise<{ url: string; close(): void }> {
   const token = makeToken();
+  // The one tailnet name besides 127.0.0.1, only when set at start (docs/umgang.md §12, 2026-12-05).
+  const tailnet = tailnetHost(process.env.COCKPIT_TAILNET_HOST);
   let current = first;
   let generation = 1;
   let lastRemote = Date.now();
@@ -107,8 +109,8 @@ export async function startServer(deps: ServerDeps, first: { data: CockpitData; 
 
   const server = createServer(async (req, res) => {
     const url = new URL(req.url ?? '/', `http://127.0.0.1:${deps.port}`);
-    if (!hostAllowed(req.headers.host, deps.port)) { res.writeHead(421); res.end(); return; }
-    if (req.method === 'POST' && !originAllowed(req.headers.origin, deps.port)) return send(res, 403, { error: 'fremder Ursprung' });
+    if (!hostAllowed(req.headers.host, deps.port, tailnet)) { res.writeHead(421); res.end(); return; }
+    if (req.method === 'POST' && !originAllowed(req.headers.origin, deps.port, tailnet)) return send(res, 403, { error: 'fremder Ursprung' });
 
     if (url.pathname === '/' && req.method === 'GET') {
       if (!tokenMatches(url.searchParams.get('t'), token)) { res.writeHead(403, { 'content-type': 'text/plain; charset=utf-8' }); res.end('Das Cockpit braucht den Link mit Token, den `npm run cockpit` ausgibt.'); return; }
