@@ -7661,3 +7661,7 @@ Julian, 2026-12-04: Im Spiel fehlten 13 veröffentlichte Sammlungen. „bad sf e
 - Die Handliste `EXCLUDED` steht jetzt in `scripts/versus-excluded.ts` und gilt für beide Skripte: `build-versus-pool.ts` zieht diese Cover nie aus dem Index, `add-collection-covers-to-pool.ts` nimmt sie nie aus einer Sammlung auf und wirft sie aus dem Vorrat, wenn er sie hält. Bisher prüfte nur das erste Skript die Liste; ein späterer voller Lauf des zweiten hätte die sechs zurückgebracht. `--keep-earlier` ohne `--add` tut nur das Herausnehmen, ohne Netz.
 - Gelaufen: `npx tsx scripts/add-collection-covers-to-pool.ts --keep-earlier`. Genau die sechs sind weg, die Reihenfolge der übrigen unverändert, `excluded` hat 204 Einträge. Der Vorrat heißt weiter `mix-2000-paperwhite-collections` und hat **5.543 Cover aus 3.365 Büchern**. Keiner der sechs war Starter; alle 120 Starter sind weiter im Vorrat. Die Stimmen der sechs bleiben im Speicher, das Spiel zieht sie nur nicht mehr.
 
+
+## 2026-12-05 — *A Clockwork Orange* zurückgenommen (ROADMAP 5.5)
+
+Julian: „der clockwork orange pin muss nochmal zurückgenommen werden. lösche ihn falls er auf pinterest war und leite ihn zurück in die cockpit warteschlange“. Der Pin war zu seinem Termin (5.12. 09:00) erschienen, 1 Impression; in Julians Chrome über „Edit Pin“ → „Delete“ → Bestätigung gelöscht (Pin 1106337464753451018), danach auf der Pinnwand „Covers through the decades“ nicht mehr zu finden. In der Warteschlange wieder `entwurf`, ohne Termin. Nachrücker für 5.12. 09:00 gibt es keinen. **Analytik:** nicht betroffen.
