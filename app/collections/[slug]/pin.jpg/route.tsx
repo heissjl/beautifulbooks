@@ -23,6 +23,9 @@ import { parsePinFirst, parsePinWithout } from '@/lib/pins';
  */
 export const maxDuration = 30;
 
+/** Where the designer credits of a `designer` collection come from (the Virago Designer Collection, 2026-12-05). */
+const DESIGNER_SOURCE = 'beautifulbooks.info';
+
 export async function GET(request: NextRequest, { params }: { params: Promise<{ slug: string }> }) {
   const limited = rateLimited(request, 'pin');
   if (limited) return limited;
@@ -44,7 +47,7 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
     title: c.title,
     line: `${count}${byline ? ` by ${byline}` : ''}`,
     covers,
-    creditSource: c.coverCredits === 'isfdb' ? 'ISFDB' : undefined,
+    creditSource: c.coverCredits === 'isfdb' ? 'ISFDB' : c.coverCredits === 'designer' ? DESIGNER_SOURCE : undefined,
     seed: slug,
     without: parsePinWithout(request.nextUrl.searchParams.get('without')),
     first: parsePinFirst(request.nextUrl.searchParams.get('first')),

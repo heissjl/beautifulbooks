@@ -1,5 +1,5 @@
 {
-  "curatedAt": "2026-11-29",
+  "curatedAt": "2026-12-05",
   "collections": [
     {
       "slug": "feminist-press",
@@ -31310,15 +31310,6 @@
           "coverIsbn": "9783251010134"
         },
         {
-          "id": "OL4337096W",
-          "title": "Der Bauch der schönen Schwarzen",
-          "author": "Gerhard Mensching",
-          "coverId": "ol:15259854",
-          "addedAt": "2026-09-29",
-          "from": "isbn:9783251010158",
-          "coverIsbn": "9783251010158"
-        },
-        {
           "id": "OL752939W",
           "title": "Mörder & Marder",
           "author": "Gisbert Haefs",
@@ -32670,7 +32661,11 @@
           "coverId": "ol:13848999",
           "addedAt": "2026-09-29",
           "from": "isbn:9781844085231",
-          "coverIsbn": "9781844085231"
+          "coverIsbn": "9781844085231",
+          "coverArtists": [
+            "Jacqueline Groag"
+          ],
+          "coverArtSource": "https://beautifulbooks.info/virago-designer-collection/ — „Cover design by Jacqueline Groag.\""
         },
         {
           "id": "OL27778127W",
@@ -32679,7 +32674,11 @@
           "coverId": "ol:10326321",
           "addedAt": "2026-09-29",
           "from": "isbn:9781844085286",
-          "coverIsbn": "9781844085286"
+          "coverIsbn": "9781844085286",
+          "coverArtists": [
+            "Loïs Mailou Jones"
+          ],
+          "coverArtSource": "https://beautifulbooks.info/virago-designer-collection/ — „Cover design by Loïs Mailou Jones.\""
         },
         {
           "id": "OL21182804W",
@@ -32688,7 +32687,8 @@
           "coverId": "ol:10550663",
           "addedAt": "2026-09-29",
           "from": "isbn:9781844085262",
-          "coverIsbn": "9781844085262"
+          "coverIsbn": "9781844085262",
+          "creditWithheld": "Sources disagree: beautifulbooks.info says 'Cover design by Orla Kiely', Virago's gift-range page says Excellent Women features 'artwork by award-winning textile designer Neisha Crosland' (https://www.virago.co.uk/imprint/lbbg/virago/page/the-virago-modern-classics-gift-range/)."
         },
         {
           "id": "OL26424W",
@@ -32697,7 +32697,11 @@
           "coverId": "ol:14708500",
           "addedAt": "2026-09-29",
           "from": "isbn:9781844085279",
-          "coverIsbn": "9781844085279"
+          "coverIsbn": "9781844085279",
+          "coverArtists": [
+            "Lucienne Day"
+          ],
+          "coverArtSource": "https://beautifulbooks.info/virago-designer-collection/ — „Introduced by Ali Smith. Cover design by Lucienne Day.\""
         },
         {
           "id": "OL8202750W",
@@ -32706,7 +32710,11 @@
           "coverId": "ol:9098903",
           "addedAt": "2026-09-29",
           "from": "isbn:9781844087617",
-          "coverIsbn": "9781844087617"
+          "coverIsbn": "9781844087617",
+          "coverArtists": [
+            "Angie Lewin"
+          ],
+          "coverArtSource": "https://beautifulbooks.info/virago-designer-collection/ — „Cover design by Angie Lewin.\""
         },
         {
           "id": "OL18513815W",
@@ -32715,7 +32723,11 @@
           "coverId": "ol:14674879",
           "addedAt": "2026-09-29",
           "from": "isbn:9781844087600",
-          "coverIsbn": "9781844087600"
+          "coverIsbn": "9781844087600",
+          "coverArtists": [
+            "Lucienne Day"
+          ],
+          "coverArtSource": "https://beautifulbooks.info/virago-designer-collection/ — „Cover design by Lucienne Day.\""
         },
         {
           "id": "OL7917311W",
@@ -32724,7 +32736,11 @@
           "coverId": "ol:9098890",
           "addedAt": "2026-09-29",
           "from": "isbn:9781844087631",
-          "coverIsbn": "9781844087631"
+          "coverIsbn": "9781844087631",
+          "coverArtists": [
+            "Neisha Crosland"
+          ],
+          "coverArtSource": "https://beautifulbooks.info/virago-designer-collection/ — „Cover design 'Flamenco' pattern by Neisha Crosland.\""
         },
         {
           "id": "OL36632W",
@@ -32733,7 +32749,11 @@
           "coverId": "ol:12411994",
           "addedAt": "2026-09-29",
           "from": "isbn:9781844088775",
-          "coverIsbn": "9781844088775"
+          "coverIsbn": "9781844088775",
+          "coverArtists": [
+            "Neisha Crosland"
+          ],
+          "coverArtSource": "https://beautifulbooks.info/virago-designer-collection/ — „Cover design 'Berry Flower' pattern by Neisha Crosland.\""
         },
         {
           "id": "OL36633W",
@@ -32742,7 +32762,11 @@
           "coverId": "ol:9070307",
           "addedAt": "2026-09-29",
           "from": "isbn:9781844088799",
-          "coverIsbn": "9781844088799"
+          "coverIsbn": "9781844088799",
+          "coverArtists": [
+            "Neisha Crosland"
+          ],
+          "coverArtSource": "https://beautifulbooks.info/virago-designer-collection/ — „Cover design 'Zebra' pattern by Neisha Crosland.\""
         },
         {
           "id": "OL20368470W",
@@ -32751,7 +32775,11 @@
           "coverId": "ol:9035233",
           "addedAt": "2026-09-29",
           "from": "isbn:9781844089642",
-          "coverIsbn": "9781844089642"
+          "coverIsbn": "9781844089642",
+          "coverArtists": [
+            "Celia Birtwell"
+          ],
+          "coverArtSource": "https://beautifulbooks.info/virago-designer-collection/ — „Introduced by Sarah Waters. Cover design by Celia Birtwell.\""
         },
         {
           "id": "OL24777539W",
@@ -32760,7 +32788,11 @@
           "coverId": "ol:11532993",
           "addedAt": "2026-09-29",
           "from": "isbn:9781844089345",
-          "coverIsbn": "9781844089345"
+          "coverIsbn": "9781844089345",
+          "coverArtists": [
+            "Celia Birtwell"
+          ],
+          "coverArtSource": "https://beautifulbooks.info/virago-designer-collection/ — „Introduced by Hilary Mantel. Cover design by Celia Birtwell.\""
         },
         {
           "id": "OL21059975W",
@@ -32769,7 +32801,11 @@
           "coverId": "ol:12367949",
           "addedAt": "2026-09-29",
           "from": "isbn:9781844089338",
-          "coverIsbn": "9781844089338"
+          "coverIsbn": "9781844089338",
+          "coverArtists": [
+            "Celia Birtwell"
+          ],
+          "coverArtSource": "https://beautifulbooks.info/virago-designer-collection/ — „Introduced by Paul Bailey. Cover design by Celia Birtwell.\""
         },
         {
           "id": "OL59434W",
@@ -32778,7 +32814,11 @@
           "coverId": "ol:12698825",
           "addedAt": "2026-09-29",
           "from": "isbn:9780349006963",
-          "coverIsbn": "9780349006963"
+          "coverIsbn": "9780349006963",
+          "coverArtists": [
+            "Marian Mahler"
+          ],
+          "coverArtSource": "https://beautifulbooks.info/virago-designer-collection/ — „Cover design by Marian Mahler.\""
         },
         {
           "id": "OL7924467W",
@@ -32787,7 +32827,11 @@
           "coverId": "ol:12379535",
           "addedAt": "2026-09-29",
           "from": "isbn:9780349006604",
-          "coverIsbn": "9780349006604"
+          "coverIsbn": "9780349006604",
+          "coverArtists": [
+            "Neisha Crosland"
+          ],
+          "coverArtSource": "https://beautifulbooks.info/virago-designer-collection/ — „Cover design 'Gypsy' pattern by Neisha Crosland.\""
         },
         {
           "id": "OL59482W",
@@ -32796,7 +32840,11 @@
           "coverId": "ol:10325718",
           "addedAt": "2026-09-29",
           "from": "isbn:9780349007274",
-          "coverIsbn": "9780349007274"
+          "coverIsbn": "9780349007274",
+          "coverArtists": [
+            "Marian Mahler"
+          ],
+          "coverArtSource": "https://beautifulbooks.info/virago-designer-collection/ — „Cover design by Marian Mahler.\""
         },
         {
           "id": "OL98561W",
@@ -32814,9 +32862,14 @@
           "coverId": "ol:14738307",
           "addedAt": "2026-09-29",
           "from": "isbn:9780349017358",
-          "coverIsbn": "9780349017358"
+          "coverIsbn": "9780349017358",
+          "coverArtists": [
+            "Elza Sunderland"
+          ],
+          "coverArtSource": "https://beautifulbooks.info/virago-designer-collection/ — „Cover design by Elza Sunderland.\""
         }
-      ]
+      ],
+      "coverCredits": "designer"
     },
     {
       "slug": "penguin-great-ideas",

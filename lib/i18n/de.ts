@@ -156,6 +156,8 @@ export const de: Readonly<Record<string, string>> = {
   'and to friends signed in on /curate': 'und für Freunde, die auf /curate angemeldet sind',
   'Create your own collection — from any cover, or from a photo of your shelf': 'Stell deine eigene Sammlung zusammen — aus beliebigen Covern oder aus einem Foto deines Regals',
   'Cover artists as named by the': 'Die Cover-Künstler, wie sie die',
+  'Cover designers as named by the collectors’ guide at': 'Die Gestalterinnen der Cover, wie sie der Sammlerführer auf',
+  'for the edition shown. Where a tile names nobody, the guide names nobody for it, or the sources disagree.': 'für die gezeigte Ausgabe nennt. Wo eine Kachel niemanden nennt, nennt der Führer niemanden oder die Quellen widersprechen sich.',
   'for the printing shown': 'für den gezeigten Druck nennt',
   'Where a tile names nobody, ISFDB does not credit that printing, or credits several artists.': 'Wo eine Kachel niemanden nennt, nennt die ISFDB für diesen Druck niemanden oder mehrere.',
   'The paintings are named as the books credit them on the back cover, for the printing shown, read from scans at the Internet Archive or from collectors quoting their own copies. Where a tile names nothing, no such credit was found — the picture is not therefore anonymous.': 'Die Gemälde sind so benannt, wie die Bücher sie auf der Rückseite nennen, für den gezeigten Druck, abgelesen von Scans im Internet Archive oder von Sammlern, die ihre eigenen Exemplare zitieren. Wo eine Kachel nichts nennt, wurde kein solcher Nachweis gefunden — anonym ist das Bild deshalb nicht.',

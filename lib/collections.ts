@@ -114,8 +114,14 @@ export interface CollectionRecord {
    * („The cover shows a detail from …"), taken from a source that quotes the
    * printing shown; a tile without a credit means none was found, not that
    * the picture is anonymous.
+   *
+   * `designer` (Julian, 2026-12-05: „Virago: ja bitte versuchen", for the
+   * Virago Designer Collection): the textile or fashion designer of the
+   * cover print in `coverArtists`, each with the source that names it in
+   * `coverArtSource`; where sources disagree, `creditWithheld` says so and no
+   * name is shown.
    */
-  coverCredits?: 'isfdb' | 'artwork';
+  coverCredits?: 'isfdb' | 'artwork' | 'designer';
   /**
    * A wall of sets: every edition in `setSize` consecutive tiles, one set per
    * row (Julian, 2026-09-26: „harry potter serien. hier ausnahmsweise 7 bücher
@@ -152,7 +158,7 @@ export interface Collection {
   /** The names the collection is drawn from, in the tool's order: authors, or a series' publishers. */
   scope: string[];
   /** Set when the wall shows cover credits; the page then names the source. */
-  coverCredits?: 'isfdb' | 'artwork';
+  coverCredits?: 'isfdb' | 'artwork' | 'designer';
   coverSource?: 'catalogue';
   setSize?: 3 | 7;
   tileShape?: 'tall';
@@ -200,7 +206,7 @@ export function parseCollections(records: CollectionRecord[], { includeDrafts }:
       const key = `${p.id}|${p.coverId}`;
       if ((coverId === null && !image) || seen.has(key) || isHiddenCover(p.coverId)) continue;
       seen.add(key);
-      const credit = r.coverCredits === 'isfdb' && p.coverArtists?.length ? { coverArtists: p.coverArtists }
+      const credit = (r.coverCredits === 'isfdb' || r.coverCredits === 'designer') && p.coverArtists?.length ? { coverArtists: p.coverArtists }
         : r.coverCredits === 'artwork' && p.coverArt ? { coverArt: p.coverArt } : {};
       works.push({ id: p.id, title: p.title, author: p.author, coverId: coverId ?? 0, ...credit, ...(p.coverWork && p.coverWork !== p.id ? { coverWork: p.coverWork } : {}), ...(image ? { image } : {}), ...(r.setSize && p.set ? { set: p.set } : {}) });
     }

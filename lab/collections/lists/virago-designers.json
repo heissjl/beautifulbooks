@@ -1,0 +1,25 @@
+{
+  "slug": "virago-designer-collection",
+  "checked": "2026-12-05",
+  "note": "Cover designers of the Virago Modern Classics Designer Collection, each as the collectors' guide at beautifulbooks.info names it for that edition ('Cover design by …'), read 2026-12-05. Virago's own pages name only Neisha Crosland (Rebecca, Excellent Women, gift-range page) and Barbara Hulanicki (Valley of the Dolls). Where the two disagree, no name is shown.",
+  "source": "https://beautifulbooks.info/virago-designer-collection/",
+  "credits": [
+    { "title": "The Magic Toyshop", "isbn": "9781844085231", "designer": "Jacqueline Groag", "quote": "Cover design by Jacqueline Groag." },
+    { "title": "Their Eyes Were Watching God", "isbn": "9781844085286", "designer": "Loïs Mailou Jones", "quote": "Cover design by Loïs Mailou Jones." },
+    { "title": "Excellent Women", "isbn": "9781844085262", "withheld": "Sources disagree: beautifulbooks.info says 'Cover design by Orla Kiely', Virago's gift-range page says Excellent Women features 'artwork by award-winning textile designer Neisha Crosland' (https://www.virago.co.uk/imprint/lbbg/virago/page/the-virago-modern-classics-gift-range/)." },
+    { "title": "A Far Cry From Kensington", "isbn": "9781844085279", "designer": "Lucienne Day", "quote": "Introduced by Ali Smith. Cover design by Lucienne Day." },
+    { "title": "The Enchanted April", "isbn": "9781844087617", "designer": "Angie Lewin", "quote": "Cover design by Angie Lewin." },
+    { "title": "The Dud Avocado", "isbn": "9781844087600", "designer": "Lucienne Day", "quote": "Cover design by Lucienne Day." },
+    { "title": "My Cousin Rachel", "isbn": "9781844087631", "designer": "Neisha Crosland", "quote": "Cover design 'Flamenco' pattern by Neisha Crosland." },
+    { "title": "Jamaica Inn", "isbn": "9781844088775", "designer": "Neisha Crosland", "quote": "Cover design 'Berry Flower' pattern by Neisha Crosland." },
+    { "title": "Rebecca", "isbn": "9781844088799", "designer": "Neisha Crosland", "quote": "Cover design 'Zebra' pattern by Neisha Crosland.", "also": "Virago gift-range page: 'Rebecca and Excellent Women feature artwork by award-winning textile designer Neisha Crosland'." },
+    { "title": "A View of the Harbour", "isbn": "9781844089642", "designer": "Celia Birtwell", "quote": "Introduced by Sarah Waters. Cover design by Celia Birtwell." },
+    { "title": "Angel", "isbn": "9781844089345", "designer": "Celia Birtwell", "quote": "Introduced by Hilary Mantel. Cover design by Celia Birtwell." },
+    { "title": "Mrs Palfrey at the Claremont", "isbn": "9781844089338", "designer": "Celia Birtwell", "quote": "Introduced by Paul Bailey. Cover design by Celia Birtwell." },
+    { "title": "The Talented Mr Ripley", "isbn": "9780349006963", "designer": "Marian Mahler", "quote": "Cover design by Marian Mahler." },
+    { "title": "Don't Look Now", "isbn": "9780349006604", "designer": "Neisha Crosland", "quote": "Cover design 'Gypsy' pattern by Neisha Crosland." },
+    { "title": "Strangers on a Train", "isbn": "9780349007274", "designer": "Marian Mahler", "quote": "Cover design by Marian Mahler." },
+    { "title": "The Ghost Stories of Edith Wharton", "isbn": "9780349009674" },
+    { "title": "Heartburn", "isbn": "9780349017358", "designer": "Elza Sunderland", "quote": "Cover design by Elza Sunderland." }
+  ]
+}

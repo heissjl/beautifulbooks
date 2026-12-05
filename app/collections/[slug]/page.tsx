@@ -120,6 +120,14 @@ export default async function CollectionPage({ params, locale = DEFAULT_LOCALE }
             {t('for the printing shown')} (<a href="https://creativecommons.org/licenses/by/4.0/" className="underline underline-offset-2 hover:text-accent">CC BY 4.0</a>). {t('Where a tile names nobody, ISFDB does not credit that printing, or credits several artists.')}
           </p>
         )}
+        {/* Designer credits (2026-12-05): named by a collectors' guide to the series, each checked against the edition's ISBN. */}
+        {c.coverCredits === 'designer' && (
+          <p className="mt-10 max-w-2xl text-xs text-ink-3">
+            {t('Cover designers as named by the collectors’ guide at')}{' '}
+            <a href="https://beautifulbooks.info/virago-designer-collection/" className="underline underline-offset-2 hover:text-accent">beautifulbooks.info</a>{' '}
+            {t('for the edition shown. Where a tile names nobody, the guide names nobody for it, or the sources disagree.')}
+          </p>
+        )}
         {c.coverCredits === 'artwork' && (
           <p className="mt-10 max-w-2xl text-xs text-ink-3">
             {t('The paintings are named as the books credit them on the back cover, for the printing shown, read from scans at the Internet Archive or from collectors quoting their own copies. Where a tile names nothing, no such credit was found — the picture is not therefore anonymous.')}

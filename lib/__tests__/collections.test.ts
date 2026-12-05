@@ -42,6 +42,12 @@ describe('parseCollections', () => {
     expect(merged).toMatchObject({ title: 'Edited', setSize: 3 });
   });
 
+  it('shows a cover designer on a wall that credits designers, and not elsewhere (2026-12-05)', () => {
+    const works = [{ id: 'OL1W', title: 'Rebecca', author: 'Daphne du Maurier', coverId: 'ol:5', coverArtists: ['Neisha Crosland'], coverArtSource: 'https://beautifulbooks.info/virago-designer-collection/' }];
+    expect(parseCollections([record({ works, coverCredits: 'designer' })], { includeDrafts: false })[0].works[0].coverArtists).toEqual(['Neisha Crosland']);
+    expect(parseCollections([record({ works })], { includeDrafts: false })[0].works[0].coverArtists).toBeUndefined();
+  });
+
   it('shows a credited artwork only on a wall that credits artworks', () => {
     const works = [{ id: 'OL1W', title: 'Family History', author: 'V. Sackville-West', coverId: 'ol:5', coverArt: 'The Opera Cloak by William Strang' }];
     expect(parseCollections([record({ works, coverCredits: 'artwork' })], { includeDrafts: false })[0].works[0].coverArt).toBe('The Opera Cloak by William Strang');
