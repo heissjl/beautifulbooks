@@ -10,7 +10,7 @@
  * though /img already refuses it. The commands are printed, not run: they act
  * on production and are Julian's to start.
  */
-import { readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parseHiddenCovers, type HiddenCover } from '../lib/hiddencovers';
 import { COVER_ORIGIN, coverPathSegment } from '../lib/coverurl';
@@ -32,6 +32,19 @@ if (data.covers.some(c => c.id === id)) {
   data.covers.push(entry);
   writeFileSync(file, `${JSON.stringify(data, null, 2)}\n`);
   console.log(`Added ${id} to data/hidden-covers.json.`);
+}
+
+// The game's starter set (6.82a) serves its pictures as files, which ask no list:
+// the file goes with the takedown, and so does its line in the set.
+const startersFile = join(__dirname, '..', 'data', 'versus-starters.json');
+const starters = JSON.parse(readFileSync(startersFile, 'utf8')) as { covers: { id: string; src: string }[] };
+const starter = starters.covers.find(c => c.id === id);
+if (starter) {
+  const picture = join(__dirname, '..', 'public', starter.src);
+  if (existsSync(picture)) rmSync(picture);
+  starters.covers = starters.covers.filter(c => c.id !== id);
+  writeFileSync(startersFile, `${JSON.stringify(starters, null, 1)}\n`);
+  console.log(`Removed ${id} from the game's starter set (${starter.src}).`);
 }
 
 console.log('\nThen: commit, push to main (a deploy), and empty the optimizer cache:\n');

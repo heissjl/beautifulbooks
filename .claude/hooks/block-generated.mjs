@@ -18,6 +18,8 @@ const GENERATED = [
   ['data/suggest-works.json', 'npx tsx scripts/build-suggest-works.ts'],
   ['data/decade-pages.json', 'npx tsx scripts/find-decade-pages.ts'],
   ['public/loading/', 'npx tsx scripts/build-loading-assets.ts'],
+  ['data/versus-starters.json', 'npx tsx scripts/build-versus-starters.ts'],
+  ['public/versus-start/', 'npx tsx scripts/build-versus-starters.ts'],
 ];
 
 let raw = '';

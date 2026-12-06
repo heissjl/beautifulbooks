@@ -10,13 +10,14 @@ import SiteHeader from '@/components/SiteHeader';
 import BackLink from '@/components/BackLink';
 import { collectionsOfWork } from '@/lib/collections-live';
 import { indexSignatures } from '@/lib/coverindex';
-import { decadeLine, groupByDecade, worthAPage } from '@/lib/decades';
+import { decadeLine, groupByDecade, printingOf, worthAPage } from '@/lib/decades';
 import { authorLine, SITE_URL } from '@/lib/seo';
 import { getWorkDetail, isWorkId, MAX_EDITIONS_SCANNED } from '@/lib/work';
 import { foldDuplicateCovers } from '@/lib/works';
 import { DEFAULT_LOCALE, type Locale } from '@/lib/i18n/locale';
 import { translator } from '@/lib/i18n/server';
 import { measure } from '@/app/api/measure';
+import { coverHref } from '@/lib/coverlink';
 
 /**
  * One book through the decades (ROADMAP 5.4a, PLAN-5 §3).
@@ -153,6 +154,20 @@ export default async function Page({ params, locale = DEFAULT_LOCALE }: PageProp
     phone — enough that the top of the page is there on arrival, few enough
     that nothing is fetched for a reader who never scrolls.
   */
+  /*
+    The tile's alt text (ROADMAP 6.107 Teil C): the page is indexed and ranks,
+    so its images are the likeliest to reach an image search, and an empty alt
+    also left each link without a name. Publisher and year as the records
+    give them (`printingOf`), nothing guessed.
+  */
+  const altOf = (cover: (typeof decades.undated)[number]): string => {
+    const { year, publisher } = printingOf(cover, editions);
+    const parts = { title: work.title, year: year ? String(year) : '', publisher: publisher ?? '' };
+    if (publisher && year) return t('{title} book cover, {publisher}, {year}', parts);
+    if (year) return t('{title} book cover, {year}', parts);
+    if (publisher) return t('{title} book cover, {publisher}', parts);
+    return t('{title} book cover', parts);
+  };
   const eagerIds = new Set(
     decades.groups.flatMap(g => g.covers).slice(0, EAGER_TILES).map(c => c.id),
   );
@@ -186,9 +201,9 @@ export default async function Page({ params, locale = DEFAULT_LOCALE }: PageProp
                   const eager = eagerIds.has(cover.id);
                   return (
                     <li key={cover.id}>
-                      <Link href={`/book/${id}?cover=${encodeURIComponent(cover.id)}`} className="group block">
+                      <Link href={coverHref(id, cover.id)} className="group block">
                         <div className="cover-shadow relative aspect-[2/3] overflow-hidden rounded-card bg-surface-2 transition-transform duration-300 group-hover:-translate-y-1">
-                          <CoverImage src={cover.urlSmall ?? cover.url} alt="" sizes="(max-width: 640px) 30vw, 15vw" priority={eager} />
+                          <CoverImage src={cover.urlSmall ?? cover.url} alt={altOf(cover)} sizes="(max-width: 640px) 30vw, 15vw" priority={eager} />
                         </div>
                       </Link>
                     </li>
@@ -207,9 +222,9 @@ export default async function Page({ params, locale = DEFAULT_LOCALE }: PageProp
               <ul className="mt-4 grid grid-cols-3 gap-3 sm:grid-cols-6 sm:gap-4">
                 {decades.undated.map(cover => (
                   <li key={cover.id}>
-                    <Link href={`/book/${id}?cover=${encodeURIComponent(cover.id)}`} className="group block">
+                    <Link href={coverHref(id, cover.id)} className="group block">
                       <div className="cover-shadow relative aspect-[2/3] overflow-hidden rounded-card bg-surface-2 transition-transform duration-300 group-hover:-translate-y-1">
-                        <CoverImage src={cover.urlSmall ?? cover.url} alt="" sizes="(max-width: 640px) 30vw, 15vw" />
+                        <CoverImage src={cover.urlSmall ?? cover.url} alt={altOf(cover)} sizes="(max-width: 640px) 30vw, 15vw" />
                       </div>
                     </Link>
                   </li>

@@ -82,14 +82,17 @@ export function authorLine(authors: readonly string[]): string {
 }
 
 /**
- * "The covers of Nineteen Eighty-Four by George Orwell".
+ * "Nineteen Eighty-Four by George Orwell — book covers by language and year".
  *
- * The layout appends " · " and the site's name, so this stays a noun phrase and
- * carries the two words a searcher actually types: the title and the author.
+ * The title leads because the query does: 29 of 34 searches in the first
+ * Search Console reading were "<title> (book) cover(s)" (ROADMAP 6.107 Teil C,
+ * PLAN § 0), and "book covers" stands in it word for word. Julian chose this
+ * form on 2026-12-04, with the author and without a count. The layout appends
+ * " · " and the site's name.
  */
 export function workPageTitle(work: Pick<Work, 'title' | 'authors'>): string {
   const author = authorLine(work.authors);
-  return author ? `The covers of ${work.title} by ${author}` : `The covers of ${work.title}`;
+  return `${work.title}${author ? ` by ${author}` : ''} — book covers by language and year`;
 }
 
 /**

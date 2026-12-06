@@ -434,6 +434,34 @@ describe('readyPairs (pairs handed out with the page)', () => {
       expect(verifyPair(secret, p.pool, p.a.id, p.b.id, p.token, 1_700_000_000_000)).toBe(true);
     }
   });
+
+  const many: VersusPool = {
+    ...pool,
+    covers: Array.from({ length: 40 }, (_, i) => ({ id: `ol:${i + 1}`, workId: `OL${i + 1}W`, title: `Book ${i + 1}`, author: 'A' })),
+  };
+  const starters = Array.from({ length: 10 }, (_, i) => `ol:${i + 1}`);
+
+  it('draws them from the starter set when it can fill them (6.82a), and counts the whole pool', () => {
+    for (let seed = 1; seed <= 20; seed++) {
+      const pairs = readyPairs(secret, 3, { pool: many, starters, random: rng(seed), store: 'memory' });
+      expect(pairs).toHaveLength(3);
+      for (const p of pairs) {
+        expect(starters).toContain(p.a.id);
+        expect(starters).toContain(p.b.id);
+        expect(p.covers).toBe(40);
+      }
+    }
+  });
+
+  it('falls back to the whole pool when too few starters are still in play', () => {
+    const seen = new Set<string>();
+    for (let seed = 1; seed <= 20; seed++) {
+      for (const p of readyPairs(secret, 3, { pool: many, starters: starters.slice(0, 6), random: rng(seed), store: 'memory' })) {
+        seen.add(p.a.id).add(p.b.id);
+      }
+    }
+    expect([...seen].some(id => !starters.includes(id))).toBe(true);
+  });
 });
 
 

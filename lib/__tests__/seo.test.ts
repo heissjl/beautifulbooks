@@ -26,8 +26,8 @@ describe('authorLine', () => {
 
 describe('workPageTitle', () => {
   it('carries title and author, and claims nothing about completeness', () => {
-    expect(workPageTitle(ORWELL)).toBe('The covers of Nineteen Eighty-Four by George Orwell');
-    expect(workPageTitle({ title: 'Beowulf', authors: [] })).toBe('The covers of Beowulf');
+    expect(workPageTitle(ORWELL)).toBe('Nineteen Eighty-Four by George Orwell — book covers by language and year');
+    expect(workPageTitle({ title: 'Beowulf', authors: [] })).toBe('Beowulf — book covers by language and year');
     expect(workPageTitle(ORWELL)).not.toMatch(/\ball\b|\bevery\b|complete/i);
   });
 });

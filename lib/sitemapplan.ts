@@ -16,7 +16,34 @@
  * sitemap just no longer pushes them. `lastmod` is the newest `addedAt` of a
  * collection's picks — the day it last grew — never the build's clock.
  */
+import { coverPathSegment } from './coverurl';
 export const DECADE_MIN_COVERS = 60;
+
+/** Google reads at most this many images per address in a sitemap. */
+export const MAX_SITEMAP_IMAGES = 1000;
+
+/**
+ * The address of a cover as the site serves it, for the image sitemap
+ * (ROADMAP 6.107 Teil C): the collection's own file where it has one, else our
+ * image route for the catalogue's cover (`/img/M/<id>`, what the tiles show),
+ * never Open Library's host. Null for an id the route cannot serve.
+ */
+export function sitemapImage(siteUrl: string, cover: { coverId?: string; image?: string }): string | null {
+  if (cover.image) return cover.image.startsWith('/') ? `${siteUrl}${cover.image}` : null;
+  if (!cover.coverId || !/^(ol|gb):./.test(cover.coverId)) return null;
+  return `${siteUrl}/img/M/${coverPathSegment(cover.coverId)}`;
+}
+
+/** Unique, servable, at most MAX_SITEMAP_IMAGES. */
+export function sitemapImages(siteUrl: string, covers: ReadonlyArray<{ coverId?: string; image?: string }>): string[] {
+  const out = new Set<string>();
+  for (const c of covers) {
+    if (out.size >= MAX_SITEMAP_IMAGES) break;
+    const url = sitemapImage(siteUrl, c);
+    if (url) out.add(url);
+  }
+  return [...out];
+}
 
 export interface PickDates { slug: string; addedAt: Array<string | undefined> }
 export interface DecadePage { id: string; coverCount: number }
