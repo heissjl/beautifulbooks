@@ -7713,3 +7713,24 @@ Julian: „ich will auch noch mit einem größeren format in pinterest spielen. 
 ## 2026-12-06 abends — die vier 5 × 4-Pins vorgezogen (ROADMAP 5.5)
 
 Julian: „ziehe die zum posten in pinterest vor, dann sehen wir, ob sie klicks bringen“. Die vier Formattests stehen auf `ja` und vorn in der Warteschlange: Fischer Bücherei 10.12. 09:00 (gleich eingeplant, ein Platz war frei — *The Handmaid's Tale* ist erschienen), Folio 10.12. 12:00, Rowohlt 10.12. 19:00, Deutscher Buchpreis 11.12. 09:00; die übrigen Ja-Pins rücken je um vier Plätze nach. Die drei offenen kommen mit dem täglichen Auffüllen dran. **Messen:** nach 7 Tagen Impressions, Saves und ausgehende Klicks je Pin gegen die 3 × 3-Wände. **Analytik:** nicht betroffen.
+
+## 2026-10-28 · Open Library: Cover für Arno Schmidt, *Aus julianischen Tagen* (Fischer Taschenbuch 1979)
+
+*Nachgetragen am 2026-12-06 aus dem Branch `claude/versus-schmidt`, der nie nach `main` kam.*
+
+Julian, mit zwei Fotos seines Exemplars (Vorderseite, Impressum: „Fischer Taschenbuch Verlag, Oktober 1979 … Umschlagentwurf Jan Buchholz/Reni Hinsch … 780-ISBN-3-596-21926-4“): „Can you use the chrome extension to add this book edition and cover to open library?“
+
+- **Die Ausgabe gab es schon:** OL4219915M (Werk OL2298782W, Autor OL303028A), Fischer Taschenbuch Verlag 1979, ISBN-10 3596219264, 256 S., aus MARC-Sätzen (LoC, Harvard). ISBN und Jahr passen zum Impressum, also nichts angelegt.
+- **Ihr bisheriges „Cover“ 4376208** war ein Google-Scan von 2008, 128 × 226, und zeigt die Impressumsseite, nicht den Umschlag. Es steht jetzt an zweiter Stelle.
+- **Hochgeladen:** Julians Foto, mit `lab/collections/straighten.py` entzerrt (Ecken 289,262 · 1142,259 · 1150,1734 · 280,1730, Verhältnis 1,70), als **Cover 15269126** (870 × 1479) auf OL4219915M, in Julians Chrome unter seinem Konto. Geprüft über `/books/OL4219915M.json`: `covers` [15269126, 4376208]. Die Datei liegt git-ignoriert unter `lab/collections/for-openlibrary/einzeln/OL4219915M-3596219264.jpg`.
+- **Der zweite Datensatz ist eine andere Ausgabe, keine Dublette:** OL30622539M, ISBN 3596291143, Amazon-Import, „Jan 01, 1979“, Cover 10478682. Er zeigt denselben Umschlag, aber mit dem Schriftzug „Fischer“ über den Fischen, also ein späterer Druck unter neuer ISBN; das Datum ist vermutlich das der Erstausgabe, nicht des Drucks (nicht geprüft). **Doppelt sind Werk und Autor:** er hängt an einem eigenen Werk OL22579566W und an einem leeren Autor OL673555A („Arno Schmidt“ ohne Daten und Kennungen) statt an OL2298782W und OL303028A (1914–1979, VIAF, Wikidata). Zusammenführen ginge über einen Merge-Antrag, den Bibliothekare entscheiden; noch nicht gestellt.
+
+**Ins Coverspiel** wollte Julian es am selben Tag („fuege das cover zum coverspiel hinzu“); der Branch dafür blieb liegen, siehe 2026-12-06.
+
+## 2026-12-06 — das erste einzeln gewählte Cover im Coverspiel: Arno Schmidt (ROADMAP 5.8a)
+
+Julian, beim Aufräumen der Worktrees: „welche cover sind das noch. lass uns dan in einem neuen thread zuende machen“. Der Branch `claude/versus-schmidt` (Commit 3ba1d0a6, 2026-10-28) trug **genau ein Cover**: ol:15269126, *Aus julianischen Tagen* (Eintrag 2026-10-28 oben). Der Vorrat ist seither gewachsen (zwölf Reihen, `EXCLUDED` im Skript), ein Cherry-Pick hätte `versus-pool.json` vom Oktober zurückgebracht. Darum auf das heutige `main` übertragen: **`data/versus-picks.json`** (einzeln gewählte Cover mit Werk, Titel, Autor und Grund) und der Teil von `scripts/add-collection-covers-to-pool.ts`, der sie liest — durch dieselben Prüfungen wie ein Sammlungscover (scharf genug, kein Umschlag, den der Vorrat für das Werk schon hat), jeder Lauf nimmt sie, mit `--keep-earlier` reicht ein neuer Eintrag ohne `--add`; neu gegenüber Oktober: ein Pick in `EXCLUDED` wird nie aufgenommen.
+
+**Gemessen ohne Netz:** weder die Mac-VM noch die Cloud erreichten `covers.openlibrary.org` (umgang §11). Maß und Signatur des Bilds kamen aus dem Lauf vom 2026-10-28 (Branch-Commit: 294 × 500, Weiß 0,015, Gelb 0,005, Unschärfe 0,162; Signatur `4b1d1c13170f071d`/110); `measureCover` und `signature()` (Hash, Sättigung, Farbtöne) sind seitdem unverändert, eine Cover-Id ändert ihr Bild nicht. In die Caches eingetragen, dann `--keep-earlier`: ein Kandidat, keiner ausgeschieden, kein Bild geladen, **5.543 → 5.544 Cover**; das Werk OL2298782W hatte im Vorrat noch kein Cover. Der Name bleibt `mix-2000-paperwhite-collections`, alle Stimmen zählen weiter; die Rangliste wird einmal neu gezählt.
+
+Tests grün (200 Dateien, 1.885 Tests), `tsc` ohne Befund, `next build` durch; `check-prerender` danach rot, weil die Cloud Open Library nicht erreicht (0 von 18 Buchseiten mit Katalogdaten) — kein Befund über diese Änderung. **Analytik:** der Vorrat wächst um eins; Stimmen, `/go/` und Gespeichertes unverändert.

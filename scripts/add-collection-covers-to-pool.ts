@@ -44,6 +44,13 @@
  * collection Julian has edited online since the last full run keeps the covers
  * the pool holds, votes and all, until a run without this switch.
  *
+ * **Hand-picked covers** come from `data/versus-picks.json` (2026-10-28,
+ * Julian: „fuege das cover zum coverspiel hinzu", for his own photo of Arno
+ * Schmidt's *Aus julianischen Tagen*): a cover no collection holds, chosen by
+ * eye, with the same gates as a collection cover. Every run takes them, so a
+ * full run does not lose them; with `--keep-earlier` a new pick alone is
+ * reason enough to run, without `--add`. A pick in `EXCLUDED` is never added.
+ *
  * **The signatures are cached** in `data/cover-signatures.json` (2026-10-06),
  * for every cover outside `data/cover-index.json` — the collection covers. The
  * measures were cached since the first run; the signature was not, so each run
@@ -63,6 +70,8 @@ const POOL_FILE = join(ROOT, 'data', 'versus-pool.json');
 const MEASURES_FILE = join(ROOT, 'data', 'cover-measures.json');
 /** Design signatures of covers the index does not hold, so a run need not fetch their images again. */
 const SIGS_FILE = join(ROOT, 'data', 'cover-signatures.json');
+/** Covers chosen one by one, outside every collection. */
+const PICKS_FILE = join(ROOT, 'data', 'versus-picks.json');
 const SUFFIX = '-collections';
 /** Left out on Julian's word: author portraits, edition suhrkamp, the Library of America („national library"), and since 2026-09-30 the Suhrkamp BasisBibliothek („entferne die suhrkamp basisbibliothek aus dem spiel"). */
 const LEFT_OUT = ['suhrkamp-taschenbuch-author-portraits', 'edition-suhrkamp', 'library-of-america', 'suhrkamp-basisbibliothek', 'rowohlts-monographien'];
@@ -114,7 +123,10 @@ const candidates: PoolCover[] = [];
 const seen = new Set<string>();
 const ADD = (process.argv.find(a => a.startsWith('--add='))?.slice('--add='.length) ?? '').split(',').filter(Boolean);
 const earlierFrom = pool.collections?.from;
-if (KEEP && ADD.length === 0 && dropped.length === 0) throw new Error('--keep-earlier needs --add=<slug,…>: without it there is nothing to look at, and no cover of EXCLUDED is in the pool.');
+const picks = existsSync(PICKS_FILE) ? (JSON.parse(readFileSync(PICKS_FILE, 'utf8')) as { picks: (PoolCover & { why: string })[] }).picks : [];
+for (const p of picks) if (!/^ol:\d+$/.test(p.id) || !/^OL\d+W$/.test(p.workId)) throw new Error(`versus-picks.json: ${p.id} on ${p.workId} is not an Open Library cover on a work.`);
+const newPicks = picks.filter(p => !inPool.has(p.id) && !excludedIds.has(p.id));
+if (KEEP && ADD.length === 0 && dropped.length === 0 && newPicks.length === 0) throw new Error('--keep-earlier needs --add=<slug,…> or a new cover in data/versus-picks.json: without either there is nothing to look at, and no cover of EXCLUDED is in the pool.');
 const wanted = KEEP ? new Set(ADD) : earlierFrom ? new Set([...earlierFrom, ...ADD]) : null;
 const from = records.filter(r => (wanted ? wanted.has(r.slug) : !LEFT_OUT.includes(r.slug)) && !LEFT_OUT.includes(r.slug));
 for (const slug of ADD) if (!from.some(r => r.slug === slug)) throw new Error(`--add names ${slug}, which is not a collection of this file (or stands in LEFT_OUT).`);
@@ -127,6 +139,12 @@ for (const r of from) {
     seen.add(id);
     candidates.push({ id, workId: w.coverWork ?? w.id, title: w.title, author: w.author, ...(local ? { image: w.image } : {}) });
   }
+}
+
+for (const p of newPicks) {
+  if (seen.has(p.id)) continue;
+  seen.add(p.id);
+  candidates.push({ id: p.id, workId: p.workId, title: p.title, author: p.author });
 }
 
 let fetched = 0;

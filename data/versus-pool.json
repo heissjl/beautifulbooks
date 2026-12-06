@@ -1,6 +1,6 @@
 {
  "name": "mix-2000-paperwhite-collections",
- "builtAt": "2026-12-05",
+ "builtAt": "2026-12-06",
  "indexBuiltAt": "2026-09-26",
  "inherits": [
   "mix-200-paperwhite",
@@ -34101,10 +34101,16 @@
    "workId": "OL28849946W",
    "title": "Impossible Object",
    "author": "Nicholas Mosley"
+  },
+  {
+   "id": "ol:15269126",
+   "workId": "OL2298782W",
+   "title": "Aus julianischen Tagen",
+   "author": "Arno Schmidt"
   }
  ],
  "collections": {
-  "addedAt": "2026-12-05",
+  "addedAt": "2026-12-06",
   "from": [
    "feminist-press",
    "sf-masterworks",
@@ -37715,7 +37721,8 @@
    "ol:15286501",
    "ol:15286502",
    "ol:15286504",
-   "ol:15286505"
+   "ol:15286505",
+   "ol:15269126"
   ]
  }
 }
