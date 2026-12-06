@@ -7611,3 +7611,33 @@ Julian: „die ladezeit des ersten sets im cover game. das dachte ich hätte ich
 **Geprüft gegen `next dev`:** im HTML zwei `img` und zwei `preload` auf `/versus-start/…`; beide Cover vollständig nach **397 ms** (390 × 844) und **235 ms** (1280 × 800) ab dem Aufruf, jedes Bild **einmal** angefragt, Paare 2 und 3 laden danach aus dem Set; Seitenbreite 390 = 390, Kacheln 173 × 260 px und 348 × 522 px; drei Stimmen auf Startpaare mit 200 angenommen, ab Paar 4 kommen die Cover wieder über `/img` (lokal 502, weil der Container archive.org nicht erreicht — das Spiel überspringt sie, wie gebaut). Tests 1.842 grün (neu: `starters.test.ts`, zwei `readyPairs`-Tests), `tsc` und ESLint ohne Befund. `npm run build` kompiliert; die Nachprüfung `check-prerender` danach scheitert hier, weil der Container Open Library nicht erreicht (0 von 18 Buchseiten mit Katalogdaten), nicht wegen dieser Änderung. **In Produktion noch nicht gemessen** — erst nach dem Deploy, einmal.
 
 **Vor dem Deploy (`/publish`, Julian: „ja, publish“).** `origin/main` eingemergt (bringt Next 16.4.6), `docs/history.md` beide Enden behalten. `/code-review` (mittel) fand zwei wichtige Punkte, beide behoben: (1) ein Bild des ersten Paars, das vor der Hydrierung scheitert, feuerte sein `error`, bevor React zuhörte — eine Callback-Ref prüft nach dem Einhängen `complete && naturalWidth === 0` und überspringt das Paar; (2) ein zurückgezogenes Cover (2.18k) blieb als Datei unter `/versus-start/` erreichbar — `scripts/hide-cover.ts` löscht jetzt Datei und Zeile des Startsets, und ein Test in `hiddencovers.test.ts` verlangt, dass kein verstecktes Cover im Set steht und jede Zeile ihre Datei hat. Das Skript schreibt das Set jetzt daneben und tauscht es erst, wenn es vollständig ist, prüft die geholten Maße erneut und pausiert nach jeder echten Anfrage. Notiert statt geändert: die ersten drei Stimmen jeder Sitzung fallen auf die Startcover (ROADMAP 6.82a); die Rangliste zeigt ein Startcover unter `/img`, also unter einer zweiten Adresse. Tests 1.860 grün, `tsc`, ESLint, `next build` grün (ohne `check-prerender`, das hier kein Open Library erreicht; Vercels Build prüft es). Lokal neu gemessen: beide Cover nach 357 ms (390 × 844) und 298 ms (1280 × 800).
+
+## 2026-12-06 — Die „elf Anfragen“ je Buchseite sind vier, die 404 sind Cache-Fehltreffer (ROADMAP 2.18s, Schritt 3)
+
+Julian, 2026-12-06, zum Plan „kalte Buchseite messen, den 404 nachgehen“: „ok“. Gelesen mit der Vercel-Metrik `vercel.external_api_request.count` (Gruppen `origin_route`, `http_status`, **`fetch_type`**); an der Produktion nichts abgefragt.
+
+**Die 404 kamen nie von Open Library.** Die Metrik zählt jeden Fetch dreimal, je nach `fetch_type`: das Nachsehen im Daten-Cache (`cache-get`), die Anfrage an den Ursprung (`origin`) und das Ablegen (`cache-set`). Ein Fehltreffer im Cache steht dort als **404 `cache-get`**.
+
+| `/book/[id]` → openlibrary.org, 2026-11-04 | `fetch_type` | Anzahl |
+|---|---|---|
+| 404 | cache-get (nicht im Cache) | 25.167 |
+| 200 | cache-get (Treffer) | 1.436 |
+| 200 | origin | 24.026 |
+| 200 | cache-set | 24.026 |
+| -1 (keine Antwort, Zeitlimit) | origin | 1.967 |
+| 429 / 503 | origin | 5 / 1 |
+
+Wirklich an Open Library gingen also **26.000** Anfragen, nicht 76.628. Bei 6.873 gerenderten Seiten (`vercel.request.count`, `route eq '/book/[id]'`: 6.744 MISS mit 200, 129 MISS mit 404, dazu 18.714 HIT) sind das **3,8 Anfragen je kalter Seite**. Die Cache-Treffer (1.436) sind wenige, weil der Scraper fast nur verschiedene Werke abrief. Über 2026-11-01 bis 12-05 dasselbe Bild: 70.394 „404“ neben 188.473 „200“, die 404 hören mit dem Scraper nicht auf, weil jeder kalte Fetch einen Fehltreffer mitzählt.
+
+**Lokal nachgemessen**, Produktions-Build (`next build` + `next start`), Open Library durch eine vorgeschaltete Attrappe aus den Fixtures ersetzt (der Container erreicht openlibrary.org nicht: Proxy 403). Die Attrappe sitzt unter Nexts Fetch-Patch, zählt also nur, was die Maschine verlassen hätte:
+
+| Abruf | Status | Anfragen an Open Library |
+|---|---|---|
+| `/book/OL1168083W` kalt | 200, MISS | 4: Werk-Suche `key:/works/…`, Ausgaben Seite 0, Geschwister-Suche, Werk-Datensatz (Klappentext-Ersatz) |
+| derselbe noch einmal | 200, HIT | 0 |
+| `/book/OL9999999W` (unbekannt) kalt | 404, MISS | 3: Werk-Suche (leer), zweimal `works/…json` 404 |
+| derselbe noch einmal | 404, HIT | 0 |
+
+**Tote Ids sind kein Hebel:** 129 Seiten mit 404 am 4.11., und Next legt die 404-Seite selbst als ISR-Seite ab. Dass Nexts Daten-Cache nur 200 speichert (`patch-fetch.js`: `res.status === 200`), stimmt, kostet aber je toter Id einmal zwei Anfragen.
+
+**Der echte Hebel:** von den vier Anfragen einer kalten Seite braucht der Server-Render nur zwei. `generateMetadata`, das JSON-LD und die 404-Prüfung lesen Werk, Titel, Autoren, Ausgabenzahl und Cover; die **Geschwister-Suche** (`siblings`) und der **Werk-Datensatz** (Klappentext, `getWorkDescription`) gehen in `loadWork` (`app/book/[id]/page.tsx`) nur mit, weil `getWorkPage` sie auf Seite 0 standardmäßig holt. Für einen Leser verschiebt sich die Anfrage nur in den `/api/works`-Aufruf des Browsers (gleicher Daten-Cache); ein Bot ohne JavaScript spart sie. Am 4.11. wären das rund 12.000 der 26.000 Anfragen gewesen. Noch nicht geändert — Schritt 3 wartet auf Julian.
