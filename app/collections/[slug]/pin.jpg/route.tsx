@@ -19,7 +19,8 @@ import { parsePinFirst, parsePinWithout } from '@/lib/pins';
  * attribution (PLAN-5.6c §9), and the line under the covers is that
  * attribution for the printings the file knows the artist of.
  *
- * `?without=` leaves covers out by key and `?first=` puts covers first, as on a work's pin.
+ * `?without=` leaves covers out by key and `?first=` puts covers first, as on a work's pin. `?grid=5x4`
+ * draws twenty covers, five by four (2026-12-06).
  */
 export const maxDuration = 30;
 
@@ -52,5 +53,6 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
     without: parsePinWithout(request.nextUrl.searchParams.get('without')),
     first: parsePinFirst(request.nextUrl.searchParams.get('first')),
     evenLight: request.nextUrl.searchParams.get('even') === '1',
+    large: request.nextUrl.searchParams.get('grid') === '5x4',
   });
 }

@@ -19,7 +19,16 @@ export interface Rect { x: number; y: number; width: number; height: number }
 
 export const PIN_SIZE = { width: 1000, height: 1500 } as const;
 
-export type PinCount = 6 | 9;
+/**
+ * 9 (3 × 3) and 6 (3 × 2) as above; 20 is the large wall (5 × 4, Julian 2026-12-06: „4 reihen a 5 bücher“), asked for
+ * with `?grid=5x4` on a collection's pin — the same canvas, smaller tiles.
+ */
+export type PinCount = 6 | 9 | 20;
+
+/** Columns for a count: five for the large wall, three otherwise. */
+export function pinColumns(count: PinCount): number {
+  return count === 20 ? 5 : 3;
+}
 
 export interface PinLayout {
   width: number;
@@ -106,7 +115,7 @@ export function pinLayout(count: PinCount = 9, { credits = false, creditLines: l
   const { width, height } = PIN_SIZE;
   const head = TOP + Math.round(titleLines * TYPE.title * TITLE_LEADING) + UNDER_TITLE;
   const foot = FOOT + (credits ? CREDITS_ROOM + (Math.min(Math.max(lines, 1), PIN_CREDIT_LINES_MAX) - 1) * CREDITS_LINE : 0);
-  const cols = 3;
+  const cols = pinColumns(count);
   const rows = count / cols;
   const band = height - head - foot;
   const byHeight = Math.floor((band - (rows - 1) * GAP) / rows);
@@ -150,6 +159,7 @@ export function pinTitleSize(title: string, max: number = TYPE.title): number {
 }
 
 /** How many covers a pin draws from what loaded: nine, six, or none worth a pin. */
-export function pinCount(loaded: number): PinCount | 0 {
+export function pinCount(loaded: number, large = false): PinCount | 0 {
+  if (large && loaded >= 20) return 20;
   return loaded >= 9 ? 9 : loaded >= 6 ? 6 : 0;
 }

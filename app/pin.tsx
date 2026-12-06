@@ -52,6 +52,8 @@ const BUDGET_MS = 16000;
 const CANDIDATES = 15;
 /** A work's pin drops repeated pictures, so it asks for more: the route hands eighteen. */
 const DISTINCT_CANDIDATES = 18;
+/** The large wall (`?grid=5x4`, twenty tiles) asks for this many, so soft scans can stand back. */
+const LARGE_CANDIDATES = 28;
 
 const HELD = 'public, max-age=3600, s-maxage=86400';
 const HOLE = 'public, max-age=0, s-maxage=300';
@@ -79,6 +81,8 @@ export interface PinInput {
   distinctArtwork?: boolean;
   /** Covers left out by key (`pinCoverKey`, `?without=`): the next candidates take their places. */
   without?: ReadonlySet<string>;
+  /** Twenty covers, five by four (`?grid=5x4`), when the wall has them. */
+  large?: boolean;
   /** Tiles pulled towards one brightness (`?even=1`, lib/evenlight.ts); off unless asked for. */
   evenLight?: boolean;
   /** Covers moved to the front by key (`?first=`), in that order; the others keep theirs. */
@@ -106,8 +110,8 @@ export async function pinGround(seed: string, width: number, height: number, wor
 }
 
 /** The covers in the wall's order, each cut to its tile: every candidate asked at once (see `BUDGET_MS`), a credit staying with its cover. */
-async function loadTiles(covers: readonly PinCover[], want: number, tile: Rect, distinct: boolean, even = false): Promise<{ tiles: Tile[]; failed: number }> {
-  const asked = covers.slice(0, distinct ? DISTINCT_CANDIDATES : CANDIDATES);
+async function loadTiles(covers: readonly PinCover[], want: number, tile: Rect, distinct: boolean, even = false, candidates?: number): Promise<{ tiles: Tile[]; failed: number }> {
+  const asked = covers.slice(0, candidates ?? (distinct ? DISTINCT_CANDIDATES : CANDIDATES));
   const got = await Promise.all(asked.map(async (c): Promise<Tile | null> => {
     const [src] = await loadCovers([c.url], 1, BUDGET_MS);
     if (!src) return null;
@@ -170,18 +174,18 @@ export async function pinPicture(given: PinInput): Promise<Response> {
   const without = given.without ?? new Set<string>();
   const kept = without.size > 0 ? given.covers.filter(c => !without.has(pinCoverKey(c.url))) : given.covers;
   const input = { ...given, covers: orderPinCovers(kept, c => pinCoverKey(c.url), given.first ?? []) };
-  const wanted: PinCount = input.covers.length >= 9 ? 9 : 6;
+  const wanted: PinCount = input.large && input.covers.length >= 20 ? 20 : input.covers.length >= 9 ? 9 : 6;
   const titleSize = pinTitleSize(input.title);
   const titleLines = pinTitleLines(input.title, titleSize);
   const guess = pinCredits(input.covers.slice(0, wanted).map(c => c.credit), input.creditSource);
   const probe = pinLayout(wanted, { credits: guess.lines > 0, creditLines: guess.lines, titleLines });
-  const { tiles: loaded, failed } = await loadTiles(input.covers, wanted, probe.tiles[0], input.distinctArtwork === true, input.evenLight === true);
-  const count = pinCount(loaded.length);
+  const { tiles: loaded, failed } = await loadTiles(input.covers, wanted, probe.tiles[0], input.distinctArtwork === true, input.evenLight === true, wanted === 20 ? LARGE_CANDIDATES : undefined);
+  const count = pinCount(loaded.length, wanted === 20);
   const { text: credits, lines: creditLines } = pinCredits(loaded.map(t => t.credit), input.creditSource);
   // Fewer than six: the six-layout with what came, and a short hold.
   const L = pinLayout(count || 6, { credits: credits !== '', creditLines, titleLines });
   // Every tile filled — or the wall itself has fewer than nine and six came.
-  const whole = loaded.length >= 9 || (loaded.length >= 6 && (input.covers.length < 9 || (input.distinctArtwork === true && failed === 0)));
+  const whole = (wanted === 20 ? loaded.length >= 20 : loaded.length >= 9) || (loaded.length >= 6 && (input.covers.length < 9 || (input.distinctArtwork === true && failed === 0)));
   const tiles = loaded.slice(0, count || 6);
   const field = await pinGround(input.seed, L.width, L.height, [L.head, L.foot]);
 

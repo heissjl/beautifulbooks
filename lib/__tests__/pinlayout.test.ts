@@ -123,3 +123,26 @@ describe('the credits on a pin picture name every artist of the covers shown (Ju
     expect(c.text.length).toBeLessThanOrEqual(PIN_CREDIT_CHARS * PIN_CREDIT_LINES_MAX);
   });
 });
+
+describe('the large wall, five by four (2026-12-06)', () => {
+  it('lays twenty tiles in five columns and four rows inside the canvas, smaller than the nine', () => {
+    const big = pinLayout(20, { credits: true, creditLines: 2, titleLines: 1 });
+    const nine = pinLayout(9, { credits: true, creditLines: 2, titleLines: 1 });
+    expect(big.tiles).toHaveLength(20);
+    expect(new Set(big.tiles.map(t => t.x)).size).toBe(5);
+    expect(new Set(big.tiles.map(t => t.y)).size).toBe(4);
+    expect(big.tiles[0].width).toBeLessThan(nine.tiles[0].width);
+    for (const t of big.tiles) {
+      expect(t.x).toBeGreaterThanOrEqual(0);
+      expect(t.x + t.width).toBeLessThanOrEqual(PIN_SIZE.width);
+      expect(t.y + t.height).toBeLessThanOrEqual(big.foot.y + 1);
+      expect(t.width * 3).toBe(t.height * 2);
+    }
+    for (let i = 0; i < big.tiles.length; i++) for (let j = i + 1; j < big.tiles.length; j++) expect(overlaps(big.tiles[i], big.tiles[j])).toBe(false);
+  });
+  it('counts twenty only when asked for and when twenty came', () => {
+    expect(pinCount(20, true)).toBe(20);
+    expect(pinCount(20)).toBe(9);
+    expect(pinCount(19, true)).toBe(9);
+  });
+});

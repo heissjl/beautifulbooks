@@ -69,7 +69,7 @@ async function probe(url: string): Promise<Probe> {
   const titleLines = res.headers.get('x-pin-title-lines') ?? '?';
   const compare = res.headers.get('x-pin-format') === 'compare';
   const C = compare ? compareLayoutSized(Number(res.headers.get('x-pin-title-size') ?? 60), titleLines === '1' ? 1 : 2) : null;
-  const L = C ?? pinLayout((covers >= 9 ? 9 : 6) as PinCount, { credits, creditLines, titleLines: titleLines === '1' ? 1 : 2 });
+  const L = C ?? pinLayout((covers >= 20 ? 20 : covers >= 9 ? 9 : 6) as PinCount, { credits, creditLines, titleLines: titleLines === '1' ? 1 : 2 });
   const { data, info } = await sharp(bytes).removeAlpha().raw().toBuffer({ resolveWithObject: true });
   const px = new Uint8Array(data.buffer, data.byteOffset, data.byteLength);
   const w = info.width;

@@ -1468,6 +1468,57 @@
       "remark": "anderes cover für platz 7 und 8",
       "remarkDone": "2026-12-05",
       "decided": "2026-12-05"
+    },
+    {
+      "id": "general-fischer-bucherei-5x4",
+      "kind": "wall",
+      "status": "ja",
+      "slot": "2027-01-01 12:00",
+      "board": "Vintage paperback covers",
+      "picture": "https://buyitscovers.com/collections/fischer-bucherei/pin.jpg?grid=5x4&even=1",
+      "title": "Vintage paperback covers – twenty from the Fischer Bücherei, 1950s and 60s",
+      "description": "179 paperback covers from the Fischer Bücherei, S. Fischer’s series from 1952 to about 1970, a different picture on each volume; here twenty of them, from Thornton Wilder and Kafka to Musil and Schopenhauer. On buyitscovers.com, each cover opens the other editions of that book, with publisher, year and ISBN.",
+      "link": "https://buyitscovers.com/collections/fischer-bucherei?via=pinterest",
+      "note": "Formattest 5 × 4 (Julian, 2026-12-06: „ich will auch noch mit einem größeren format in pinterest spielen. 4 reihen a 5 bücher … passe die helligkeit schon an“): 20 Cover auf demselben 1000 × 1500-Bild, `?grid=5x4&even=1`. Ehrlich: in Pinterests Feed (~236 px breit) wird jede Kachel nur ~45 px breit — das Bild liest sich dort als Muster, Titel sind erst beim Öffnen lesbar (beim 3 × 3 ~66 px). Ob das besser oder schlechter läuft, zeigt nur der Test. Sammlung live, noch kein Pin. Bild unter `next dev` gerechnet und angesehen: 20 verschiedene, bunte Cover (Wilder, Buck, Kafka, Broch, Zweig, Freud, Tennessee Williams, Thomas Mann, Traven, Augustinus, Schopenhauer …), keine leere oder unscharfe Kachel, kein Motiv doppelt, keine Künstlerzeile (die Sammlung führt hier keine Gestalter). Am lebendigsten der vier.",
+      "decided": "2026-12-06"
+    },
+    {
+      "id": "general-folio-gallimard-5x4",
+      "kind": "wall",
+      "status": "ja",
+      "slot": "2027-01-02 12:00",
+      "board": "Book cover design",
+      "picture": "https://buyitscovers.com/collections/folio-gallimard/pin.jpg?grid=5x4&even=1",
+      "title": "French book covers – twenty from Gallimard’s Folio, in Massin’s design",
+      "description": "96 book covers from Folio, Gallimard’s numbered paperback series launched in 1972 in Robert Massin’s design: a white cover, author and title in black Baskerville above a single picture; here twenty of them, from Malraux and Camus onward. On buyitscovers.com, each cover opens the other editions of that book, with publisher, year and ISBN.",
+      "link": "https://buyitscovers.com/collections/folio-gallimard?via=pinterest",
+      "note": "Formattest 5 × 4 (Julian, 2026-12-06: „ich will auch noch mit einem größeren format in pinterest spielen. 4 reihen a 5 bücher … passe die helligkeit schon an“): 20 Cover auf demselben 1000 × 1500-Bild, `?grid=5x4&even=1`. Ehrlich: in Pinterests Feed (~236 px breit) wird jede Kachel nur ~45 px breit — das Bild liest sich dort als Muster, Titel sind erst beim Öffnen lesbar (beim 3 × 3 ~66 px). Ob das besser oder schlechter läuft, zeigt nur der Test. Sammlung live, noch kein Pin. Bild unter `next dev` gerechnet und angesehen: 20 verschiedene weiße Folio-Cover mit je einem Bild (Malraux, Camus, Aragon, Hemingway, Montherlant, Céline, Gide, Claudel, Tolstoi, Breton …), keine leere oder unscharfe Kachel, kein Motiv doppelt; ruhig und einheitlich.",
+      "decided": "2026-12-06"
+    },
+    {
+      "id": "general-rowohlts-monographien-5x4",
+      "kind": "wall",
+      "status": "entwurf",
+      "slot": "2027-01-03 12:00",
+      "board": "Book cover design",
+      "picture": "https://buyitscovers.com/collections/rowohlts-monographien/pin.jpg?grid=5x4&even=1",
+      "title": "Book cover design – twenty Rowohlt Monographien, portraits in one colour",
+      "description": "154 book covers of Rowohlt’s Monographien, small paperback lives published from 1958: a portrait photograph tinted in one colour across the whole front, the name in a bar at the top; here twenty of them. On buyitscovers.com, each cover opens the other editions of that book, with publisher, year and ISBN.",
+      "link": "https://buyitscovers.com/collections/rowohlts-monographien?via=pinterest",
+      "note": "Formattest 5 × 4 (Julian, 2026-12-06: „ich will auch noch mit einem größeren format in pinterest spielen. 4 reihen a 5 bücher … passe die helligkeit schon an“): 20 Cover auf demselben 1000 × 1500-Bild, `?grid=5x4&even=1`. Ehrlich: in Pinterests Feed (~236 px breit) wird jede Kachel nur ~45 px breit — das Bild liest sich dort als Muster, Titel sind erst beim Öffnen lesbar (beim 3 × 3 ~66 px). Ob das besser oder schlechter läuft, zeigt nur der Test. Sammlung live, noch kein Pin. Bild unter `next dev` gerechnet und angesehen: 20 eingefärbte Porträts (Andersen, Brahms, Brecht, Gorki, Schiller, Hesse, Marx, Rimbaud, Camus, Sartre, Musil, Gide …), keine leere Kachel, kein Motiv doppelt; einige sehr dunkel trotz Angleichung (Grenze 1,45-fach). Die Namen oben sind klein und teils angeschnitten.",
+      "remark": "hier darauf achten, dass nur die mit der besten auflösung genommen werden"
+    },
+    {
+      "id": "general-deutscher-buchpreis-5x4",
+      "kind": "wall",
+      "status": "entwurf",
+      "slot": "2027-01-04 12:00",
+      "board": "German book covers",
+      "picture": "https://buyitscovers.com/collections/deutscher-buchpreis/pin.jpg?grid=5x4&even=1",
+      "title": "German book covers – twenty winners of the Deutscher Buchpreis",
+      "description": "21 German book covers, one for each winner of the Deutscher Buchpreis, the German Book Prize awarded each autumn since 2005, in year order, mostly the first German edition; here twenty of them, from Arno Geiger to Martina Hefter. On buyitscovers.com, each cover opens the other editions of that book, with publisher, year and ISBN.",
+      "link": "https://buyitscovers.com/collections/deutscher-buchpreis?via=pinterest",
+      "note": "Formattest 5 × 4 (Julian, 2026-12-06: „ich will auch noch mit einem größeren format in pinterest spielen. 4 reihen a 5 bücher … passe die helligkeit schon an“): 20 Cover auf demselben 1000 × 1500-Bild, `?grid=5x4&even=1`. Ehrlich: in Pinterests Feed (~236 px breit) wird jede Kachel nur ~45 px breit — das Bild liest sich dort als Muster, Titel sind erst beim Öffnen lesbar (beim 3 × 3 ~66 px). Ob das besser oder schlechter läuft, zeigt nur der Test. Sammlung live, noch kein Pin. Bild unter `next dev` gerechnet und angesehen: 20 der 21 Preisträger-Cover (Geiger bis Hefter), alle verschieden, keine leere oder unscharfe Kachel; zeitgenössische Umschläge, viel Schrift und Weiß, einige knallige (Hacker, Ruge, Strubel, Hefter). Live geprüft: die Sammlung steht auf /collections (Stand 2026-12-04)."
     }
   ]
 }
