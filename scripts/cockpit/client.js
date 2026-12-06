@@ -444,6 +444,12 @@
     return '<span class="pin-count small lvl-act">wartet auf Claude</span>';
   }
   // Saves the remark (and any text) and leaves the pin open: the remark is then a request to Claude.
+  /* Even brightness (Julian, 2026-12-06: „baue das als optionalen Button"): `even=1` in the picture address of a montage pin. */
+  function evenBtn(p) {
+    if (!/\/pin\.jpg(\?|$)/.test(p.picture)) return '';
+    const on = /[?&]even=1(&|$)/.test(p.picture);
+    return `<button class="btn ghost ${on ? 'on' : ''}" data-pin-act="even" data-pin="${esc(p.id)}" aria-pressed="${on}" title="zieht die Cover im Bild auf eine ähnliche Helligkeit; rechnet das Bild danach auf dem Dev-Server neu">Helligkeit angleichen${on ? ' ✓' : ''}</button>`;
+  }
   function backBtn(p) { return `<button class="btn ghost" data-pin-act="back" data-pin="${esc(p.id)}" ${pinValue(p, 'remark').trim() ? '' : 'disabled'} title="speichert die Anmerkung, der Pin bleibt offen; Claude arbeitet sie vor neuen Vorschlägen ab">Zurück an Claude</button>`; }
   function pinPicSrc(id, source, pics) { return `/pin-pictures/${id}-${source}.jpg?t=${S ? S.token : ''}&v=${encodeURIComponent(pics[source])}`; }
   const pinStatusName = { entwurf: 'zu entscheiden', ja: 'ja', nein: 'nein', geplant: 'geplant', 'veröffentlicht': 'veröffentlicht' };
@@ -465,7 +471,7 @@
          <label class="pin-field">Deine Anmerkung — Änderungswunsch an Claude ${remarkState(p)}<textarea rows="2" data-pin-field="remark" data-pin="${esc(p.id)}" placeholder="optional, z. B. „anderes Cover nehmen“ oder „Titel kürzer“">${esc(pinValue(p, 'remark'))}</textarea></label>`
       : `<div class="pin-title">${esc(p.title)}</div><p class="small">${esc(p.description)}</p>${p.alt ? `<p class="small muted"><b>Alt:</b> ${esc(p.alt)}</p>` : ''}${p.remark ? `<p class="small"><b>Anmerkung:</b> ${esc(p.remark)}</p>` : ''}`;
     const acts = editable && S
-      ? `<div class="pin-acts"><button class="btn yes ${p.status === 'ja' ? 'on' : ''}" data-pin-act="ja" data-pin="${esc(p.id)}" ${probs.length ? 'disabled title="erst die Hinweise oben lösen"' : ''}>Ja</button><button class="btn no ${p.status === 'nein' ? 'on' : ''}" data-pin-act="nein" data-pin="${esc(p.id)}">Nein</button><button class="btn ghost ${p.status === 'entwurf' ? 'on' : ''}" data-pin-act="entwurf" data-pin="${esc(p.id)}">Offen</button><button class="btn ghost" data-pin-act="save" data-pin="${esc(p.id)}" ${dirty ? '' : 'disabled'}>Text speichern</button>${backBtn(p)}</div>`
+      ? `<div class="pin-acts"><button class="btn yes ${p.status === 'ja' ? 'on' : ''}" data-pin-act="ja" data-pin="${esc(p.id)}" ${probs.length ? 'disabled title="erst die Hinweise oben lösen"' : ''}>Ja</button><button class="btn no ${p.status === 'nein' ? 'on' : ''}" data-pin-act="nein" data-pin="${esc(p.id)}">Nein</button><button class="btn ghost ${p.status === 'entwurf' ? 'on' : ''}" data-pin-act="entwurf" data-pin="${esc(p.id)}">Offen</button><button class="btn ghost" data-pin-act="save" data-pin="${esc(p.id)}" ${dirty ? '' : 'disabled'}>Text speichern</button>${backBtn(p)}${evenBtn(p)}</div>`
       : editable ? '<p class="small muted">Entscheiden geht nur über <code>npm run cockpit</code> (mit Server).</p>' : '';
     return `<article class="pin-card st-${esc(p.status)}" id="pin-${esc(p.id)}">
       <div class="pin-pic">${img}<div class="pin-src">${srcSeg}</div><div class="pin-fetch">${fetchBtns}</div></div>
@@ -536,7 +542,7 @@
     const n = pinBox.ids.length;
     const alt = pinValue(p, 'alt'), remark = pinValue(p, 'remark');
     const acts = editable && S
-      ? `<div class="pin-acts"><button class="btn yes ${p.status === 'ja' ? 'on' : ''}" data-pin-act="ja" data-pin="${esc(p.id)}" ${probs.length ? 'disabled title="erst die Hinweise lösen (in der Karte)"' : ''}>Ja <kbd>J</kbd></button><button class="btn no ${p.status === 'nein' ? 'on' : ''}" data-pin-act="nein" data-pin="${esc(p.id)}">Nein <kbd>N</kbd></button><button class="btn ghost ${p.status === 'entwurf' ? 'on' : ''}" data-pin-act="entwurf" data-pin="${esc(p.id)}">Offen</button></div>`
+      ? `<div class="pin-acts"><button class="btn yes ${p.status === 'ja' ? 'on' : ''}" data-pin-act="ja" data-pin="${esc(p.id)}" ${probs.length ? 'disabled title="erst die Hinweise lösen (in der Karte)"' : ''}>Ja <kbd>J</kbd></button><button class="btn no ${p.status === 'nein' ? 'on' : ''}" data-pin-act="nein" data-pin="${esc(p.id)}">Nein <kbd>N</kbd></button><button class="btn ghost ${p.status === 'entwurf' ? 'on' : ''}" data-pin-act="entwurf" data-pin="${esc(p.id)}">Offen</button>${evenBtn(p)}</div>`
       : editable ? '<p class="small muted">Entscheiden geht nur über <code>npm run cockpit</code>.</p>' : '';
     d.innerHTML = `<div class="pinbox-stage ${pinBox.full ? 'full' : ''}">${src
         ? `<img src="${esc(src)}" alt="Pin-Bild ${esc(p.title)}" data-pinbox-zoom title="${pinBox.full ? 'ins Fenster einpassen' : 'in voller Größe (100 %)'}">`
@@ -749,6 +755,22 @@
         pinShow[id] = source;
         toast(r.covers ? `Bild da, ${r.covers} Cover` : 'Bild da');
         render(); return;
+      }
+      if (act === 'even') {
+        const cur = pinData.queue.pins.find(x => x.id === id);
+        const on = /[?&]even=1(&|$)/.test(cur.picture);
+        b.disabled = true;
+        const r = await api('/api/pins/save', { id, even: !on });
+        pinData.queue.pins[pinData.queue.pins.findIndex(x => x.id === id)] = r.pin;
+        toast((on ? 'Helligkeit wieder wie im Original' : 'Helligkeit angeglichen') + ' — der Dev-Server rechnet das Bild …');
+        try {
+          await api('/api/pins/picture', { id, source: 'dev' });
+          pinData.pictures[id] = Object.assign(pinData.pictures[id] || {}, { dev: new Date().toISOString() });
+          pinShow[id] = 'dev';
+          toast('Neues Bild da');
+        } catch (err) { toast('Gespeichert, aber das Bild kam nicht: ' + err.message + ' (läuft npm run dev?)'); }
+        const keep = window.scrollY;
+        render(); window.scrollTo(0, keep); return;
       }
       const body = { id };
       if (pinEdits[id]) Object.assign(body, pinEdits[id]);

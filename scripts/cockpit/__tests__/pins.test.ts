@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { applyEdit, kindOf, openRemark, parseQueue, pictureFile, pictureUrl, problems, serializeQueue, withKinds, type PinQueue, type QueuedPin } from '../pins';
+import { applyEdit, hasEven, withEven, kindOf, openRemark, parseQueue, pictureFile, pictureUrl, problems, serializeQueue, withKinds, type PinQueue, type QueuedPin } from '../pins';
 
 const pin = (over: Partial<QueuedPin> = {}): QueuedPin => ({
   id: 'decades-OL49488W',
@@ -145,5 +145,30 @@ describe('pictures', () => {
     expect(pictureUrl(pin({ picture: 'https://buyitscovers.com/book/OL1W/compare.jpg?covers=ol:1,ol:2,ol:3' }), 'dev')).toBe('http://localhost:3000/book/OL1W/compare.jpg?covers=ol:1,ol:2,ol:3');
     expect(pictureUrl(pin({ picture: 'https://covers.openlibrary.org/b/id/1.jpg' }), 'prod')).toBe('https://covers.openlibrary.org/b/id/1.jpg');
     expect(pictureUrl(pin({ picture: 'https://covers.openlibrary.org/b/id/1.jpg' }), 'dev')).toBeNull();
+  });
+});
+
+describe('even brightness (2026-12-06)', () => {
+  const base = 'https://buyitscovers.com/collections/virago-modern-classics/pin.jpg';
+  it('adds and removes even=1 and keeps the other parameters as written', () => {
+    const withKeys = `${base}?without=ol:1,ol:2&first=ol:3`;
+    expect(withEven(withKeys, true)).toBe(`${withKeys}&even=1`);
+    expect(withEven(`${withKeys}&even=1`, false)).toBe(withKeys);
+    expect(withEven(base, true)).toBe(`${base}?even=1`);
+    expect(withEven(`${base}?even=1`, false)).toBe(base);
+    expect(hasEven(`${base}?even=1`)).toBe(true);
+    expect(hasEven(base)).toBe(false);
+  });
+  it('leaves any other picture alone', () => {
+    const scan = 'https://covers.openlibrary.org/b/id/123.jpg';
+    expect(withEven(scan, true)).toBe(scan);
+    expect(withEven('https://buyitscovers.com/book/OL1W/compare.jpg?covers=ol:1', true)).toBe('https://buyitscovers.com/book/OL1W/compare.jpg?covers=ol:1');
+  });
+  it('is an edit like the others: open pins only, the picture changes, nothing else', () => {
+    const r = applyEdit(queue(pin()), { id: 'decades-OL49488W', even: true }, '2026-12-06');
+    expect('queue' in r && r.queue.pins[0].picture).toBe('https://buyitscovers.com/book/OL49488W/pin.jpg?even=1');
+    expect('queue' in r && r.queue.pins[0].status).toBe('entwurf');
+    const locked = applyEdit(queue(pin({ status: 'geplant' })), { id: 'decades-OL49488W', even: true }, '2026-12-06');
+    expect('error' in locked).toBe(true);
   });
 });

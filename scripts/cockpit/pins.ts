@@ -98,6 +98,26 @@ export interface Edit {
   alt?: string;
   remark?: string;
   status?: PinStatus;
+  /** Even out the brightness of the picture's covers (`?even=1`), Julian 2026-12-06: „baue das als optionalen Button". */
+  even?: boolean;
+}
+
+/** Whether a picture address asks for even brightness. */
+export function hasEven(picture: string): boolean {
+  try { return new URL(picture).searchParams.get('even') === '1'; } catch { return false; }
+}
+
+/**
+ * The picture address with `even=1` added or taken away, every other parameter left as it is. Only the site's own
+ * montage routes (`/book/<id>/pin.jpg`, `/collections/<slug>/pin.jpg`) take it; anything else comes back unchanged.
+ */
+export function withEven(picture: string, on: boolean): string {
+  let url: URL;
+  try { url = new URL(picture); } catch { return picture; }
+  if (!picture.startsWith(SITE) || !/^\/(book|collections)\/[^/]+\/pin\.jpg$/.test(url.pathname)) return picture;
+  if (on) url.searchParams.set('even', '1'); else url.searchParams.delete('even');
+  // URLSearchParams encodes `:` and `,`; the queue writes cover keys plainly, as the routes read them either way.
+  return url.toString().replace(/%3A/gi, ':').replace(/%2C/gi, ',');
 }
 
 /**
@@ -119,6 +139,7 @@ export function applyEdit(queue: PinQueue, edit: Edit, today: string): { queue: 
     ...(edit.description !== undefined ? { description: line(edit.description) } : {}),
     ...(edit.alt !== undefined ? { alt: line(edit.alt) || undefined } : {}),
     ...(edit.remark !== undefined ? { remark: line(edit.remark) || undefined } : {}),
+    ...(edit.even !== undefined ? { picture: withEven(old.picture, edit.even) } : {}),
   };
   if (next.alt === undefined) delete next.alt;
   if (next.remark === undefined) delete next.remark;
