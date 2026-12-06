@@ -1511,14 +1511,15 @@
     {
       "id": "general-deutscher-buchpreis-5x4",
       "kind": "wall",
-      "status": "entwurf",
+      "status": "ja",
       "slot": "2027-01-04 12:00",
       "board": "German book covers",
       "picture": "https://buyitscovers.com/collections/deutscher-buchpreis/pin.jpg?grid=5x4&even=1",
       "title": "German book covers – twenty winners of the Deutscher Buchpreis",
-      "description": "21 German book covers, one for each winner of the Deutscher Buchpreis, the German Book Prize awarded each autumn since 2005, in year order, mostly the first German edition; here twenty of them, from Arno Geiger to Martina Hefter. On buyitscovers.com, each cover opens the other editions of that book, with publisher, year and ISBN.",
+      "description": "21 German book covers, one for each winner of the Deutscher Buchpreis, the German Book Prize awarded each autumn since 2005, in year order, from Arno Geiger to Martina Hefter. On buyitscovers.com, each cover opens the other editions of that book, with publisher, year, and ISBN.",
       "link": "https://buyitscovers.com/collections/deutscher-buchpreis?via=pinterest",
-      "note": "Formattest 5 × 4 (Julian, 2026-12-06: „ich will auch noch mit einem größeren format in pinterest spielen. 4 reihen a 5 bücher … passe die helligkeit schon an“): 20 Cover auf demselben 1000 × 1500-Bild, `?grid=5x4&even=1`. Ehrlich: in Pinterests Feed (~236 px breit) wird jede Kachel nur ~45 px breit — das Bild liest sich dort als Muster, Titel sind erst beim Öffnen lesbar (beim 3 × 3 ~66 px). Ob das besser oder schlechter läuft, zeigt nur der Test. Sammlung live, noch kein Pin. Bild unter `next dev` gerechnet und angesehen: 20 der 21 Preisträger-Cover (Geiger bis Hefter), alle verschieden, keine leere oder unscharfe Kachel; zeitgenössische Umschläge, viel Schrift und Weiß, einige knallige (Hacker, Ruge, Strubel, Hefter). Live geprüft: die Sammlung steht auf /collections (Stand 2026-12-04)."
+      "note": "Formattest 5 × 4 (Julian, 2026-12-06: „ich will auch noch mit einem größeren format in pinterest spielen. 4 reihen a 5 bücher … passe die helligkeit schon an“): 20 Cover auf demselben 1000 × 1500-Bild, `?grid=5x4&even=1`. Ehrlich: in Pinterests Feed (~236 px breit) wird jede Kachel nur ~45 px breit — das Bild liest sich dort als Muster, Titel sind erst beim Öffnen lesbar (beim 3 × 3 ~66 px). Ob das besser oder schlechter läuft, zeigt nur der Test. Sammlung live, noch kein Pin. Bild unter `next dev` gerechnet und angesehen: 20 der 21 Preisträger-Cover (Geiger bis Hefter), alle verschieden, keine leere oder unscharfe Kachel; zeitgenössische Umschläge, viel Schrift und Weiß, einige knallige (Hacker, Ruge, Strubel, Hefter). Live geprüft: die Sammlung steht auf /collections (Stand 2026-12-04).",
+      "decided": "2026-12-06"
     }
   ]
 }
