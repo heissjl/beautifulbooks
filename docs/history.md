@@ -7619,3 +7619,7 @@ Julian: „starte einen thread, der die erfolgreichsten 9er pins von pinterest f
 ## 2026-12-05 · Der Hugo-Pin auf X und Bluesky gepostet (ROADMAP 5.6c)
 
 Auf Julians Wort („Schicke beide Posts ab“) in seinem Chrome: X als @buyitscovers mit Pin-Bild, Unterschrift „Hugo Award winners for Best Novel, from The Demolished Man to the Broken Earth books.“ und Alt-Text, Link als zweite Antwort (`?via=x`); Bluesky als buyitscovers.com mit Link im Text (`?via=bluesky`). Das Bild kam über die Zwischenablage aus dem Pinterest-Original (umgang §5). Adressen in `lab/kalender/posts.json`, Einzelheiten in docs/pins-nach-x-bsky-2026-12-04.md §5.
+
+## 2026-12-06 · Kipling-Karussell auf X gepostet (ROADMAP 5.6c)
+
+Auf Julians Wort („Schicke du ihn ab“) aus dem offenen Composer: elf Bilder (zehn Heidelbach-Cover, das Pin-Bild), Zeile „Book carousel: Nikolaus Heidelbach's Kipling covers for Haffmans (late 1980s and 1990s)“, Link-Post mit `?via=x`; https://x.com/buyitscovers/status/2129522170518753621. Den Hitchhiker's-Post hatte Julian am 5.12. selbst mit eigener Zeile gepostet („Choose your aesthetic.“). Einträge in `lab/kalender/posts.json`.
