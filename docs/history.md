@@ -7693,3 +7693,7 @@ Steinbeck/Piatti: Cover 6 war ein Foto → *Tortilla Flat*. L'Imaginaire: Cover 
 ## 2026-12-05 (nachts) — Helligkeit angleichen, *Moby Dick* (ROADMAP 5.5)
 
 Julian (Virago Modern Classics): „baue den mechanismus als schalter hier und als tool für andere stellen in der website falls benötigt“. `lib/evenlight.ts` (rein, getestet): aus der mittleren Helligkeit eines Bilds ein Faktor, der es 60 % des Wegs zu 128 zieht, begrenzt auf 0,8–1,45. Pin-Bilder nehmen ihn mit `?even=1` (`app/pin.tsx`, in `cut()` über sharp `stats()` und `modulate`); andere Bildrouten können ihn genauso nutzen. Unter `next dev` an der Virago-Wand verglichen: dunkle Gemälde heller, helle etwas dunkler, die Cover bleiben erkennbar sie selbst. *Moby Dick*: Cover 1 ersetzt (zwei Nachrücker angesehen, einer ohne Titel verworfen). Code geändert, darum voller Lauf. **Analytik:** nicht betroffen — Pin-Bilder sind keine Leserseiten.
+
+## 2026-12-06 — vier Pins nachgeplant (ROADMAP 5.5)
+
+Julian: „Ja plane neue Pins“. In Pinterest standen noch sechs geplant (6.12. 12:00 bis 8.12. 09:00); die drei Pins von 5.12. 12:00 bis 6.12. 09:00 sind erschienen (Warteschlange: `veröffentlicht`). Bis zur Grenze von zehn eingeplant, Bild aus `docs/cockpit/pins/`, jedes Formular gegen die Datei verglichen, Termin im Bestätigungsdialog geprüft: 8.12. 12:00 SF Masterworks in Übersetzung, 8.12. 19:00 *The Bell Jar*, 9.12. 09:00 *Slaughterhouse-Five*, 9.12. 12:00 dtv phantastica/Piatti. Pinterest zeigt danach 10 geplant. **Analytik:** nicht betroffen.
