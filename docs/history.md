@@ -7701,3 +7701,7 @@ Julian: „Ja plane neue Pins“. In Pinterest standen noch sechs geplant (6.12.
 ## 2026-12-06 — Knopf „Helligkeit angleichen“ im Cockpit (ROADMAP 5.5)
 
 Julian: „Ja baue das als optionalen Button“. Cockpit, Ansicht Pins: Knopf an jeder offenen Karte mit Montage-Bild und in der großen Vorschau; `applyEdit` nimmt `even` an und ändert nur diesen Parameter der Bild-Adresse (`withEven`, `hasEven`, Tests in `scripts/cockpit/__tests__/pins.test.ts`), danach rechnet der Dev-Server das Bild neu. Geprüft an einem zweiten Cockpit (Port 4331, danach beendet): an der Virago-Wand aus- und wieder eingeschaltet, Bild beide Male neu gerechnet, die Datei danach unverändert; geplante Pins zeigen den Knopf nicht. Das laufende Cockpit auf 4330 baut die Seite selbst neu — im Browser neu laden. Dazu in umgang §15: das tägliche Auffüllen um 13:37. **Analytik:** nicht betroffen — ein lokales Werkzeug.
+
+## 2026-12-06 13:37 — tägliches Auffüllen (ROADMAP 5.5)
+
+Pinterest zeigte 9 geplante; der zweite SF-Masterworks-Pin (6.12. 12:00) ist erschienen (`veröffentlicht`). Eingeplant: 9.12. 19:00 *Metamorphosis* (Bild aus dem Cockpit, Formular gegen die Datei geprüft). Danach 10 geplant. **Analytik:** nicht betroffen.

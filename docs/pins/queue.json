@@ -297,17 +297,17 @@
     {
       "id": "decades-OL498556W",
       "kind": "decades",
-      "status": "ja",
+      "status": "geplant",
       "slot": "2026-12-09 19:00",
       "board": "Covers through the decades",
       "picture": "https://buyitscovers.com/book/OL498556W/pin.jpg?without=ol:13250537,ol:1726797",
       "title": "Metamorphosis by Franz Kafka – book covers by decade, 1940s to 2020s",
       "description": "A selection of 228 book covers of Metamorphosis by Franz Kafka. On buyitscovers.com, each cover opens its edition with publisher, year and ISBN.",
       "link": "https://buyitscovers.com/book/OL498556W/decades?via=pinterest",
-      "note": "Anmerkung vom 2026-12-03 umgesetzt: das Bild war unvollständig, weil die erste Katalogseite des Werks nur drei Cover hat. Das Pin-Bild liest jetzt bis zu zwei weitere Katalogseiten, wenn die erste zu wenige hat (`app/book/[id]/pin.jpg`, nie Google). Dazu ein EasyRead-Großdruck und ein Hörbuch (Kafka & Maupassant) herausgenommen. Jetzt neun Cover. **Achtung:** Open Library hat das Werk am 2026-12-01 in „Die Verwandlung“ umbenannt — so steht es jetzt im Bild, der Pin-Titel sagt „Metamorphosis“. Neues Bild vom Dev-Server (die Produktion kennt `?without=` erst nach dem nächsten Deploy; im Cockpit „Dev-Server“ wählen). Bild kaputt: drei Cover, drei leere Felder (die Cover luden beim Rendern nicht rechtzeitig). Nicht so posten — erst am Tag des Hochladens das Bild neu abrufen und ansehen, sonst die Reserve unten nehmen. Neues Bild vom 2026-11-08 mit der Motiv-Prüfung: im Cockpit unter „Dev-Server“. Nur drei Cover geladen, drei leere Felder — so nicht hochladen; sonst die Reserve The Hitchhiker’s Guide.",
+      "note": "Eingeplant am 2026-12-06 beim täglichen Auffüllen, Termin 2026-12-09 19:00, Bild aus dem Cockpit (Dev-Server). Anmerkung vom 2026-12-03 umgesetzt: das Bild war unvollständig, weil die erste Katalogseite des Werks nur drei Cover hat. Das Pin-Bild liest jetzt bis zu zwei weitere Katalogseiten, wenn die erste zu wenige hat (`app/book/[id]/pin.jpg`, nie Google). Dazu ein EasyRead-Großdruck und ein Hörbuch (Kafka & Maupassant) herausgenommen. Jetzt neun Cover. **Achtung:** Open Library hat das Werk am 2026-12-01 in „Die Verwandlung“ umbenannt — so steht es jetzt im Bild, der Pin-Titel sagt „Metamorphosis“. Neues Bild vom Dev-Server (die Produktion kennt `?without=` erst nach dem nächsten Deploy; im Cockpit „Dev-Server“ wählen). Bild kaputt: drei Cover, drei leere Felder (die Cover luden beim Rendern nicht rechtzeitig). Nicht so posten — erst am Tag des Hochladens das Bild neu abrufen und ansehen, sonst die Reserve unten nehmen. Neues Bild vom 2026-11-08 mit der Motiv-Prüfung: im Cockpit unter „Dev-Server“. Nur drei Cover geladen, drei leere Felder — so nicht hochladen; sonst die Reserve The Hitchhiker’s Guide.",
       "remark": "hier ist das bild unvollständig",
       "remarkDone": "2026-12-03",
-      "decided": "2026-12-04"
+      "decided": "2026-12-06"
     },
     {
       "id": "decades-OL2163649W",
@@ -1087,7 +1087,7 @@
     {
       "id": "collection-sf-masterworks-2",
       "kind": "wall",
-      "status": "geplant",
+      "status": "veröffentlicht",
       "slot": "2026-12-06 12:00",
       "board": "SF Masterworks",
       "picture": "https://buyitscovers.com/collections/sf-masterworks/pin.jpg?without=ol:15263131,ol:911108,ol:6451288,ol:15258698,ol:15258699,ol:911114,ol:911105,ol:911120,ol:911117",
@@ -1095,7 +1095,7 @@
       "description": "75 science fiction book covers of the original SF Masterworks on one wall: Gateway, The Rediscovery of Man, Last and First Men, The Dispossessed and more, with cover art by Boris Vallejo, Chris Moore, Les Edwards and Jim Burns and others where ISFDB names the artist. On buyitscovers.com, each cover opens the other editions of that book, with publisher, year and ISBN.",
       "link": "https://buyitscovers.com/collections/sf-masterworks?via=pinterest",
       "note": "Eingeplant am 2026-12-04 in Pinterest (Julian: „push und einplanen“), Termin 2026-12-06 12:00, Bild von der Produktion nach Deploy 3e50dddc; Formular vor „Schedule“ gegen die Datei verglichen. Julian (2026-12-04): „ich wollte noch ein sf masterworks mit den originalen, nur andere 9 cover als auf dem pin am anfang“. Dieselbe Sammlung wie der veröffentlichte Pin vom 1.11., das Bild lässt dessen neun Cover weg (`?without=` mit den neun Cover-Ids: zweimal The Forever War, I Am Legend, Cities in Flight, Do Androids Dream, The Stars My Destination, Babel-17, Lord of Light, The Fifth Head of Cerberus). Bild vom Dev-Server am 2026-12-04 angesehen: Gateway, The Rediscovery of Man, Last and First Men, Earth Abides, Martian Time-Slip, The Demolished Man, Stand on Zanzibar, The Dispossessed, The Drowned World — neun verschiedene Originalumschläge mit dem SF-Masterworks-Kopf, keine leere Kachel, kein Buch und kein Motiv aus dem ersten Pin; Credits Boris Vallejo, Chris Moore, Les Edwards, Jim Burns (ISFDB). Pinnwand SF Masterworks, weil das Bild ein anderes ist. Die Produktion liefert das Bild erst nach dem nächsten Deploy (`?without=`); im Cockpit „Dev-Server“ wählen.",
-      "decided": "2026-12-04"
+      "decided": "2026-12-06"
     },
     {
       "id": "general-virago-designer-collection",
