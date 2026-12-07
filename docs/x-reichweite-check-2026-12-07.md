@@ -52,3 +52,13 @@ Dazu: Posts älter als **48 h** fallen aus „For You“ (`MAX_POST_AGE`). Ein *
 5. **Kaltstart:** hebt nur, wer schon Kandidat ist. Mit 6 Followern entscheidet das Einbettungsmodell, ob ein Post überhaupt jemandem vorgeschlagen wird — Antworten in aktiven Bücher-Threads bringen das Konto in diese Nachbarschaft.
 
 **Fazit:** Das Rezept ist für Creator-Konten mit Publikum und Zeit geschrieben. Für @buyitscovers tragen davon nur die Antworten — und die macht der Antwortzettel schon. Ändern: Posts aufs Geteilt-werden bauen, kein Video, keine Artikel, keine KI-Bilder, Link unten; offen ist ein Premium-Versuch.
+
+## Nachtrag: was ein Monat Premium ändern würde (Julian, 2026-12-07: „Was könnte sich mit einem Monat pro ändern?“)
+
+**Was X selbst zusagt** ([help.x.com/using-x/x-premium](https://help.x.com/da/using-x/x-premium)): Basic (ab 3 $/Monat) „reply prioritization“, Premium „larger reply prioritization“ plus blauer Haken nach Prüfung, Premium+ „largest“. Sonst: längere Posts, Bearbeiten, Media Studio (Planen), weniger Werbung. Antrag auf Creator-Einnahmen ab Premium — mit 6 Followern ohne Belang. „Grok Bot“ (aus Ryans Rezept) gibt es nur in Premium+.
+
+**Was der Code zeigt:** Im „For You“-Ranking (Home-Mixer) kein Premium-Faktor. Aber das Ranking der **Antworten unter einem Post** bekommt als Merkmal `author_verified` (`phoenix/…/recsys.proto`, `ReplyCandidateFeatures`, neben Negativ-Feedback, `fav_by_root_author`, `focal_author_follows_author`). Der Reply-Ranker selbst ist nicht veröffentlicht; Stärke unbekannt.
+
+**Was das für @buyitscovers heißt:** Premium wirkt genau auf den einen Kanal, der bei uns trägt — Antworten unter großen Bücher-Posts. Sie rutschen im Thread nach oben, wo gelesen wird. Auf die eigenen Posts (6 Follower) wirkt es nach Code nicht; Buffers 0 % Median für nicht-Premium-Konten ist eine Korrelation (aktive Konten kaufen eher Premium), kein Beleg für einen Faktor. Realistisch: mehr Aufrufe je Antwort, mehr Profilbesuche, ein paar Follower; keine Wende bei den eigenen Posts.
+
+**Versuch, wenn Julian will:** Premium (nicht Basic: der Haken ist vermutlich das Merkmal `author_verified`, [V]), vier Wochen, gleiche Zahl Antworten wie vorher. Maß: Median-Aufrufe je Antwort gegen die Ausgangswerte (Oktober–November: 15–93), Profilbesuche und t.co-Besuche in `/admin/insights`. Unter dem Doppelten: kündigen.
