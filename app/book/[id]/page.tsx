@@ -46,7 +46,10 @@ interface PageProps {
 async function loadWork(id: string): Promise<{ work: Work; covers: Cover[]; editions: Edition[] } | null> {
   if (!isWorkId(id)) return null;
   try {
-    const page = await getWorkPage(id, { offset: 0, googleBooks: false });
+    // Siblings and the work's blurb feed the wall, not the metadata: the render that a crawler
+    // triggers asks Open Library for the work and its first editions page only (ROADMAP 2.18s step 3,
+    // measured 2026-12-06: four requests per cold page became two). The browser's /api/works asks for the rest.
+    const page = await getWorkPage(id, { offset: 0, googleBooks: false, siblings: false, workDescription: 'never' });
     if (!page) return null;
     // Metadata stay English: a title not in Latin script is named after the English editions (6.2, PLAN-6.107 step 3).
     const title = shownTitle(page.work.title, { editions: page.editions, languages: ['en'] }).title;
