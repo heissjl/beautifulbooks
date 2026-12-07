@@ -128,3 +128,22 @@ Drei Fassungen neben *Heute* und *Heutige Farben, neue Form*: **Galerie** (kein 
 ## Umgesetzt (2026-10-02)
 
 Julian wählte „Heutige Farben, neue Form" — mit senkrecht mittiger Schrift in den Sprachreitern. Gebaut als **ROADMAP 6.84**; Einzelheiten im Archiv, Messung in der Historie. Offen bleiben die Farbe (Galerie, Edelmann-Gelb, Penguin-Orange), der Hero (Punkt 2), die About-Seite (4.12, Bedingung für den Shop-Modus) und die Gleichförmigkeit der Kacheln (Punkt 6).
+
+## Nachtrag 2026-12-07: der Gist „LLM UI Smells“
+
+Julian teilte einen Hacker-News-Post (1.040 Punkte, 2026-12-06) auf den Gist [„LLM UI Smells & How to Avoid Them“](https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb), [Diskussion](https://news.ycombinator.com/item?id=50783703): „prüfe ob wir unsere Website dahingehend ändern sollten“. **Was er ist:** nach Aussage des Autors ein schneller Text, den er einem Agenten zeigt, wenn der eine überladene Oberfläche gebaut hat — keine Untersuchung. Er nennt acht Merkmale und keinen Beleg, dass eines davon Leser, Käufe oder Suchtreffer kostet. Auf HN war man sich beim Grundsatz einig („normal state should be boring“), nicht darin, ob der KI-Look Nutzer überhaupt stört; ein Einwand dort: er lese sich als Zeichen, dass auch Test und Bedienung keine Mühe bekamen.
+
+**Abgleich mit dem Code (Stand `0cc6af1`, 2026-12-04):**
+
+| Merkmal des Gists | Hier | Urteil |
+|---|---|---|
+| Mono-Etiketten über Überschriften | sechs Großbuchstaben-Etiketten, alle Zustände im Bearbeiten („Editing“, „You are adding to“, „Your board“) oder der Status eines Ladens | begründet; der Gist lässt Zustandsanzeigen ausdrücklich zu. 6.84 hat die übrigen schon entfernt |
+| Systemzustand im Text („context leakage“) | Verdikt- und Fehlertexte nennen Kontingent, Server, Browser, z. B. `lib/verdicts.ts:62` | **trifft zu → ROADMAP 6.116** |
+| Pulsierende Abzeichen | `animate-pulse` nur in `Versus.tsx:400` und `LoadingStage.tsx:100`, beides Ladeplatzhalter | begründet |
+| Lila, Verläufe | keine Farbe dieser Art; vier `bg-gradient-to-*` blenden Überstand aus (`MoreBelow` u. a.) | begründet |
+| Karten in Karten | drei Einladungskarten auf der Startseite, nicht verschachtelt | Grenzfall, drei echte Wege in die Seite |
+| Emojis | keine in `app/`, `components/`, `lib/i18n/` | — |
+| Werbewörter | ein Treffer, „Beautiful or ugly?“ im Spiel, ist die Frage des Spiels | — |
+| „Tasteful AI“: Cremepapier, Editorial-Serife mit Mono, Terrakotta | `--surface #fbf9f4` (Beispiel im Gist: `#FBF9F5`), Akzent Terrakotta `#945138`, Xanh Mono; vor 6.61 sogar Fraunces mit Geist Mono, das Beispielpaar des Gists | **trifft fast wörtlich zu** — Punkt 1 dieses Dokuments, von außen bestätigt. Die Schrift ist aus einem echten Vorbild bestimmt (6.61), die Farbe nicht. Bleibt Julians Entscheidung (Tabelle „Weniger nach Claude aussehen“ in der ROADMAP); ein Umbau ohne Messung ist nicht empfohlen, das Risiko liegt bei einem Publikum wie HN |
+
+Daraus zwei Punkte: **6.116** (Hinweise nennen die Folge, nicht die Maschine) und **6.117** (der Gist als Prüfliste in `docs/umgang.md`).
