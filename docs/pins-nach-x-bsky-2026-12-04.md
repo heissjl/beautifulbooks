@@ -53,3 +53,7 @@ Julian wählte statt Clothbound den Hitchhiker's-Pin (Jahrzehnte-Pin, bei Pinter
 ## 8. Kipling-Karussell auf X (2026-12-05)
 
 Auf Julians Wort als Thread-Entwurf in X gespeichert: elf Bilder (zehn Cover, dazu das Pin-Bild), Zeile „Book carousel: Nikolaus Heidelbach's Kipling covers for Haffmans (late 1980s and 1990s)“, Link im zweiten Post. Eintrag `x-carousel-kipling`. Nicht gepostet.
+
+## 9. Ein 5×4-Pin als Nächstes (2026-12-07)
+
+Julian, 18:52 UTC: „lass uns eine der 5x4 pins nehmen“. Vier gibt es (Fischer Bücherei, Folio, Rowohlt Monographien, Deutscher Buchpreis), keiner ist bei Pinterest schon erschienen (geplant 10./11.12.), Zahlen gibt es also keine. **`?grid=5x4` ist nicht in Produktion** (nur auf Julians lokalem `main`): `pin.jpg?grid=5x4` von buyitscovers.com liefert am 7.12. das 3×3-Bild. Die 5×4-Bilder liegen nur in `docs/cockpit/pins/*-5x4-dev.jpg` auf dem Mac. Alle vier Sammlungsseiten antworten 200. Vorschlag: Fischer Bücherei (das bunteste Bild, Vintage-Paperback-Illustration), Unterschrift „Fischer Bücherei, 1952 to about 1970: a different picture on every cover.“ (aus dem Intro der Sammlung). Wartet auf Julians Wahl.
