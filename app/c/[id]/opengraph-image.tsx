@@ -45,9 +45,11 @@ export default async function Image({ params }: { params: Promise<{ id: string }
   // Through the site's image route first, which is warm for covers the reader has just chosen (2.18u).
   const coverSets = tiles.map(t => pairCoverCandidates(tileCoverId(t)));
   const count = `${tiles.length} ${tiles.length === 1 ? 'cover' : 'covers'}`;
-  return coverWallCard({
+  const card = await coverWallCard({
     coverSets,
     title: cardTitle(wall.title),
     facts: wall.by ? `${count}, collected by ${wall.by}` : count,
   });
+  // No cover arrived: the site card, not a black box with a title (2.18v).
+  return card ?? asJpeg(await SiteCard());
 }

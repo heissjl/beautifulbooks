@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { WALL_BOX, WALL_GAP, WALL_MAX, wallLayout } from '../ogwall';
+import { SIDE_TEXT_GAP, SIDE_TEXT_MIN, WALL_BOX, WALL_GAP, WALL_MAX, wallLayout } from '../ogwall';
 
 // ROADMAP 2.18v: a wall card shows every cover that arrived (up to fourteen) and
 // fills the box above the title, whatever the count — no strip of seven over black.
@@ -14,7 +14,8 @@ describe('wallLayout', () => {
       const want = Math.min(n, WALL_MAX);
       if (l.kind === 'side') {
         expect(l.count).toBe(want);
-        expect(l.width).toBeLessThanOrEqual(WALL_BOX.width - 300);
+        // The title and the facts line need room beside the covers.
+        expect(WALL_BOX.width - l.width - SIDE_TEXT_GAP).toBeGreaterThanOrEqual(SIDE_TEXT_MIN);
         return;
       }
       const drawn = l.columns.flatMap(c => c.covers).sort((a, b) => a - b);
@@ -27,9 +28,19 @@ describe('wallLayout', () => {
     });
   }
 
-  it('keeps two rows of seven for fourteen covers', () => {
+  it('keeps two rows of seven for fourteen covers, the first seven on top', () => {
     const l = wallLayout(14)!;
     expect(l.kind === 'columns' && l.columns.map(c => c.kind)).toEqual(Array(7).fill('small'));
+    expect(l.kind === 'columns' && l.columns.map(c => c.covers[0])).toEqual([0, 1, 2, 3, 4, 5, 6]);
+  });
+
+  it('numbers covers as they are read: the top row with the tall ones, then the bottom row', () => {
+    const l = wallLayout(10)!;
+    if (l.kind !== 'columns') throw new Error('columns expected');
+    const top = l.columns.map(c => c.covers[0]);
+    const bottom = l.columns.filter(c => c.kind === 'small').map(c => c.covers[1]);
+    expect(top).toEqual(top.map((_, i) => i));
+    expect(bottom).toEqual(bottom.map((_, i) => top.length + i));
   });
 
   it('fills the width for a reader’s ten (seven in a strip before)', () => {

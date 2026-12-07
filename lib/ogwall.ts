@@ -13,9 +13,13 @@
  * tall. Every way of splitting `n` covers into big and small columns is
  * scaled to fit the box; of those that cover within 5 % of the most, the
  * widest wins. No
- * cover is cropped, repeated or left out; no row is half full. Fourteen
- * covers still make two rows of seven. One or two covers stand at the full
- * height of the card with the title beside them (`side`).
+ * cover is repeated or left out (tiles keep the 2:3 they always had, so a
+ * cover of another shape is trimmed at its edges as before); no row is half
+ * full. Covers are numbered as they are read: the top row from left to
+ * right, a tall cover where it stands, then the bottom row — fourteen still
+ * make two rows of seven, the first seven on top. One cover stands at the
+ * card's full height, two at the wall's height, the title beside them
+ * (`side`), with at least `SIDE_TEXT_MIN` px for it.
  *
  * Pure, so a test can check every count without drawing.
  */
@@ -26,8 +30,12 @@ export const WALL_GAP = 12;
 export const WALL_MAX = 14;
 /** A small tile at full scale: two stacked plus the gap make the box's height. */
 const SMALL = { width: 140, height: 210 } as const;
-/** The side layout: covers as tall as the card's inner height (630 − 2 × 40). */
-const SIDE_HEIGHT = 550;
+/** The side layout: one cover as tall as the card's inner height (630 − 2 × 40), two as tall as the wall. */
+const SIDE_HEIGHT = [550, 432] as const;
+/** The gap between side covers and their title. */
+export const SIDE_TEXT_GAP = 48;
+/** The narrowest text column the side layout leaves. */
+export const SIDE_TEXT_MIN = 440;
 
 export type Tile = { width: number; height: number };
 export type WallColumn = { kind: 'big' | 'small'; covers: number[] };
@@ -60,12 +68,11 @@ function columnsLayout(k: number, m: number): WallLayout & { kind: 'columns' } {
   // Rounding can overshoot the box by a pixel or two.
   while (widthOf(t) > WALL_BOX.width) t = tilesAt((s -= 0.002));
   const big = bigPositions(k, cols);
-  const columns: WallColumn[] = [];
+  // In reading order: the top row with the tall covers in it, then the bottom row.
   let next = 0;
-  for (let c = 0; c < cols; c++) {
-    if (big.has(c)) columns.push({ kind: 'big', covers: [next++] });
-    else columns.push({ kind: 'small', covers: [next++, next++] });
-  }
+  const columns: WallColumn[] = Array.from({ length: cols }, (_, c) =>
+    big.has(c) ? { kind: 'big' as const, covers: [next++] } : { kind: 'small' as const, covers: [next++] });
+  for (const col of columns) if (col.kind === 'small') col.covers.push(next++);
   return { kind: 'columns', columns, ...t, width: widthOf(t), height: k > 0 ? t.big.height : 2 * t.small.height + WALL_GAP };
 }
 
@@ -79,8 +86,9 @@ export function wallLayout(n: number): WallLayout | null {
   n = Math.min(n, WALL_MAX);
   if (n <= 0) return null;
   if (n <= 2) {
-    const tile = { width: Math.round(SIDE_HEIGHT / 1.5), height: SIDE_HEIGHT };
-    return { kind: 'side', tile, count: n, width: n * tile.width + (n - 1) * WALL_GAP, height: SIDE_HEIGHT };
+    const height = SIDE_HEIGHT[n - 1];
+    const tile = { width: Math.round(height / 1.5), height };
+    return { kind: 'side', tile, count: n, width: n * tile.width + (n - 1) * WALL_GAP, height };
   }
   const options: (WallLayout & { kind: 'columns' })[] = [];
   for (let k = n % 2; k <= n; k += 2) options.push(columnsLayout(k, (n - k) / 2));

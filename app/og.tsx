@@ -5,7 +5,7 @@ import sharp from 'sharp';
 import { SITE_NAME, SITE_URL } from '@/lib/seo';
 import { coverCdnOn, coverUrlFor, optimizedCoverSrc } from '@/lib/coverurl';
 import { isHiddenCoverUrl } from '@/lib/hiddencovers';
-import { WALL_BOX, WALL_GAP, WALL_MAX, wallLayout, type Tile } from '@/lib/ogwall';
+import { SIDE_TEXT_GAP, WALL_BOX, WALL_GAP, WALL_MAX, wallLayout, type Tile } from '@/lib/ogwall';
 
 /**
  * What the shared-link cards have in common (ROADMAP 6.61): the site's two
@@ -258,33 +258,43 @@ export async function loadCoverSets(sets: string[][], want: number): Promise<str
  * one tall or two stacked covers, one or two beside the title (2.18v) — and
  * one line of facts. JPEG, like every card with covers. `coverSets` holds,
  * per cover in the wall's order, the addresses to try (see `loadCoverSets`);
- * up to twice the wall is enough to fill the holes.
+ * up to twice the wall is enough to fill the holes. `null` when no cover
+ * arrived: the route then shows the site card rather than a black box.
  */
-export async function coverWallCard({ coverSets, title, facts }: { coverSets: string[][]; title: string; facts: string }): Promise<Response> {
+export async function coverWallCard({ coverSets, title, facts }: { coverSets: string[][]; title: string; facts: string }): Promise<Response | null> {
   const covers = await loadCoverSets(coverSets.slice(0, WALL_MAX * 2), WALL_MAX);
   const layout = wallLayout(covers.length);
+  if (!layout) return null;
   const tile = (url: string, t: Tile, key: number) => (
     // eslint-disable-next-line @next/next/no-img-element -- next/og draws plain <img>
     <img key={key} src={url} alt="" width={t.width} height={t.height} style={{ objectFit: 'cover', borderRadius: 5, background: '#26221f' }} />
   );
-  const words = (titleSize: number) => (
+  const words = (titleSize: number, stacked = false) => (
     <div style={{ display: 'flex', flexDirection: 'column' }}>
       <Display size={titleSize} color={OG.ink}>{title}</Display>
-      <div style={{ display: 'flex', alignItems: 'baseline', gap: 12, marginTop: 8 }}>
-        <div style={{ ...TEXT, fontSize: 26, color: OG.ink2 }}>{`${facts} ·`}</div>
-        <Wordmark size={26} color={OG.ink2} />
-      </div>
+      {stacked ? (
+        // Beside the covers the column is narrow: facts and name on lines of their own.
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 4, marginTop: 10 }}>
+          <div style={{ ...TEXT, fontSize: 26, color: OG.ink2 }}>{facts}</div>
+          <Wordmark size={26} color={OG.ink2} />
+        </div>
+      ) : (
+        <div style={{ display: 'flex', alignItems: 'baseline', gap: 12, marginTop: 8 }}>
+          <div style={{ ...TEXT, fontSize: 26, color: OG.ink2 }}>{`${facts} ·`}</div>
+          <Wordmark size={26} color={OG.ink2} />
+        </div>
+      )}
     </div>
   );
-  // One or two covers stand at the card's full height, the title beside them.
-  if (layout?.kind === 'side') {
+  // One or two covers stand tall, the title beside them.
+  if (layout.kind === 'side') {
     return asJpeg(new ImageResponse(
       (
-        <div style={{ width: '100%', height: '100%', display: 'flex', background: OG.bg, padding: '40px 56px', gap: 48, alignItems: 'flex-end' }}>
+        <div style={{ width: '100%', height: '100%', display: 'flex', background: OG.bg, padding: '40px 56px', gap: SIDE_TEXT_GAP, alignItems: 'flex-end' }}>
           <div style={{ display: 'flex', gap: WALL_GAP, flexShrink: 0 }}>
             {covers.slice(0, layout.count).map((url, i) => tile(url, layout.tile, i))}
           </div>
-          <div style={{ display: 'flex', flex: 1, paddingBottom: 6 }}>{words(layout.count === 1 ? 56 : 44)}</div>
+          <div style={{ display: 'flex', flex: 1, paddingBottom: 6 }}>{words(layout.count === 1 ? 56 : 44, true)}</div>
         </div>
       ),
       { ...OG_SIZE, fonts: await ogFonts() },
@@ -300,7 +310,7 @@ export async function coverWallCard({ coverSets, title, facts }: { coverSets: st
       >
         <div style={{ display: 'flex', width: WALL_BOX.width, height: WALL_BOX.height, justifyContent: 'center', alignItems: 'center' }}>
           <div style={{ display: 'flex', gap: WALL_GAP }}>
-            {layout?.columns.map((col, c) => (
+            {layout.columns.map((col, c) => (
               <div key={c} style={{ display: 'flex', flexDirection: 'column', gap: WALL_GAP }}>
                 {col.covers.map(i => tile(covers[i], col.kind === 'big' ? layout.big : layout.small, i))}
               </div>
