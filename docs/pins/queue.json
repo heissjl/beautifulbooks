@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-06",
+  "updated": "2026-12-07",
   "pins": [
     {
       "id": "collection-sf-masterworks",
@@ -1393,12 +1393,13 @@
       "status": "entwurf",
       "slot": "2026-12-24 19:00",
       "board": "Covers through the decades",
-      "picture": "https://buyitscovers.com/book/OL102749W/pin.jpg?without=ol:15182221,ol:15185902,ol:15014445,ol:11825374&first=ol:11572879,ol:14597625,ol:15018624,ol:13859423,ol:15130719,ol:14828198,ol:10860984,ol:11098834,ol:11978426",
+      "picture": "https://buyitscovers.com/book/OL102749W/pin.jpg?without=ol:15182221,ol:15185902,ol:15014445,ol:11825374,ol:11572879&first=ol:11519428,ol:14597625,ol:15018624,ol:13859423,ol:15130719,ol:14828198,ol:10860984,ol:11098834,ol:11978426",
       "title": "Moby Dick by Herman Melville – book covers by decade, 1850s to 2020s",
       "description": "A selection of 294 book covers of Moby Dick by Herman Melville, one group per decade from the 1850s to the 2020s, counted from 296 printings with a known year on Open Library. On buyitscovers.com, each cover opens its edition with publisher, year and ISBN.",
       "link": "https://buyitscovers.com/book/OL102749W/decades?via=pinterest",
-      "note": "Anmerkung vom 2026-12-06 umgesetzt: Cover 1 (Tauwerk) ersetzt durch eine gelbe Ausgabe mit geometrischem Muster („Moby Dick: or the Whale“); die übrigen an ihrem Platz. Neues Bild vom Dev-Server. Anmerkung vom 2026-12-05 umgesetzt: Cover 1 (Modern Library, schlicht) ersetzt; der erste Nachrücker war ein Leineneinband ohne Titel und ist ebenfalls raus. Jetzt auf 1 ein schwarz-weißes Cover mit Tauwerk („MOBY-DICK“); die übrigen an ihrem Platz. Neues Bild vom Dev-Server. Anmerkung vom 2026-12-05 umgesetzt: Cover 4 ersetzt durch eine gelbliche *Moby Dick*-Ausgabe mit Holzstich; die übrigen an ihrem Platz. Neues Bild vom Dev-Server. Neuer Jahrzehnte-Pin (Julian, 2026-12-05: „schlage neue Pins vor“); Zahlen von der Zählung der Jahrzehnte-Seite am 2026-12-05 (Open Library, ohne Google). Bild unter `next dev` gerechnet und angesehen: neun verschiedene Cover (Modern Library, ein Comic-Cover, Melvilles Porträt, ein Wal-Stich, Moby Dick spanisch, ein Aquarell-Wal, Salim, eine amharische Ausgabe, blaue Ausgabe), keine leere Kachel, kein Motiv doppelt.",
-      "remark": "cover 1 wieder austauschen"
+      "note": "Anmerkung vom 2026-12-07 umgesetzt: Cover 1 (gelbes Muster) ersetzt durch die Folio-classique-Ausgabe mit der Walflosse in Blau und Gelb; die übrigen an ihrem Platz. Neues Bild vom Dev-Server. Anmerkung vom 2026-12-06 umgesetzt: Cover 1 (Tauwerk) ersetzt durch eine gelbe Ausgabe mit geometrischem Muster („Moby Dick: or the Whale“); die übrigen an ihrem Platz. Neues Bild vom Dev-Server. Anmerkung vom 2026-12-05 umgesetzt: Cover 1 (Modern Library, schlicht) ersetzt; der erste Nachrücker war ein Leineneinband ohne Titel und ist ebenfalls raus. Jetzt auf 1 ein schwarz-weißes Cover mit Tauwerk („MOBY-DICK“); die übrigen an ihrem Platz. Neues Bild vom Dev-Server. Anmerkung vom 2026-12-05 umgesetzt: Cover 4 ersetzt durch eine gelbliche *Moby Dick*-Ausgabe mit Holzstich; die übrigen an ihrem Platz. Neues Bild vom Dev-Server. Neuer Jahrzehnte-Pin (Julian, 2026-12-05: „schlage neue Pins vor“); Zahlen von der Zählung der Jahrzehnte-Seite am 2026-12-05 (Open Library, ohne Google). Bild unter `next dev` gerechnet und angesehen: neun verschiedene Cover (Modern Library, ein Comic-Cover, Melvilles Porträt, ein Wal-Stich, Moby Dick spanisch, ein Aquarell-Wal, Salim, eine amharische Ausgabe, blaue Ausgabe), keine leere Kachel, kein Motiv doppelt.",
+      "remark": "cover 1 wieder austauschen",
+      "remarkDone": "2026-12-07"
     },
     {
       "id": "decades-OL63073W",
