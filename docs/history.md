@@ -7611,3 +7611,22 @@ Julian: „die ladezeit des ersten sets im cover game. das dachte ich hätte ich
 **Geprüft gegen `next dev`:** im HTML zwei `img` und zwei `preload` auf `/versus-start/…`; beide Cover vollständig nach **397 ms** (390 × 844) und **235 ms** (1280 × 800) ab dem Aufruf, jedes Bild **einmal** angefragt, Paare 2 und 3 laden danach aus dem Set; Seitenbreite 390 = 390, Kacheln 173 × 260 px und 348 × 522 px; drei Stimmen auf Startpaare mit 200 angenommen, ab Paar 4 kommen die Cover wieder über `/img` (lokal 502, weil der Container archive.org nicht erreicht — das Spiel überspringt sie, wie gebaut). Tests 1.842 grün (neu: `starters.test.ts`, zwei `readyPairs`-Tests), `tsc` und ESLint ohne Befund. `npm run build` kompiliert; die Nachprüfung `check-prerender` danach scheitert hier, weil der Container Open Library nicht erreicht (0 von 18 Buchseiten mit Katalogdaten), nicht wegen dieser Änderung. **In Produktion noch nicht gemessen** — erst nach dem Deploy, einmal.
 
 **Vor dem Deploy (`/publish`, Julian: „ja, publish“).** `origin/main` eingemergt (bringt Next 16.4.6), `docs/history.md` beide Enden behalten. `/code-review` (mittel) fand zwei wichtige Punkte, beide behoben: (1) ein Bild des ersten Paars, das vor der Hydrierung scheitert, feuerte sein `error`, bevor React zuhörte — eine Callback-Ref prüft nach dem Einhängen `complete && naturalWidth === 0` und überspringt das Paar; (2) ein zurückgezogenes Cover (2.18k) blieb als Datei unter `/versus-start/` erreichbar — `scripts/hide-cover.ts` löscht jetzt Datei und Zeile des Startsets, und ein Test in `hiddencovers.test.ts` verlangt, dass kein verstecktes Cover im Set steht und jede Zeile ihre Datei hat. Das Skript schreibt das Set jetzt daneben und tauscht es erst, wenn es vollständig ist, prüft die geholten Maße erneut und pausiert nach jeder echten Anfrage. Notiert statt geändert: die ersten drei Stimmen jeder Sitzung fallen auf die Startcover (ROADMAP 6.82a); die Rangliste zeigt ein Startcover unter `/img`, also unter einer zweiten Adresse. Tests 1.860 grün, `tsc`, ESLint, `next build` grün (ohne `check-prerender`, das hier kein Open Library erreicht; Vercels Build prüft es). Lokal neu gemessen: beide Cover nach 357 ms (390 × 844) und 298 ms (1280 × 800).
+
+## 2026-12-07 — Große Bücher für 2027: Leser-Sammlung und Entwurf aus einem X-Post (ROADMAP 5.10x)
+
+Quelle: x.com/redbananaaaaa/status/2129762190588846451, zehn Coverbilder, im Browser-Bereich gelesen (ohne Login, die Bilder über `pbs.twimg.com`). Zehn Suchen über `https://buyitscovers.com/api/search` aus Julians Chrome (6 s Abstand, alle 200), dann Seite 0 jedes Werks über `/api/works/<id>?sibling=1` (5 s Abstand, kein Google-Aufruf). Die Kontaktbögen kamen über `/img/M/ol-<id>`; direkt von `covers.openlibrary.org` luden in Julians Chrome 10 von 12 Bildern nicht.
+
+| # | Werk | OL-Werk | Cover | Ausgabe | gegen den Post |
+|---|---|---|---|---|---|
+| 1 | Gaddis, The Recognitions | OL3412512W | 15338438 | NYRB 2020 | gleiches Bild |
+| 2 | Pynchon, Vineland | OL2636662W | 13107076 | Little, Brown 1990 | Post: Vintage, Menschenmenge — nicht auf Seite 0 |
+| 3 | McCarthy, Blood Meridian | OL40879W | 15110244 | Picador 2015 | gleiches Bild |
+| 4 | Wallace, The Pale King | OL15701417W | 11222974 | Penguin 2012 | gleiches Bild |
+| 5 | Franzen, The Corrections | OL4082696W | 8373526 | Picador USA 2001 | gleiches Bild |
+| 6 | Bolaño, 2666 | OL712025W | 15209787 | FSG 2013 | gleiches Bild (NBCC-Siegel) |
+| 7 | DeLillo, White Noise | OL1921196W | 94015 | Penguin 1985 | ähnlich (Penguin-Fotomotiv) |
+| 8 | DeLillo, Underworld | OL1921185W | 7014810 | Scribner 1997 | ähnlich, ohne Pulitzer/NBA-Zeilen |
+| 9 | Pynchon, Gravity's Rainbow | OL2636675W | 15091663 | Viking 1973 | Motiv gleich, Druck nicht geprüft |
+| 10 | Melville, Moby-Dick | OL102749W | 15018624 | Harper & Row 1966 | Post: Penguin Classics — nicht unter den ersten 100 von 1.158 Ausgaben |
+
+Ergebnis: Leser-Sammlung `/c/5gs0dcmbhi` („Ten big, fat books for 2027“, Julians Browser, gespeichert); Entwurf `7lDYkVgsYgZA` (`big-books-for-2027`, unveröffentlicht). „Gleiches Bild“ heißt: Kachel neben dem Post-Bild angesehen, nicht der Druck belegt (umgang §8).
