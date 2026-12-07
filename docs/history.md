@@ -7622,6 +7622,8 @@ Auf Julians Wort („Schicke beide Posts ab“) in seinem Chrome: X als @buyitsc
 
 ## 2026-12-07 · Fischer-Pin und Buchpreis-Karussell für X und Bluesky vorbereitet (ROADMAP 5.6c)
 
+- Fischer auf Julians Wort gepostet: X https://x.com/buyitscovers/status/2130032911298752640 (20:13 UTC, Link-Antwort erst 23:12 UTC nach einer Pause der Sitzung), Bluesky https://bsky.app/profile/buyitscovers.com/post/3n44hif67z22g (23:12 UTC).
+
 - Fischer Bücherei, 5×4-Pin: in X und Bluesky vorbereitet, mit Alt-Text, nicht gesendet (`x-pin-fischer`, `bsky-pin-fischer`).
 - Deutscher Buchpreis: 21 Cover, je 1080 × 1350, im Browser gebaut und als Thread-Entwurf in X gespeichert. X nimmt höchstens 20 Bilder pro Post, daher steht 2025 im zweiten Post mit dem Link (`x-carousel-buchpreis`).
 - Details in docs/pins-nach-x-bsky-2026-12-04.md §10.
