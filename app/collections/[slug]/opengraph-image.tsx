@@ -11,8 +11,8 @@ import { measure } from '@/app/api/measure';
  * brauchen noch eine Vorschaukarte für Collections").
  *
  * A wall of the collection's own covers, in its order — the first fourteen
- * that load, two rows of seven, or one row when fewer than fourteen load —
- * with the title under it. Like a work's card and unlike
+ * that load, two rows of seven, fewer laid out to fill the same box
+ * (`wallLayout`, 2.18v) — with the title under it. Like a work's card and unlike
  * the site card, it may show real covers: it shows the very covers the page
  * it points to shows.
  *
@@ -56,5 +56,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
   const names = c.kind === 'authors' ? authorsShown(c) : [];
   const byline = names.length === 0 ? '' : names.length <= 2 ? names.join(' and ') : `${names[0]}, ${names[1]} and ${names.length - 2} more`;
   const count = `${c.works.length} ${c.works.length === 1 ? 'book' : 'books'}`;
-  return coverWallCard({ coverSets, title: c.title, facts: `${count}${byline ? ` by ${byline}` : ''}` });
+  const card = await coverWallCard({ coverSets, title: c.title, facts: `${count}${byline ? ` by ${byline}` : ''}` });
+  // No cover arrived: the site card, not a black box with a title (2.18v).
+  return card ?? asJpeg(await SiteCard());
 }

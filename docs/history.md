@@ -7738,3 +7738,14 @@ Tests grün (200 Dateien, 1.885 Tests), `tsc` ohne Befund, `next build` durch; `
 ## 2026-12-07 13:38 — tägliches Auffüllen (ROADMAP 5.5)
 
 Pinterest zeigte 8 geplante; *Dune* (7.12. 09:00) und Library of America (12:00) sind erschienen (`veröffentlicht`). Eingeplant: 10.12. 12:00 Folio 5 × 4, 10.12. 19:00 Rowohlt 5 × 4 (Bilder aus dem Cockpit, Formulare gegen die Datei geprüft). Danach 10 geplant. **Analytik:** nicht betroffen.
+
+
+## 2026-12-07 · Die Wandkarte füllt ihren Kasten mit jeder Zahl von Covern (ROADMAP 2.18v)
+
+Julian: „überarbeite nochmal die vorschaukarten für user collections. da ist noch viel schwarz auf der karte". Angesehen an `/c/5gs0dcmbhi` (10 Cover): die Karte zeigte sieben Cover in einer Reihe oben, darunter Schwarz bis zum Titel. Die Ladefehler von 2.18u waren behoben — alle Cover kamen —, die Regel „zwei Reihen nur bei 14, sonst eine Reihe von sieben" warf drei weg und ließ 56 % des Kastens leer.
+
+- **Neu:** `lib/ogwall.ts` (`wallLayout`) teilt n ≤ 14 Cover in Spalten aus zwei kleinen (140 × 210 bei Maßstab 1) oder einem großen Cover (zwei kleine plus Lücke hoch), skaliert jede Aufteilung auf 1088 px Breite (höchstens Maßstab 1, also höchstens 432 px hoch) und nimmt von denen innerhalb 5 % der größten Fläche die breiteste. Ein oder zwei Cover: 367 × 550, Titel rechts daneben.
+- **Gemessen (Anteil des Kastens mit Cover, Breite):** 3 → 79 %, 888 px · 4 → 88 %, 1088 · 5 → 92 %, 1040 · 6 → 77 %, 1088 · 7 → 85 %, 1080 · 8 → 90 %, 1044 · 9 → 75 %, 1086 · 10 → 84 %, 1084 (vorher 44 %, sieben Cover) · 11 → 89 %, 1048 · 12 → 72 %, 1078 · 13 → 82 %, 1088 · 14 → 88 %, 1052 (unverändert).
+- **Angesehen:** alle Anzahlen 1–14 mit den echten Covern der Sammlung gezeichnet (WebP aus dem Bildoptimierer, über Julians Browser geholt; lokal `coverWallCard` mit Daten-URLs), dazu ein zweizeiliger Titel. Bilder in den Projektdateien `c-vorschaukarte/`.
+- **Geprüft:** tsc, Lint, 1.888 Tests; `next build` grün, `check-prerender` scheitert in der Cloud-Sitzung wie immer an Open Library.- **Code-Review vor dem Publish** (mittel, frischer Kontext), behoben: (1) zwei Cover ließen dem Titel 294 px — jetzt zwei Cover in Wandhöhe (288 × 432), Textspalte 452 px, Angaben und Name untereinander; (2) die Cover liefen spaltenweise, bei 14 standen 0, 2, 4 … oben — jetzt Lesereihenfolge, die ersten sieben oben; (3) ohne ein einziges Cover gab es einen schwarzen Kasten über dem Titel (schon vor 2.18v) — `coverWallCard` gibt dann `null`, beide Routen zeigen die Website-Karte; (4) veraltete Kommentare und „kein Cover beschnitten" (die Kacheln schneiden auf 2:3 zu wie bisher) korrigiert. 1.889 Tests.
+
