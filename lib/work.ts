@@ -15,7 +15,8 @@
  */
 import { workDescriptionPolicy, type WorkDescriptionPolicy } from './blurb';
 import { withCheckedYear } from './firstyears';
-import type { Cover, Edition, LanguageGroup, Work } from './model';
+import type { Cover, Edition, LanguageGroup, SourceEdition, Work } from './model';
+import { guardedWorkTitle } from './titleshown';
 import type { ImageSignature } from './imagesig';
 import type { PageInfo } from './pages';
 import { hashCovers } from './coverhash';
@@ -142,6 +143,19 @@ function nextOffsetFor(offset: number, entries: number, total: number, cap: numb
  * unreachable so the caller can tell "not found" from "temporarily
  * unavailable".
  */
+/**
+ * A work title that looks like spam gives way to the commonest edition title on
+ * page 0 (ROADMAP 6.112, `guardedWorkTitle`). Every server path reads page 0's
+ * work — the page, its metadata and cards, the decade page, the API — and the
+ * browser keeps page 0's, so one place covers them. Logged, so a hit is seen.
+ */
+function withGuardedTitle(work: Work, editions: readonly SourceEdition[]): Work {
+  const guarded = guardedWorkTitle(work.title, editions);
+  if (!guarded) return work;
+  console.warn(`bb.title ${JSON.stringify({ work: work.id, reason: guarded.reason, shown: guarded.title })}`);
+  return { ...work, title: guarded.title };
+}
+
 export async function getWorkPage(workId: string, options: WorkPageOptions = {}): Promise<WorkPage | null> {
   if (!isWorkId(workId)) return null;
   const offset = Math.max(0, Math.floor(options.offset ?? 0));
@@ -177,7 +191,7 @@ export async function getWorkPage(workId: string, options: WorkPageOptions = {})
     descriptionPolicy === 'always' ? getWorkDescription(workId) : Promise.resolve(undefined),
   ]);
   const olEditions = parseEditions(page.entries, work);
-  const cleanWork = first ? withoutTranslators(work, olEditions) : work;
+  const cleanWork = first ? withGuardedTitle(withoutTranslators(work, olEditions), olEditions) : work;
 
   const { editions, covers } = assembleEditions([
     ...olEditions,

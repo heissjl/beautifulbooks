@@ -5,7 +5,7 @@
  * transliteration; the catalogue's title kept beside it.
  */
 import { describe, expect, it } from 'vitest';
-import { isLatinScript, readableAuthor, shownTitle, transliterateCyrillic } from '../titleshown';
+import { guardedWorkTitle, isLatinScript, readableAuthor, shownTitle, suspiciousTitle, transliterateCyrillic } from '../titleshown';
 import { parseSearchDocs } from '../sources/openlibrary-parse';
 
 describe('shownTitle', () => {
@@ -83,6 +83,53 @@ describe('the search card’s matched edition', () => {
     }]);
     expect(work.matchedTitle).toBe('Crime and Punishment');
     expect(shownTitle(work.title, { matched: work.matchedTitle }).title).toBe('Crime and Punishment');
+  });
+});
+
+describe('a work title that looks like spam (6.112)', () => {
+  // The Hobbit, OL27482W, revision 28 of 2026-11-03.
+  const HOBBIT_SPAM = 'Reliable List of Expedia™ Customer Service Phone Numbers in the USA – Detailed Guide';
+  const hobbit = [
+    { title: 'The Hobbit', language: 'en' },
+    { title: 'The Hobbit, or, There and Back Again', language: 'en' },
+    { title: 'The Hobbit', language: 'en' },
+    { title: 'Der Hobbit', language: 'de' },
+  ];
+
+  it('gives way to the commonest edition title', () => {
+    expect(guardedWorkTitle(HOBBIT_SPAM, hobbit)).toEqual({ title: 'The Hobbit', reason: 'trademark' });
+  });
+
+  it('is told by a trademark sign, a phone number, a web address or its length', () => {
+    expect(suspiciousTitle('Call 1-888-555-0100 for Expedia Help')).toBe('phone');
+    expect(suspiciousTitle('Delta Airlines Reservations (888) 555 0100')).toBe('phone');
+    expect(suspiciousTitle('Best deals at www.example.shop')).toBe('url');
+    expect(suspiciousTitle('see https://example.org now')).toBe('url');
+    expect(suspiciousTitle('How to Reach a Live Person at Expedia Customer Service Quickly', ['The Hobbit', 'Der Hobbit'])).toBe('length');
+  });
+
+  it('leaves real titles alone: years, a single short edition, the original language', () => {
+    expect(suspiciousTitle('1914-1918 1939-1945')).toBeUndefined();
+    expect(suspiciousTitle('2001: A Space Odyssey')).toBeUndefined();
+    expect(suspiciousTitle('Fahrenheit 451')).toBeUndefined();
+    expect(suspiciousTitle('Gödel, Escher, Bach: an Eternal Golden Braid', ['GEB'])).toBeUndefined();
+    expect(suspiciousTitle('Gödel, Escher, Bach: an Eternal Golden Braid', ['Gödel, Escher, Bach', 'Gödel, Escher, Bach: an Eternal Golden Braid'])).toBeUndefined();
+    // Julian, 2026-10-10: a Latin title stays as the catalogue has it, even when every edition says otherwise.
+    expect(guardedWorkTitle('Der Proceß', [{ title: 'The Trial', language: 'en' }, { title: 'The Trial', language: 'en' }])).toBeUndefined();
+  });
+
+  it('keeps the catalogue’s title when no edition offers a better one', () => {
+    expect(guardedWorkTitle(HOBBIT_SPAM, [])).toBeUndefined();
+    expect(guardedWorkTitle(HOBBIT_SPAM, [{ title: 'Expedia™ Phone Numbers' }])).toBeUndefined();
+  });
+
+  it('on a search card, gives way to the edition the search matched', () => {
+    const [work] = parseSearchDocs([{
+      key: '/works/OL27482W', title: HOBBIT_SPAM, author_name: ['J.R.R. Tolkien'], author_key: ['OL26320A'], cover_i: 1,
+      editions: { docs: [{ title: 'The Hobbit', language: ['eng'] }] },
+    }]);
+    expect(work.title).toBe('The Hobbit');
+    expect(shownTitle(work.title, { matched: work.matchedTitle, matchedLanguage: work.matchedLanguage })).toEqual({ title: 'The Hobbit' });
   });
 });
 

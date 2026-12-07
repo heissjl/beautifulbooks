@@ -41,6 +41,8 @@ const googleFixture: Route = url => {
 };
 let googleBooks: Route = googleFixture;
 const calls: string[] = [];
+/** A work title put over the recorded one, as a vandal did to The Hobbit (6.112). */
+let vandalTitle: string | undefined;
 
 /** Serves Open Library fixtures; Google Books behaviour is pluggable per test. */
 function route(url: URL): { status?: number; body?: unknown } {
@@ -50,7 +52,7 @@ function route(url: URL): { status?: number; body?: unknown } {
     const id = q.replace('key:/works/', '');
     for (const slug of Object.values(SLUG_BY_QUERY)) {
       const doc = fixture(slug, 'openlibrary-search.json').docs.find((d: { key: string }) => d.key === `/works/${id}`);
-      if (doc) return { body: { docs: [doc] } };
+      if (doc) return { body: { docs: [vandalTitle ? { ...doc, title: vandalTitle } : doc] } };
     }
     return { body: { docs: [] } };
   }
@@ -62,7 +64,8 @@ function route(url: URL): { status?: number; body?: unknown } {
   if (w) {
     for (const slug of Object.values(SLUG_BY_QUERY)) {
       if (fixture(slug, 'openlibrary-editions.json').workId !== w[1]) continue;
-      return { body: fixture(slug, 'openlibrary-work.json') };
+      const work = fixture(slug, 'openlibrary-work.json');
+      return { body: vandalTitle ? { ...work, title: vandalTitle } : work };
     }
     return { status: 404 };
   }
@@ -87,6 +90,7 @@ beforeEach(() => {
   resetGoogleQuota();
   calls.length = 0;
   googleBooks = googleFixture;
+  vandalTitle = undefined;
   vi.stubGlobal('fetch', vi.fn(async (input: string | URL) => {
     const url = new URL(String(input));
     calls.push(url.toString());
@@ -210,6 +214,18 @@ describe('getWorkPage', () => {
     expect(full!.googleSilent).toBeUndefined();
     // A later page never asks Google and is never marked.
     expect((await getWorkPage(GATSBY, { offset: 100 }))!.googleSilent).toBeUndefined();
+  });
+
+  it('puts the commonest edition title over a work title that looks like spam, and only then (6.112)', async () => {
+    vi.spyOn(console, 'warn').mockImplementation(() => {});
+    // The Hobbit, OL27482W, 2026-11-03: the vandal's title, here over Gatsby's recorded editions.
+    vandalTitle = 'Reliable List of Expedia™ Customer Service Phone Numbers in the USA – Detailed Guide';
+    const p = await getWorkPage(GATSBY, { offset: 0, googleBooks: false });
+    expect(p!.work.title).toBe('The Great Gatsby');
+    expect(console.warn).toHaveBeenCalledWith(expect.stringContaining('bb.title'));
+    // The decade page and the cards read page 0's work.
+    expect((await getWorkDetail(GATSBY, { maxEntries: 100, dedupeCovers: false, googleBooks: false }))!.work.title).toBe('The Great Gatsby');
+    vi.restoreAllMocks();
   });
 
   it('spends no Google request when the caller does not want one (mosaics)', async () => {

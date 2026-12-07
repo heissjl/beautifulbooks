@@ -8,6 +8,7 @@ import {
   cleanAuthorEntries, cleanIsbn, isbn10to13, looksLikeNonBook, parseYear, toIsoLanguage, looksLikeAudioPublisher,
 } from '../normalize';
 import { robustFirstPublishYear } from '../firstyear';
+import { guardedWorkTitle } from '../titleshown';
 
 /** Subset of a `/search.json` doc as requested via `fields=` in the client. */
 export interface OlSearchDoc {
@@ -67,7 +68,10 @@ export function parseSearchDocs(docs: readonly OlSearchDoc[]): WorkSummary[] {
   const out: WorkSummary[] = [];
   for (const doc of docs) {
     if (!doc.key || !doc.title || !doc.cover_i || doc.cover_i <= 0) continue;
-    if (looksLikeNonBook(doc.title)) continue;
+    // A work title that looks like spam gives way to the edition the search matched (6.112); the card has no other.
+    const matched = doc.editions?.docs?.[0]?.title;
+    const title = (matched ? guardedWorkTitle(doc.title, [{ title: matched }])?.title : undefined) ?? doc.title;
+    if (looksLikeNonBook(title)) continue;
     const entries = cleanAuthorEntries(doc.author_name, doc.author_key);
     if (entries.length === 0) continue;
     const authors = entries.map(a => a.name);
@@ -79,7 +83,7 @@ export function parseSearchDocs(docs: readonly OlSearchDoc[]): WorkSummary[] {
 
     out.push({
       id: olWorkId(doc.key),
-      title: doc.title,
+      title,
       authors,
       authorKeys,
       firstPublishYear: robustFirstPublishYear(doc.first_publish_year, doc.publish_year),

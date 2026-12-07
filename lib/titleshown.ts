@@ -20,6 +20,11 @@
  *    transliteration. A Latin title is left as the catalogue has it — "Der
  *    Proceß" stays "Der Proceß" on a page reached from outside.
  *
+ * Before all of that, `guardedWorkTitle` (6.112): a work title that looks like
+ * spam — a trademark sign, a phone number, a web address, or more than twice
+ * as long as every edition title on page 0 — gives way to the commonest
+ * edition title. Nothing else is touched: "Der Proceß" stays.
+ *
  * Pure and client-safe.
  */
 import { displayTitle, normalizeTitle } from './normalize';
@@ -73,20 +78,29 @@ function words(text: string): string[] {
   return normalizeTitle(text).split(' ').filter(Boolean);
 }
 
-/** The commonest title among these editions, by normalised form; the first seen wins a tie. */
+/**
+ * The commonest title among these editions, by normalised form, written the way
+ * most of them write it ("The Great Gatsby", not the first record's "The great
+ * Gatsby"); the first seen wins a tie.
+ */
 function commonest(editions: readonly EditionTitle[]): string | undefined {
-  const counts = new Map<string, { title: string; n: number }>();
+  const counts = new Map<string, { n: number; spellings: Map<string, number> }>();
   for (const e of editions) {
     const shown = displayTitle(e.title);
     const key = normalizeTitle(shown);
     if (!key) continue;
-    const entry = counts.get(key);
-    if (entry) entry.n += 1;
-    else counts.set(key, { title: shown, n: 1 });
+    const entry = counts.get(key) ?? { n: 0, spellings: new Map<string, number>() };
+    entry.n += 1;
+    entry.spellings.set(shown, (entry.spellings.get(shown) ?? 0) + 1);
+    counts.set(key, entry);
   }
-  let best: { title: string; n: number } | undefined;
-  for (const entry of counts.values()) if (!best || entry.n > best.n) best = entry;
-  return best?.title;
+  const most = <T>(entries: Iterable<[T, number]>): T | undefined => {
+    let best: [T, number] | undefined;
+    for (const entry of entries) if (!best || entry[1] > best[1]) best = entry;
+    return best?.[0];
+  };
+  const group = most([...counts.values()].map(e => [e, e.n] as [typeof e, number]));
+  return group ? most(group.spellings) : undefined;
 }
 
 function differs(a: string, b: string): boolean {
@@ -147,4 +161,44 @@ export function shownTitle(workTitle: string, options: {
   }
   if (isCyrillic(workTitle)) return pick(transliterateCyrillic(workTitle)) ?? { title: workTitle };
   return { title: workTitle };
+}
+
+/*
+  Spam in a work title (ROADMAP 6.112). 2026-11-03: someone renamed The Hobbit
+  (OL27482W, revision 28) to "Reliable List of Expedia™ Customer Service Phone
+  Numbers in the USA – Detailed Guide", and the page carried it into h1,
+  <title>, metadata and the link card. Only a title that looks like this is
+  replaced; Julian, 2026-12-06: „nur verdächtige“ — a rule against every
+  title that differs from its editions would turn „Der Proceß“ into „The Trial“.
+*/
+const TRADEMARK = /[\u2122\u00AE\u2120]/; // ™ ® ℠
+// A North American number with or without separators: 1-888-555-0100, (888) 555 0100, 8885550100.
+// Not a run of years: "1914-1918 1939-1945" has no 3-3-4 grouping.
+const PHONE = /(?<!\d)\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}(?!\d)/;
+const URL_LIKE = /\bhttps?:\/\/|\bwww\.|\b[a-z0-9-]+\.(?:com|net|org|info|biz|io|co|xyz|shop|online|site|top|live)\b/i;
+/** The length test needs a few editions to stand against: one short edition title proves little. */
+const LENGTH_EDITIONS = 2;
+
+/** Why a work title looks like spam, or undefined. Edition titles are the ones on page 0. */
+export function suspiciousTitle(workTitle: string, editionTitles: readonly string[] = []): 'trademark' | 'phone' | 'url' | 'length' | undefined {
+  if (TRADEMARK.test(workTitle)) return 'trademark';
+  if (PHONE.test(workTitle)) return 'phone';
+  if (URL_LIKE.test(workTitle)) return 'url';
+  const lengths = editionTitles.map(t => displayTitle(t).length).filter(n => n > 0);
+  if (lengths.length >= LENGTH_EDITIONS && displayTitle(workTitle).length > 2 * Math.max(...lengths)) return 'length';
+  return undefined;
+}
+
+/**
+ * The title to put in place of a work title that looks like spam: the
+ * commonest edition title that does not look like spam itself. Undefined when
+ * the title looks fine, or when no edition offers anything better — then the
+ * catalogue's title stands; a page without editions cannot judge.
+ */
+export function guardedWorkTitle(workTitle: string, editions: readonly EditionTitle[]): { title: string; reason: NonNullable<ReturnType<typeof suspiciousTitle>> } | undefined {
+  const reason = suspiciousTitle(workTitle, editions.map(e => e.title));
+  if (!reason) return undefined;
+  const clean = editions.filter(e => !suspiciousTitle(e.title));
+  const title = commonest(clean);
+  return title && differs(title, workTitle) ? { title, reason } : undefined;
 }
