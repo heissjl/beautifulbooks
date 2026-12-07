@@ -7620,6 +7620,12 @@ Julian: „starte einen thread, der die erfolgreichsten 9er pins von pinterest f
 
 Auf Julians Wort („Schicke beide Posts ab“) in seinem Chrome: X als @buyitscovers mit Pin-Bild, Unterschrift „Hugo Award winners for Best Novel, from The Demolished Man to the Broken Earth books.“ und Alt-Text, Link als zweite Antwort (`?via=x`); Bluesky als buyitscovers.com mit Link im Text (`?via=bluesky`). Das Bild kam über die Zwischenablage aus dem Pinterest-Original (umgang §5). Adressen in `lab/kalender/posts.json`, Einzelheiten in docs/pins-nach-x-bsky-2026-12-04.md §5.
 
+## 2026-12-07 · Fischer-Pin und Buchpreis-Karussell für X und Bluesky vorbereitet (ROADMAP 5.6c)
+
+- Fischer Bücherei, 5×4-Pin: in X und Bluesky vorbereitet, mit Alt-Text, nicht gesendet (`x-pin-fischer`, `bsky-pin-fischer`).
+- Deutscher Buchpreis: 21 Cover, je 1080 × 1350, im Browser gebaut und als Thread-Entwurf in X gespeichert. X nimmt höchstens 20 Bilder pro Post, daher steht 2025 im zweiten Post mit dem Link (`x-carousel-buchpreis`).
+- Details in docs/pins-nach-x-bsky-2026-12-04.md §10.
+
 ## 2026-12-06 · Kipling-Karussell auf X gepostet (ROADMAP 5.6c)
 
 Auf Julians Wort („Schicke du ihn ab“) aus dem offenen Composer: elf Bilder (zehn Heidelbach-Cover, das Pin-Bild), Zeile „Book carousel: Nikolaus Heidelbach's Kipling covers for Haffmans (late 1980s and 1990s)“, Link-Post mit `?via=x`; https://x.com/buyitscovers/status/2129522170518753621. Den Hitchhiker's-Post hatte Julian am 5.12. selbst mit eigener Zeile gepostet („Choose your aesthetic.“). Einträge in `lab/kalender/posts.json`.

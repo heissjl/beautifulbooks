@@ -1474,6 +1474,48 @@
    ],
    "note": "Julian, 2026-12-05 15:36 UTC: „mit den covern von der kipling sammlung können wir auch einen twitter carousel post vorbereiten“. Reihenfolge wie der Kipling-Pin (Stand der Warteschlange 15:37 UTC): Kipling Companion, Das II. Dschungelbuch, Dschungelbuch, Vielerlei Schliche, Kim (Büchergilde), Die Vielfalt der Geschöpfe, Genau-so-Geschichten, Stalky & Co, Die Ballade von Ost und West, dazu Kühne Kapitäne (nicht im Pin). Zeile im Muster „Book carousel: …“, Jahre aus dem Intro der Sammlung. Als Thread-Entwurf in X gespeichert (Konto @buyitscovers, „Your draft was saved“), zweiter Post: buyitscovers.com/collections/kipling-at-haffmans-covers-by-nikolaus-heidelbach?via=x (Seite live, Karte 200). Die Bilder wurden im Browser gebaut und nicht als Dateien abgelegt. Nicht gepostet. 2026-12-05 16:00 UTC, Julian: „can you switch the second and third picture?“ — im offenen Composer-Tab getauscht (Bilder 2 und 4–11 entfernt, neu eingefügt): jetzt Kipling Companion, Dschungelbuch, Das II. Dschungelbuch, … ; am Bild geprüft. Der gespeicherte X-Entwurf hat noch die alte Reihenfolge. Gepostet 2026-12-06 10:24 UTC von Claude auf Julians Wort („Schicke du ihn ab“) aus dem offenen Tab, 11 Bilder; Link-Post https://x.com/buyitscovers/status/2129522173928997259. Der Entwurf verschwand dabei aus der Entwurfsliste.",
    "postedUrl": "https://x.com/buyitscovers/status/2129522170518753621"
+  },
+  {
+   "id": "x-pin-fischer",
+   "date": "2026-12-07",
+   "channel": "x",
+   "kind": "pin",
+   "status": "vorschlag",
+   "text": "Fischer Bücherei, 1952 to about 1970: a different picture on every cover.",
+   "path": "/collections/fischer-bucherei",
+   "image": "Das 5×4-Pin-Bild der Sammlung (1000 × 1500, i.pinimg.com/originals/5e/57/70/5e577028afe15bba2f423b66d8a1f4ce.jpg), Alt-Text: Twenty illustrated paperback covers from the Fischer Bücherei, S. Fischer's German paperback series of the 1950s and 60s, among them Thornton Wilder, Kafka, Thomas Mann's Der Tod in Venedig, B. Traven and Schopenhauer.",
+   "needs": [
+    "konto:x"
+   ],
+   "note": "Julian, 2026-12-07: „lass uns eine der 5x4 pins nehmen“, „nehmen wir zuerst fischer“. Im Inline-Composer auf x.com/home vorbereitet (Text, Bild, Alt-Text), nicht gesendet. Link als erste Antwort: buyitscovers.com/collections/fischer-bucherei?via=x. ?grid=5x4 gibt es in Produktion noch nicht, daher das Bild von Pinterest."
+  },
+  {
+   "id": "bsky-pin-fischer",
+   "date": "2026-12-07",
+   "channel": "bluesky",
+   "kind": "pin",
+   "status": "vorschlag",
+   "text": "Fischer Bücherei, 1952 to about 1970: a different picture on every cover. buyitscovers.com/collections/fischer-bucherei?via=bluesky",
+   "path": "/collections/fischer-bucherei",
+   "image": "wie x-pin-fischer, gleicher Alt-Text",
+   "needs": [
+    "konto:bluesky"
+   ],
+   "note": "Im Composer von bsky.app vorbereitet (Text mit Link, Bild, Alt-Text), nicht gesendet."
+  },
+  {
+   "id": "x-carousel-buchpreis",
+   "date": "2026-12-07",
+   "channel": "x",
+   "kind": "carousel",
+   "status": "vorschlag",
+   "text": "Book carousel: the German Book Prize winners, 2005 to 2025",
+   "path": "/collections/deutscher-buchpreis",
+   "image": "20 Bilder: die Preisträger 2005–2024 in Jahresfolge, je 1080 × 1350 auf #f4f0e8 mit Schatten (Scans von /img/L/ol-<id>; Annette, ein Heldinnenepos nur 160 × 267, unscharf vergrößert). Der 21. (2025, Die Holländerinnen) in der zweiten Post, weil X höchstens 20 Bilder nimmt („Please choose up to 20 photos, videos, or GIFs.“)",
+   "needs": [
+    "konto:x"
+   ],
+   "note": "Julian, 2026-12-07: „baue danach noch ein karussell mit dem deutschen buchpreis“. Reihenfolge = data/collections.json = Live-Seite (am Alt-Text der 21 Bilder geprüft). Zweite Post: „2025: Dorothee Elmiger, Die Holländerinnen. The collection: buyitscovers.com/collections/deutscher-buchpreis?via=x“ mit dem Cover. Als Thread-Entwurf in X gespeichert („Your draft was saved“), nicht gesendet. Kein Pin-Bild am Ende: die 20 Plätze sind voll."
   }
  ]
 }

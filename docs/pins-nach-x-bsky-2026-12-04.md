@@ -57,3 +57,10 @@ Auf Julians Wort als Thread-Entwurf in X gespeichert: elf Bilder (zehn Cover, da
 ## 9. Ein 5×4-Pin als Nächstes (2026-12-07)
 
 Julian, 18:52 UTC: „lass uns eine der 5x4 pins nehmen“. Vier gibt es (Fischer Bücherei, Folio, Rowohlt Monographien, Deutscher Buchpreis), keiner ist bei Pinterest schon erschienen (geplant 10./11.12.), Zahlen gibt es also keine. **`?grid=5x4` ist nicht in Produktion** (nur auf Julians lokalem `main`): `pin.jpg?grid=5x4` von buyitscovers.com liefert am 7.12. das 3×3-Bild. Die 5×4-Bilder liegen nur in `docs/cockpit/pins/*-5x4-dev.jpg` auf dem Mac. Alle vier Sammlungsseiten antworten 200. Vorschlag: Fischer Bücherei (das bunteste Bild, Vintage-Paperback-Illustration), Unterschrift „Fischer Bücherei, 1952 to about 1970: a different picture on every cover.“ (aus dem Intro der Sammlung). Wartet auf Julians Wahl.
+
+## 10. Fischer vorbereitet, Buchpreis-Karussell gebaut (2026-12-07)
+
+Julian: „nehmen wir zuerst fischer“, danach „baue danach noch ein karussell mit dem deutschen buchpreis“.
+
+- **Fischer Bücherei** (`x-pin-fischer`, `bsky-pin-fischer`): in X im Inline-Composer, in Bluesky im Composer vorbereitet, je mit dem 5×4-Pin-Bild von Pinterest (1000 × 1500) und demselben Alt-Text. Nicht gesendet. Auf X kommt der Link als erste Antwort, auf Bluesky steht er im Text.
+- **Deutscher Buchpreis** (`x-carousel-buchpreis`): Thread-Entwurf in X gespeichert. Der erste Post trägt „Book carousel: the German Book Prize winners, 2005 to 2025“ und 20 Bilder, 2005 bis 2024 in Jahresfolge. **X nimmt höchstens 20 Bilder pro Post** („Please choose up to 20 photos, videos, or GIFs.“). Darum steht der 21. Preisträger (2025, *Die Holländerinnen*) mit seinem Cover im zweiten Post, vor dem Link. Ein Pin-Bild am Ende passt nicht mehr. *Annette, ein Heldinnenepos* hat bei Open Library nur einen Scan von 160 × 267 und wirkt vergrößert unscharf.
