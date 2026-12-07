@@ -7734,3 +7734,7 @@ Julian, beim Aufräumen der Worktrees: „welche cover sind das noch. lass uns d
 **Gemessen ohne Netz:** weder die Mac-VM noch die Cloud erreichten `covers.openlibrary.org` (umgang §11). Maß und Signatur des Bilds kamen aus dem Lauf vom 2026-10-28 (Branch-Commit: 294 × 500, Weiß 0,015, Gelb 0,005, Unschärfe 0,162; Signatur `4b1d1c13170f071d`/110); `measureCover` und `signature()` (Hash, Sättigung, Farbtöne) sind seitdem unverändert, eine Cover-Id ändert ihr Bild nicht. In die Caches eingetragen, dann `--keep-earlier`: ein Kandidat, keiner ausgeschieden, kein Bild geladen, **5.543 → 5.544 Cover**; das Werk OL2298782W hatte im Vorrat noch kein Cover. Der Name bleibt `mix-2000-paperwhite-collections`, alle Stimmen zählen weiter; die Rangliste wird einmal neu gezählt.
 
 Tests grün (200 Dateien, 1.885 Tests), `tsc` ohne Befund, `next build` durch; `check-prerender` danach rot, weil die Cloud Open Library nicht erreicht (0 von 18 Buchseiten mit Katalogdaten) — kein Befund über diese Änderung. **Analytik:** der Vorrat wächst um eins; Stimmen, `/go/` und Gespeichertes unverändert.
+
+## 2026-12-07 13:38 — tägliches Auffüllen (ROADMAP 5.5)
+
+Pinterest zeigte 8 geplante; *Dune* (7.12. 09:00) und Library of America (12:00) sind erschienen (`veröffentlicht`). Eingeplant: 10.12. 12:00 Folio 5 × 4, 10.12. 19:00 Rowohlt 5 × 4 (Bilder aus dem Cockpit, Formulare gegen die Datei geprüft). Danach 10 geplant. **Analytik:** nicht betroffen.
