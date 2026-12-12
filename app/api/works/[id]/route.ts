@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { CACHE_FULL, worksCacheControl } from '@/lib/cachepolicy';
-import { askedFromOwnPage } from '@/lib/ownpage';
+import { CACHE_FULL, CACHE_NONE, worksCacheControl } from '@/lib/cachepolicy';
+import { askedFromOwnPage, selfNamedHeadless } from '@/lib/ownpage';
 import { buyLinksFor, earningNow, titleSearchLinksFor, type Earning } from '@/lib/buylinks';
 import { coverImages } from '@/lib/seo';
 import { cookieValue, detectMarket, MARKET_KEY, type Market } from '@/lib/market';
@@ -101,6 +101,10 @@ export const maxDuration = 30;
 
 export async function GET(request: NextRequest, context: { params: Promise<{ id: string }> }) {
   measure(request.nextUrl.searchParams.get('summary') === '1' ? 'works-summary' : 'works', request);
+  // A self-named headless browser gets nothing, from nobody (2.18f, lib/ownpage.ts); never cached, the URL is a reader's too.
+  if (selfNamedHeadless(request.headers)) {
+    return NextResponse.json({ error: 'Not found' }, { status: 404, headers: { 'Cache-Control': CACHE_NONE } });
+  }
   countGoogleStopsAfter();
   const { id } = await context.params;
   if (!isWorkId(id)) {

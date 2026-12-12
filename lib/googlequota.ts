@@ -47,6 +47,11 @@ export function classifyQuotaError(error: unknown): QuotaVerdict {
   if (error.status !== 403 && error.status !== 429) return 'other';
   const body = error.body.toLowerCase();
   if (body.includes('dailylimitexceeded') || body.includes('quotaexceeded')) return 'daily';
+  // Google's newer form for the same thing: 429 RESOURCE_EXHAUSTED with reason
+  // `rateLimitExceeded`, told from a per-minute limit only by the limit it names
+  // (`quota_limit: defaultPerDayPerProject`, "Queries per day"). Read as a rate
+  // limit it would only pause 90 s per instance while the day is gone (2.18f, 2026-12-12).
+  if (body.includes('perday') || body.includes('per day')) return 'daily';
   if (body.includes('ratelimitexceeded')) return 'rate';
   // A 429 with no reason we recognise is still too many requests, but it is
   // not evidence that the day is over.

@@ -3,8 +3,8 @@ import { getIsbnCovers, type IsbnCovers } from '@/lib/isbn';
 import { rateLimited } from '@/app/api/rate';
 import { countGoogleStopsAfter } from '@/app/api/count';
 import { measure } from '@/app/api/measure';
-import { CACHE_DEGRADED, isbnCacheControl } from '@/lib/cachepolicy';
-import { askedFromOwnPage } from '@/lib/ownpage';
+import { CACHE_DEGRADED, CACHE_NONE, isbnCacheControl } from '@/lib/cachepolicy';
+import { askedFromOwnPage, selfNamedHeadless } from '@/lib/ownpage';
 
 export type IsbnCoversResponse = IsbnCovers;
 
@@ -20,6 +20,10 @@ export type IsbnCoversResponse = IsbnCovers;
  */
 export async function GET(request: NextRequest, context: { params: Promise<{ isbn: string }> }) {
   measure('isbn', request);
+  // A self-named headless browser gets nothing, from nobody (2.18f, lib/ownpage.ts); never cached, the URL is a reader's too.
+  if (selfNamedHeadless(request.headers)) {
+    return NextResponse.json({ error: 'Not found' }, { status: 404, headers: { 'Cache-Control': CACHE_NONE } });
+  }
   const limited = rateLimited(request, 'isbn', 'google');
   if (limited) return limited;
   countGoogleStopsAfter();

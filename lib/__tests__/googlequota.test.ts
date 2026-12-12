@@ -19,6 +19,29 @@ const DAILY = JSON.stringify({
 const RATE = JSON.stringify({
   error: { code: 403, errors: [{ reason: 'userRateLimitExceeded' }] },
 });
+/**
+ * Google's newer error form for an exhausted day (google.rpc.ErrorInfo): a 429
+ * whose legacy reason says rate limit and only the named limit says day.
+ * Written from the documented shape, not recorded (2.18f, 2026-12-12).
+ */
+const DAILY_429 = JSON.stringify({
+  error: {
+    code: 429,
+    message: "Quota exceeded for quota metric 'Queries' and limit 'Queries per day' of service 'books.googleapis.com' for consumer 'project_number:1'.",
+    status: 'RESOURCE_EXHAUSTED',
+    errors: [{ reason: 'rateLimitExceeded', domain: 'global' }],
+    details: [{ '@type': 'type.googleapis.com/google.rpc.ErrorInfo', reason: 'RATE_LIMIT_EXCEEDED', metadata: { quota_limit: 'defaultPerDayPerProject', quota_metric: 'books.googleapis.com/default' } }],
+  },
+});
+const PER_MINUTE_429 = JSON.stringify({
+  error: {
+    code: 429,
+    message: "Quota exceeded for quota metric 'Queries' and limit 'Queries per minute per user' of service 'books.googleapis.com'.",
+    status: 'RESOURCE_EXHAUSTED',
+    errors: [{ reason: 'rateLimitExceeded' }],
+    details: [{ reason: 'RATE_LIMIT_EXCEEDED', metadata: { quota_limit: 'defaultPerMinutePerUser' } }],
+  },
+});
 const BAD_KEY = JSON.stringify({
   error: { code: 403, errors: [{ reason: 'forbidden', message: 'API key not valid' }] },
 });
@@ -50,6 +73,11 @@ describe('classifyQuotaError', () => {
     expect(classifyQuotaError(new HttpError(403, 'u', BAD_KEY))).toBe('other');
     expect(classifyQuotaError(new HttpError(503, 'u', ''))).toBe('other');
     expect(classifyQuotaError(new Error('network'))).toBe('other');
+  });
+
+  it('reads the day from the limit Google names, in its newer RESOURCE_EXHAUSTED form', () => {
+    expect(classifyQuotaError(new HttpError(429, 'u', DAILY_429))).toBe('daily');
+    expect(classifyQuotaError(new HttpError(429, 'u', PER_MINUTE_429))).toBe('rate');
   });
 
   it('treats an unexplained 429 as busy, never as the day being over', () => {

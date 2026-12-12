@@ -23,3 +23,21 @@ export interface HeaderBag { get(name: string): string | null }
 export function askedFromOwnPage(headers: HeaderBag): boolean {
   return (headers.get('sec-fetch-site') ?? '').toLowerCase() === 'same-origin';
 }
+
+/**
+ * A headless browser that names itself in its user agent (ROADMAP 2.18f,
+ * 2026-12-12). From 5 to 8 December `Lightpanda/1.0` called `/api/works`
+ * about 90,700 times — 44,093 on the 7th alone — and ran the page's own
+ * JavaScript, so its `fetch` sent `Sec-Fetch-Site: same-origin` and passed
+ * `askedFromOwnPage`: every cold page 0 spent a Google request (the alert
+ * fired at 80 % on the 7th) and Open Library got 430,000 requests that day.
+ *
+ * A reader never browses with either; the data routes answer such a request
+ * 404 and ask nobody. The same names are never counted as a person
+ * (`lib/insights/human.ts`). Only the header of this one request is read.
+ */
+export const HEADLESS_AGENT = /HeadlessChrome|Lightpanda/i;
+
+export function selfNamedHeadless(headers: HeaderBag): boolean {
+  return HEADLESS_AGENT.test(headers.get('user-agent') ?? '');
+}

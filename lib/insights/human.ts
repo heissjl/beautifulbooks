@@ -32,7 +32,7 @@
  * The rule reads two or three headers of one request and keeps none of them;
  * what the store gets is the reason, a class, as one number per day.
  */
-import type { HeaderBag } from '../ownpage';
+import { HEADLESS_AGENT, type HeaderBag } from '../ownpage';
 
 export type GuardRoute = 'go' | 'seen';
 
@@ -42,7 +42,6 @@ export type Rejection = (typeof REJECTIONS)[number];
 
 export type Verdict = { human: true } | { human: false; reason: Rejection };
 
-const HEADLESS = /HeadlessChrome|Lightpanda/i;
 
 /**
  * One anchor per fast-release family: a major and the day it reached stable.
@@ -107,7 +106,7 @@ const header = (headers: HeaderBag, name: string) => (headers.get(name) ?? '').t
  */
 export function humanRequest(headers: HeaderBag, route: GuardRoute, now: Date = new Date()): Verdict {
   const ua = headers.get('user-agent') ?? '';
-  if (HEADLESS.test(ua)) return { human: false, reason: 'headless' };
+  if (HEADLESS_AGENT.test(ua)) return { human: false, reason: 'headless' };
   if (browserAge(ua, now) === 'old') return { human: false, reason: 'old-browser' };
   if (route === 'go') {
     const click = header(headers, 'sec-fetch-mode') === 'navigate' && header(headers, 'sec-fetch-user') === '?1';
