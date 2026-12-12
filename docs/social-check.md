@@ -1,0 +1,42 @@
+# Täglicher Social-Media-Check (ROADMAP 5.6d)
+
+Angelegt 2026-12-12. Julian: „wir brauchen einen thread, der als social media manager agiert und jeden tag checkt, ob wir auf einer der plattformen kontaktiert wurden oder es andere nennenswerte ereignisse gibt“.
+
+Eine geplante Aufgabe weckt jeden Tag den Thread „Set up daily social media check“ im Projekt. Der Thread liest die Konten in Julians Chrome (Claude in Chrome, angemeldet) und schreibt Julian **nur, wenn etwas zählt**, kurz und auf Deutsch.
+
+## Regeln
+
+- **Nur lesen.** Nie posten, antworten, liken, folgen, entfolgen, melden, löschen, keine DMs öffnen, die eine Lesebestätigung auslösen könnten, ohne dass es für den Bericht nötig ist; keine Zugangsdaten eintippen, kein Konto anlegen. Eine Antwort entwirft der Thread höchstens als Vorschlag im Bericht; gepostet wird nur mit Julians Wort je Beitrag (PLAN-5.6c, Antwortzettel §7).
+- **Lesen setzt Benachrichtigungen auf gelesen** (X und Bluesky, gesehen 2026-12-12): der rote Zähler in Julians App ist danach weg. Der Bericht ist darum die Liste, die zählt.
+- Nicht angemeldet oder Chrome nicht erreichbar: die Plattform im Bericht als „heute nicht gelesen“ nennen, nie nach dem Login fragen. Ist der Mac aus, still auslassen und am nächsten Tag wieder.
+- Bekanntes nicht zweimal melden: was gemeldet wurde, steht in `/mnt/project-files/social-check/state.json` (Ids der Beiträge, Benachrichtigungen, Follower-Zahlen je Tag, letzter Lauf).
+- Werkzeuge und Fallen je Plattform: [umgang.md](umgang.md) §5 (X, Bluesky) und §15 (Pinterest). Auf X `read_page`, nicht `get_page_text` (liefert nur den ersten Beitrag).
+
+## Konten und Quellen
+
+| Plattform | Konto | Was gelesen wird |
+|---|---|---|
+| X | @buyitscovers | `x.com/notifications` (All, Mentions), `x.com/i/chat` (DMs, Anfragen), Profil: Follower und Aufrufe der letzten Beiträge; Suche `buyitscovers.com` (Latest) für Links ohne Erwähnung |
+| Bluesky | @buyitscovers.com | `bsky.app/notifications`, `bsky.app/messages`, Profil-Zahlen; `api.bsky.app/xrpc/app.bsky.feed.searchPosts?q=buyitscovers` |
+| Mastodon | @buyitscovers@mastodon.social | `mastodon.social/notifications`, wenn angemeldet; sonst nur das öffentliche Profil |
+| Pinterest | @buyitscovers | Benachrichtigungen und Kommentare, `analytics.pinterest.com/overview/` (Trend der Impressions, Saves, Klicks) |
+| Reddit | u/buyitscovers | Posteingang, wenn angemeldet; Suche nach `buyitscovers` |
+| Hacker News | — | `hn.algolia.com/api/v1/search_by_date?query=buyitscovers` |
+| Instagram | @buyitscovers | als Bot gesperrt seit 2026-10-04; einmal die Woche (sonntags) nachsehen, ob das Profil wieder erreichbar ist |
+
+Mail an `mail@buyitscovers.com` (Proton) gehört nicht dazu, solange Julian es nicht will.
+
+## Was zählt
+
+Gemeldet wird, nach Gewicht geordnet:
+
+1. **Ärger:** Beschwerde, Rechte- oder Löschforderung, Sperre oder Warnung einer Plattform, falsche Angabe über die Seite, die sich verbreitet.
+2. **Kontakt:** jede Antwort, Erwähnung, jedes Zitat, jede DM oder Nachrichtenanfrage, jeder Kommentar von jemandem außer Julian (@heissjl).
+3. **Nennenswerte Follower:** ab 1.000 Followern, oder Verlag, Gestalter, Illustrator, Autor, Buchhandlung, Bibliothek, Medium.
+4. **Reichweite:** ein Beitrag mit dem Dreifachen des Medians der letzten zehn eigenen Beiträge oder über 1.000 Aufrufen; Follower +5 oder mehr an einem Tag, oder ein Verlust; ein Link auf die Seite in einem fremden Beitrag, Thread oder Forum (auch HN, Reddit); auf Pinterest ein Pin, der in der Statistik deutlich vorne liegt.
+
+Nicht gemeldet: „Recent post from“-Hinweise, Likes von Julian, ein einzelner Like oder Follower ohne Gewicht, Werbung.
+
+## Bericht
+
+Nur wenn mindestens ein Punkt zählt. Höchstens etwa zehn Zeilen: je Ereignis Plattform, wer (mit Follower-Zahl, wenn sie das Gewicht erklärt), was in einem Satz, Link. Dazu, wo es passt, ein Vorschlag (antworten, ignorieren, beobachten), nie eine gepostete Antwort. Zum Schluss eine Zeile mit Plattformen, die heute nicht gelesen wurden. Ohne Befund kein Bericht.
