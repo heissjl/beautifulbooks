@@ -243,3 +243,27 @@ describe('genialokal through Awin (ROADMAP 4.3, accepted 2026-10-07)', () => {
     expect(affiliateShops({ AFFILIATE_GENIALOKAL_ID_DE: '3114726' }, true)).toEqual(['genialokal']);
   });
 });
+
+describe('Waterstones through Awin (ROADMAP 4.3)', () => {
+  const isbn = { isbn13: '9780141036144' };
+  const shop = { NEXT_PUBLIC_SITE_MODE: 'shop' };
+  const waterstones = (env: Record<string, string>) => buyLinksFor(isbn, 'uk', env).find(l => l.provider === 'waterstones')!;
+
+  it('stays the plain search without the variable or outside shop mode', () => {
+    expect(waterstones({ ...shop }).url).toBe('https://www.waterstones.com/books/search/term/9780141036144');
+    expect(waterstones({ AFFILIATE_WATERSTONES_ID_UK: '3114726' }).url).toBe('https://www.waterstones.com/books/search/term/9780141036144');
+  });
+
+  it('wraps the search in Awin\'s click link with merchant 3787', () => {
+    const url = new URL(waterstones({ ...shop, AFFILIATE_WATERSTONES_ID_UK: '3114726' }).url);
+    expect(url.host).toBe('www.awin1.com');
+    expect(url.searchParams.get('awinmid')).toBe('3787');
+    expect(url.searchParams.get('awinaffid')).toBe('3114726');
+    expect(url.searchParams.get('ued')).toBe('https://www.waterstones.com/books/search/term/9780141036144');
+  });
+
+  it('joins the Awin sentence of the privacy notice beside genialokal', () => {
+    expect(affiliateNetworks({ AFFILIATE_GENIALOKAL_ID_DE: '3114726', AFFILIATE_WATERSTONES_ID_UK: '3114726' }, true))
+      .toEqual([{ network: 'Awin', shops: ['Waterstones', 'genialokal'] }]);
+  });
+});

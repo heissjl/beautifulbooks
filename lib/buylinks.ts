@@ -61,6 +61,7 @@ const enc = encodeURIComponent;
   programme that declined earns nothing and counts against the account.
 */
 const AWIN_GENIALOKAL = '17358';
+const AWIN_WATERSTONES = '3787';
 
 const viaAwin = (merchant: string, url: string, publisher: string | undefined) =>
   publisher ? `https://www.awin1.com/cread.php?awinmid=${merchant}&awinaffid=${enc(publisher)}&ued=${enc(url)}` : url;
@@ -143,9 +144,12 @@ const RETAILERS: Record<Market, Retailer[]> = {
     amazon('co.uk', 'AFFILIATE_AMAZON_TAG_UK'),
     { id: 'blackwells', label: "Blackwell's", url: isbn => `https://blackwells.co.uk/bookshop/product/${isbn}`, kind: () => 'product' },
     {
+      // Through Awin like genialokal (ROADMAP 4.3); the variable is set only once Waterstones has accepted us.
       id: 'waterstones', label: 'Waterstones',
-      url: isbn => `https://www.waterstones.com/books/search/term/${isbn}`,
-      searchUrl: terms => `https://www.waterstones.com/books/search/term/${enc(terms)}`,
+      affiliateEnv: 'AFFILIATE_WATERSTONES_ID_UK',
+      network: 'Awin',
+      url: (isbn, aff) => viaAwin(AWIN_WATERSTONES, `https://www.waterstones.com/books/search/term/${isbn}`, aff),
+      searchUrl: (terms, aff) => viaAwin(AWIN_WATERSTONES, `https://www.waterstones.com/books/search/term/${enc(terms)}`, aff),
     },
     abebooks('uk'),
     {
