@@ -50,6 +50,16 @@ export const RING_MIN_COLOUR = COLOUR_MAX * 4;
 export const RING_EXCLUDED: ReadonlyMap<string, string> = new Map([
   ['ol:297599', "One Flew Over the Cuckoo's Nest: audio cassette box, the paperback's design in an orange frame"],
   ['ol:8310631', "One Flew Over the Cuckoo's Nest: Viking Critical Library in navy, the same template as the blue one beside it"],
+  // A seller's generated placeholder, title in a box on dark blue, "COVER COMING SOON" (Julian,
+  // 2026-12-12: „hier ist noch ein falsches cover dabei", on Lord of the Flies). Found by dHash
+  // distance to that template: these four are 0–14 bits from it, every other ring cover 19 or more;
+  // each was looked at. The same template the cover game excludes (scripts/versus-excluded.ts).
+  ['ol:13288359', 'Lord of the Flies: generated placeholder "Wladca Much", COVER COMING SOON'],
+  ['ol:13204626', 'Invisible Man: generated placeholder, COVER COMING SOON'],
+  ['ol:10696520', 'The Secret History: generated placeholder, COVER COMING SOON'],
+  ['ol:13837922', 'The Canterbury Tales: generated placeholder, COVER COMING SOON'],
+  // What took the placeholder's place on Lord of the Flies: a photo of a bare orange board.
+  ['ol:13230084', 'Lord of the Flies: a bare orange board photographed on white, no title'],
 ]);
 
 export interface RingCandidate {
