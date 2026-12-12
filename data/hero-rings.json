@@ -418,7 +418,7 @@
   {
    "workId": "OL2625457W",
    "title": "Norwegian Wood",
-   "author": "村上春樹",
+   "author": "Haruki Murakami",
    "coverIds": [
     "ol:11795731",
     "ol:7771557",
@@ -641,8 +641,8 @@
   },
   {
    "workId": "OL61982W",
-   "title": "Ὀδύσσεια",
-   "author": "Όμηρος",
+   "title": "The Odyssey",
+   "author": "Homer",
    "coverIds": [
     "ol:334262",
     "ol:11520387",
@@ -725,7 +725,7 @@
   },
   {
    "workId": "OL10432709W",
-   "title": "Братья Карамазовы",
+   "title": "The Brothers Karamazov",
    "author": "Fiódor Dostoievski",
    "coverIds": [
     "ol:656156",
@@ -739,7 +739,7 @@
   },
   {
    "workId": "OL258301W",
-   "title": "Доктор Живаго",
+   "title": "Doctor Zhivago",
    "author": "Boris Leonidovich Pasternak",
    "coverIds": [
     "ol:10490134",
@@ -753,8 +753,8 @@
   },
   {
    "workId": "OL272388W",
-   "title": "Архипелаг ГУЛАГ",
-   "author": "Александр Солженицын",
+   "title": "The Gulag Archipelago",
+   "author": "Aleksandr Solzhenitsyn",
    "coverIds": [
     "ol:607920",
     "ol:13238567",
@@ -781,8 +781,8 @@
   },
   {
    "workId": "OL2625431W",
-   "title": "海辺のカフカ",
-   "author": "村上春樹",
+   "title": "Kafka on the Shore",
+   "author": "Haruki Murakami",
    "coverIds": [
     "ol:13372320",
     "ol:8981313",
@@ -795,8 +795,8 @@
   },
   {
    "workId": "OL2045111W",
-   "title": "雪国",
-   "author": "川端康成",
+   "title": "Snow Country",
+   "author": "Yasunari Kawabata",
    "coverIds": [
     "ol:421172",
     "ol:15249995",
@@ -1159,8 +1159,8 @@
   },
   {
    "workId": "OL258329W",
-   "title": "Один день Ивана Денисовича",
-   "author": "Александр Солженицын",
+   "title": "One Day in the Life of Ivan Denisovich",
+   "author": "Aleksandr Solzhenitsyn",
    "coverIds": [
     "ol:368643",
     "ol:9257533",
@@ -1369,8 +1369,8 @@
   },
   {
    "workId": "OL267096W",
-   "title": "Анна Каренина",
-   "author": "Лев Толстой",
+   "title": "Anna Karenina",
+   "author": "Leo Tolstoy",
    "coverIds": [
     "ol:13765006",
     "ol:13927107",

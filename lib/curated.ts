@@ -20,6 +20,7 @@
  * out, replaced by the curated hundred in rotation.
  */
 import curatedFile from '@/data/curated.json';
+import { isLatinScript, readableAuthor } from './titleshown';
 
 export interface CuratedWork {
   id: string;
@@ -85,13 +86,49 @@ interface CuratedPick {
   dropped?: boolean;
 }
 
+/**
+ * What a reader sees for a picked work whose catalogue title or author name is
+ * not in Latin script (ROADMAP 6.118; Julian, 2026-12-12: „auf der startseite
+ * waren auch noch solche titel zu sehen“). The search card and the book page
+ * choose from the work's editions (6.2, `lib/titleshown.ts`); the home wall
+ * and the rondell have no editions at hand, so the English title is written
+ * here, each one the title of an English edition at Open Library
+ * (`search.json?…&lang=en`, read 2026-12-12), and the author's English name
+ * from the author record. A Latin original title (*Der Proceß*, *L'étranger*)
+ * is never replaced, as in 6.2. A test fails when a pick in another script
+ * has no line here.
+ */
+export const SHOWN_NAMES: Readonly<Record<string, { title?: string; author?: string }>> = {
+  OL61982W: { title: 'The Odyssey', author: 'Homer' },
+  OL10432709W: { title: 'The Brothers Karamazov' },
+  OL258301W: { title: 'Doctor Zhivago' },
+  OL272388W: { title: 'The Gulag Archipelago', author: 'Aleksandr Solzhenitsyn' },
+  OL258329W: { title: 'One Day in the Life of Ivan Denisovich', author: 'Aleksandr Solzhenitsyn' },
+  OL676009W: { title: 'The Master and Margarita', author: 'Mikhail Bulgakov' },
+  OL267096W: { title: 'Anna Karenina', author: 'Leo Tolstoy' },
+  OL2625431W: { title: 'Kafka on the Shore', author: 'Haruki Murakami' },
+  OL2625457W: { author: 'Haruki Murakami' },
+  OL2045111W: { title: 'Snow Country', author: 'Yasunari Kawabata' },
+  OL3923952W: { title: 'No Longer Human', author: 'Osamu Dazai' },
+  OL1599742W: { title: 'Palace Walk', author: 'Naguib Mahfouz' },
+};
+
+/** The title and author a reader sees for a picked work: the line above, else Cyrillic transliterated, else the catalogue's. */
+export function shownNames(id: string, title: string, author: string): { title: string; author: string } {
+  const own = SHOWN_NAMES[id];
+  return {
+    title: !isLatinScript(title) && own?.title ? own.title : title,
+    author: !isLatinScript(author) ? own?.author ?? readableAuthor(author) : author,
+  };
+}
+
 function pickedWorks(): CuratedWork[] {
   const out: CuratedWork[] = [];
   for (const p of (curatedFile as { works: CuratedPick[] }).works) {
     if (p.skipped || p.dropped || !p.coverId.startsWith('ol:')) continue;
     const coverId = Number(p.coverId.slice(3));
     if (!Number.isFinite(coverId) || coverId <= 0) continue;
-    out.push({ id: p.id, title: p.title, author: p.author, coverId });
+    out.push({ id: p.id, ...shownNames(p.id, p.title, p.author), coverId });
   }
   return out;
 }
