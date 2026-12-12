@@ -66,3 +66,5 @@ Julian: „nehmen wir zuerst fischer“, danach „baue danach noch ein karussel
 - **Deutscher Buchpreis** (`x-carousel-buchpreis`): Thread-Entwurf in X gespeichert. Der erste Post trägt „Book carousel: the German Book Prize winners, 2005 to 2025“ und 20 Bilder, 2005 bis 2024 in Jahresfolge. **X nimmt höchstens 20 Bilder pro Post** („Please choose up to 20 photos, videos, or GIFs.“). Darum steht der 21. Preisträger (2025, *Die Holländerinnen*) mit seinem Cover im zweiten Post, vor dem Link. Ein Pin-Bild am Ende passt nicht mehr. *Annette, ein Heldinnenepos* hat bei Open Library nur einen Scan von 160 × 267 und wirkt vergrößert unscharf.
 
 **Fischer gepostet (2026-12-07):** Auf Julians Wort ging der X-Post um 20:13 UTC raus. Danach war die Sitzung drei Stunden angehalten, deshalb kamen die Link-Antwort auf X und der Bluesky-Post erst um 23:12 UTC. Adressen stehen in `posts.json`.
+
+**Buchpreis gepostet (2026-12-12):** Auf Julians „absenden“ habe ich das Karussell neu gebaut und gepostet, weil sich der gespeicherte Entwurf nicht mehr öffnen ließ. Adressen stehen in `posts.json`.

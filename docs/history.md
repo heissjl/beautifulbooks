@@ -7620,6 +7620,10 @@ Julian: „starte einen thread, der die erfolgreichsten 9er pins von pinterest f
 
 Auf Julians Wort („Schicke beide Posts ab“) in seinem Chrome: X als @buyitscovers mit Pin-Bild, Unterschrift „Hugo Award winners for Best Novel, from The Demolished Man to the Broken Earth books.“ und Alt-Text, Link als zweite Antwort (`?via=x`); Bluesky als buyitscovers.com mit Link im Text (`?via=bluesky`). Das Bild kam über die Zwischenablage aus dem Pinterest-Original (umgang §5). Adressen in `lab/kalender/posts.json`, Einzelheiten in docs/pins-nach-x-bsky-2026-12-04.md §5.
 
+## 2026-12-12 · Buchpreis-Karussell auf X gepostet (ROADMAP 5.6c)
+
+- Auf Julians „absenden“: https://x.com/buyitscovers/status/2131858586385158503 (20 Cover, 2005–2024), zweiter Post mit 2025 und Link: https://x.com/buyitscovers/status/2131858590478774750. Der gespeicherte Entwurf öffnete nicht mehr, daher neu gebaut (umgang §5).
+
 ## 2026-12-07 · Fischer-Pin und Buchpreis-Karussell für X und Bluesky vorbereitet (ROADMAP 5.6c)
 
 - Fischer auf Julians Wort gepostet: X https://x.com/buyitscovers/status/2130032911298752640 (20:13 UTC, Link-Antwort erst 23:12 UTC nach einer Pause der Sitzung), Bluesky https://bsky.app/profile/buyitscovers.com/post/3n44hif67z22g (23:12 UTC).

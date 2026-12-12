@@ -1510,14 +1510,15 @@
    "date": "2026-12-07",
    "channel": "x",
    "kind": "carousel",
-   "status": "vorschlag",
+   "status": "gepostet",
    "text": "Book carousel: the German Book Prize winners, 2005 to 2025",
    "path": "/collections/deutscher-buchpreis",
    "image": "20 Bilder: die Preisträger 2005–2024 in Jahresfolge, je 1080 × 1350 auf #f4f0e8 mit Schatten (Scans von /img/L/ol-<id>; Annette, ein Heldinnenepos nur 160 × 267, unscharf vergrößert). Der 21. (2025, Die Holländerinnen) in der zweiten Post, weil X höchstens 20 Bilder nimmt („Please choose up to 20 photos, videos, or GIFs.“)",
    "needs": [
     "konto:x"
    ],
-   "note": "Julian, 2026-12-07: „baue danach noch ein karussell mit dem deutschen buchpreis“. Reihenfolge = data/collections.json = Live-Seite (am Alt-Text der 21 Bilder geprüft). Zweite Post: „2025: Dorothee Elmiger, Die Holländerinnen. The collection: buyitscovers.com/collections/deutscher-buchpreis?via=x“ mit dem Cover. Als Thread-Entwurf in X gespeichert („Your draft was saved“), nicht gesendet. Kein Pin-Bild am Ende: die 20 Plätze sind voll."
+   "note": "Julian, 2026-12-07: „baue danach noch ein karussell mit dem deutschen buchpreis“. Reihenfolge = data/collections.json = Live-Seite (am Alt-Text der 21 Bilder geprüft). Zweite Post: „2025: Dorothee Elmiger, Die Holländerinnen. The collection: buyitscovers.com/collections/deutscher-buchpreis?via=x“ mit dem Cover. Als Thread-Entwurf in X gespeichert („Your draft was saved“), nicht gesendet. Kein Pin-Bild am Ende: die 20 Plätze sind voll. Julian, 2026-12-12 21:02 UTC: „absenden“. Der gespeicherte Entwurf ließ sich in X nicht mehr öffnen (Klick in der Draft-Liste ohne Wirkung); daher aus denselben 21 Bildern (noch im Seiten-Tab) neu gebaut und gepostet, 2026-12-12 ~21:10 UTC. Zweiter Post: https://x.com/buyitscovers/status/2131858590478774750. Der alte Entwurf liegt noch in X → Drafts.",
+   "url": "https://x.com/buyitscovers/status/2131858586385158503"
   }
  ]
 }
