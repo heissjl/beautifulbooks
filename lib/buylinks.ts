@@ -66,6 +66,24 @@ const AWIN_WATERSTONES = '3787';
 const viaAwin = (merchant: string, url: string, publisher: string | undefined) =>
   publisher ? `https://www.awin1.com/cread.php?awinmid=${merchant}&awinaffid=${enc(publisher)}&ued=${enc(url)}` : url;
 
+/** The Awin merchant of each shop that has accepted us there, by retailer id. */
+const AWIN_MERCHANTS: Readonly<Record<string, string>> = { genialokal: AWIN_GENIALOKAL, waterstones: AWIN_WATERSTONES };
+
+/**
+ * A search address at an Awin shop, wrapped in Awin's click link when the
+ * shop's variable is set in shop mode — for the links the browser builds
+ * untagged and `/go/` rebuilds on the server: the field search for this
+ * printing (`<shop>-search`) and the local-shop row (`lib/localshops.ts`).
+ * Any other shop, or no id, gives the address back unchanged.
+ */
+export function earningSearchUrl(shopId: string, url: string, env: Env = process.env): string {
+  const merchant = AWIN_MERCHANTS[shopId];
+  if (!merchant || !commerceEnabled(env.NEXT_PUBLIC_SITE_MODE)) return url;
+  const retailer = (Object.values(RETAILERS) as Retailer[][]).flat().find(r => r.id === shopId);
+  const publisher = retailer?.affiliateEnv ? env[retailer.affiliateEnv] || undefined : undefined;
+  return viaAwin(merchant, url, publisher);
+}
+
 const withTag = (url: string, key: string, value: string | undefined) =>
   value ? `${url}${url.includes('?') ? '&' : '?'}${key}=${encodeURIComponent(value)}` : url;
 
@@ -456,8 +474,9 @@ export function searchLinksFor(input: SearchLinkInput, market: Market = DEFAULT_
     market's own shops with nothing to answer at all: their ISBN link is
     withdrawn there, and nothing took its place.
 
-    No affiliate tag: these are built on the client, where the ids are not
-    available. `titleSearchLinksFor` sets one where there is one.
+    No affiliate tag here: these are built on the client, where the ids are
+    not available. `/go/` rebuilds them through `wordsLinkFor`, which wraps an
+    Awin shop's search in its click link (`earningSearchUrl`).
   */
   for (const r of RETAILERS[market]) {
     if (!r.searchUrl || out.some(l => l.provider === `${r.id}-search`)) continue;
@@ -555,6 +574,10 @@ export function wordsLinkFor(provider: string, query: WordsQuery, market: Market
   if (provider.endsWith('-title')) {
     return titleSearchLinksFor({ title: query.title, author: query.author }, market, env).find(l => l.provider === provider);
   }
-  return searchLinksFor({ title: query.title, author: query.author, publisher: query.publisher, year: query.year }, market)
+  const link = searchLinksFor({ title: query.title, author: query.author, publisher: query.publisher, year: query.year }, market)
     .find(l => l.provider === provider);
+  if (!link) return undefined;
+  // Built untagged for the browser; here on the server an Awin shop gets its click link.
+  const url = earningSearchUrl(provider.replace(/-search$/, ''), link.url, env);
+  return url === link.url ? link : { ...link, url, affiliate: true };
 }
