@@ -68,3 +68,4 @@ Julian: „nehmen wir zuerst fischer“, danach „baue danach noch ein karussel
 **Fischer gepostet (2026-12-07):** Auf Julians Wort ging der X-Post um 20:13 UTC raus. Danach war die Sitzung drei Stunden angehalten, deshalb kamen die Link-Antwort auf X und der Bluesky-Post erst um 23:12 UTC. Adressen stehen in `posts.json`.
 
 **Buchpreis gepostet (2026-12-12):** Auf Julians „absenden“ habe ich das Karussell neu gebaut und gepostet, weil sich der gespeicherte Entwurf nicht mehr öffnen ließ. Adressen stehen in `posts.json`.
+Julian hat entschieden, dass es keinen Extra-Post für das 21. Bild braucht. Den 2025-Post habe ich gelöscht, darunter steht jetzt nur der Link. Bei künftigen Karussellen ist bei 20 Bildern Schluss.

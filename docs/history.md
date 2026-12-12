@@ -7623,6 +7623,7 @@ Auf Julians Wort („Schicke beide Posts ab“) in seinem Chrome: X als @buyitsc
 ## 2026-12-12 · Buchpreis-Karussell auf X gepostet (ROADMAP 5.6c)
 
 - Auf Julians „absenden“: https://x.com/buyitscovers/status/2131858586385158503 (20 Cover, 2005–2024), zweiter Post mit 2025 und Link: https://x.com/buyitscovers/status/2131858590478774750. Der gespeicherte Entwurf öffnete nicht mehr, daher neu gebaut (umgang §5).
+- Auf Julians Wort den 2025-Post gelöscht; Link-Antwort ohne Bild: https://x.com/buyitscovers/status/2131859357251854817. Für künftige Karusselle: kein Extra-Post für Bilder über 20 (Julian, 2026-12-12).
 
 ## 2026-12-07 · Fischer-Pin und Buchpreis-Karussell für X und Bluesky vorbereitet (ROADMAP 5.6c)
 
