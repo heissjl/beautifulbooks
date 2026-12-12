@@ -1,5 +1,5 @@
 {
-  "curatedAt": "2026-12-05",
+  "curatedAt": "2026-12-12",
   "collections": [
     {
       "slug": "feminist-press",
@@ -46448,6 +46448,288 @@
           "coverIsbn": "9781628975086"
         }
       ]
+    },
+    {
+      "slug": "hanser-typography-1975-1990",
+      "title": "Hanser typography, 1975–1990",
+      "kind": "series",
+      "intro": "Not a series but a house style. From the mid-1970s to 1990 Carl Hanser in Munich dressed many of its hardcovers this way: author, title and the publisher's name stacked in a bold, narrow serif, set in two colours, with one picture per book. Klaus Detjen designed a number of Hanser jackets in these years, Paff, der Kater among them. Shown in order of publication.",
+      "published": false,
+      "publishers": [
+        "Hanser",
+        "Carl Hanser",
+        "C. Hanser",
+        "Carl Hanser Verlag"
+      ],
+      "works": [
+        {
+          "id": "OL2825194W",
+          "title": "Der Streit um die Intelligenz",
+          "author": "Dieter E. Zimmer",
+          "coverId": "ol:15259532",
+          "addedAt": "2026-12-12",
+          "from": "isbn:3446120823",
+          "coverIsbn": "3446120823"
+        },
+        {
+          "id": "OL687682W",
+          "title": "Gegen den Strom",
+          "author": "Alfred Grosser",
+          "coverId": "ol:2205052",
+          "addedAt": "2026-12-12",
+          "from": "isbn:3446120769",
+          "coverIsbn": "3446120769"
+        },
+        {
+          "id": "OL15194032W",
+          "title": "Leidenschaften",
+          "author": "Isaac Bashevis Singer",
+          "coverId": "ol:3198917",
+          "addedAt": "2026-12-12",
+          "from": "isbn:3446124187",
+          "coverIsbn": "3446124187"
+        },
+        {
+          "id": "OL2125291W",
+          "title": "Worthaltung",
+          "author": "Elazar Benyoëtz",
+          "coverId": "ol:2205055",
+          "addedAt": "2026-12-12",
+          "from": "isbn:3446123431",
+          "coverIsbn": "3446123431"
+        },
+        {
+          "id": "OL1322461W",
+          "title": "Emile Durkheim zur Diskussion",
+          "author": "René König",
+          "coverId": "ol:7269704",
+          "addedAt": "2026-12-12",
+          "from": "isbn:3446125132",
+          "coverIsbn": "3446125132"
+        },
+        {
+          "id": "OL1750320W",
+          "title": "Paff, der Kater oder Wenn wir lieben",
+          "author": "Hartmut von Hentig",
+          "coverId": "ol:2205063",
+          "addedAt": "2026-12-12",
+          "from": "isbn:3446126155",
+          "coverIsbn": "3446126155",
+          "coverArtists": [
+            "Klaus Detjen"
+          ],
+          "coverArtSource": "https://fontsinuse.com/uses/22576/paff-der-kater-by-hartmut-von-hentig — „Designers/Agencies: Klaus Detjen (1978 jacket)\""
+        },
+        {
+          "id": "OL6271501W",
+          "title": "Der Tod des Nachsommers",
+          "author": "Ulrich Greiner",
+          "coverId": "ol:11617574",
+          "addedAt": "2026-12-12",
+          "from": "isbn:3446128379",
+          "coverIsbn": "3446128379"
+        },
+        {
+          "id": "OL6109391W",
+          "title": "Die Selbstorganisation des Universums",
+          "author": "Erich Jantsch",
+          "coverId": "ol:13584150",
+          "addedAt": "2026-12-12",
+          "from": "isbn:3446128433",
+          "coverIsbn": "3446128433"
+        },
+        {
+          "id": "OL2803765W",
+          "title": "Ein bißchen Lust am Untergang",
+          "author": "Karl Heinz Bohrer",
+          "coverId": "ol:1007666",
+          "addedAt": "2026-12-12",
+          "from": "isbn:3446127208",
+          "coverIsbn": "3446127208"
+        },
+        {
+          "id": "OL2108218W",
+          "title": "Der Kaiser von China",
+          "author": "Gaston Salvatore",
+          "coverId": "ol:12504191",
+          "addedAt": "2026-12-12",
+          "from": "isbn:3446130039",
+          "coverIsbn": "3446130039"
+        },
+        {
+          "id": "OL1750301W",
+          "title": "Die entmutigte Republik",
+          "author": "Hartmut von Hentig",
+          "coverId": "ol:2205071",
+          "addedAt": "2026-12-12",
+          "from": "isbn:3446129790",
+          "coverIsbn": "3446129790"
+        },
+        {
+          "id": "OL1345101W",
+          "title": "Schoscha",
+          "author": "Isaac Bashevis Singer",
+          "coverId": "ol:12448981",
+          "addedAt": "2026-12-12",
+          "from": "isbn:3446129677",
+          "coverIsbn": "3446129677"
+        },
+        {
+          "id": "OL114382W",
+          "title": "Sprache und Lüge",
+          "author": "Lars Gustafsson",
+          "coverId": "ol:8390021",
+          "addedAt": "2026-12-12",
+          "from": "isbn:3446129510",
+          "coverIsbn": "3446129510"
+        },
+        {
+          "id": "OL3680565W",
+          "title": "Das Nebelzelt",
+          "author": "Jörg Krichbaum",
+          "coverId": "ol:2205074",
+          "addedAt": "2026-12-12",
+          "from": "isbn:3446134158",
+          "coverIsbn": "3446134158"
+        },
+        {
+          "id": "OL5507386W",
+          "title": "Das gespaltene Bewußtsein",
+          "author": "Hans Dieter Schäfer",
+          "coverId": "ol:2205075",
+          "addedAt": "2026-12-12",
+          "from": "isbn:3446134557",
+          "coverIsbn": "3446134557"
+        },
+        {
+          "id": "OL4684309W",
+          "title": "Frausein im Dritten Reich",
+          "author": "Rita Thalmann",
+          "coverId": "ol:8390028",
+          "addedAt": "2026-12-12",
+          "from": "isbn:3446135790",
+          "coverIsbn": "3446135790"
+        },
+        {
+          "id": "OL1411591W",
+          "title": "Das Augenspiel",
+          "author": "Elias Canetti",
+          "coverId": "ol:8390040",
+          "addedAt": "2026-12-12",
+          "from": "isbn:3446142819",
+          "coverIsbn": "3446142819"
+        },
+        {
+          "id": "OL20321909W",
+          "title": "Alle Rezepte vom Wunderdoktor",
+          "author": "Eugen Roth",
+          "coverId": "ol:11330161",
+          "addedAt": "2026-12-12",
+          "from": "isbn:3446146873",
+          "coverIsbn": "3446146873"
+        },
+        {
+          "id": "OL2896450W",
+          "title": "Die erkaltete Herzensschrift",
+          "author": "Manfred Schneider",
+          "coverId": "ol:8390047",
+          "addedAt": "2026-12-12",
+          "from": "isbn:3446146563",
+          "coverIsbn": "3446146563"
+        },
+        {
+          "id": "OL2051636W",
+          "title": "Schopenhauer und die wilden Jahre der Philosophie",
+          "author": "Rüdiger Safranski",
+          "coverId": "ol:2205085",
+          "addedAt": "2026-12-12",
+          "from": "isbn:3446144900",
+          "coverIsbn": "3446144900"
+        },
+        {
+          "id": "OL1750296W",
+          "title": "Bibelarbeit",
+          "author": "Hartmut von Hentig",
+          "coverId": "ol:3198962",
+          "addedAt": "2026-12-12",
+          "from": "isbn:3446151656",
+          "coverIsbn": "3446151656"
+        },
+        {
+          "id": "OL1432381W",
+          "title": "Die Zeit drängt",
+          "author": "Carl Friedrich von Weizsäcker",
+          "coverId": "ol:13903815",
+          "addedAt": "2026-12-12",
+          "from": "isbn:3446146504",
+          "coverIsbn": "3446146504"
+        },
+        {
+          "id": "OL10430703W",
+          "title": "Reise in die Kindheit",
+          "author": "Horst Bienek",
+          "coverId": "ol:15050627",
+          "addedAt": "2026-12-12",
+          "from": "isbn:3446152881",
+          "coverIsbn": "3446152881"
+        },
+        {
+          "id": "OL3097008W",
+          "title": "Aufstand im Schlaraffenland",
+          "author": "Matthias Horx",
+          "coverId": "ol:2205096",
+          "addedAt": "2026-12-12",
+          "from": "isbn:3446153934",
+          "coverIsbn": "3446153934"
+        },
+        {
+          "id": "OL3491670W",
+          "title": "Das große Katzenmassaker",
+          "author": "Robert Darnton",
+          "coverId": "ol:13215692",
+          "addedAt": "2026-12-12",
+          "from": "isbn:3446141588",
+          "coverIsbn": "3446141588"
+        },
+        {
+          "id": "OL687673W",
+          "title": "Vernunft und Gewalt",
+          "author": "Alfred Grosser",
+          "coverId": "ol:2205090",
+          "addedAt": "2026-12-12",
+          "from": "isbn:3446149988",
+          "coverIsbn": "3446149988"
+        },
+        {
+          "id": "OL2904255W",
+          "title": "Aufstand für die Natur",
+          "author": "Klaus Michael Meyer-Abich",
+          "coverId": "ol:8390049",
+          "addedAt": "2026-12-12",
+          "from": "isbn:3446148892",
+          "coverIsbn": "3446148892"
+        },
+        {
+          "id": "OL1432327W",
+          "title": "Bedingungen der Freiheit",
+          "author": "Carl Friedrich von Weizsäcker",
+          "coverId": "ol:13667422",
+          "addedAt": "2026-12-12",
+          "from": "isbn:3446160477",
+          "coverIsbn": "3446160477"
+        },
+        {
+          "id": "OL4189024W",
+          "title": "Besichtigung der Perestrojka",
+          "author": "Christian Schütze",
+          "coverId": "ol:2205117",
+          "addedAt": "2026-12-12",
+          "from": "isbn:3446160302",
+          "coverIsbn": "3446160302"
+        }
+      ],
+      "group": "series",
+      "coverCredits": "designer"
     }
   ]
 }
