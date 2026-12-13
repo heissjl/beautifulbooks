@@ -40,3 +40,12 @@ Nicht gemeldet: „Recent post from“-Hinweise, Likes von Julian, ein einzelner
 ## Bericht
 
 Nur wenn mindestens ein Punkt zählt. Höchstens etwa zehn Zeilen: je Ereignis Plattform, wer (mit Follower-Zahl, wenn sie das Gewicht erklärt), was in einem Satz, Link. Dazu, wo es passt, ein Vorschlag (antworten, ignorieren, beobachten), nie eine gepostete Antwort. Zum Schluss eine Zeile mit Plattformen, die heute nicht gelesen wurden. Ohne Befund kein Bericht.
+
+## Erster Lauf, 2026-12-13 (gesehen)
+
+- **X-DMs nicht lesbar:** `x.com/i/chat` leitet auf `/i/chat/pin/recovery` (Passcode der verschlüsselten Chats); den PIN gibt nur Julian ein. Bis dahin fehlen DMs im Check.
+- **Reddit gesperrt:** Claude in Chrome lehnt `reddit.com` ab („not allowed due to safety restrictions“); Reddit fällt aus, bis es einen anderen Weg gibt.
+- **Mastodon nicht angemeldet** in Chrome; `mastodon.social/api/v1/accounts/lookup?acct=buyitscovers` gibt ohne Login Follower und Beitragszahl (0 / 1).
+- **Bluesky:** `get_page_text` ist auf `bsky.app` leer; `document.querySelector('main').innerText` liest die Benachrichtigungen. Profile und Beiträge fremder Konten ohne Login über `api.bsky.app/xrpc/app.bsky.actor.getProfile` und `…feed.getAuthorFeed` per `fetch` aus der Bluesky-Seite.
+- **HN:** die Algolia-Adresse direkt öffnen und `document.body.innerText` parsen; ein `fetch` aus einer fremden Seite (Mastodon) scheitert an deren CSP.
+- **Pinterest:** `/notifications/` leitet auf `de.pinterest.com` und listet Saves, Reaktionen und Kommentare; die Statistik braucht nach dem Laden rund fünf Sekunden, bevor die Zahlen stehen.
