@@ -1,5 +1,4 @@
 import { describe, expect, it } from 'vitest';
-import curatedFile from '@/data/curated.json';
 import { CURATED_LIST, SHOWN_NAMES, WALL_POOL, shownNames } from '../curated';
 import { isLatinScript } from '../titleshown';
 
@@ -22,12 +21,12 @@ describe('shown names of the curated works', () => {
     expect(shownNames('OL10432709W', 'Братья Карамазовы', 'Fiódor Dostoievski').author).toBe('Fiódor Dostoievski');
   });
 
-  it('transliterates a Cyrillic author without a line of its own', () => {
-    expect(shownNames('OL0W', 'Some Title', 'Лев Толстой').author).toBe('Lev Tolstoy');
+  it('transliterates a Cyrillic title and author without a line of their own', () => {
+    expect(shownNames('OL0W', 'Война и мир', 'Лев Толстой')).toEqual({ title: 'Voyna i mir', author: 'Lev Tolstoy' });
   });
 
   it('keeps no line for a work that is not picked', () => {
-    const picked = new Set((curatedFile as { works: { id: string }[] }).works.map(w => w.id));
+    const picked = new Set(CURATED_LIST.map(w => w.id));
     expect(Object.keys(SHOWN_NAMES).filter(id => !picked.has(id))).toEqual([]);
   });
 });

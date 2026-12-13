@@ -53,7 +53,8 @@ export const RING_EXCLUDED: ReadonlyMap<string, string> = new Map([
   // A seller's generated placeholder, title in a box on dark blue, "COVER COMING SOON" (Julian,
   // 2026-12-12: „hier ist noch ein falsches cover dabei", on Lord of the Flies). Found by dHash
   // distance to that template: these four are 0–14 bits from it, every other ring cover 19 or more;
-  // each was looked at. The same template the cover game excludes (scripts/versus-excluded.ts).
+  // each was looked at. The cover game excludes the same template by id (scripts/versus-excluded.ts);
+  // of these four only ol:13204626 is on its list, the other three are not in its pool.
   ['ol:13288359', 'Lord of the Flies: generated placeholder "Wladca Much", COVER COMING SOON'],
   ['ol:13204626', 'Invisible Man: generated placeholder, COVER COMING SOON'],
   ['ol:10696520', 'The Secret History: generated placeholder, COVER COMING SOON'],

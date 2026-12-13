@@ -20,7 +20,7 @@
  * out, replaced by the curated hundred in rotation.
  */
 import curatedFile from '@/data/curated.json';
-import { isLatinScript, readableAuthor } from './titleshown';
+import { isLatinScript, readableAuthor, transliterateCyrillic } from './titleshown';
 
 export interface CuratedWork {
   id: string;
@@ -94,7 +94,9 @@ interface CuratedPick {
  * and the rondell have no editions at hand, so the English title is written
  * here, each one the title of an English edition at Open Library
  * (`search.json?…&lang=en`, read 2026-12-12), and the author's English name
- * from the author record. A Latin original title (*Der Proceß*, *L'étranger*)
+ * from the author record — except *Ivan Denisovich* (OL258329W), where the
+ * search named only a French-English edition and the line carries the title of
+ * the English translations. A Latin original title (*Der Proceß*, *L'étranger*)
  * is never replaced, as in 6.2. A test fails when a pick in another script
  * has no line here.
  */
@@ -104,12 +106,10 @@ export const SHOWN_NAMES: Readonly<Record<string, { title?: string; author?: str
   OL258301W: { title: 'Doctor Zhivago' },
   OL272388W: { title: 'The Gulag Archipelago', author: 'Aleksandr Solzhenitsyn' },
   OL258329W: { title: 'One Day in the Life of Ivan Denisovich', author: 'Aleksandr Solzhenitsyn' },
-  OL676009W: { title: 'The Master and Margarita', author: 'Mikhail Bulgakov' },
   OL267096W: { title: 'Anna Karenina', author: 'Leo Tolstoy' },
   OL2625431W: { title: 'Kafka on the Shore', author: 'Haruki Murakami' },
   OL2625457W: { author: 'Haruki Murakami' },
   OL2045111W: { title: 'Snow Country', author: 'Yasunari Kawabata' },
-  OL3923952W: { title: 'No Longer Human', author: 'Osamu Dazai' },
   OL1599742W: { title: 'Palace Walk', author: 'Naguib Mahfouz' },
 };
 
@@ -117,7 +117,7 @@ export const SHOWN_NAMES: Readonly<Record<string, { title?: string; author?: str
 export function shownNames(id: string, title: string, author: string): { title: string; author: string } {
   const own = SHOWN_NAMES[id];
   return {
-    title: !isLatinScript(title) && own?.title ? own.title : title,
+    title: isLatinScript(title) ? title : own?.title ?? (/\p{Script=Cyrillic}/u.test(title) ? transliterateCyrillic(title) : title),
     author: !isLatinScript(author) ? own?.author ?? readableAuthor(author) : author,
   };
 }
