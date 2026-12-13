@@ -36,6 +36,13 @@ Rules kept: no „every“, „all“, „complete“; no catalogue names; no ha
 
 „Decades of covers“ holds for the works the accounts post about (classics); for a new book the site shows a few. It is a profile line, not a count, and it does not claim completeness.
 
-## Status
+## Set (2026-12-13, Julian's Chrome)
 
-Waiting for Julian's pick. When set: record the texts set and the date here and in docs/history.md.
+Julian wrote the X line himself („…Find all covers of a book…“) and chose on the card to drop „all“ (completeness rule); for the others „ok“ to game and Shelf-Portrait on Bluesky/Mastodon and the board words on Pinterest. His line became the opening everywhere.
+
+- **X** (107): Judge a book, buy its covers. Find the covers of a book, and pick the edition you'd want to be seen reading. — read back on the profile.
+- **Bluesky** (183): Judge a book, buy its covers. ⏎⏎ Find the covers of a book, and pick the edition you'd want to be seen reading. Vote on the prettier cover, or post your nine books in the covers you love. — read back via `getProfile`.
+- **Pinterest** (245): Judge a book, buy its covers. Find the covers of a book, and pick the edition you'd want to be seen reading. Book cover design through the decades: vintage paperbacks, classic and science fiction covers, publisher series and translations. — read back on the profile.
+- **Mastodon: not set.** Chrome is not signed in to mastodon.social; the old text with Open Library and Google Books stays until Julian signs in. Planned text: the Bluesky text plus `#BookCovers #Books #CoverDesign`.
+
+Seen on X while there: the profile shows a public birth date (October 3, 1990) — Julian's call whether the brand account should show it.
