@@ -33,7 +33,7 @@ Gemeldet wird, nach Gewicht geordnet:
 1. **Ärger:** Beschwerde, Rechte- oder Löschforderung, Sperre oder Warnung einer Plattform, falsche Angabe über die Seite, die sich verbreitet.
 2. **Kontakt:** jede Antwort, Erwähnung, jedes Zitat, jede DM oder Nachrichtenanfrage, jeder Kommentar von jemandem außer Julian (@heissjl).
 3. **Nennenswerte Follower:** ab 1.000 Followern, oder Verlag, Gestalter, Illustrator, Autor, Buchhandlung, Bibliothek, Medium.
-4. **Reichweite:** ein Beitrag mit dem Dreifachen des Medians der letzten zehn eigenen Beiträge oder über 1.000 Aufrufen; Follower +5 oder mehr an einem Tag, oder ein Verlust; ein Link auf die Seite in einem fremden Beitrag, Thread oder Forum (auch HN, Reddit); auf Pinterest ein Pin, der in der Statistik deutlich vorne liegt.
+4. **Reichweite:** ein Beitrag mit dem Dreifachen des Medians der letzten zehn eigenen Beiträge oder über 1.000 Aufrufen; Follower +5 oder mehr an einem Tag, oder ein Verlust von drei oder mehr in einer Woche (ein einzelner Entfolger ist Rauschen, geändert 2026-12-14 nach dem ersten Fall: Bluesky 5 → 4); ein Link auf die Seite in einem fremden Beitrag, Thread oder Forum (auch HN, Reddit); auf Pinterest ein Pin, der in der Statistik deutlich vorne liegt.
 
 Nicht gemeldet: „Recent post from“-Hinweise, Likes von Julian, ein einzelner Like oder Follower ohne Gewicht, Werbung.
 
