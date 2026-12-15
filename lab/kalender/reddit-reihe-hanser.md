@@ -2,7 +2,7 @@
 
 Julian, 2026-12-15: „bereite einen reddit post vor mit der reihe hanser als großes bild so wie damals tom adams agatha christie". Gelesen als die veröffentlichte Sammlung `reihe-hanser-covers-by-heinz-edelmann` (102 Umschläge), nicht der Entwurf „Hanser typography, 1975–1990".
 
-Bild: `docs/reddit/reihe-hanser-edelmann-footer.jpg`, gebaut wie das Tom-Adams-Bild (`lab/kalender/reddit-vintagepaperbacks.md`): `poster_collection.py <Live-Stand> reihe-hanser-covers-by-heinz-edelmann --footer-only --no-credit`, nur Fußzeile, ohne Künstlerzeile je Kachel (eine Sammlung eines Gestalters). Hochladen als Reddit-Bild, nicht als Link; die eigene Seite nur im ersten Kommentar. Nicht gepostet; Julian postet selbst (Reddit ist für Claude tabu, umgang).
+Bild: `docs/reddit/reihe-hanser-edelmann-footer-mosaic.jpg` (3600 × 5296, 5,4 MB, 13 Spalten), gebaut wie das Tom-Adams-Bild (`lab/kalender/reddit-vintagepaperbacks.md`), dazu auf dem Mosaik-Grund (Julian: „mit mosaik hintergrund“) und mit den echten Bandnummern: `poster_collection.py <Live-Stand> reihe-hanser-covers-by-heinz-edelmann --footer-only --no-credit --cols=13 --mosaic --volumes=lab/collections/lists/reihe-hanser-edelmann.json`. Nur Fußzeile, ohne Künstlerzeile je Kachel. *Handbuch für Einwohner* (Nr. 35) steht ohne Nummer, weil der Titel in der Liste zweimal vorkommt und der Live-Stand die Ausgabe nicht als `from` trägt. Hochladen als Reddit-Bild, nicht als Link; die eigene Seite nur im ersten Kommentar. Nicht gepostet; Julian postet selbst (Reddit ist für Claude tabu, umgang).
 
 ## Wohin
 
@@ -18,9 +18,9 @@ Mit Aufhänger:
 
 ## Text
 
-> Heinz Edelmann is best known for the look of *Yellow Submarine* (1968). At the same time he was designing the Reihe Hanser, Carl Hanser's paperback series of essays, poems and politics, which started in 1967: a drawing or a montage for each cover, always on the same yellow ground. He did them until about the mid-1970s.
+> Heinz Edelmann is best known for the look of *Yellow Submarine* (1968). At the same time he was designing the Reihe Hanser, Carl Hanser's paperback series of essays, poems and politics, which started in 1967: always the same yellow ground, at first with one of his drawings or montages on almost every cover, later more often type and photographs in his layout. He did them until about the mid-1970s.
 >
-> These are 102 of them, in the order of the volume numbers. Many of the scans come from the Sammlung Keller's page on Edelmann, the best overview I found; I added them to Open Library so each one sits on its edition.
+> These are 102 of them, labelled with their volume numbers. Many of the scans come from the Sammlung Keller's page on Edelmann, the best overview I found; I added them to Open Library so each one sits on its edition.
 >
 > It isn't complete. The series passed number 200 in those years, and for many volumes I couldn't find a usable scan. If you have one of the missing ones on your shelf, or you spot a cover that isn't his, I'd love to hear about it.
 >
@@ -39,3 +39,4 @@ Mit Aufhänger:
 - „I added them to Open Library": die Keller-Bilder hat Julian unter seinem Konto hochgeladen bzw. Ausgaben dafür angelegt (docs/history.md, 2026-09-26 und Folgeeinträge). Falls das nicht für die Mehrheit der Wand gilt, den Halbsatz streichen.
 - Der Text sagt weder „every" noch „all" über die Umschläge (CLAUDE.md, Copy).
 - Die Sammlung ist veröffentlicht (`published: true` in `data/collections.json`; Live-Stand beim Bildbau gelesen), der Link im Kommentar funktioniert also.
+- Ab etwa Nr. 72 sind viele Umschläge typografisch oder mit Foto statt Zeichnung (auf dem Bild gesehen). Keller führt auch sie auf Edelmanns Seite als Reihenlayout; deshalb sagt der Text „later more often type and photographs in his layout" und nicht „a drawing for each cover".
