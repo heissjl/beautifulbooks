@@ -12,7 +12,17 @@ The collection is read from a live snapshot (scripts/live-collections.ts),
 because the site lays online drafts over data/collections.json; the covers are
 Open Library's large images, fetched one at a time and cached in out/cache.
 
-    python3 lab/kalender/poster_collection.py <live.json> sf-masterworks [--plain | --footer-only] [--first] [--cols=N] [--no-credit]
+    python3 lab/kalender/poster_collection.py <live.json> sf-masterworks [--plain | --footer-only] [--first] [--cols=N] [--no-credit] [--mosaic]
+
+--mosaic lays the picture on the site's mosaic ground (Julian, 2026-12-15:
+"mit mosaik hintergrund"), a Python port of lib/inspiration/mosaicground.ts:
+the cells of the loading pictures in public/loading set at random, dimmed to
+half, darker at the edges and behind the words, so the type reads on any field.
+
+--volumes=<list.json> labels each tile with its number in the series, read
+from a lab/collections/lists file (by ISBN, then edition, then title), for a
+collection that shows only some volumes (Reihe Hanser: 102 of numbers 1-216),
+where the running count would pass for the volume number.
 
 --no-credit drops the per-tile artist line, for a collection that is one
 artist's work (Tom Adams' Christie; Julian, 2026-10-09: "mach den cover credit
@@ -47,6 +57,63 @@ TEXT_H = 172
 # (lab/collections/lists/sf-masterworks-isfdb-first.tsv, checked by eye
 # 2026-10-07; Open Library holds none of the three).
 FIRST_PRINTING = {1, 28, 73}  # only for snapshots made before the collection carried the first printings itself
+
+
+MOSAIC_CELL = (16, 24)   # a cell of a 640 px loading picture, as in mosaicground.ts
+
+
+def mosaic_ground(width: int, height: int, seed: str, words: list[tuple[int, int, int, int, float]]) -> Image.Image:
+    """The mosaic ground of lib/inspiration/mosaicground.ts at poster size.
+
+    words: (x, y, w, h, dark) rectangles where text stands; the field gets as
+    dark as `dark` right behind them and eases back over 60 px (scaled).
+    """
+    import numpy as np
+    loading = os.path.join(ROOT, 'public', 'loading')
+    cells = []
+    for f in sorted(x for x in os.listdir(loading) if x.endswith('-640.jpg')):
+        a = np.asarray(Image.open(os.path.join(loading, f)).convert('RGB'))
+        cw, ch = MOSAIC_CELL
+        for r in range(a.shape[0] // ch):
+            for c in range(a.shape[1] // cw):
+                cells.append(a[r * ch:(r + 1) * ch, c * cw:(c + 1) * cw])
+    if not cells:
+        raise SystemExit('no loading pictures in public/loading')
+    # 40 cells across, as in the loader and on a 1080 px share picture.
+    dw = round(width / 40)
+    dh = round(dw * 1.5)
+    cols, rows = -(-width // dw), -(-height // dh)
+    s = 0
+    for ch_ in seed:
+        s = (s * 31 + ord(ch_)) % 2147483646
+    s += 1
+    cw, ch = MOSAIC_CELL
+    field = np.zeros((rows * ch, cols * cw, 3), np.uint8)
+    for k in range(cols * rows):
+        s = (s * 16807) % 2147483647
+        r, c = divmod(k, cols)
+        field[r * ch:(r + 1) * ch, c * cw:(c + 1) * cw] = cells[int(s / 2147483647 * len(cells))]
+    full = Image.fromarray(field).resize((cols * dw, rows * dh), Image.LANCZOS).crop((0, 0, width, height))
+    # The shade, worked out at quarter size and scaled up (it is smooth).
+    q = 4
+    qw, qh = -(-width // q), -(-height // q)
+    ys, xs = np.mgrid[0:qh, 0:qw].astype(np.float32)
+    xs, ys = xs * q, ys * q
+    base = 0.5
+    r = np.minimum(1, np.hypot((xs / width - 0.5) * 2, (ys / height - 0.5) * 2) / 1.5)
+    a = base + 0.3 * np.maximum(0, (r - 0.3) / 0.7)
+    reach = 60 * width / 1080
+    for (x, y, w, h, dark) in words:
+        dx = np.maximum(np.maximum(x - xs, 0), xs - (x + w))
+        dy = np.maximum(np.maximum(y - ys, 0), ys - (y + h))
+        d = np.hypot(dx, dy)
+        a = np.where(d < reach, np.maximum(a, max(base, dark) - 0.28 * (d / reach)), a)
+    alpha = Image.fromarray((np.minimum(1, a) * 255).astype(np.uint8)).resize((width, height), Image.BILINEAR)
+    al = np.asarray(alpha).astype(np.uint16)[..., None]
+    px = np.asarray(full).astype(np.uint16)
+    dark_rgb = np.array(BG, np.uint16)
+    out = (px * (255 - al) + dark_rgb * al) // 255
+    return Image.fromarray(out.astype(np.uint8))
 
 
 def font(name: str, size: int, weight: int | None = None) -> ImageFont.FreeTypeFont:
@@ -122,6 +189,19 @@ def main(live: str, slug: str, plain: bool = False, first: bool = False, footer_
         import csv
         for r in csv.DictReader(open(os.path.join(ROOT, 'lab', 'collections', 'lists', 'sf-masterworks-isfdb-first.tsv')), delimiter='\t'):
             isfdb[int(r['no'])] = r['cover_artist'].split(' (variant')[0]
+    volumes: list[str | None] = []
+    vol_arg = next((a.split('=', 1)[1] for a in sys.argv[3:] if a.startswith('--volumes=')), None)
+    if vol_arg:
+        entries = json.load(open(vol_arg))
+        def lookup(key: str, value: str | None) -> str | None:
+            nos = {e['no'] for e in entries if value and (e.get(key) == value or (key == 'isbn' and value in e.get('fallbackIsbns', [])))}
+            return nos.pop() if len(nos) == 1 else None
+        for w in works:
+            src = w.get('from', '')
+            no = lookup('isbn', w.get('coverIsbn')) or (lookup('edition', src.split(':', 1)[1]) if src.startswith('edition:') else None) or lookup('title', w['title'])
+            if no is None:
+                print('no volume number for', w['title'], src, flush=True)
+            volumes.append(no)
     tiles = []
     for i, w in enumerate(works):
         if first and i + 1 in FIRST_PRINTING:
@@ -153,7 +233,19 @@ def main(live: str, slug: str, plain: bool = False, first: bool = False, footer_
     text_h = TEXT_H if credit else TEXT_H - 40
     H = header_h + rows * (th + text_h + GAP_Y) - GAP_Y + footer_h
 
-    img = Image.new('RGB', (W, H), BG)
+    if '--mosaic' in sys.argv[3:]:
+        # Where words stand: the header, each tile's caption band, the footer.
+        words = [(MARGIN, MARGIN - 20, 2600, header_h - MARGIN - 40, 0.82)]
+        for i in range(len(works)):
+            r, c = divmod(i, cols)
+            in_row = min(cols, len(works) - r * cols)
+            x0 = (W - (in_row * tw + (in_row - 1) * GAP_X)) // 2
+            words.append((x0 + c * (tw + GAP_X), header_h + r * (th + text_h + GAP_Y) + th, tw, text_h, 0.9))
+        if not plain:
+            words.append((MARGIN, H - footer_h + 20, W - 2 * MARGIN, footer_h - 60, 0.82))
+        img = mosaic_ground(W, H, slug, words)
+    else:
+        img = Image.new('RGB', (W, H), BG)
     d = ImageDraw.Draw(img)
 
     # Header: name and description on the left, the site on the right.
@@ -188,7 +280,9 @@ def main(live: str, slug: str, plain: bool = False, first: bool = False, footer_
         # A work printed in two designs keeps its series number; the second tile says so.
         repeat = i > 0 and works[i - 1]['id'] == w['id']
         number = sum(1 for k, x in enumerate(works[:i + 1]) if k == 0 or works[k - 1]['id'] != x['id'])
-        num = f'{number}  '
+        if volumes:
+            number = volumes[i] or ''
+        num = f'{number}  ' if number else ''
         d.text((x, ty + 4), num, font=n_f, fill=MUTED)
         nx = x + d.textlength(num, font=n_f)
         # The title gets two lines; the first is indented past the number.
@@ -215,7 +309,7 @@ def main(live: str, slug: str, plain: bool = False, first: bool = False, footer_
         brand(d, W - MARGIN, fy, 84)
 
     # --plain: the same picture without the site's name, for forums that refuse it (Julian, 2026-10-07).
-    out = os.path.join(HERE, 'out', f'collection-{slug}{"-plain" if plain else ""}{"-footer" if footer_only else ""}{"-first" if first else ""}.jpg')
+    out = os.path.join(HERE, 'out', f'collection-{slug}{"-plain" if plain else ""}{"-footer" if footer_only else ""}{"-first" if first else ""}{"-mosaic" if "--mosaic" in sys.argv[3:] else ""}.jpg')
     img.save(out, quality=92)
     print('written', out, img.size)
 
