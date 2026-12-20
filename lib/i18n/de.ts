@@ -381,6 +381,7 @@ export const de: Readonly<Record<string, string>> = {
   'North Macedonia': 'in Nordmazedonien',
   'Norway': 'in Norwegen',
   'Pakistan': 'in Pakistan',
+  'Panama': 'in Panama',
   'Peru': 'in Peru',
   'Poland': 'in Polen',
   'Portugal': 'in Portugal',

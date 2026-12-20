@@ -338,6 +338,11 @@ export interface IsbnRegistration {
 }
 
 /** Leading digits of an ISBN-13 (prefix + registration group) -> what they mean. */
+/** The groups the table names, without hyphens (`9783`, `978605`), for the test against the agency's range table (ROADMAP 6.119). */
+export function registrationGroupKeys(): string[] {
+  return Object.keys(REGISTRATION_GROUPS);
+}
+
 /** The place names the link note can quote, for the catalogue test (ROADMAP 6.85). */
 export function registrationPlaces(): string[] {
   return [...new Set(Object.values(REGISTRATION_GROUPS).map(r => r.place).filter((p): p is string => !!p))];
@@ -364,6 +369,7 @@ const REGISTRATION_GROUPS: Record<string, IsbnRegistration> = {
   '97883': { area: 'other', place: 'Poland' },
   '97884': { area: 'other', place: 'Spain' },
   '97885': { area: 'other', place: 'Brazil' },
+  '97865': { area: 'other', place: 'Brazil' },
   '97886': { area: 'other', place: 'Serbia and Montenegro' },
   '97887': { area: 'other', place: 'Denmark' },
   '97888': { area: 'other', place: 'Italy' },
@@ -476,6 +482,7 @@ const REGISTRATION_GROUPS: Record<string, IsbnRegistration> = {
   '9789974': { area: 'other', place: 'Uruguay' },
   '9789975': { area: 'other', place: 'Moldova' },
   '9789976': { area: 'other', place: 'Tanzania' },
+  '9789962': { area: 'other', place: 'Panama' },
   '9789977': { area: 'other', place: 'Costa Rica' },
   '9789978': { area: 'other', place: 'Ecuador' },
   '9789979': { area: 'other', place: 'Iceland' },
