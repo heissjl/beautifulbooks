@@ -7765,3 +7765,24 @@ Julian: „hier ist noch ein falsches cover dabei“ (Bild des Rings von *Lord o
 Julian: „auf der startseite waren auch noch solche titel zu sehen, da muss es auch gefixt werden“. Wand („Start with a classic“) und Rondell lesen beide `CURATED_LIST`, und die nahm Titel und Autor ungeprüft aus `data/curated.json`: 10 der Picks auf der Wand mit griechischer, kyrillischer, japanischer oder arabischer Schrift (*Ὀδύσσεια*, *Братья Карамазовы*, *Доктор Живаго*, *Архипелаг ГУЛАГ*, *Один день Ивана Денисовича*, *Анна Каренина*, *海辺のカフカ*, *雪国*, *بين القصرين*, dazu der Name 村上春樹 unter *Norwegian Wood*). **Quelle:** eine Anfrage an Open Librarys `search.json` mit zwölf Werk-Keys (zwei davon, *Мастер и Маргарита* und *人間失格*, sind in `curated.json` verworfen und brauchen keine Zeile — das fand der Code-Review) und `lang=en` (Felder `editions.title`, `editions.language`, `author_alternative_name`), aus dem eingebauten Browser, weil die Sandbox Open Library nicht erreicht. Jede Antwort nannte eine englische Ausgabe, außer *Ivan Denisovich* (eine französisch-englische, „Une journée d'Ivan Denissovitch“) — dort steht der Titel der englischen Übersetzungen. **Gebaut:** `SHOWN_NAMES` und `shownNames` in `lib/curated.ts`; ein lateinischer Titel oder Name wird nie ersetzt (*Der Proceß*; auch „Fiódor Dostoievski“ bleibt, wie auf der Buchseite), ein kyrillischer Name ohne Zeile wird transkribiert (`readableAuthor`). Ringe mit `--offline` neu gebaut (134 von 156, wie vorher). **Geprüft:** 1.917 Tests, tsc, Lint, `next build` übersetzt (die Prerender-Prüfung meldet 0 von 18 Buchseiten mit Daten, weil Open Library aus der Sandbox nicht erreichbar ist); `next start` bei 1280 und 390 je zwölf Mal geladen: kein Zeichen fremder Schrift im HTML, ein Ring zeigte „Anna Karenina by Leo Tolstoy“. Bilder kamen in der Sandbox nicht.
 
 **Analytik:** nichts bewegt sich — dieselben Werke und Links, nur andere Wörter; kein Signal liest Titeltext.
+
+## 2026-12-20 · Der Besucher-Sprung vom 18.–20.12. ist ein Scraper (2.18s)
+
+Julian: „i have another spike in user numbers, can you check if it was another bot". Gelesen über den Vercel-Connector (Web Analytics und `vercel.request.count`, je einmal, nichts an der Firewall geändert), Stand 20.12. 17 Uhr UTC.
+
+| Messung | Wert |
+|---|---|
+| Web Analytics, Besucher je Tag | 6.–17.12.: 6 bis 23; **18.12. 631, 19.12. 254, 20.12. 999** (bis 17 Uhr UTC) |
+| 18.–20.12. nach System / Browser | Windows 1.864 von 1.884, Chrome 1.875; iOS 7, Mac 3, Android 1 |
+| Referrer | leer 1.882; Google 3, Reddit-App 1, ChatGPT 1, DuckDuckGo 1 |
+| Länder | SG 779, US 152, HK 133, BR 107, DE 104, JP 101, CN 85, MY 50, ID 46, dazu AR, BD, CO, PK, MX, VN (Wohnungs-Proxy-Muster wie 16.10.) |
+| Seiten je Besucher | 1,1 — je Besucher ein Buch, über Tausende Buchseiten gestreut; Startseite 68 |
+| Stunden | 18.12. 04–24 Uhr gleichmäßig 20–58 je Stunde; 20.12. Stöße (05 Uhr 180, 16 Uhr 190) |
+| `/loading/index.json` (lädt nur ein Browser mit JS) | 17.12. 38 → 18.12. 675, 19.12. 272, 20.12. 1.124; die acht häufigsten Kennungen alle Windows-Chrome 130–154, alle von `managed_bot_filter` markiert |
+| `/book/[id]` | 18.12. 905 von 965 markiert, 20.12. 1.512 von 1.575; 19.12. 3.381 *nicht* markiert, davon 3.315 von einer Kennung (Windows Chrome 152) |
+| `/go/` | 17.12. 1.393 (980 markiert), 18.12. 780 (528), danach 93 und 25 |
+| `/api/seen` | 18.–20.12. 22, 44, 29 — normal (13.–17.12.: 21 bis 53) |
+| Open Library vom Server | 18.12. 20.276 + 26.278 Cover, 19.12. 44.049 + 10.948, 20.12. 24.259 + 19.288 |
+| Google (googleapis + books.google) | 18.–20.12. 191, 259, 117 — im Rahmen der Vortage |
+
+**Deutung:** ein Scraper mit echtem Browser (führt das Skript aus, darum zählt Vercel Web Analytics ihn als Besucher), rotierende Windows-Chrome-Kennungen über Proxys in Asien und Südamerika, ein Buch je Adresse, kein Referrer — dasselbe Muster wie 2.18f (Okt.) und 4.11. Am 19.12. lief zusätzlich eine einzelne Kennung (Chrome 152) mit 3.315 Buchseiten an der Bot-Regel vorbei. **Die eigene Analyse ist kaum betroffen:** `/api/seen` blieb normal (der Beacon kommt beim Verlassen der Seite, der Scraper schickt ihn nicht), also stehen Besuche, Suchen und Herkunft in `/admin/insights` sauber; die Klicks vom 17./18.12. (1.393 und 780 auf `/go/`) sollte der Wächter (3.1i) oder die Klick-Regel (`clicksOutrunVisits`, ≥ 100 und > 10 je Besuch) herausnehmen. **Nicht geprüft:** `/admin/insights` selbst (kein Admin-Cookie in Claudes Browser) — ob 17./18.12. dort als „Wegen Bots nicht mitgezählt" stehen. **Kosten:** Google unberührt; Open Library bekam bis 44 k Anfragen am Tag (sonst 4–18 k), das ist das Risiko einer Sperre nach umgang §1. Vercel Web Analytics bleibt für Besucherzahlen unbrauchbar, solange so ein Scraper läuft; die Zahl, die zählt, ist `/admin/insights`.
