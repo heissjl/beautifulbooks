@@ -7765,3 +7765,34 @@ Julian: „hier ist noch ein falsches cover dabei“ (Bild des Rings von *Lord o
 Julian: „auf der startseite waren auch noch solche titel zu sehen, da muss es auch gefixt werden“. Wand („Start with a classic“) und Rondell lesen beide `CURATED_LIST`, und die nahm Titel und Autor ungeprüft aus `data/curated.json`: 10 der Picks auf der Wand mit griechischer, kyrillischer, japanischer oder arabischer Schrift (*Ὀδύσσεια*, *Братья Карамазовы*, *Доктор Живаго*, *Архипелаг ГУЛАГ*, *Один день Ивана Денисовича*, *Анна Каренина*, *海辺のカフカ*, *雪国*, *بين القصرين*, dazu der Name 村上春樹 unter *Norwegian Wood*). **Quelle:** eine Anfrage an Open Librarys `search.json` mit zwölf Werk-Keys (zwei davon, *Мастер и Маргарита* und *人間失格*, sind in `curated.json` verworfen und brauchen keine Zeile — das fand der Code-Review) und `lang=en` (Felder `editions.title`, `editions.language`, `author_alternative_name`), aus dem eingebauten Browser, weil die Sandbox Open Library nicht erreicht. Jede Antwort nannte eine englische Ausgabe, außer *Ivan Denisovich* (eine französisch-englische, „Une journée d'Ivan Denissovitch“) — dort steht der Titel der englischen Übersetzungen. **Gebaut:** `SHOWN_NAMES` und `shownNames` in `lib/curated.ts`; ein lateinischer Titel oder Name wird nie ersetzt (*Der Proceß*; auch „Fiódor Dostoievski“ bleibt, wie auf der Buchseite), ein kyrillischer Name ohne Zeile wird transkribiert (`readableAuthor`). Ringe mit `--offline` neu gebaut (134 von 156, wie vorher). **Geprüft:** 1.917 Tests, tsc, Lint, `next build` übersetzt (die Prerender-Prüfung meldet 0 von 18 Buchseiten mit Daten, weil Open Library aus der Sandbox nicht erreichbar ist); `next start` bei 1280 und 390 je zwölf Mal geladen: kein Zeichen fremder Schrift im HTML, ein Ring zeigte „Anna Karenina by Leo Tolstoy“. Bilder kamen in der Sandbox nicht.
 
 **Analytik:** nichts bewegt sich — dieselben Werke und Links, nur andere Wörter; kein Signal liest Titeltext.
+
+## 2026-12-21 · Bot-Schutz ohne Fehltreffer: wer die Bots sind und welche Regel wen träfe (ROADMAP 2.18s)
+
+Julian: „so far we couldn't find a good way to keep out bots but not have any false positives that didn't even block myself from entering. do some research again to find the sweet spot for a bot protection“. Gelesen über den Vercel-Connector (`vercel.request.count`, `vercel.external_api_request.count`, 1.–21.12., der 21. unvollständig); an Firewall und Code nichts geändert.
+
+**Warum es im November schiefging:** die Prüfung lag auf der ganzen Seite und auf jedem Gerät, das Vercels Bot-Filter markierte. Falsch war der Geltungsbereich. Eine Prüfseite hält außerdem Scraper mit echtem Browser nicht sicher auf (ein Pro-Kunde meldet 20–50 % Durchlass, community.vercel.com/t/30242) und lässt gewöhnliche Leser scheitern (discuss.grapheneos.org/d/35457).
+
+**Es sind vier verschiedene Scraper, nicht einer:**
+
+| Welle | Kennzeichen | Buchseiten (`/book`, wo nicht anders genannt) | Open Library, echte Anfragen (ohne Cover) |
+|---|---|---|---|
+| 5.–8.12. | nennt sich selbst `Lightpanda/1.0`, Wohnungs-Adressen in aller Welt | 30.956, dazu 90.919 `/api/works`; alle Routen 294.446 | 273.606 in vier Tagen, 7.12. allein 117.262 |
+| 9./10.12. | Windows- und Mac-Chrome 150–154, je Tag 2.063 und 3.166 `/book`-Aufrufe **nicht** markiert | 4.398 und 7.620 (mit `/de/book` mehr) | 43.461 und 21.930 |
+| 16.12. | Windows Chrome 131 | 3.792 (mit `/de/book`) | 14.376 |
+| 18.–21.12. | alte Windows-Chrome aus Rechenzentren: Tencent (AS 132203), Alibaba (AS 45102), Byteplus (AS 150436); am 19. dazu Andelis (AS 402944), eine IP, gesperrt | 20.12.: 1.490 von 2.282 markierten | 4.928, 15.140, 6.944, 2.949 |
+
+1.–21.12. zusammen 408.680 echte Anfragen an `openlibrary.org` und 185.528 an `covers.openlibrary.org`; **zwei Drittel der ersten Zahl fallen auf die vier Lightpanda-Tage.** Gemessen ist der Verkehr dieser Tage, nicht je Anfrage zugeordnet; am 5.–8.12. stellte Lightpanda 30.956 der 31.842 markierten Buchseiten.
+
+**Berichtigung zum 2026-12-20** (Eintrag auf dem Branch `claude/project-thread-bs5198`): die dort genannten Open-Library-Zahlen (bis 44 k am Tag) zählen einen Abruf bis zu dreimal, weil die Metrik Cache-Lesen, Abruf und Cache-Schreiben getrennt führt (`fetchType`). Echt sind am 20.12. 6.944 plus 13.020 Cover. Und der Scraper vom 18.–20.12. kam überwiegend aus Rechenzentren, nicht aus Wohnungs-Proxys.
+
+**Wen eine Regel träfe,** gemessen an `/api/seen` (den Beacon schickt ein echter Browser beim Verlassen der Seite), 1.–21.12.: null Beacons aus den vier Rechenzentrums-Netzen; null von Lightpanda; kein **unmarkierter** von Windows-Chrome ≤ 149, aber einzelne markierte (Chrome 131, 140, 144, Edge 140), bei denen offen ist, ob ein Mensch dahintersteht. Unmarkierte Windows-Leser nutzen Chrome 154–159. Grenze der Messung: wer keinen Beacon schickt, ist darin unsichtbar, ebenso wer über ein VPN in einem dieser Netze kommt und in den drei Wochen nicht da war.
+
+**Vorschlag, eng statt breit:**
+
+1. *Deny* für Kennungen, die sich selbst nennen: `Lightpanda`, `serpstatbot` (1.121 Buchseiten am 14.12.). Kein Browser eines Lesers sendet sie.
+2. *Deny* für AS 132203, 45102, 150436, 402944, nur auf `/book/`, `/de/book/`, `/api/works/`, `/api/authors/`, `/go/`.
+3. *Challenge* (nicht *Deny*) nur für `Windows NT 10.0` mit Chrome ≤ 149 auf den Buchseiten; ein Mensch mit so altem Browser kommt durch die Prüfung. Die Grenze wandert mit den Chrome-Versionen. iPhone und Mac können nicht getroffen werden.
+4. Bot Protection bleibt auf *Log*. Keine Prüfung für alle, kein JA4, keine Länder, keine Wohnungs-Netze, kein Attack Mode.
+5. **Was keine Regel fängt:** eine Welle wie am 9./10.12. (aktuelle Kennungen, Wohnungs-Adressen, teils unmarkiert). Dagegen hilft nur, dass eine kalte Buchseite Open Library weniger kostet: der fertige Branch `claude/project-thread-tti8wn` (2 statt 4 Anfragen je kalter Seite) ist nicht in `main`; danach eine Obergrenze für kalte Abrufe je Stunde, bei der die Seite sparsamer antwortet, statt jemanden auszusperren.
+
+**Verworfen:** Priority Projects (200 $ je Monat und Projekt) für die Bedingung „markiert und dieser Pfad“; BotID schützt nur Aufrufe, deren Servercode es fragt, keine Seitenaufrufe; eine Grenze je IP hätte nur Andelis gefangen. **Nicht geprüft:** ob die Scraper nach einer Sperre Kennung oder Netz wechseln (zu erwarten); ob ein Suchdienst aus den vier Netzen crawlt; die Zahl der abgewiesenen Leser im November im Nachhinein (außerhalb des Abfragefensters).
