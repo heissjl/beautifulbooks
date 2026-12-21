@@ -39,7 +39,7 @@ Nicht gemeldet: „Recent post from“-Hinweise, Likes von Julian, ein einzelner
 
 ## Bericht
 
-Nur wenn mindestens ein Punkt zählt. Höchstens etwa zehn Zeilen: je Ereignis Plattform, wer (mit Follower-Zahl, wenn sie das Gewicht erklärt), was in einem Satz, Link. Dazu, wo es passt, ein Vorschlag (antworten, ignorieren, beobachten), nie eine gepostete Antwort. Zum Schluss eine Zeile mit Plattformen, die heute nicht gelesen wurden. Ohne Befund kein Bericht.
+**Jeden Tag eine Nachricht im Thread** (Julian, 2026-12-21: „ich möchte dass eine kurzzusammenfassung vom täglichen check im hauptchat geschrieben wird“; die Koordination trägt sie in den Projekt-Chat). Ohne Befund ein bis zwei Zeilen: nichts Neues, Follower auf X und Bluesky, auffällige Pinterest-Aktivität in einem Halbsatz. Mit Befund höchstens etwa zehn Zeilen: je Ereignis Plattform, wer (mit Follower-Zahl, wenn sie das Gewicht erklärt), was in einem Satz, Link. Dazu, wo es passt, ein Vorschlag (antworten, ignorieren, beobachten), nie eine gepostete Antwort. Zum Schluss eine Zeile mit Plattformen, die heute nicht gelesen wurden.  Lief der Check nicht (Mac oder Chrome nicht erreichbar), eine Zeile dazu.
 
 ## Erster Lauf, 2026-12-13 (gesehen)
 
