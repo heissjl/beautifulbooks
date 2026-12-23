@@ -49,3 +49,7 @@ Nicht gemeldet: „Recent post from“-Hinweise, Likes von Julian, ein einzelner
 - **Bluesky:** `get_page_text` ist auf `bsky.app` leer; `document.querySelector('main').innerText` liest die Benachrichtigungen. Profile und Beiträge fremder Konten ohne Login über `api.bsky.app/xrpc/app.bsky.actor.getProfile` und `…feed.getAuthorFeed` per `fetch` aus der Bluesky-Seite.
 - **HN:** die Algolia-Adresse direkt öffnen und `document.body.innerText` parsen; ein `fetch` aus einer fremden Seite (Mastodon) scheitert an deren CSP.
 - **Pinterest:** `/notifications/` leitet auf `de.pinterest.com` und listet Saves, Reaktionen und Kommentare; die Statistik braucht nach dem Laden rund fünf Sekunden, bevor die Zahlen stehen.
+
+## Antwortzettel jeden zweiten Tag (seit 2026-12-24)
+
+Julian, 2026-12-23: „können wir den social media check jeden 2. tag mit dem antwortzettel-run verbinden?“ Der tägliche Check bleibt. Liegt der letzte Zettel (`lastZettel` in `state.json`) zwei Tage oder länger zurück, startet derselbe Lauf danach eine Remote-Control-Sitzung auf dem Mac, die den Skill `antwortzettel` für beide Plattformen über 48 Stunden fährt (der Ordner `docs/antwortzettel/` ist git-ignoriert und liegt nur im Hauptordner auf dem Mac, X braucht Julians Chrome). Die Tagesnachricht bekommt eine Zeile dazu: Zahl der Einträge, die zwei stärksten in je einem Halbsatz, der Pfad. Gepostet wird weiter nur auf Julians Wort je Eintrag.
