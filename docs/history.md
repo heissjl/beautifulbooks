@@ -7796,3 +7796,13 @@ Julian: „so far we couldn't find a good way to keep out bots but not have any 
 5. **Was keine Regel fängt:** eine Welle wie am 9./10.12. (aktuelle Kennungen, Wohnungs-Adressen, teils unmarkiert). Dagegen hilft nur, dass eine kalte Buchseite Open Library weniger kostet: der fertige Branch `claude/project-thread-tti8wn` (2 statt 4 Anfragen je kalter Seite) ist nicht in `main`; danach eine Obergrenze für kalte Abrufe je Stunde, bei der die Seite sparsamer antwortet, statt jemanden auszusperren.
 
 **Verworfen:** Priority Projects (200 $ je Monat und Projekt) für die Bedingung „markiert und dieser Pfad“; BotID schützt nur Aufrufe, deren Servercode es fragt, keine Seitenaufrufe; eine Grenze je IP hätte nur Andelis gefangen. **Nicht geprüft:** ob die Scraper nach einer Sperre Kennung oder Netz wechseln (zu erwarten); ob ein Suchdienst aus den vier Netzen crawlt; die Zahl der abgewiesenen Leser im November im Nachhinein (außerhalb des Abfragefensters).
+
+**Nachtrag 2026-12-23, 17:15 UTC · die drei Regeln sind live** (Julian: „Publish all three rules“ auf der Entscheidungskarte, dann „run it from the m1“). Mit der CLI vom M1 vorgemerkt, vor und nach dem Veröffentlichen zurückgelesen; `vercel firewall status`: 7 Regeln aktiv (vorher 4), Bot Protection und AI Bots weiter *Log*, die vier älteren unverändert.
+
+| Regel | Bedingung | Aktion | ID |
+|---|---|---|---|
+| Self-named bots 2026-12-23 | Kennung enthält `Lightpanda` oder `serpstatbot` | Deny, alle Pfade | `rule_self_named_bots_2026_12_23_iXmgjW` |
+| Datacenter scrapers 2026-12-23 | AS 132203, 45102, 150436, 402944 **und** Pfad beginnt mit `/book/`, `/de/book/`, `/api/works/`, `/api/authors/`, `/go/` | Deny | `rule_datacenter_scrapers_2026_12_23_x2tDSB` |
+| Old Windows Chrome 2026-12-23 | `Windows NT 10\.0.*Chrome/([1-9][0-9]\|1[0-4][0-9])\.` **und** Pfad beginnt mit `/book/` oder `/de/book/` | Challenge | `rule_old_windows_chrome_2026_12_23_sOEIjY` |
+
+Der Ausdruck lokal geprüft: Windows-Chrome 10, 99, 131, 149 treffen; 150, 159, 200, Mac und iPhone nicht. **Zurücknehmen:** `vercel firewall rules disable <ID> --project beautifulbooks --yes`, dann `vercel firewall publish --project beautifulbooks --yes`. **Noch offen:** die Wirkung auf den echten Verkehr.
