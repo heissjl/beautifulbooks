@@ -7806,3 +7806,11 @@ Julian: „so far we couldn't find a good way to keep out bots but not have any 
 | Old Windows Chrome 2026-12-23 | `Windows NT 10\.0.*Chrome/([1-9][0-9]\|1[0-4][0-9])\.` **und** Pfad beginnt mit `/book/` oder `/de/book/` | Challenge | `rule_old_windows_chrome_2026_12_23_sOEIjY` |
 
 Der Ausdruck lokal geprüft: Windows-Chrome 10, 99, 131, 149 treffen; 150, 159, 200, Mac und iPhone nicht. **Zurücknehmen:** `vercel firewall rules disable <ID> --project beautifulbooks --yes`, dann `vercel firewall publish --project beautifulbooks --yes`. **Noch offen:** die Wirkung auf den echten Verkehr.
+
+**Nachmessung 2026-12-25, 09:00 UTC** (23.12. 17:15 bis 25.12. 09:00 UTC, knapp 40 Stunden, nur gelesen): **8.000 Anfragen abgewiesen oder geprüft** — Rechenzentren 3.857 (Tencent 2.706, Byteplus 597, Alibaba 554), altes Windows-Chrome 3.290 geprüft, Lightpanda 853.
+
+- **Kein erkennbarer Leser getroffen.** Die Netz-Regel wies auch Mac- und iPhone-Kennungen ab: 65-mal das bekannte falsche `iPhone OS 13_2_3` von Tencent und knapp 30 aktuelle Mac-Kennungen von Byteplus; die eingesehenen 20 davon alle aus Singapur, jede ein anderes Buch, jeweils eine Anfrage — das Muster des Scrapers. Offen bleibt, ob unter den 3.290 geprüften ein Mensch war und durchkam; die Metrik zeigt das nicht.
+- **`/api/seen` unverändert schwach, nicht eindeutig:** unmarkiert 23.–25.12. 31, 10, 9 (25. bis 09 Uhr); 17.–22.12. 38, 14, 41, 43, 7, 14. Feiertage; kein Beleg für verlorene Leser und keiner dagegen.
+- **Andelis kam am 22.12. wieder**, an der IP-Sperre vom 20.12. vorbei: 3.874 Buchseiten (`/book` und `/de/book`), 22.657 Anfragen an `openlibrary.org` an diesem Tag. Einen Tag vor der Netz-Regel; seither keine Andelis-Anfrage unter den abgewiesenen.
+- **Open Library ist nicht messbar entlastet:** `openlibrary.org` 24.12. 6.303 (20.12. 6.944, 21.12. 3.134), Cover 24.12. 9.609. Was bleibt: Windows-Chrome 150–154, in 40 Stunden 1.867 markierte und 420 unmarkierte Buchseiten. Die Grenze der dritten Regel auf 154 zu heben ginge nicht ohne Leser: ein unmarkierter Beacon-Absender (5, Vodafone Spanien) nutzt Chrome 153.
+- **Die Cover-Abrufe treibt vor allem `meta-webindexer`** (seit 2026-10-14 bewusst zugelassen, `SEARCH_CRAWLERS`): 24./25.12. 8.051 über `/_next/image` und 7.759 direkt über `/img/`.
