@@ -7622,6 +7622,38 @@ Julian: „die ladezeit des ersten sets im cover game. das dachte ich hätte ich
 
 **Vor dem Deploy (`/publish`, Julian: „ja, publish“).** `origin/main` eingemergt (bringt Next 16.4.6), `docs/history.md` beide Enden behalten. `/code-review` (mittel) fand zwei wichtige Punkte, beide behoben: (1) ein Bild des ersten Paars, das vor der Hydrierung scheitert, feuerte sein `error`, bevor React zuhörte — eine Callback-Ref prüft nach dem Einhängen `complete && naturalWidth === 0` und überspringt das Paar; (2) ein zurückgezogenes Cover (2.18k) blieb als Datei unter `/versus-start/` erreichbar — `scripts/hide-cover.ts` löscht jetzt Datei und Zeile des Startsets, und ein Test in `hiddencovers.test.ts` verlangt, dass kein verstecktes Cover im Set steht und jede Zeile ihre Datei hat. Das Skript schreibt das Set jetzt daneben und tauscht es erst, wenn es vollständig ist, prüft die geholten Maße erneut und pausiert nach jeder echten Anfrage. Notiert statt geändert: die ersten drei Stimmen jeder Sitzung fallen auf die Startcover (ROADMAP 6.82a); die Rangliste zeigt ein Startcover unter `/img`, also unter einer zweiten Adresse. Tests 1.860 grün, `tsc`, ESLint, `next build` grün (ohne `check-prerender`, das hier kein Open Library erreicht; Vercels Build prüft es). Lokal neu gemessen: beide Cover nach 357 ms (390 × 844) und 298 ms (1280 × 800).
 
+## 2026-12-06 — Die „elf Anfragen“ je Buchseite sind vier, die 404 sind Cache-Fehltreffer (ROADMAP 2.18s, Schritt 3)
+
+Julian, 2026-12-06, zum Plan „kalte Buchseite messen, den 404 nachgehen“: „ok“. Gelesen mit der Vercel-Metrik `vercel.external_api_request.count` (Gruppen `origin_route`, `http_status`, **`fetch_type`**); an der Produktion nichts abgefragt.
+
+**Die 404 kamen nie von Open Library.** Die Metrik zählt jeden Fetch dreimal, je nach `fetch_type`: das Nachsehen im Daten-Cache (`cache-get`), die Anfrage an den Ursprung (`origin`) und das Ablegen (`cache-set`). Ein Fehltreffer im Cache steht dort als **404 `cache-get`**.
+
+| `/book/[id]` → openlibrary.org, 2026-11-04 | `fetch_type` | Anzahl |
+|---|---|---|
+| 404 | cache-get (nicht im Cache) | 25.167 |
+| 200 | cache-get (Treffer) | 1.436 |
+| 200 | origin | 24.026 |
+| 200 | cache-set | 24.026 |
+| -1 (keine Antwort, Zeitlimit) | origin | 1.967 |
+| 429 / 503 | origin | 5 / 1 |
+
+Wirklich an Open Library gingen also **26.000** Anfragen, nicht 76.628. Bei 6.873 gerenderten Seiten (`vercel.request.count`, `route eq '/book/[id]'`: 6.744 MISS mit 200, 129 MISS mit 404, dazu 18.714 HIT) sind das **3,8 Anfragen je kalter Seite**. Die Cache-Treffer (1.436) sind wenige, weil der Scraper fast nur verschiedene Werke abrief. Über 2026-11-01 bis 12-05 dasselbe Bild: 70.394 „404“ neben 188.473 „200“, die 404 hören mit dem Scraper nicht auf, weil jeder kalte Fetch einen Fehltreffer mitzählt.
+
+**Lokal nachgemessen**, Produktions-Build (`next build` + `next start`), Open Library durch eine vorgeschaltete Attrappe aus den Fixtures ersetzt (der Container erreicht openlibrary.org nicht: Proxy 403). Die Attrappe sitzt unter Nexts Fetch-Patch, zählt also nur, was die Maschine verlassen hätte:
+
+| Abruf | Status | Anfragen an Open Library |
+|---|---|---|
+| `/book/OL1168083W` kalt | 200, MISS | 4: Werk-Suche `key:/works/…`, Ausgaben Seite 0, Geschwister-Suche, Werk-Datensatz (Klappentext-Ersatz) |
+| derselbe noch einmal | 200, HIT | 0 |
+| `/book/OL9999999W` (unbekannt) kalt | 404, MISS | 3: Werk-Suche (leer), zweimal `works/…json` 404 |
+| derselbe noch einmal | 404, HIT | 0 |
+
+**Tote Ids sind kein Hebel:** 129 Seiten mit 404 am 4.11., und Next legt die 404-Seite selbst als ISR-Seite ab. Dass Nexts Daten-Cache nur 200 speichert (`patch-fetch.js`: `res.status === 200`), stimmt, kostet aber je toter Id einmal zwei Anfragen.
+
+**Der echte Hebel:** von den vier Anfragen einer kalten Seite braucht der Server-Render nur zwei. `generateMetadata`, das JSON-LD und die 404-Prüfung lesen Werk, Titel, Autoren, Ausgabenzahl und Cover; die **Geschwister-Suche** (`siblings`) und der **Werk-Datensatz** (Klappentext, `getWorkDescription`) gehen in `loadWork` (`app/book/[id]/page.tsx`) nur mit, weil `getWorkPage` sie auf Seite 0 standardmäßig holt. Für einen Leser verschiebt sich die Anfrage nur in den `/api/works`-Aufruf des Browsers (gleicher Daten-Cache); ein Bot ohne JavaScript spart sie. Am 4.11. wären das rund 12.000 der 26.000 Anfragen gewesen. Noch nicht geändert — Schritt 3 wartet auf Julian.
+
+**Nachtrag 2.18s Schritt 3, gebaut (2026-12-07):** Julian prüfte erst die Nebenwirkungen („bitte prüfe, dass wir uns damit nicht anderswo nachteile oder probleme einfangen“, Befund in ROADMAP 2.18s) und wählte dann auf der Karte „Beides weglassen“. `loadWork` in `app/book/[id]/page.tsx` ruft `getWorkPage` jetzt mit `siblings: false, workDescription: 'never'`, wie `pin.jpg` schon vorher. Nachgemessen mit derselben Attrappe, Produktions-Build: *Mumbo Jumbo* kalt **2** Anfragen (Werk-Suche, Ausgaben Seite 0) statt 4, Titel und JSON-LD wie vorher; danach holt `/api/works/OL30751W` die beiden anderen (Geschwister-Suche, Werk-Datensatz), Werk und Ausgaben kommen dort aus dem Cache. Unbekannte Id unverändert (404, zwei `works/…json`). Grün: `tsc`, ESLint, 1.864 Tests, `next build`; `check-prerender` nicht gelaufen, weil der Container Open Library nicht erreicht. **Nicht geändert:** `opengraph-image` und `/book/[id]/cover/[coverId]` holen weiter Geschwister und Klappentext, obwohl sie sie nicht brauchen; Vercel zählte dort am 4.11. nur 71 bzw. 8 Anfragen. Nach dem Deploy einmal über `fetch_type origin` je kalter Seite lesen, nicht die Seite abfragen. **Analytik:** nicht betroffen — keine Route, kein Text, nichts gespeichert oder gezählt.
+
 ## 2026-12-05 — Zehn Anmerkungen vom Handy (ROADMAP 5.5)
 
 Julian hat über das Cockpit auf dem Handy (Tailscale, umgang §12) zehn Anmerkungen an die neuen Wände geschrieben; sein Stand zuerst committet (`5932a778`). Jedes Bild unter `next dev` neu gerechnet und angesehen, Antwort am Anfang des Hinweises, `remarkDone` 2026-12-05: Présence du futur (zwei Asimov nebeneinander → Ballard), Kurt Wirth (Cover 2 raus), National Book Award (*A Fable* im Pin raus; ein anderes Cover desselben Buchs ginge nur über die Sammlung — Angebot), Rivages/Noir (vier getauscht), Heyne (zwei Fotos raus), Heidelbach (Cover 1 und 6 raus; das Buch aus der Sammlung zu nehmen ist ein eigener Schritt an der Sammlung — Angebot), J'ai Lu (Cover 2 und 4 raus, dazu fünf mit dem S-F-Seitenstreifen, jetzt nur ohne Streifen), Découvertes (8 auf 9, das 9er raus), Black Band (1↔3, 5↔6 über `?first=`). **Virago Designer** („alle bekannten Cover artists“): die Sammlung führt keine Gestalter je Buch, die Regel nennt nur, was die Daten haben — Angebot, die Designer mit Quellen zu recherchieren und über `lab/collections/` einzutragen. Die neuen Bilder brauchen den nächsten Deploy. **Analytik:** nicht betroffen.
@@ -7814,3 +7846,5 @@ Der Ausdruck lokal geprüft: Windows-Chrome 10, 99, 131, 149 treffen; 150, 159, 
 - **Andelis kam am 22.12. wieder**, an der IP-Sperre vom 20.12. vorbei: 3.874 Buchseiten (`/book` und `/de/book`), 22.657 Anfragen an `openlibrary.org` an diesem Tag. Einen Tag vor der Netz-Regel; seither keine Andelis-Anfrage unter den abgewiesenen.
 - **Open Library ist nicht messbar entlastet:** `openlibrary.org` 24.12. 6.303 (20.12. 6.944, 21.12. 3.134), Cover 24.12. 9.609. Was bleibt: Windows-Chrome 150–154, in 40 Stunden 1.867 markierte und 420 unmarkierte Buchseiten. Die Grenze der dritten Regel auf 154 zu heben ginge nicht ohne Leser: ein unmarkierter Beacon-Absender (5, Vodafone Spanien) nutzt Chrome 153.
 - **Die Cover-Abrufe treibt vor allem `meta-webindexer`** (seit 2026-10-14 bewusst zugelassen, `SEARCH_CRAWLERS`): 24./25.12. 8.051 über `/_next/image` und 7.759 direkt über `/img/`.
+
+**Nachtrag 2026-12-25 · die leichtere Buchseite (Schritt 3) auf den Stand von `main` gebracht**, Branch `claude/project-thread-y737bq`. **Wem sie hilft:** die Halbierung (4 auf 2) gilt für den Server-Render. Ein Besucher, dessen Browser das Skript ausführt, holt Geschwister und Klappentext danach über `/api/works` — für ihn und für die Scraper mit echtem Browser bleibt die Summe gleich. Gespart wird bei Crawlern ohne JavaScript und bei denen, die nur die Seite holen: Andelis fragte am 22.12. rund 3.900 Buchseiten und kostete den größten Teil der 22.657 Anfragen. Die Scraper vom 24.12. (Windows-Chrome 150–154) führen das Skript aus; gegen sie wirkt der Schritt kaum.
