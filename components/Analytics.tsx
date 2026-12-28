@@ -1,3 +1,4 @@
+import { ANALYTICS_SHIM } from '@/lib/insights/vercelshim';
 import AnalyticsOnGesture from './AnalyticsOnGesture';
 
 /**
@@ -16,24 +17,16 @@ import AnalyticsOnGesture from './AnalyticsOnGesture';
  * `beforeSend` redacts the search query before a page view leaves the
  * browser. A title is rarely personal, but "my own name" typed into the box
  * would be, and the analytics need to know that a search happened, not for
- * what.
+ * what. It also drops `/admin/…` and `/curate…` (`lib/insights/vercelshim.ts`).
  */
 export default function Analytics() {
   if (!process.env.VERCEL) return null;
   // The queue shim is a plain inline script so it runs during parsing, before
   // the deferred insights script; next/script's beforeInteractive is reserved
   // for pages/_document and the linter says so.
-  const shim = `window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-window.va('beforeSend', function (event) {
-  try {
-    var url = new URL(event.url);
-    if (url.searchParams.has('q')) { url.searchParams.set('q', 'redacted'); return Object.assign({}, event, { url: url.toString() }); }
-  } catch (e) {}
-  return event;
-});`;
   return (
     <>
-      <script dangerouslySetInnerHTML={{ __html: shim }} />
+      <script dangerouslySetInnerHTML={{ __html: ANALYTICS_SHIM }} />
       <AnalyticsOnGesture src="/_vercel/insights/script.js" />
     </>
   );
