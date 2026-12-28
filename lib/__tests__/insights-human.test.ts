@@ -91,14 +91,32 @@ describe('a click through /go/', () => {
     expect(humanRequest(bag({}), 'go', NOW)).toEqual({ human: false, reason: 'not-a-click' });
   });
 
+  it('does not count a click our links cannot have sent: they carry noreferrer', () => {
+    const forged = bag({ 'user-agent': READER.chrome, 'sec-fetch-mode': 'navigate', 'sec-fetch-user': '?1', 'sec-fetch-site': 'same-origin', referer: 'https://buyitscovers.com/book/OL1168083W' });
+    expect(humanRequest(forged, 'go', NOW)).toEqual({ human: false, reason: 'not-our-link' });
+    // An address opened by a driver, or typed: a user's navigation, but from no page of ours.
+    const typed = bag({ 'user-agent': READER.chrome, 'sec-fetch-mode': 'navigate', 'sec-fetch-user': '?1', 'sec-fetch-site': 'none' });
+    expect(humanRequest(typed, 'go', NOW)).toEqual({ human: false, reason: 'not-our-link' });
+  });
+
   it('reads the header values whatever their case', () => {
-    expect(humanRequest(bag({ 'user-agent': READER.firefox, 'sec-fetch-mode': 'Navigate', 'sec-fetch-user': '?1' }), 'go', NOW)).toEqual({ human: true });
+    expect(humanRequest(bag({ 'user-agent': READER.firefox, 'sec-fetch-mode': 'Navigate', 'sec-fetch-user': '?1', 'sec-fetch-site': 'Same-Origin' }), 'go', NOW)).toEqual({ human: true });
   });
 });
 
 describe('a beacon to /api/seen', () => {
   it('counts one sent from a page of this site by a current browser', () => {
     for (const ua of Object.values(READER)) expect(humanRequest(beacon(ua), 'seen', NOW), ua).toEqual({ human: true });
+  });
+
+  it('does not count a crawler that names itself, and leaves a CUBOT phone alone', () => {
+    for (const ua of [
+      'Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; ShapBot/0.1.0',
+      'Mozilla/5.0 (compatible; Baiduspider-render/2.0; +http://www.baidu.com/search/spider.html)',
+      'Mozilla/5.0 (compatible; ExaUser/1.0; +https://exauser.crawler.exa.ai)',
+    ]) expect(humanRequest(beacon(ua), 'seen', NOW), ua).toEqual({ human: false, reason: 'self-named' });
+    const cubot = 'Mozilla/5.0 (Linux; Android 14; CUBOT KINGKONG 9 Build/UP1A) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Mobile Safari/537.36';
+    expect(humanRequest(beacon(cubot), 'seen', NOW)).toEqual({ human: true });
   });
 
   it('does not count the scraper’s beacons, nor a post from elsewhere', () => {

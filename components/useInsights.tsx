@@ -9,10 +9,14 @@
  * the summary needs is held in memory while the page is open, and the
  * previous address within the site is kept in this module's memory, which a
  * reload forgets.
+ *
+ * And nothing is sent for a page nobody touched (2.18t, `lib/insights/gesture.ts`):
+ * on 26/27 December a scraper's untouched pages sent more signals than the readers.
  */
 import { createContext, useCallback, useContext, useEffect, useRef } from 'react';
 import { usePathname, useSearchParams } from 'next/navigation';
 import type { Market } from '@/lib/market';
+import { gestureSeen } from '@/lib/insights/gesture';
 import {
   countClass,
   emptyQuery,
@@ -57,7 +61,7 @@ function visitEntry(): Entry {
 let landing: { page: Landing; first: boolean; opened: boolean; sent: boolean } | null = null;
 
 function flushLanding(): void {
-  if (!landing || landing.sent) return;
+  if (!landing || landing.sent || !gestureSeen()) return;
   landing.sent = true;
   send({ t: 'landing', page: landing.page, entry: visitEntry(), first: landing.first, opened: landing.opened });
 }
@@ -134,7 +138,8 @@ function useOnLeave(flush: () => void, key: string): void {
   useEffect(() => {
     let done = false;
     const once = () => {
-      if (done) return;
+      // Not spent while the page is untouched: a reader may come back to the tab and begin.
+      if (done || !gestureSeen()) return;
       done = true;
       flushRef.current();
     };

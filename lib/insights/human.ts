@@ -27,7 +27,16 @@
  *   itself. Safari gets one year more, because its major is the year's OS
  *   version and a phone keeps it until its owner updates; a browser this code
  *   does not recognise passes, so an unknown real browser is never thrown out.
- * - `HeadlessChrome` and `Lightpanda` name themselves, and are never a person.
+ * - `HeadlessChrome` and `Lightpanda` name themselves, and are never a person;
+ *   nor is a crawler that runs the page's script and names itself
+ *   (`ShapBot/0.1.0` sent 240 beacons on 5 and 7 December 2026).
+ * - **Where a click says it comes from** (2.18t, 2026-12-28). Every shop link
+ *   on this site carries `rel="noreferrer"`, so a reader's click arrives
+ *   without a `Referer`. From 17 December on, 2,501 of 2,606 requests to
+ *   `/go/` named this site as the referrer: a script that fills the header in
+ *   by hand, because that looks right. And a click on a link of ours is
+ *   `Sec-Fetch-Site: same-origin`, while an address opened by a driver is
+ *   `none` and carries `Sec-Fetch-User: ?1` all the same.
  *
  * The rule reads two or three headers of one request and keeps none of them;
  * what the store gets is the reason, a class, as one number per day.
@@ -37,12 +46,19 @@ import type { HeaderBag } from '../ownpage';
 export type GuardRoute = 'go' | 'seen';
 
 /** Why a request was not counted; a class, never anything about the request. */
-export const REJECTIONS = ['headless', 'old-browser', 'not-a-click', 'not-own-page'] as const;
+export const REJECTIONS = ['headless', 'old-browser', 'not-a-click', 'not-own-page', 'self-named', 'not-our-link'] as const;
 export type Rejection = (typeof REJECTIONS)[number];
 
 export type Verdict = { human: true } | { human: false; reason: Rejection };
 
 const HEADLESS = /HeadlessChrome|Lightpanda/i;
+
+/**
+ * A crawler that says so: a name ending in bot, spider or crawler with a
+ * version (`ShapBot/0.1.0`, `Baiduspider-render/2.0`), or a link to its own
+ * page. The version keeps a phone called CUBOT a phone.
+ */
+const SELF_NAMED = /(?:bot|spider|crawler)[\w-]*\/\d|\+https?:\/\//i;
 
 /**
  * One anchor per fast-release family: a major and the day it reached stable.
@@ -101,17 +117,22 @@ export function browserAge(ua: string, now: Date): BrowserAge {
 const header = (headers: HeaderBag, name: string) => (headers.get(name) ?? '').trim().toLowerCase();
 
 /**
- * Whether the request can be a person's, for the route it came to. The
+ * Whether the request can be a person's, for the route it came to. A shop
+ * link that loses its `noreferrer` would stop being counted here:
+ * `lib/__tests__/go-noreferrer.test.ts` holds the links to it. The
  * redirect of `/go/` and the 204 of `/api/seen` do not depend on the answer;
  * only the count does.
  */
 export function humanRequest(headers: HeaderBag, route: GuardRoute, now: Date = new Date()): Verdict {
   const ua = headers.get('user-agent') ?? '';
   if (HEADLESS.test(ua)) return { human: false, reason: 'headless' };
+  if (SELF_NAMED.test(ua)) return { human: false, reason: 'self-named' };
   if (browserAge(ua, now) === 'old') return { human: false, reason: 'old-browser' };
   if (route === 'go') {
     const click = header(headers, 'sec-fetch-mode') === 'navigate' && header(headers, 'sec-fetch-user') === '?1';
-    return click ? { human: true } : { human: false, reason: 'not-a-click' };
+    if (!click) return { human: false, reason: 'not-a-click' };
+    const ours = header(headers, 'sec-fetch-site') === 'same-origin' && header(headers, 'referer') === '';
+    return ours ? { human: true } : { human: false, reason: 'not-our-link' };
   }
   return header(headers, 'sec-fetch-site') === 'same-origin' ? { human: true } : { human: false, reason: 'not-own-page' };
 }

@@ -221,7 +221,7 @@ describe('the guard (ROADMAP 3.1i)', () => {
     expect(s.perDay.map(d => d.bot)).toEqual([true, false, false, false]);
     expect(s.botDays).toEqual(['2026-10-20']);
     expect(s.rejected).toEqual({ go: 302, seen: 925 });
-    expect(s.byReason).toEqual({ headless: 20, 'old-browser': 1200, 'not-a-click': 2, 'not-own-page': 5 });
+    expect(s.byReason).toEqual({ headless: 20, 'old-browser': 1200, 'not-a-click': 2, 'not-own-page': 5, 'self-named': 0, 'not-our-link': 0 });
     // A day with nothing counted and nothing rejected is not a bot day; equal numbers are not either.
     expect(s.perDay[2]).toEqual({ day: '2026-10-22', rejected: { go: 0, seen: 0 }, counted: { go: 0, seen: 0 }, visits: 0, bot: false });
     expect(s.perDay[3]?.bot).toBe(false);
@@ -235,10 +235,10 @@ describe('the guard (ROADMAP 3.1i)', () => {
     expect(clicksOutrunVisits(CLICKS_PER_VISIT_BOT * 40, 40)).toBe(false);
     expect(clicksOutrunVisits(CLICKS_PER_VISIT_BOT * 40 + 1, 40)).toBe(true);
     // 4 Nov as measured: 93,363 clicks, 20 signals.
-    const days = ['2026-11-28', '2026-11-29', '2026-11-30'];
+    const days = ['2026-11-26', '2026-11-27', '2026-11-28'];
     const s = summarizeGuard(days, [{}, {}, {}], [{ go: 19, seen: 30 }, { go: 93_363, seen: 20 }, { go: 120, seen: 80 }], [12, 20, 60]);
-    expect(s.botDaysOn).toEqual({ go: ['2026-11-29'], seen: [] });
-    expect(s.perDay[1]).toEqual({ day: '2026-11-29', rejected: { go: 0, seen: 0 }, counted: { go: 93_363, seen: 20 }, visits: 20, bot: true });
+    expect(s.botDaysOn).toEqual({ go: ['2026-11-27'], seen: [] });
+    expect(s.perDay[1]).toEqual({ day: '2026-11-27', rejected: { go: 0, seen: 0 }, counted: { go: 93_363, seen: 20 }, visits: 20, bot: true });
   });
 
   it('marks the signals of a day as a bot day when they stand far above the range’s median day', () => {
@@ -281,9 +281,21 @@ describe('the guard (ROADMAP 3.1i)', () => {
   });
 
   it('marks the scraper days from before the guard from the record, since the store cannot say', () => {
-    expect(Object.keys(KNOWN_BOT_DAYS)).toEqual(['2026-10-16', '2026-10-17', '2026-10-18', '2026-10-19', '2026-10-20', '2026-11-04']);
+    expect(Object.keys(KNOWN_BOT_DAYS).filter(d => d < '2026-12')).toEqual(['2026-10-16', '2026-10-17', '2026-10-18', '2026-10-19', '2026-10-20', '2026-11-04', '2026-11-30']);
     const s = summarizeGuard(['2026-10-15', '2026-10-17'], [{}, {}], [{ go: 3, seen: 40 }, { go: 406, seen: 974 }]);
     expect(s.botDays).toEqual(['2026-10-17']);
+  });
+
+  it('keeps a day’s real clicks beside any number of forged ones, which are caught one by one (2.18t)', () => {
+    const s = summarizeGuard(['2026-11-25'], [{ 'go|not-our-link': 1_386, 'seen|self-named': 173 }], [{ go: 3, seen: 28 }], [20], 30);
+    expect(s.botDays).toEqual([]);
+    expect(s.rejected).toEqual({ go: 1_386, seen: 173 });
+  });
+
+  it('leaves out the December waves, each from the count it filled, and keeps the days between (2.18t)', () => {
+    const days = ['2026-12-04', '2026-12-07', '2026-12-10', '2026-12-20', '2026-12-26'];
+    const s = summarizeGuard(days, days.map(() => ({})), days.map(() => ({ go: 25, seen: 40 })), days.map(() => 10), 40);
+    expect(s.botDaysOn).toEqual({ go: ['2026-12-04', '2026-12-20', '2026-12-26'], seen: ['2026-12-07', '2026-12-26'] });
   });
 
   it('puts the guard into the report, against every market’s clicks', async () => {

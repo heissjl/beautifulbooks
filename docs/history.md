@@ -7622,6 +7622,38 @@ Julian: „die ladezeit des ersten sets im cover game. das dachte ich hätte ich
 
 **Vor dem Deploy (`/publish`, Julian: „ja, publish“).** `origin/main` eingemergt (bringt Next 16.4.6), `docs/history.md` beide Enden behalten. `/code-review` (mittel) fand zwei wichtige Punkte, beide behoben: (1) ein Bild des ersten Paars, das vor der Hydrierung scheitert, feuerte sein `error`, bevor React zuhörte — eine Callback-Ref prüft nach dem Einhängen `complete && naturalWidth === 0` und überspringt das Paar; (2) ein zurückgezogenes Cover (2.18k) blieb als Datei unter `/versus-start/` erreichbar — `scripts/hide-cover.ts` löscht jetzt Datei und Zeile des Startsets, und ein Test in `hiddencovers.test.ts` verlangt, dass kein verstecktes Cover im Set steht und jede Zeile ihre Datei hat. Das Skript schreibt das Set jetzt daneben und tauscht es erst, wenn es vollständig ist, prüft die geholten Maße erneut und pausiert nach jeder echten Anfrage. Notiert statt geändert: die ersten drei Stimmen jeder Sitzung fallen auf die Startcover (ROADMAP 6.82a); die Rangliste zeigt ein Startcover unter `/img`, also unter einer zweiten Adresse. Tests 1.860 grün, `tsc`, ESLint, `next build` grün (ohne `check-prerender`, das hier kein Open Library erreicht; Vercels Build prüft es). Lokal neu gemessen: beide Cover nach 357 ms (390 × 844) und 298 ms (1280 × 800).
 
+## 2026-12-06 — Die „elf Anfragen“ je Buchseite sind vier, die 404 sind Cache-Fehltreffer (ROADMAP 2.18s, Schritt 3)
+
+Julian, 2026-12-06, zum Plan „kalte Buchseite messen, den 404 nachgehen“: „ok“. Gelesen mit der Vercel-Metrik `vercel.external_api_request.count` (Gruppen `origin_route`, `http_status`, **`fetch_type`**); an der Produktion nichts abgefragt.
+
+**Die 404 kamen nie von Open Library.** Die Metrik zählt jeden Fetch dreimal, je nach `fetch_type`: das Nachsehen im Daten-Cache (`cache-get`), die Anfrage an den Ursprung (`origin`) und das Ablegen (`cache-set`). Ein Fehltreffer im Cache steht dort als **404 `cache-get`**.
+
+| `/book/[id]` → openlibrary.org, 2026-11-04 | `fetch_type` | Anzahl |
+|---|---|---|
+| 404 | cache-get (nicht im Cache) | 25.167 |
+| 200 | cache-get (Treffer) | 1.436 |
+| 200 | origin | 24.026 |
+| 200 | cache-set | 24.026 |
+| -1 (keine Antwort, Zeitlimit) | origin | 1.967 |
+| 429 / 503 | origin | 5 / 1 |
+
+Wirklich an Open Library gingen also **26.000** Anfragen, nicht 76.628. Bei 6.873 gerenderten Seiten (`vercel.request.count`, `route eq '/book/[id]'`: 6.744 MISS mit 200, 129 MISS mit 404, dazu 18.714 HIT) sind das **3,8 Anfragen je kalter Seite**. Die Cache-Treffer (1.436) sind wenige, weil der Scraper fast nur verschiedene Werke abrief. Über 2026-11-01 bis 12-05 dasselbe Bild: 70.394 „404“ neben 188.473 „200“, die 404 hören mit dem Scraper nicht auf, weil jeder kalte Fetch einen Fehltreffer mitzählt.
+
+**Lokal nachgemessen**, Produktions-Build (`next build` + `next start`), Open Library durch eine vorgeschaltete Attrappe aus den Fixtures ersetzt (der Container erreicht openlibrary.org nicht: Proxy 403). Die Attrappe sitzt unter Nexts Fetch-Patch, zählt also nur, was die Maschine verlassen hätte:
+
+| Abruf | Status | Anfragen an Open Library |
+|---|---|---|
+| `/book/OL1168083W` kalt | 200, MISS | 4: Werk-Suche `key:/works/…`, Ausgaben Seite 0, Geschwister-Suche, Werk-Datensatz (Klappentext-Ersatz) |
+| derselbe noch einmal | 200, HIT | 0 |
+| `/book/OL9999999W` (unbekannt) kalt | 404, MISS | 3: Werk-Suche (leer), zweimal `works/…json` 404 |
+| derselbe noch einmal | 404, HIT | 0 |
+
+**Tote Ids sind kein Hebel:** 129 Seiten mit 404 am 4.11., und Next legt die 404-Seite selbst als ISR-Seite ab. Dass Nexts Daten-Cache nur 200 speichert (`patch-fetch.js`: `res.status === 200`), stimmt, kostet aber je toter Id einmal zwei Anfragen.
+
+**Der echte Hebel:** von den vier Anfragen einer kalten Seite braucht der Server-Render nur zwei. `generateMetadata`, das JSON-LD und die 404-Prüfung lesen Werk, Titel, Autoren, Ausgabenzahl und Cover; die **Geschwister-Suche** (`siblings`) und der **Werk-Datensatz** (Klappentext, `getWorkDescription`) gehen in `loadWork` (`app/book/[id]/page.tsx`) nur mit, weil `getWorkPage` sie auf Seite 0 standardmäßig holt. Für einen Leser verschiebt sich die Anfrage nur in den `/api/works`-Aufruf des Browsers (gleicher Daten-Cache); ein Bot ohne JavaScript spart sie. Am 4.11. wären das rund 12.000 der 26.000 Anfragen gewesen. Noch nicht geändert — Schritt 3 wartet auf Julian.
+
+**Nachtrag 2.18s Schritt 3, gebaut (2026-12-07):** Julian prüfte erst die Nebenwirkungen („bitte prüfe, dass wir uns damit nicht anderswo nachteile oder probleme einfangen“, Befund in ROADMAP 2.18s) und wählte dann auf der Karte „Beides weglassen“. `loadWork` in `app/book/[id]/page.tsx` ruft `getWorkPage` jetzt mit `siblings: false, workDescription: 'never'`, wie `pin.jpg` schon vorher. Nachgemessen mit derselben Attrappe, Produktions-Build: *Mumbo Jumbo* kalt **2** Anfragen (Werk-Suche, Ausgaben Seite 0) statt 4, Titel und JSON-LD wie vorher; danach holt `/api/works/OL30751W` die beiden anderen (Geschwister-Suche, Werk-Datensatz), Werk und Ausgaben kommen dort aus dem Cache. Unbekannte Id unverändert (404, zwei `works/…json`). Grün: `tsc`, ESLint, 1.864 Tests, `next build`; `check-prerender` nicht gelaufen, weil der Container Open Library nicht erreicht. **Nicht geändert:** `opengraph-image` und `/book/[id]/cover/[coverId]` holen weiter Geschwister und Klappentext, obwohl sie sie nicht brauchen; Vercel zählte dort am 4.11. nur 71 bzw. 8 Anfragen. Nach dem Deploy einmal über `fetch_type origin` je kalter Seite lesen, nicht die Seite abfragen. **Analytik:** nicht betroffen — keine Route, kein Text, nichts gespeichert oder gezählt.
+
 ## 2026-12-05 — Zehn Anmerkungen vom Handy (ROADMAP 5.5)
 
 Julian hat über das Cockpit auf dem Handy (Tailscale, umgang §12) zehn Anmerkungen an die neuen Wände geschrieben; sein Stand zuerst committet (`5932a778`). Jedes Bild unter `next dev` neu gerechnet und angesehen, Antwort am Anfang des Hinweises, `remarkDone` 2026-12-05: Présence du futur (zwei Asimov nebeneinander → Ballard), Kurt Wirth (Cover 2 raus), National Book Award (*A Fable* im Pin raus; ein anderes Cover desselben Buchs ginge nur über die Sammlung — Angebot), Rivages/Noir (vier getauscht), Heyne (zwei Fotos raus), Heidelbach (Cover 1 und 6 raus; das Buch aus der Sammlung zu nehmen ist ein eigener Schritt an der Sammlung — Angebot), J'ai Lu (Cover 2 und 4 raus, dazu fünf mit dem S-F-Seitenstreifen, jetzt nur ohne Streifen), Découvertes (8 auf 9, das 9er raus), Black Band (1↔3, 5↔6 über `?first=`). **Virago Designer** („alle bekannten Cover artists“): die Sammlung führt keine Gestalter je Buch, die Regel nennt nur, was die Daten haben — Angebot, die Designer mit Quellen zu recherchieren und über `lab/collections/` einzutragen. Die neuen Bilder brauchen den nächsten Deploy. **Analytik:** nicht betroffen.
@@ -7750,6 +7782,95 @@ Julian: „überarbeite nochmal die vorschaukarten für user collections. da ist
 - **Geprüft:** tsc, Lint, 1.888 Tests; `next build` grün, `check-prerender` scheitert in der Cloud-Sitzung wie immer an Open Library.- **Code-Review vor dem Publish** (mittel, frischer Kontext), behoben: (1) zwei Cover ließen dem Titel 294 px — jetzt zwei Cover in Wandhöhe (288 × 432), Textspalte 452 px, Angaben und Name untereinander; (2) die Cover liefen spaltenweise, bei 14 standen 0, 2, 4 … oben — jetzt Lesereihenfolge, die ersten sieben oben; (3) ohne ein einziges Cover gab es einen schwarzen Kasten über dem Titel (schon vor 2.18v) — `coverWallCard` gibt dann `null`, beide Routen zeigen die Website-Karte; (4) veraltete Kommentare und „kein Cover beschnitten" (die Kacheln schneiden auf 2:3 zu wie bisher) korrigiert. 1.889 Tests.
 
 
+## 2026-12-12 · Platzhalter aus den Ringen des Rondells; das Rondell kennt 6.2 nicht (ROADMAP 1.9a, 6.118)
+
+Julian: „hier ist noch ein falsches cover dabei“ (Bild des Rings von *Lord of the Flies*) und „was ist aus dem fix für anderssprachige titel geworden?“.
+
+**Das falsche Cover** ist `ol:13288359`, „Wladca Much: Lord of the Flies“, ein von einem Händler erzeugter Platzhalter (Titel im Kasten auf Dunkelblau, „COVER COMING SOON“) — dieselbe Vorlage, die das Coverspiel seit dem 2026-09-11 Cover für Cover ausschließt (`scripts/versus-excluded.ts`; von den vier hier steht nur `ol:13204626` dort, die anderen drei sind nicht im Spielvorrat). Der Ring prüft Struktur, Farbe und Leere, keine Vorlagen. **Gesucht** über alle 134 Werk-Ringe und die sechs Sammlungs-Ringe nach dHash-Abstand zu dieser Vorlage: vier Cover bei 0, 8, 9 und 14 Bit (*Lord of the Flies*, *The Secret History*, *Invisible Man*, *The Canterbury Tales*), das nächste bei 19 (eine echte rote Suhrkamp-*Malina*). Alle vier angesehen: Platzhalter. Sie stehen in `RING_EXCLUDED`; auf *Lord of the Flies* rückte danach eine fotografierte nackte orange Pappe nach (`ol:13230084`), auch sie ausgeschlossen. Die fünf neuen Ring-Cover (`ol:10470497`, `ol:10832625`, `ol:4009321`, `ol:14424597`, `ol:4027985`) angesehen, alle echte Cover. `scripts/build-hero-rings.ts --offline`, 134 von 156 Werken mit Ring wie vorher. Auf der Buchseite selbst bleibt der Platzhalter (nie löschen, was nur verdächtig aussieht; CLAUDE.md).
+
+**6.2 (der Titel in der Sprache der Suche)** ist seit dem Deploy `62e708a` vom 2026-11-04 live — für Trefferkarte, Buchseite, Metadaten und „More by“. Das Rondell nimmt den Katalogtitel aus dem Build-Skript; 9 von 134 Ringen zeigen Titel oder Autor in griechischer, kyrillischer oder japanischer Schrift. Neu als 6.118. Der unveröffentlichte Branch `claude/project-thread-15ptvn` (6.112, Spam-Titel) ist ein anderes Problem.
+
+**Analytik:** nichts bewegt sich — keine neue Seite, kein Link, kein Signal; die Ringe verweisen auf dieselben Werke.
+
+## 2026-12-12 · Startseite ohne Titel in fremder Schrift (ROADMAP 6.118)
+
+Julian: „auf der startseite waren auch noch solche titel zu sehen, da muss es auch gefixt werden“. Wand („Start with a classic“) und Rondell lesen beide `CURATED_LIST`, und die nahm Titel und Autor ungeprüft aus `data/curated.json`: 10 der Picks auf der Wand mit griechischer, kyrillischer, japanischer oder arabischer Schrift (*Ὀδύσσεια*, *Братья Карамазовы*, *Доктор Живаго*, *Архипелаг ГУЛАГ*, *Один день Ивана Денисовича*, *Анна Каренина*, *海辺のカフカ*, *雪国*, *بين القصرين*, dazu der Name 村上春樹 unter *Norwegian Wood*). **Quelle:** eine Anfrage an Open Librarys `search.json` mit zwölf Werk-Keys (zwei davon, *Мастер и Маргарита* und *人間失格*, sind in `curated.json` verworfen und brauchen keine Zeile — das fand der Code-Review) und `lang=en` (Felder `editions.title`, `editions.language`, `author_alternative_name`), aus dem eingebauten Browser, weil die Sandbox Open Library nicht erreicht. Jede Antwort nannte eine englische Ausgabe, außer *Ivan Denisovich* (eine französisch-englische, „Une journée d'Ivan Denissovitch“) — dort steht der Titel der englischen Übersetzungen. **Gebaut:** `SHOWN_NAMES` und `shownNames` in `lib/curated.ts`; ein lateinischer Titel oder Name wird nie ersetzt (*Der Proceß*; auch „Fiódor Dostoievski“ bleibt, wie auf der Buchseite), ein kyrillischer Name ohne Zeile wird transkribiert (`readableAuthor`). Ringe mit `--offline` neu gebaut (134 von 156, wie vorher). **Geprüft:** 1.917 Tests, tsc, Lint, `next build` übersetzt (die Prerender-Prüfung meldet 0 von 18 Buchseiten mit Daten, weil Open Library aus der Sandbox nicht erreichbar ist); `next start` bei 1280 und 390 je zwölf Mal geladen: kein Zeichen fremder Schrift im HTML, ein Ring zeigte „Anna Karenina by Leo Tolstoy“. Bilder kamen in der Sandbox nicht.
+
+**Analytik:** nichts bewegt sich — dieselben Werke und Links, nur andere Wörter; kein Signal liest Titeltext.
+
+## 2026-12-21 · Bot-Schutz ohne Fehltreffer: wer die Bots sind und welche Regel wen träfe (ROADMAP 2.18s)
+
+Julian: „so far we couldn't find a good way to keep out bots but not have any false positives that didn't even block myself from entering. do some research again to find the sweet spot for a bot protection“. Gelesen über den Vercel-Connector (`vercel.request.count`, `vercel.external_api_request.count`, 1.–21.12., der 21. unvollständig); an Firewall und Code nichts geändert.
+
+**Warum es im November schiefging:** die Prüfung lag auf der ganzen Seite und auf jedem Gerät, das Vercels Bot-Filter markierte. Falsch war der Geltungsbereich. Eine Prüfseite hält außerdem Scraper mit echtem Browser nicht sicher auf (ein Pro-Kunde meldet 20–50 % Durchlass, community.vercel.com/t/30242) und lässt gewöhnliche Leser scheitern (discuss.grapheneos.org/d/35457).
+
+**Es sind vier verschiedene Scraper, nicht einer:**
+
+| Welle | Kennzeichen | Buchseiten (`/book`, wo nicht anders genannt) | Open Library, echte Anfragen (ohne Cover) |
+|---|---|---|---|
+| 5.–8.12. | nennt sich selbst `Lightpanda/1.0`, Wohnungs-Adressen in aller Welt | 30.956, dazu 90.919 `/api/works`; alle Routen 294.446 | 273.606 in vier Tagen, 7.12. allein 117.262 |
+| 9./10.12. | Windows- und Mac-Chrome 150–154, je Tag 2.063 und 3.166 `/book`-Aufrufe **nicht** markiert | 4.398 und 7.620 (mit `/de/book` mehr) | 43.461 und 21.930 |
+| 16.12. | Windows Chrome 131 | 3.792 (mit `/de/book`) | 14.376 |
+| 18.–21.12. | alte Windows-Chrome aus Rechenzentren: Tencent (AS 132203), Alibaba (AS 45102), Byteplus (AS 150436); am 19. dazu Andelis (AS 402944), eine IP, gesperrt | 20.12.: 1.490 von 2.282 markierten | 4.928, 15.140, 6.944, 2.949 |
+
+1.–21.12. zusammen 408.680 echte Anfragen an `openlibrary.org` und 185.528 an `covers.openlibrary.org`; **zwei Drittel der ersten Zahl fallen auf die vier Lightpanda-Tage.** Gemessen ist der Verkehr dieser Tage, nicht je Anfrage zugeordnet; am 5.–8.12. stellte Lightpanda 30.956 der 31.842 markierten Buchseiten.
+
+**Berichtigung zum 2026-12-20** (Eintrag auf dem Branch `claude/project-thread-bs5198`): die dort genannten Open-Library-Zahlen (bis 44 k am Tag) zählen einen Abruf bis zu dreimal, weil die Metrik Cache-Lesen, Abruf und Cache-Schreiben getrennt führt (`fetchType`). Echt sind am 20.12. 6.944 plus 13.020 Cover. Und der Scraper vom 18.–20.12. kam überwiegend aus Rechenzentren, nicht aus Wohnungs-Proxys.
+
+**Wen eine Regel träfe,** gemessen an `/api/seen` (den Beacon schickt ein echter Browser beim Verlassen der Seite), 1.–21.12.: null Beacons aus den vier Rechenzentrums-Netzen; null von Lightpanda; kein **unmarkierter** von Windows-Chrome ≤ 149, aber einzelne markierte (Chrome 131, 140, 144, Edge 140), bei denen offen ist, ob ein Mensch dahintersteht. Unmarkierte Windows-Leser nutzen Chrome 154–159. Grenze der Messung: wer keinen Beacon schickt, ist darin unsichtbar, ebenso wer über ein VPN in einem dieser Netze kommt und in den drei Wochen nicht da war.
+
+**Vorschlag, eng statt breit:**
+
+1. *Deny* für Kennungen, die sich selbst nennen: `Lightpanda`, `serpstatbot` (1.121 Buchseiten am 14.12.). Kein Browser eines Lesers sendet sie.
+2. *Deny* für AS 132203, 45102, 150436, 402944, nur auf `/book/`, `/de/book/`, `/api/works/`, `/api/authors/`, `/go/`.
+3. *Challenge* (nicht *Deny*) nur für `Windows NT 10.0` mit Chrome ≤ 149 auf den Buchseiten; ein Mensch mit so altem Browser kommt durch die Prüfung. Die Grenze wandert mit den Chrome-Versionen. iPhone und Mac können nicht getroffen werden.
+4. Bot Protection bleibt auf *Log*. Keine Prüfung für alle, kein JA4, keine Länder, keine Wohnungs-Netze, kein Attack Mode.
+5. **Was keine Regel fängt:** eine Welle wie am 9./10.12. (aktuelle Kennungen, Wohnungs-Adressen, teils unmarkiert). Dagegen hilft nur, dass eine kalte Buchseite Open Library weniger kostet: der fertige Branch `claude/project-thread-tti8wn` (2 statt 4 Anfragen je kalter Seite) ist nicht in `main`; danach eine Obergrenze für kalte Abrufe je Stunde, bei der die Seite sparsamer antwortet, statt jemanden auszusperren.
+
+**Verworfen:** Priority Projects (200 $ je Monat und Projekt) für die Bedingung „markiert und dieser Pfad“; BotID schützt nur Aufrufe, deren Servercode es fragt, keine Seitenaufrufe; eine Grenze je IP hätte nur Andelis gefangen. **Nicht geprüft:** ob die Scraper nach einer Sperre Kennung oder Netz wechseln (zu erwarten); ob ein Suchdienst aus den vier Netzen crawlt; die Zahl der abgewiesenen Leser im November im Nachhinein (außerhalb des Abfragefensters).
+
+**Nachtrag 2026-12-23, 17:15 UTC · die drei Regeln sind live** (Julian: „Publish all three rules“ auf der Entscheidungskarte, dann „run it from the m1“). Mit der CLI vom M1 vorgemerkt, vor und nach dem Veröffentlichen zurückgelesen; `vercel firewall status`: 7 Regeln aktiv (vorher 4), Bot Protection und AI Bots weiter *Log*, die vier älteren unverändert.
+
+| Regel | Bedingung | Aktion | ID |
+|---|---|---|---|
+| Self-named bots 2026-12-23 | Kennung enthält `Lightpanda` oder `serpstatbot` | Deny, alle Pfade | `rule_self_named_bots_2026_12_23_iXmgjW` |
+| Datacenter scrapers 2026-12-23 | AS 132203, 45102, 150436, 402944 **und** Pfad beginnt mit `/book/`, `/de/book/`, `/api/works/`, `/api/authors/`, `/go/` | Deny | `rule_datacenter_scrapers_2026_12_23_x2tDSB` |
+| Old Windows Chrome 2026-12-23 | `Windows NT 10\.0.*Chrome/([1-9][0-9]\|1[0-4][0-9])\.` **und** Pfad beginnt mit `/book/` oder `/de/book/` | Challenge | `rule_old_windows_chrome_2026_12_23_sOEIjY` |
+
+Der Ausdruck lokal geprüft: Windows-Chrome 10, 99, 131, 149 treffen; 150, 159, 200, Mac und iPhone nicht. **Zurücknehmen:** `vercel firewall rules disable <ID> --project beautifulbooks --yes`, dann `vercel firewall publish --project beautifulbooks --yes`. **Noch offen:** die Wirkung auf den echten Verkehr.
+
+**Nachmessung 2026-12-25, 09:00 UTC** (23.12. 17:15 bis 25.12. 09:00 UTC, knapp 40 Stunden, nur gelesen): **8.000 Anfragen abgewiesen oder geprüft** — Rechenzentren 3.857 (Tencent 2.706, Byteplus 597, Alibaba 554), altes Windows-Chrome 3.290 geprüft, Lightpanda 853.
+
+- **Kein erkennbarer Leser getroffen.** Die Netz-Regel wies auch Mac- und iPhone-Kennungen ab: 65-mal das bekannte falsche `iPhone OS 13_2_3` von Tencent und knapp 30 aktuelle Mac-Kennungen von Byteplus; die eingesehenen 20 davon alle aus Singapur, jede ein anderes Buch, jeweils eine Anfrage — das Muster des Scrapers. Offen bleibt, ob unter den 3.290 geprüften ein Mensch war und durchkam; die Metrik zeigt das nicht.
+- **`/api/seen` unverändert schwach, nicht eindeutig:** unmarkiert 23.–25.12. 31, 10, 9 (25. bis 09 Uhr); 17.–22.12. 38, 14, 41, 43, 7, 14. Feiertage; kein Beleg für verlorene Leser und keiner dagegen.
+- **Andelis kam am 22.12. wieder**, an der IP-Sperre vom 20.12. vorbei: 3.874 Buchseiten (`/book` und `/de/book`), 22.657 Anfragen an `openlibrary.org` an diesem Tag. Einen Tag vor der Netz-Regel; seither keine Andelis-Anfrage unter den abgewiesenen.
+- **Open Library ist nicht messbar entlastet:** `openlibrary.org` 24.12. 6.303 (20.12. 6.944, 21.12. 3.134), Cover 24.12. 9.609. Was bleibt: Windows-Chrome 150–154, in 40 Stunden 1.867 markierte und 420 unmarkierte Buchseiten. Die Grenze der dritten Regel auf 154 zu heben ginge nicht ohne Leser: ein unmarkierter Beacon-Absender (5, Vodafone Spanien) nutzt Chrome 153.
+- **Die Cover-Abrufe treibt vor allem `meta-webindexer`** (seit 2026-10-14 bewusst zugelassen, `SEARCH_CRAWLERS`): 24./25.12. 8.051 über `/_next/image` und 7.759 direkt über `/img/`.
+
+**Nachtrag 2026-12-25 · die leichtere Buchseite (Schritt 3) auf den Stand von `main` gebracht**, Branch `claude/project-thread-y737bq`. **Wem sie hilft:** die Halbierung (4 auf 2) gilt für den Server-Render. Ein Besucher, dessen Browser das Skript ausführt, holt Geschwister und Klappentext danach über `/api/works` — für ihn und für die Scraper mit echtem Browser bleibt die Summe gleich. Gespart wird bei Crawlern ohne JavaScript und bei denen, die nur die Seite holen: Andelis fragte am 22.12. rund 3.900 Buchseiten und kostete den größten Teil der 22.657 Anfragen. Die Scraper vom 24.12. (Windows-Chrome 150–154) führen das Skript aus; gegen sie wirkt der Schritt kaum.
+
+## 2026-12-28 — Gezählt wird, wer die Seite berührt; Klicks mit Referer sind gefälscht (ROADMAP 2.18t)
+
+Julian: „filter the statistic so i can get a real sense of what is happening in the analytics dashboard“. Gemeint sein können zwei Ansichten, beide waren betroffen, beide sind gefiltert. Gelesen über den Vercel-Connector, 1.–28.12. (der 28. bis 17 Uhr UTC).
+
+**Vercel Web Analytics, 22.–28.12.:** Windows-Chrome 4.680 Besucher mit 4.854 Aufrufen, Linux-Chrome 401 mit 420; iOS, Android und Mac zusammen 34 mit 114. Kein Aufruf unter Windows trägt einen Verweis, unter Linux einer. Vercels `isBot` ist bei allen `false`. Die Windows-Besucher verlassen die Seite nie: in derselben Zeit kamen von Windows-Kennungen nur rund 45 Beacons an `/api/seen`. Der Aufruf wird beim Laden gezählt, darum standen sie alle in der Statistik.
+
+**`/admin/insights`, zwei Lecks:**
+
+- **Signale:** eine Kennung (Linux-Chrome 152) schickte am 25.–28.12. 22 von 38, 206 von 260, 113 von 211 und 38 von 43 Beacons, `ShapBot/0.1.0` am 5. und 7.12. 65 von 94 und 173 von 201. Alle Tage lagen unter der Schwelle von 300 (`signalsSpike`).
+- **Klicks:** vom 1. bis 16.12. kamen alle Anfragen an `/go/` ohne `Referer`, wie es sein muss — jeder Händler-Link trägt `rel="noreferrer"`. Seit dem 17.12. nennen 2.501 von 2.606 die eigene Seite als Verweis, am 30.11. waren es über 40.000. Unsere Links können diese Kopfzeile nicht senden; sie ist von Hand gesetzt. An den meisten Tagen waren es 19 bis 93, unter der Schwelle von 100 Klicks. Wie viele davon den Wächter bestanden und im Speicher stehen, ist nicht gemessen (die Seite braucht das Admin-Cookie).
+
+**Gebaut:**
+
+1. `lib/insights/gesture.ts`: die erste echte Berührung (`pointermove`, `pointerdown`, `touchstart`, `wheel`, `keydown`, `click`, nur `isTrusted`). `scroll` fehlt mit Absicht, ein Skript löst es aus. Vercels Skript wird vorgeladen und läuft erst dann (`components/AnalyticsOnGesture.tsx`); das eigene Signal geht nur von einer berührten Seite ab.
+2. `lib/insights/human.ts`: ein Klick zählt nur ohne `Referer` und mit `Sec-Fetch-Site: same-origin` (`not-our-link`); wer sich selbst Bot, Spider oder Crawler nennt, zählt nicht (`self-named`). Beide Gründe machen keinen Bot-Tag, sonst nähmen 60 gefälschte Klicks die drei echten mit. `go-noreferrer.test.ts` hält die Links am `noreferrer` fest.
+3. `KNOWN_BOT_DAYS`: Klicks 30.11., 3., 4. und 17.–28.12.; Signale 5., 7. und 25.–28.12. Die Tagessummen lassen sich nicht zerlegen, die Leser dieser Tage fehlen also mit. Der Speicher bleibt unberührt.
+
+**Geprüft im echten Chromium gegen den gebauten Server** (Vercels Skript durch eine Attrappe ersetzt): nur geöffnet, oder per Skript gescrollt und geklickt: 0 Aufrufe, 0 Signale; Maus, Rad, Taste je 1 und 1; am Telefon, wenn die erste Berührung schon ein Link ist: der Aufruf zählt mit der Adresse der ersten Seite. `/go/`: echter Klick auf einen `noreferrer`-Link gezählt; Adresse direkt geöffnet, und mit gefälschtem `Referer`: beide `not-our-link`. **Nicht geprüft:** Vercels echtes Skript, Firefox und Safari, und ob die Scraper die Maus bewegen — das zeigt erst die Produktion. `next build` lief mit Platzhaltern im Impressum; `check-prerender` nicht, Open Library ist von hier nicht erreichbar.
+
+**Grenzen:** Wer eine Seite öffnet und ohne eine Bewegung geht, fehlt jetzt; die Absprungrate sinkt also auch ohne bessere Seite. Die Zahlen vor und nach dem Deploy sind nicht vergleichbar. Vercels alte Zahlen lassen sich nicht nachträglich bereinigen; dort hilft bis dahin nur der Blick auf iOS, Android und Mac.
+
+Analytik-Liste: (4) die Signale ändern ihre Bedingung, nicht ihre Felder; (6) nichts Neues gespeichert oder gesendet, eher weniger, der Datenschutztext bleibt; (7) K18 im Plan und in features.md nachgezogen. Keine neuen Händler-Links, Pfade oder bezahlten Aufrufe.
 ## 2026-12-12 — Waterstones über Awin angeschlossen (ROADMAP 4.3)
 
 Julian: „checke welche affiliate programme wir mittlerweile haben, ich glaube ich wurde von waterstrone angenommen". Im Awin-Konto (Publisher 3114726) nachgesehen: beigetreten sind Waterstones (Händler 3787, seit 2026-12-08), genialokal.de (17358) und brickzonehub. Waterstones-Bedingungen: 14 Tage Cookie, 4 %/1 % (Neu-/Bestandskunden), keine Gutscheinseiten, kein Brand-Bidding. `lib/buylinks.ts`: der UK-Eintrag `waterstones` trägt jetzt `affiliateEnv: 'AFFILIATE_WATERSTONES_ID_UK'` und `network: 'Awin'`; im Shop-Modus mit gesetzter Variable gehen ISBN- und Titelsuche durch `cread.php?awinmid=3787…`, sonst bleibt der Link wie bisher. Geprüft: 1.918 Tests, tsc, ESLint; `next build` kompiliert, die Nachprüfung der Buchseiten scheiterte nur daran, dass die Sandbox Open Library nicht erreicht.
