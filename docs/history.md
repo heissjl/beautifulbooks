@@ -7875,3 +7875,7 @@ Analytik-Liste: (4) die Signale ändern ihre Bedingung, nicht ihre Felder; (6) n
 **Deployt 2026-12-28, 17:21 UTC** (d413a4f, Julian: „Push to main“ auf der Entscheidungskarte); Vercel meldet READY. Die Wirkung wird am 30.12. gelesen: Besucher je System, `/api/seen`, `/go/` nach Verweis.
 
 **Einmal in Produktion angesehen** (Browser-Bereich, `/collections`): nach dem Laden ist Vercels Skript nur vorgeladen, nach dem ersten Mausrad läuft es und schickt `/_vercel/insights/view` ab; der Browser-Bereich selbst brach diese Anfrage ab (Status 0). Von einem gewöhnlichen Chrome (159, Mac) kamen von 17:24 bis zur Abfrage kurz nach 17:27 UTC drei Aufrufe mit 200 an, auf `/admin/insights` und `/curate` — wohl Julians eigene; Vercel zählt diese Seiten mit. Kein Windows- und kein Linux-Aufruf in diesen Minuten, zu kurz für ein Urteil.
+
+## 2026-12-28 — Vercel zählt `/admin` und `/curate` nicht mehr (ROADMAP 2.18t)
+
+Julian: „ja, ausschließen“. `beforeSend` im Inline-Skript (`lib/insights/vercelshim.ts`, vorher in `components/Analytics.tsx`) verwirft Aufrufe unter `/admin/` und `/curate`, mit Test. Seine Besuche auf den öffentlichen Seiten zählt Vercel weiter mit; `/admin/insights` lässt sie über das Admin-Cookie aus, das ein Skript im Browser nicht lesen kann. Alte Aufrufe bleiben stehen. Analytik: nichts Neues gespeichert oder gesendet, die eigene Zählung unverändert.
