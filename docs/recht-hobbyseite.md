@@ -1,5 +1,7 @@
 # Impressum und Datenschutzerklärung für die Hobby-Seite: was mindestens sein muss
 
+> **Für den Shop-Modus (seit 2026-12-28) gilt [recht-shop-modus.md](recht-shop-modus.md)**; dort steht auch, warum „§ 25 TDDDG greift nicht“ bei der Besucherzählung zu sicher formuliert ist.
+
 Stand: 2026-09-08, Recherche von Claude auf Julians Frage („welche Minimalforderungen wir erfüllen müssen für die Hobbyseite, was Datenschutzerklärung und Impressum angeht“). **Keine Rechtsberatung**; die Quellen stehen bei jedem Befund, die Gesetzestexte sind nachgelesen, die Auslegungen stammen von Medienanstalten, IHKs und Anwaltsseiten. Gehört zu [PLAN-2-mvp-hobby.md](plans/PLAN-2-mvp-hobby.md) §3 und ROADMAP 0.4, 0.6, 2.3.
 
 ## 1. Das Ergebnis in vier Sätzen

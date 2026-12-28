@@ -7895,3 +7895,7 @@ Auf Julians Karte („Alles: publish + Shop-Modus"). Vercel Production: `NEXT_PU
 ## 2026-12-28 — Datenschutzerklärung im Shop-Modus (ROADMAP 4.13)
 
 Die Zusammenfassung sagte „no advertising" neben Partnerlinks; im Shop-Modus steht jetzt „no ad banners" und dass einige Shop-Links eine Provision bringen, auf Deutsch entsprechend; Datum „28 December 2026" / „28. Dezember 2026" (vorher stand auf der deutschen Seite der englische Monat). Wortlaut von Julian auf der Karte freigegeben („Ja, so veröffentlichen"). Geprüft: 1.940 Tests, tsc, ESLint.
+
+## 2026-12-28 — Rechtliche Pflichten im Shop-Modus geprüft (ROADMAP 4.14)
+
+Julian: „checke unverbindlich rechtlich, ob ich noch ein banner oder andere anforderungen brauche“. Ergebnis in [recht-shop-modus.md](recht-shop-modus.md): kein Banner für die Seite selbst, aber Awin verlangt vertraglich eine Einwilligung, und ein Link ohne `cons` meldet sie als erteilt. Dazu Lücken bei Gewerbe, Impressum-Satz und Meldeweg der Sammlungen; die Cover bleiben das größte Kostenrisiko. Nur gelesen, kein Code geändert.
