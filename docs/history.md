@@ -7848,3 +7848,26 @@ Der Ausdruck lokal geprüft: Windows-Chrome 10, 99, 131, 149 treffen; 150, 159, 
 - **Die Cover-Abrufe treibt vor allem `meta-webindexer`** (seit 2026-10-14 bewusst zugelassen, `SEARCH_CRAWLERS`): 24./25.12. 8.051 über `/_next/image` und 7.759 direkt über `/img/`.
 
 **Nachtrag 2026-12-25 · die leichtere Buchseite (Schritt 3) auf den Stand von `main` gebracht**, Branch `claude/project-thread-y737bq`. **Wem sie hilft:** die Halbierung (4 auf 2) gilt für den Server-Render. Ein Besucher, dessen Browser das Skript ausführt, holt Geschwister und Klappentext danach über `/api/works` — für ihn und für die Scraper mit echtem Browser bleibt die Summe gleich. Gespart wird bei Crawlern ohne JavaScript und bei denen, die nur die Seite holen: Andelis fragte am 22.12. rund 3.900 Buchseiten und kostete den größten Teil der 22.657 Anfragen. Die Scraper vom 24.12. (Windows-Chrome 150–154) führen das Skript aus; gegen sie wirkt der Schritt kaum.
+
+## 2026-12-28 — Gezählt wird, wer die Seite berührt; Klicks mit Referer sind gefälscht (ROADMAP 2.18t)
+
+Julian: „filter the statistic so i can get a real sense of what is happening in the analytics dashboard“. Gemeint sein können zwei Ansichten, beide waren betroffen, beide sind gefiltert. Gelesen über den Vercel-Connector, 1.–28.12. (der 28. bis 17 Uhr UTC).
+
+**Vercel Web Analytics, 22.–28.12.:** Windows-Chrome 4.680 Besucher mit 4.854 Aufrufen, Linux-Chrome 401 mit 420; iOS, Android und Mac zusammen 34 mit 114. Kein Aufruf unter Windows trägt einen Verweis, unter Linux einer. Vercels `isBot` ist bei allen `false`. Die Windows-Besucher verlassen die Seite nie: in derselben Zeit kamen von Windows-Kennungen nur rund 45 Beacons an `/api/seen`. Der Aufruf wird beim Laden gezählt, darum standen sie alle in der Statistik.
+
+**`/admin/insights`, zwei Lecks:**
+
+- **Signale:** eine Kennung (Linux-Chrome 152) schickte am 25.–28.12. 22 von 38, 206 von 260, 113 von 211 und 38 von 43 Beacons, `ShapBot/0.1.0` am 5. und 7.12. 65 von 94 und 173 von 201. Alle Tage lagen unter der Schwelle von 300 (`signalsSpike`).
+- **Klicks:** vom 1. bis 16.12. kamen alle Anfragen an `/go/` ohne `Referer`, wie es sein muss — jeder Händler-Link trägt `rel="noreferrer"`. Seit dem 17.12. nennen 2.501 von 2.606 die eigene Seite als Verweis, am 30.11. waren es über 40.000. Unsere Links können diese Kopfzeile nicht senden; sie ist von Hand gesetzt. An den meisten Tagen waren es 19 bis 93, unter der Schwelle von 100 Klicks. Wie viele davon den Wächter bestanden und im Speicher stehen, ist nicht gemessen (die Seite braucht das Admin-Cookie).
+
+**Gebaut:**
+
+1. `lib/insights/gesture.ts`: die erste echte Berührung (`pointermove`, `pointerdown`, `touchstart`, `wheel`, `keydown`, `click`, nur `isTrusted`). `scroll` fehlt mit Absicht, ein Skript löst es aus. Vercels Skript wird vorgeladen und läuft erst dann (`components/AnalyticsOnGesture.tsx`); das eigene Signal geht nur von einer berührten Seite ab.
+2. `lib/insights/human.ts`: ein Klick zählt nur ohne `Referer` und mit `Sec-Fetch-Site: same-origin` (`not-our-link`); wer sich selbst Bot, Spider oder Crawler nennt, zählt nicht (`self-named`). Beide Gründe machen keinen Bot-Tag, sonst nähmen 60 gefälschte Klicks die drei echten mit. `go-noreferrer.test.ts` hält die Links am `noreferrer` fest.
+3. `KNOWN_BOT_DAYS`: Klicks 30.11., 3., 4. und 17.–28.12.; Signale 5., 7. und 25.–28.12. Die Tagessummen lassen sich nicht zerlegen, die Leser dieser Tage fehlen also mit. Der Speicher bleibt unberührt.
+
+**Geprüft im echten Chromium gegen den gebauten Server** (Vercels Skript durch eine Attrappe ersetzt): nur geöffnet, oder per Skript gescrollt und geklickt: 0 Aufrufe, 0 Signale; Maus, Rad, Taste je 1 und 1; am Telefon, wenn die erste Berührung schon ein Link ist: der Aufruf zählt mit der Adresse der ersten Seite. `/go/`: echter Klick auf einen `noreferrer`-Link gezählt; Adresse direkt geöffnet, und mit gefälschtem `Referer`: beide `not-our-link`. **Nicht geprüft:** Vercels echtes Skript, Firefox und Safari, und ob die Scraper die Maus bewegen — das zeigt erst die Produktion. `next build` lief mit Platzhaltern im Impressum; `check-prerender` nicht, Open Library ist von hier nicht erreichbar.
+
+**Grenzen:** Wer eine Seite öffnet und ohne eine Bewegung geht, fehlt jetzt; die Absprungrate sinkt also auch ohne bessere Seite. Die Zahlen vor und nach dem Deploy sind nicht vergleichbar. Vercels alte Zahlen lassen sich nicht nachträglich bereinigen; dort hilft bis dahin nur der Blick auf iOS, Android und Mac.
+
+Analytik-Liste: (4) die Signale ändern ihre Bedingung, nicht ihre Felder; (6) nichts Neues gespeichert oder gesendet, eher weniger, der Datenschutztext bleibt; (7) K18 im Plan und in features.md nachgezogen. Keine neuen Händler-Links, Pfade oder bezahlten Aufrufe.

@@ -197,12 +197,32 @@ export function parseGuardField(field: string): { route: GuardRoute; reason: Rej
 }
 
 /**
+ * December 2026, read with `vercel.request.count` on the 28th (history
+ * 2026-12-28), before the guard knew a forged referrer and the signals waited
+ * for a gesture. Clicks: on the 3rd and 4th 62 requests, almost all from versions
+ * eight to ten behind the readers'; from the 17th every day 19 to 1,386
+ * requests with a `Referer` our links never send, against at most 11 without.
+ * Signals: ShapBot on the 5th and 7th (65 of 94, 173 of 201), one Linux
+ * Chrome 152 from the 25th (22 of 38, 206 of 260, 113 of 211, 38 of 43). The
+ * day totals cannot be taken apart, so the readers of those days go too.
+ */
+const DECEMBER_BOT_DAYS: Readonly<Record<string, ReadonlyArray<GuardRoute>>> = {
+  '2026-12-03': ['go'],
+  '2026-12-04': ['go'],
+  '2026-12-05': ['seen'],
+  '2026-12-07': ['seen'],
+  ...Object.fromEntries(['17', '18', '19', '20', '21', '22', '23', '24'].map(d => [`2026-12-${d}`, ['go'] as const])),
+  ...Object.fromEntries(['25', '26', '27', '28'].map(d => [`2026-12-${d}`, ['go', 'seen'] as const])),
+};
+
+/**
  * Days a scraper is known to have filled, and which of the two counts it
  * filled, measured per route with `vercel metrics` (history 2026-10-17,
  * 2026-10-18 and 2026-11-08). The first three came before the guard existed.
  * The later ones are listed because a real browser clicking real links can
  * pass the guard: 39,000 and 93,000 `/go/` requests on days with a handful of
- * readers, while `/api/seen` stayed normal, so only the clicks are left out.
+ * readers, while `/api/seen` stayed normal, so only the clicks are left out;
+ * 30 November the same, more than 40,000 with a forged referrer.
  * The list can go when the days have left the 400-day retention.
  */
 export const KNOWN_BOT_DAYS: Readonly<Record<string, ReadonlyArray<GuardRoute>>> = {
@@ -212,6 +232,8 @@ export const KNOWN_BOT_DAYS: Readonly<Record<string, ReadonlyArray<GuardRoute>>>
   '2026-10-19': ['go'],
   '2026-10-20': ['go'],
   '2026-11-04': ['go'],
+  '2026-11-30': ['go'],
+  ...DECEMBER_BOT_DAYS,
 };
 
 /**
@@ -221,6 +243,14 @@ export const KNOWN_BOT_DAYS: Readonly<Record<string, ReadonlyArray<GuardRoute>>>
  * 406 requests on one route.
  */
 export const BOT_DAY_MIN_REJECTED = 50;
+
+/**
+ * Rejections that do not cast doubt on what was counted beside them (2.18t,
+ * 2026-12-28). A forged referrer or a crawler's own name is caught request by
+ * request; were they to make a bot day, a day with 60 forged clicks would
+ * also lose its three real ones.
+ */
+const CERTAIN: ReadonlySet<Rejection> = new Set<Rejection>(['self-named', 'not-our-link']);
 
 /**
  * A scraper that passes the guard (a real browser clicking real links, 19/20
@@ -283,10 +313,13 @@ function seenFlooded(rejected: number, counted: number): boolean {
   return rejected >= BOT_DAY_MIN_REJECTED && rejected > counted;
 }
 
-/** The signals the guard turned away on a day, from its guard hash. */
+/** The signals the guard turned away on a day, from its guard hash, without the CERTAIN ones. */
 export function seenRejected(hash: DayHash | null | undefined): number {
   let total = 0;
-  for (const [field, value] of Object.entries(hash ?? {})) if (parseGuardField(field)?.route === 'seen') total += count(value);
+  for (const [field, value] of Object.entries(hash ?? {})) {
+    const f = parseGuardField(field);
+    if (f?.route === 'seen' && !CERTAIN.has(f.reason)) total += count(value);
+  }
   return total;
 }
 
@@ -310,7 +343,7 @@ export interface GuardDay {
   visits: number;
   /**
    * At least BOT_DAY_MIN_REJECTED turned away and more than counted on either
-   * route, clicks that outrun the book page visits (`clicksOutrunVisits`),
+   * route (the CERTAIN reasons aside), clicks that outrun the book page visits (`clicksOutrunVisits`),
    * signals far above the range's median day (`signalsSpike`), or a day in
    * KNOWN_BOT_DAYS.
    */
@@ -348,11 +381,13 @@ export function summarizeGuard(
   const usualSignals = usual ?? usualSignalDay(days.map((day, i) => ({ day, seen: counted[i]?.seen ?? 0, rejected: seenRejected(hashes[i]) })));
   const perDay = days.map((day, i) => {
     const dayRejected: Record<GuardRoute, number> = { go: 0, seen: 0 };
+    const doubtful: Record<GuardRoute, number> = { go: 0, seen: 0 };
     for (const [field, value] of Object.entries(hashes[i] ?? {})) {
       const f = parseGuardField(field);
       const k = count(value);
       if (!f || k === 0) continue;
       dayRejected[f.route] += k;
+      if (!CERTAIN.has(f.reason)) doubtful[f.route] += k;
       rejected[f.route] += k;
       byReason[f.reason] += k;
     }
@@ -360,7 +395,7 @@ export function summarizeGuard(
     const dayVisits = visits[i] ?? 0;
     // Signals first: when they are a bot's, its book visits cannot vouch for the clicks.
     for (const route of ['seen', 'go'] as const) {
-      const flooded = dayRejected[route] >= BOT_DAY_MIN_REJECTED && dayRejected[route] > dayCounted[route];
+      const flooded = doubtful[route] >= BOT_DAY_MIN_REJECTED && doubtful[route] > dayCounted[route];
       const outrun = route === 'go'
         ? clicksOutrunVisits(dayCounted.go, botDaysOn.seen.includes(day) ? 0 : dayVisits)
         : signalsSpike(dayCounted.seen, usualSignals);
