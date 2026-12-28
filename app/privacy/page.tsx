@@ -30,8 +30,6 @@ export const metadata: Metadata = {
   description: 'What this site does with data, which is little, and who is responsible for it.',
 };
 
-const UPDATED = '10 October 2026';
-
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section className="mt-10">
@@ -58,10 +56,13 @@ export default function PrivacyPage({ locale = DEFAULT_LOCALE }: { locale?: Loca
       <SiteHeader search={<HeaderSearch />} />
       <main className="mx-auto w-full max-w-2xl flex-1 px-4 pb-24 pt-12 sm:px-6">
         <h1 className="text-4xl leading-[1.1] text-ink">{t('Privacy')}</h1>
-        <p className="mt-2 text-sm text-ink-3">Datenschutzerklärung · {t('last updated {date}', { date: t(UPDATED) })}</p>
+        <p className="mt-2 text-sm text-ink-3">Datenschutzerklärung · {t('last updated {date}', { date: t('28 December 2026') })}</p>
 
         <Section title={t('In short')}>
-          <p>{t('This site has no accounts, no forms, no advertising and no tracking. It does not set a tracking cookie and does not need a consent banner. What it does process is listed below.')}</p>
+          {/* Shop mode (2026-12-28, wording approved by Julian the same day): the affiliate links are named, so "no advertising" does not stand beside them. */}
+          <p>{shop
+            ? t('This site has no accounts, no forms, no ad banners and no tracking. Some of its shop links earn it a commission, as described below. It does not set a tracking cookie and does not need a consent banner. What it does process is listed below.')
+            : t('This site has no accounts, no forms, no advertising and no tracking. It does not set a tracking cookie and does not need a consent banner. What it does process is listed below.')}</p>
         </Section>
 
         <Section title={t('Who is responsible')}>

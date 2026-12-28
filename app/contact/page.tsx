@@ -51,8 +51,8 @@ export default function ContactPage({ locale = DEFAULT_LOCALE }: { locale?: Loca
             {/*
               "Non-commercial" is true only in hobby mode (E20). In shop mode the links
               earn, and genialokal's terms ask that what a partner's site says be
-              correct and current (ROADMAP 4.3, 2026-10-07). Shop wording drafted, not
-              yet approved by Julian.
+              correct and current (ROADMAP 4.3, 2026-10-07). Shop wording approved by
+              Julian on 2026-12-12.
             */}
             {rich(commerceEnabled()
               ? t('This is a private site; some of its shop links earn it a small commission. Book data comes from {openlibrary} and {googlebooks}; cover images are shown from those catalogues and belong to their publishers. If you hold rights to an image and want it removed from view here, write to the address above.')

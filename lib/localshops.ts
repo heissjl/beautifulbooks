@@ -26,6 +26,7 @@
  * shop has the book — is checked in one place (lib/__tests__/localshops.test.ts).
  */
 import type { Market } from './market';
+import { buyLinksFor, earningSearchUrl } from './buylinks';
 
 export type LocalCountry = 'de' | 'at' | 'ch' | 'fr' | 'it' | 'es' | 'nl' | 'uk' | 'us';
 
@@ -275,12 +276,21 @@ export function trackedLocalHref(country: LocalCountry, link: Pick<LocalShopLink
 }
 
 /** The link a counted local-shop href stands for, or undefined when the table has none like it. */
-export function localLinkFor(target: string, params: URLSearchParams): LocalShopLink | undefined {
+export function localLinkFor(target: string, params: URLSearchParams, env: Record<string, string | undefined> = process.env): LocalShopLink | undefined {
   const country = params.get('c');
   const id = params.get('id');
   if (!isLocalCountry(country) || !id) return undefined;
   const clip = (v: string | null) => v?.replace(/[\u0000-\u001f\u007f]/g, ' ').trim().slice(0, 300) || undefined;
   const isbn13 = /^97[89]\d{10}$/.test(target) ? target : undefined;
   if (!isbn13 && target !== 'title') return undefined;
-  return localShopLinks(country, { isbn13, title: clip(params.get('t')), author: clip(params.get('a')) }).find(l => l.id === id);
+  const link = localShopLinks(country, { isbn13, title: clip(params.get('t')), author: clip(params.get('a')) }).find(l => l.id === id);
+  if (!link || link.kind !== 'book') return link;
+  // A partner's book link earns here as it does in the buy links: Bookshop.org by
+  // its `/a/<id>/<isbn>` form, an Awin shop through Awin's click link (ROADMAP 4.3).
+  const bookshopMarket = id === 'bookshop' ? 'us' : id === 'bookshop-uk' ? 'uk' : undefined;
+  if (bookshopMarket && isbn13) {
+    const partner = buyLinksFor({ isbn13 }, bookshopMarket, env).find(l => l.provider === 'bookshop' && l.affiliate);
+    return partner ? { ...link, url: partner.url } : link;
+  }
+  return { ...link, url: earningSearchUrl(id, link.url, env) };
 }

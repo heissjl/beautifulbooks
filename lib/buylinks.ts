@@ -61,9 +61,41 @@ const enc = encodeURIComponent;
   programme that declined earns nothing and counts against the account.
 */
 const AWIN_GENIALOKAL = '17358';
+const AWIN_WATERSTONES = '3787';
 
 const viaAwin = (merchant: string, url: string, publisher: string | undefined) =>
   publisher ? `https://www.awin1.com/cread.php?awinmid=${merchant}&awinaffid=${enc(publisher)}&ued=${enc(url)}` : url;
+
+/** The Awin merchant of each shop that has accepted us there, by retailer id. */
+const AWIN_MERCHANTS: Readonly<Record<string, string>> = { genialokal: AWIN_GENIALOKAL, waterstones: AWIN_WATERSTONES };
+
+/**
+ * A search address at an Awin shop, wrapped in Awin's click link when the
+ * shop's variable is set in shop mode — for the links the browser builds
+ * untagged and `/go/` rebuilds on the server: the field search for this
+ * printing (`<shop>-search`) and the local-shop row (`lib/localshops.ts`).
+ * Any other shop, or no id, gives the address back unchanged.
+ */
+export function earningSearchUrl(shopId: string, url: string, env: Env = process.env): string {
+  const merchant = AWIN_MERCHANTS[shopId];
+  if (!merchant || !commerceEnabled(env.NEXT_PUBLIC_SITE_MODE)) return url;
+  const retailer = (Object.values(RETAILERS) as Retailer[][]).flat().find(r => r.id === shopId);
+  const publisher = retailer?.affiliateEnv ? env[retailer.affiliateEnv] || undefined : undefined;
+  return viaAwin(merchant, url, publisher);
+}
+
+/**
+ * Whether a local-shop service's book link earns, given `earningNow`: the
+ * same shops `localLinkFor` tags on the server (genialokal through Awin,
+ * Bookshop.org US and UK by their partner form). Client-safe, names only.
+ */
+export function localServiceEarns(serviceId: string, earning: Partial<Earning> | undefined): boolean {
+  if (!earning) return false;
+  if (serviceId === 'genialokal') return !!earning.de?.includes('genialokal');
+  if (serviceId === 'bookshop') return !!earning.us?.includes('bookshop');
+  if (serviceId === 'bookshop-uk') return !!earning.uk?.includes('bookshop');
+  return false;
+}
 
 const withTag = (url: string, key: string, value: string | undefined) =>
   value ? `${url}${url.includes('?') ? '&' : '?'}${key}=${encodeURIComponent(value)}` : url;
@@ -143,9 +175,12 @@ const RETAILERS: Record<Market, Retailer[]> = {
     amazon('co.uk', 'AFFILIATE_AMAZON_TAG_UK'),
     { id: 'blackwells', label: "Blackwell's", url: isbn => `https://blackwells.co.uk/bookshop/product/${isbn}`, kind: () => 'product' },
     {
+      // Through Awin like genialokal (ROADMAP 4.3); the variable is set only once Waterstones has accepted us.
       id: 'waterstones', label: 'Waterstones',
-      url: isbn => `https://www.waterstones.com/books/search/term/${isbn}`,
-      searchUrl: terms => `https://www.waterstones.com/books/search/term/${enc(terms)}`,
+      affiliateEnv: 'AFFILIATE_WATERSTONES_ID_UK',
+      network: 'Awin',
+      url: (isbn, aff) => viaAwin(AWIN_WATERSTONES, `https://www.waterstones.com/books/search/term/${isbn}`, aff),
+      searchUrl: (terms, aff) => viaAwin(AWIN_WATERSTONES, `https://www.waterstones.com/books/search/term/${enc(terms)}`, aff),
     },
     abebooks('uk'),
     {
@@ -418,7 +453,7 @@ const EBAY_DOMAIN: Record<Market, string> = { us: 'com', uk: 'co.uk', de: 'de' }
  * antiquarian and auction searches by title/publisher/year, reverse image
  * search with the cover, and catalogue provenance. Pure; safe on the client.
  */
-export function searchLinksFor(input: SearchLinkInput, market: Market = DEFAULT_MARKET): BuyLink[] {
+export function searchLinksFor(input: SearchLinkInput, market: Market = DEFAULT_MARKET, earning: readonly string[] = []): BuyLink[] {
   const q = (s: string) => encodeURIComponent(s);
   /*
     The publisher is asked in the form a shop can answer, not in the form the
@@ -452,12 +487,16 @@ export function searchLinksFor(input: SearchLinkInput, market: Market = DEFAULT_
     market's own shops with nothing to answer at all: their ISBN link is
     withdrawn there, and nothing took its place.
 
-    No affiliate tag: these are built on the client, where the ids are not
-    available. `titleSearchLinksFor` sets one where there is one.
+    No affiliate tag here: these are built on the client, where the ids are
+    not available. `/go/` rebuilds them through `wordsLinkFor`, which wraps an
+    Awin shop's search in its click link (`earningSearchUrl`); `earning`
+    only marks those links so the commission note appears.
   */
   for (const r of RETAILERS[market]) {
     if (!r.searchUrl || out.some(l => l.provider === `${r.id}-search`)) continue;
-    out.push({ provider: `${r.id}-search`, label: r.label, url: r.searchUrl(terms, undefined), kind: 'search' });
+    // An Awin shop's search earns once `/go/` wraps it (`earningSearchUrl`); the flag lets the page say so.
+    const earns = earning.includes(r.id) && r.id in AWIN_MERCHANTS;
+    out.push({ provider: `${r.id}-search`, label: r.label, url: r.searchUrl(terms, undefined), kind: 'search', ...(earns ? { affiliate: true } : {}) });
   }
 
   if (input.coverUrl) {
@@ -551,6 +590,10 @@ export function wordsLinkFor(provider: string, query: WordsQuery, market: Market
   if (provider.endsWith('-title')) {
     return titleSearchLinksFor({ title: query.title, author: query.author }, market, env).find(l => l.provider === provider);
   }
-  return searchLinksFor({ title: query.title, author: query.author, publisher: query.publisher, year: query.year }, market)
+  const link = searchLinksFor({ title: query.title, author: query.author, publisher: query.publisher, year: query.year }, market)
     .find(l => l.provider === provider);
+  if (!link) return undefined;
+  // Built untagged for the browser; here on the server an Awin shop gets its click link.
+  const url = earningSearchUrl(provider.replace(/-search$/, ''), link.url, env);
+  return url === link.url ? link : { ...link, url, affiliate: true };
 }

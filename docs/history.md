@@ -7879,3 +7879,19 @@ Analytik-Liste: (4) die Signale ändern ihre Bedingung, nicht ihre Felder; (6) n
 ## 2026-12-28 — Vercel zählt `/admin` und `/curate` nicht mehr (ROADMAP 2.18t)
 
 Julian: „ja, ausschließen“. `beforeSend` im Inline-Skript (`lib/insights/vercelshim.ts`, vorher in `components/Analytics.tsx`) verwirft Aufrufe unter `/admin/` und `/curate`, mit Test. Seine Besuche auf den öffentlichen Seiten zählt Vercel weiter mit; `/admin/insights` lässt sie über das Admin-Cookie aus, das ein Skript im Browser nicht lesen kann. Alte Aufrufe bleiben stehen. Analytik: nichts Neues gespeichert oder gesendet, die eigene Zählung unverändert.
+
+## 2026-12-12 — Waterstones über Awin angeschlossen (ROADMAP 4.3)
+
+Julian: „checke welche affiliate programme wir mittlerweile haben, ich glaube ich wurde von waterstrone angenommen". Im Awin-Konto (Publisher 3114726) nachgesehen: beigetreten sind Waterstones (Händler 3787, seit 2026-12-08), genialokal.de (17358) und brickzonehub. Waterstones-Bedingungen: 14 Tage Cookie, 4 %/1 % (Neu-/Bestandskunden), keine Gutscheinseiten, kein Brand-Bidding. `lib/buylinks.ts`: der UK-Eintrag `waterstones` trägt jetzt `affiliateEnv: 'AFFILIATE_WATERSTONES_ID_UK'` und `network: 'Awin'`; im Shop-Modus mit gesetzter Variable gehen ISBN- und Titelsuche durch `cread.php?awinmid=3787…`, sonst bleibt der Link wie bisher. Geprüft: 1.918 Tests, tsc, ESLint; `next build` kompiliert, die Nachprüfung der Buchseiten scheiterte nur daran, dass die Sandbox Open Library nicht erreicht.
+
+## 2026-12-12 — Shop-Modus: Durchsicht der Partnerlinks (ROADMAP 4.13)
+
+Alle Stellen, an denen ein Händler verlinkt wird, gehen über `/go/` und damit über `lib/buylinks.ts`/`lib/localshops.ts` auf dem Server. Mit Kennung kamen bisher nur die ISBN-Links und die Titelsuche („read it in another edition") heraus; die Feldersuche der Ausgabe (`wordsLinkFor` → `searchLinksFor`, ohne `env`) und `localLinkFor` nie. Neu: `earningSearchUrl(shopId, url, env)` wickelt eine Awin-Adresse (genialokal 17358, Waterstones 3787) im Shop-Modus mit gesetzter Variable ein; `localLinkFor` nimmt für Bookshop.org US/UK den Partner-Link aus `buyLinksFor`. Geprüft: 1.918 Tests, tsc, ESLint, `next build` kompiliert (die Nachprüfung der Buchseiten braucht Open Library, das die Sandbox nicht erreicht). Vercel Production, nur Namen gelesen: `AFFILIATE_BOOKSHOP_ID_US`, `AFFILIATE_GENIALOKAL_ID_DE`, `NEXT_PUBLIC_SITE_MODE` gesetzt.
+
+## 2026-12-28 — Shop-Modus eingeschaltet (ROADMAP 4.13)
+
+Auf Julians Karte („Alles: publish + Shop-Modus"). Vercel Production: `NEXT_PUBLIC_SITE_MODE=shop` als eigene Production-Variable (die alte gilt nur noch für Preview), `AFFILIATE_WATERSTONES_ID_UK` neu; schon da waren `AFFILIATE_BOOKSHOP_ID_US` und `AFFILIATE_GENIALOKAL_ID_DE`. `/code-review` (medium) vor dem Merge: zwei Befunde, beide behoben — die Feldersuche einer Awin-Shop-Ausgabe und die Buchlinks der Lokal-Zeile verdienten ohne Provisionshinweis (`searchLinksFor(…, earning)`, `localServiceEarns`, `LocalShops` mit Hinweis und `rel="sponsored"`); dabei fiel auf, dass `COMMISSION_NOTE` auf der deutschen Seite englisch stand (jetzt in `de.ts`, der i18n-Test kennt den Satz). Geprüft: 1.940 Tests, tsc, ESLint, `next build` kompiliert. Nicht geprüft: Ansicht bei 390 und 1280 am Dev-Server (die Sandbox erreicht Open Library nicht, eine Buchseite rendert dort nicht); kein `npm run backup` (kein Admin-Passwort in der Sandbox) — die Änderung berührt keinen Speicher.
+
+## 2026-12-28 — Datenschutzerklärung im Shop-Modus (ROADMAP 4.13)
+
+Die Zusammenfassung sagte „no advertising" neben Partnerlinks; im Shop-Modus steht jetzt „no ad banners" und dass einige Shop-Links eine Provision bringen, auf Deutsch entsprechend; Datum „28 December 2026" / „28. Dezember 2026" (vorher stand auf der deutschen Seite der englische Monat). Wortlaut von Julian auf der Karte freigegeben („Ja, so veröffentlichen"). Geprüft: 1.940 Tests, tsc, ESLint.

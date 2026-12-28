@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { AMAZON_ASSOCIATE_NOTE, buyLinksFor, COMMISSION_NOTE, commissionNote, retailersFor, searchLinksFor, titleSearchLinksFor, affiliateShops, affiliateNetworks } from '../buylinks';
+import { AMAZON_ASSOCIATE_NOTE, buyLinksFor, COMMISSION_NOTE, commissionNote, retailersFor, searchLinksFor, titleSearchLinksFor, affiliateShops, affiliateNetworks, wordsLinkFor, localServiceEarns } from '../buylinks';
+import { localLinkFor } from '../localshops';
 import { cookieValue, detectMarket, normalizeMarket } from '../market';
 import { isbn13to10 } from '../normalize';
 
@@ -241,5 +242,77 @@ describe('genialokal through Awin (ROADMAP 4.3, accepted 2026-10-07)', () => {
     expect(affiliateNetworks({ AFFILIATE_BOOKSHOP_ID_US: '129426' }, true)).toEqual([]);
     expect(affiliateNetworks({ AFFILIATE_GENIALOKAL_ID_DE: '3114726' }, true)).toEqual([{ network: 'Awin', shops: ['genialokal'] }]);
     expect(affiliateShops({ AFFILIATE_GENIALOKAL_ID_DE: '3114726' }, true)).toEqual(['genialokal']);
+  });
+});
+
+describe('Waterstones through Awin (ROADMAP 4.3)', () => {
+  const isbn = { isbn13: '9780141036144' };
+  const shop = { NEXT_PUBLIC_SITE_MODE: 'shop' };
+  const waterstones = (env: Record<string, string>) => buyLinksFor(isbn, 'uk', env).find(l => l.provider === 'waterstones')!;
+
+  it('stays the plain search without the variable or outside shop mode', () => {
+    expect(waterstones({ ...shop }).url).toBe('https://www.waterstones.com/books/search/term/9780141036144');
+    expect(waterstones({ AFFILIATE_WATERSTONES_ID_UK: '3114726' }).url).toBe('https://www.waterstones.com/books/search/term/9780141036144');
+  });
+
+  it('wraps the search in Awin\'s click link with merchant 3787', () => {
+    const url = new URL(waterstones({ ...shop, AFFILIATE_WATERSTONES_ID_UK: '3114726' }).url);
+    expect(url.host).toBe('www.awin1.com');
+    expect(url.searchParams.get('awinmid')).toBe('3787');
+    expect(url.searchParams.get('awinaffid')).toBe('3114726');
+    expect(url.searchParams.get('ued')).toBe('https://www.waterstones.com/books/search/term/9780141036144');
+  });
+
+  it('joins the Awin sentence of the privacy notice beside genialokal', () => {
+    expect(affiliateNetworks({ AFFILIATE_GENIALOKAL_ID_DE: '3114726', AFFILIATE_WATERSTONES_ID_UK: '3114726' }, true))
+      .toEqual([{ network: 'Awin', shops: ['Waterstones', 'genialokal'] }]);
+  });
+});
+
+describe('the links /go/ rebuilds on the server earn too (ROADMAP 4.3)', () => {
+  const shop = { NEXT_PUBLIC_SITE_MODE: 'shop', AFFILIATE_GENIALOKAL_ID_DE: '3114726', AFFILIATE_WATERSTONES_ID_UK: '3114726', AFFILIATE_BOOKSHOP_ID_US: '129426' };
+  const words = { title: 'Nineteen Eighty-Four', author: 'George Orwell', publisher: 'Penguin', year: 1989 };
+
+  it('wraps the field search of an Awin shop, and of no other', () => {
+    const w = wordsLinkFor('waterstones-search', words, 'uk', shop)!;
+    expect(new URL(w.url).searchParams.get('awinmid')).toBe('3787');
+    expect(w.affiliate).toBe(true);
+    const g = wordsLinkFor('genialokal-search', words, 'de', shop)!;
+    expect(new URL(g.url).searchParams.get('awinmid')).toBe('17358');
+    expect(wordsLinkFor('ebay-search', words, 'uk', shop)!.url).toMatch(/^https:\/\/www\.ebay\.co\.uk\//);
+  });
+
+  it('leaves the field search alone in hobby mode', () => {
+    const hobby = { ...shop, NEXT_PUBLIC_SITE_MODE: 'hobby' };
+    expect(wordsLinkFor('waterstones-search', words, 'uk', hobby)!.url).toMatch(/^https:\/\/www\.waterstones\.com\//);
+  });
+
+  it('tags the local-shop book links of genialokal and Bookshop.org', () => {
+    const de = localLinkFor('9783499130656', new URLSearchParams({ c: 'de', id: 'genialokal' }), shop)!;
+    expect(new URL(de.url).searchParams.get('ued')).toBe('https://www.genialokal.de/Suche/?q=9783499130656');
+    const us = localLinkFor('9780141036144', new URLSearchParams({ c: 'us', id: 'bookshop' }), shop)!;
+    expect(us.url).toBe('https://bookshop.org/a/129426/9780141036144');
+    const plain = localLinkFor('9780141036144', new URLSearchParams({ c: 'us', id: 'bookshop' }), {})!;
+    expect(plain.url).toBe('https://bookshop.org/search?keywords=9780141036144');
+  });
+});
+
+describe('the page marks what /go/ tags (ROADMAP 4.13)', () => {
+  const words = { title: 'Nineteen Eighty-Four', author: 'George Orwell', publisher: 'Penguin', year: 1989 };
+
+  it('flags an Awin shop\'s field search only when it earns', () => {
+    const flagged = searchLinksFor(words, 'uk', ['waterstones', 'bookshop']).filter(l => l.affiliate).map(l => l.provider);
+    expect(flagged).toEqual(['waterstones-search']);
+    expect(searchLinksFor(words, 'uk').some(l => l.affiliate)).toBe(false);
+    expect(commissionNote(searchLinksFor(words, 'de', ['genialokal']))).toBe(COMMISSION_NOTE);
+  });
+
+  it('knows which local-shop services earn', () => {
+    const earning = { us: ['bookshop'], uk: [], de: ['genialokal'] };
+    expect(localServiceEarns('genialokal', earning)).toBe(true);
+    expect(localServiceEarns('bookshop', earning)).toBe(true);
+    expect(localServiceEarns('bookshop-uk', earning)).toBe(false);
+    expect(localServiceEarns('hive', earning)).toBe(false);
+    expect(localServiceEarns('genialokal', undefined)).toBe(false);
   });
 });

@@ -4,7 +4,6 @@ import SiteFooter from '@/components/SiteFooter';
 import HeaderSearch from '@/components/HeaderSearch';
 import SiteHeader from '@/components/SiteHeader';
 import { rich } from '@/components/rich';
-import { VERDICT_LEAD, VERDICT_MEANING, VERDICT_ORDER } from '@/lib/verdicts';
 import { commerceEnabled } from '@/lib/sitemode';
 import { DEFAULT_LOCALE, type Locale } from '@/lib/i18n/locale';
 import { translator } from '@/lib/i18n/server';
@@ -106,17 +105,8 @@ export default function AboutPage({ locale = DEFAULT_LOCALE }: { locale?: Locale
         </Section>
 
         <Section title={t('The note under a buy link')}>
-          <p>{t('When you pick a cover, the buy links get a short note. It compares your cover with the image the publisher has filed for that ISBN. That image is the only thing checked; no shop is asked. The note says one of these:')}</p>
-          {/* Quoted from lib/verdicts.ts, the same constants the sidebar renders; written out by hand, the list drifted. */}
-          <ul className="list-disc space-y-3 pl-5 marker:text-ink-3">
-            {VERDICT_ORDER.map(status => (
-              <li key={status}>
-                <strong className="font-medium text-ink">{t(VERDICT_LEAD[status])}</strong>{' '}
-                {t(VERDICT_MEANING[status])}
-              </li>
-            ))}
-          </ul>
-          <p>{t('It describes the publisher’s image, not what a shop will send.')}</p>
+          {/* Shortened 2026-12-12 (Julian: too long); the full wording of each note lives in lib/verdicts.ts and shows in the sidebar. */}
+          <p>{t('When you pick a cover, a short note under the buy links says whether it matches the image the publisher has filed for that ISBN. Only that image is checked, no shop, so the note describes the publisher’s image, not what a shop will send.')}</p>
         </Section>
 
         <Section title={t('Buy links')}>
