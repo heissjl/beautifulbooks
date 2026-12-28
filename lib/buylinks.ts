@@ -23,6 +23,9 @@ import { commerceEnabled } from './sitemode';
 
 type Env = Record<string, string | undefined>;
 
+/** The affiliate networks a shop link may pass through. The privacy notice links each one's own notice, so a new name here needs its address there. */
+export type AffiliateNetwork = 'Awin';
+
 interface Retailer {
   id: string;
   label: string;
@@ -277,9 +280,9 @@ export function affiliateShops(env: Env = process.env, commerce: boolean = comme
  * reaches the network's server before the shop's (ROADMAP 4.3, guide §4 step 5).
  * Empty in hobby mode and for a shop whose variable is unset.
  */
-export function affiliateNetworks(env: Env = process.env, commerce: boolean = commerceEnabled()): { network: string; shops: string[] }[] {
+export function affiliateNetworks(env: Env = process.env, commerce: boolean = commerceEnabled()): { network: AffiliateNetwork; shops: string[] }[] {
   if (!commerce) return [];
-  const out: { network: string; shops: string[] }[] = [];
+  const out: { network: AffiliateNetwork; shops: string[] }[] = [];
   for (const market of Object.keys(RETAILERS) as Market[]) {
     for (const r of RETAILERS[market]) {
       if (!r.network || !r.affiliateEnv || !env[r.affiliateEnv]) continue;

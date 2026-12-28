@@ -20,13 +20,15 @@ import { readImprint } from '@/lib/imprint';
  * Shortened 2026-10-02 (Julian: "can you shorten the about page"), from
  * about 1,000 words to about 500. Rewriting it in the first person is still
  * ROADMAP 4.12, Julian's. German since 6.85: every sentence goes through
- * `t`, the verdict lines are the same constants the sidebar renders.
+ * `t`. Rewritten 2026-12-28 (Julian: "unsloppe sie"): plain sentences, and two
+ * statements the site had outgrown are gone (the "+2" badge, a note under
+ * each buy link).
  */
 export const metadata: Metadata = {
   title: 'About',
   alternates: { canonical: '/about' },
   description:
-    'Where the cover images come from, what is missing from them, and what the notes under each buy link mean.',
+    'Where the cover images come from, what is missing, and how the buy links are ordered.',
 };
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
@@ -64,20 +66,20 @@ export default function AboutPage({ locale = DEFAULT_LOCALE }: { locale?: Locale
       <main className="mx-auto w-full max-w-2xl flex-1 px-4 pb-24 pt-12 sm:px-6">
         <h1 className="text-4xl leading-[1.1] text-ink">{t('About')}</h1>
 
-        <Section title={t('What this is')}>
-          <p>{t('A book is printed again and again, often with a new cover each time. This site puts those covers side by side, by language and year, so you can find the edition you would want on your shelf.')}</p>
-        </Section>
+        <p className="mt-6 text-[15px] leading-relaxed text-ink-2">
+          {t('Many books have been printed again and again, often with a new cover. This site shows those covers side by side, so you can pick the edition you want on your shelf.')}
+        </p>
 
         <Section title={t('Where the images come from')}>
           <p>
-            {rich(t('Almost all of them from {openlibrary}, a few from {googlebooks}, which also says which picture a publisher currently files under an ISBN. The two catalogues hold only part of what has been printed: you see the covers someone scanned and uploaded.'), {
+            {rich(t('Nearly all come from {openlibrary}, a few from {googlebooks}. Both have gaps, so some covers you remember may not be here.'), {
               openlibrary: <a className={ext} href="https://openlibrary.org" target="_blank" rel="noopener noreferrer">Open Library</a>,
               googlebooks: <a className={ext} href="https://books.google.com" target="_blank" rel="noopener noreferrer">Google Books</a>,
             })}
           </p>
           {/* The way to have a cover taken down (ROADMAP 2.18k): an entry in data/hidden-covers.json and a deploy. */}
           <p>
-            {rich(t('Is one of these covers yours, and you want it off this site? Write to {email} with the address of the page, and it will be taken down. The image stays in the catalogue it came from; that is where it can be deleted.'), {
+            {rich(t('If you hold the rights to a cover and want it removed, write to {email} with the address of the page. It will be taken down here. The catalogue it came from keeps its own copy, so ask there as well.'), {
               email: <a className={ext} href={`mailto:${email}`}>{email}</a>,
             })}
           </p>
@@ -85,40 +87,25 @@ export default function AboutPage({ locale = DEFAULT_LOCALE }: { locale?: Locale
 
         <Section title={t('What is missing')}>
           <ul className="list-disc space-y-3 pl-5 marker:text-ink-3">
-            <li>
-              <strong className="font-medium text-ink">{t('Editions without a scan.')}</strong>{' '}
-              {t('Most records have no image. The line under a book’s title shows how many were checked.')}
-            </li>
-            <li>
-              <strong className="font-medium text-ink">{t('Editions without an ISBN.')}</strong>{' '}
-              {t('Most books printed before about 1970 have none, so shops cannot look them up. For those you get searches by title, publisher and year, and a reverse image search.')}
-            </li>
-            <li>
-              <strong className="font-medium text-ink">{t('The same cover twice.')}</strong>{' '}
-              {t('Near-identical scans are folded into one tile marked “+2”. When in doubt, both are shown.')}
-            </li>
-            <li>
-              <strong className="font-medium text-ink">{t('Very long records.')}</strong>{' '}
-              {t('The scan stops after 1,500 editions.')}
-            </li>
+            <li>{t('Most editions in the catalogues have no picture. The line under a book’s title says how many editions were checked.')}</li>
+            <li>{t('Most books printed before about 1970 have no ISBN, so shops cannot look them up by number. For these you get searches by title, publisher and year, and a reverse image search.')}</li>
+            <li>{t('Near-identical scans of a cover share one tile. If it is unclear whether two scans show the same cover, both stay.')}</li>
+            <li>{t('For books with very many editions, the site stops after 1,500.')}</li>
           </ul>
         </Section>
 
-        <Section title={t('The note under a buy link')}>
-          {/* Shortened 2026-12-12 (Julian: too long); the full wording of each note lives in lib/verdicts.ts and shows in the sidebar. */}
-          <p>{t('When you pick a cover, a short note under the buy links says whether it matches the image the publisher has filed for that ISBN. Only that image is checked, no shop, so the note describes the publisher’s image, not what a shop will send.')}</p>
-        </Section>
-
         <Section title={t('Buy links')}>
+          {/* The wording of each note lives in lib/verdicts.ts and shows in the sidebar; only a mismatch or an open comparison speaks there (SPEC F2.9). */}
+          <p>{t('Publishers sometimes change a cover and keep the ISBN, so a buy link can lead to a different cover from the one you picked. The site looks up the image on file for the ISBN, usually the publisher’s current one. If it is a different cover, or the two could not be compared, you see it next to the buy links. The shops themselves are not checked, so look at the photo there before you order.')}</p>
           {/* Hobby mode (E20): neutral links, and the page says so; the shop-mode sentence waits here so the two never drift apart. */}
           {commerceEnabled() ? (
-            <p>{t('Some links can earn a commission. The order of the shops is not sorted by what they pay, and no shop pays to appear.')}</p>
+            <p>{t('Some links earn this site a commission if you buy. The order of the shops does not depend on what they pay, and no shop pays to be listed.')}</p>
           ) : (
             <p>{t('No link on this site earns money. There are no affiliate links, ads or paid placements.')}</p>
           )}
-          <p>{t('The order of the shops follows the ISBN. Its first digits show where it was registered, 978-3 for the German-language area, for example. For a number from another country, marketplaces that sell copies from many countries come first. Some shops sell only new books; they come first only when the publisher’s current image for the ISBN is this cover, a sign that this printing is still sold new. Otherwise a marketplace for used copies leads.')}</p>
+          <p>{t('The order follows the ISBN, whose first digits show where it was issued. If it comes from your language area and the publisher still uses this cover, shops for new books come first. If the publisher’s image is not this cover, a second-hand marketplace comes first. For ISBNs from elsewhere, marketplaces that sell copies from many countries lead.')}</p>
           <p>
-            {rich(t('Clicks on buy links are counted: shop, market, ISBN and time. Nothing about you is recorded. Details are in the {privacy}.'), {
+            {rich(t('Clicks on shop links are counted without recording anything about you. The {privacy} has the details.'), {
               privacy: <Link href="/privacy" className={ext}>{t('privacy notice')}</Link>,
             })}
           </p>
@@ -126,7 +113,7 @@ export default function AboutPage({ locale = DEFAULT_LOCALE }: { locale?: Locale
 
         <Section title={t('Contact')}>
           <p>
-            {rich(t('Write to {email} — about a cover, a wrong edition, or anything the site gets wrong. The site also posts here:'), {
+            {rich(t('Found a wrong cover or edition, or have a question? Write to {email}. The site also posts on:'), {
               email: <a className={ext} href={`mailto:${email}`}>{email}</a>,
             })}
           </p>

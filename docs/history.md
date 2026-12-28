@@ -7899,3 +7899,21 @@ Die Zusammenfassung sagte „no advertising" neben Partnerlinks; im Shop-Modus s
 ## 2026-12-28 — Rechtliche Pflichten im Shop-Modus geprüft (ROADMAP 4.14)
 
 Julian: „checke unverbindlich rechtlich, ob ich noch ein banner oder andere anforderungen brauche“. Ergebnis in [recht-shop-modus.md](recht-shop-modus.md): kein Banner für die Seite selbst, aber Awin verlangt vertraglich eine Einwilligung, und ein Link ohne `cons` meldet sie als erteilt. Dazu Lücken bei Gewerbe, Impressum-Satz und Meldeweg der Sammlungen; die Cover bleiben das größte Kostenrisiko. Nur gelesen, kein Code geändert.
+
+## 2026-12-28 — About- und Datenschutzseite neu geschrieben (ROADMAP 6.112)
+
+Julian: „checke nochmal die about und die datenschutz-seite und unsloppe sie". Beim Abgleich jedes Satzes mit dem Code stimmten auf der Datenschutzseite fünf Aussagen nicht:
+
+1. Cover „directly from Open Library": sie laufen seit 1.3 über `/img` und seit 2.18o über `/_next/image`; die Kataloge sehen die IP des Lesers nicht.
+2. „what you searched for stays in your browser": nur Vercel Analytics bekommt „redacted"; die Adresse `/?q=` geht an Vercel, die Suche an Open Library.
+3. „Four small things" im Browser: es fehlten `localShopCountry`, `bb.wall.target`, `bb.from`, `bb.wall.editing` und der Verweis auf `bb_visitor`; „none of them sent" galt für die Cookies nicht.
+4. „the site cannot tell one visitor from another": für Sammlungen tut `bb_visitor` genau das.
+5. „no forms": es gibt Texteingaben und Dateiauswahl. Auch „sent once" für das Foto war falsch, ein dichtes Foto geht in Ausschnitten ein zweites Mal an das Modell.
+
+Neu genannt: die Zählung je IP im Arbeitsspeicher (`lib/ratelimit.ts`), was eine Sammlung speichert und wie lange (48 Stunden ungespeichert), der Redis-Speicher als Ort aller Einträge, Awins Datenschutzerklärung (`NETWORK_NOTICE`), Rechtsgrundlage und Widerspruch in einem Abschnitt statt je Absatz. Gestrichen: „no tracking" und „does not need a consent banner", nach der Rechtsprüfung vom selben Tag nicht haltbar bzw. strittig. Damit sind mehrere von Julian früher freigegebene Sätze ersetzt; er hat den neuen Wortlaut am selben Tag auf der Karte freigegeben („Ja, so veröffentlichen“).
+
+About: „+2" an der Kachel gibt es nicht mehr, und ein Hinweis erscheint nur bei abweichendem oder nicht vergleichbarem Bild, nicht unter jedem Link. Die Abschnitte „What this is" und „The note under a buy link" sind aufgegangen.
+
+**Nicht geändert, aber aufgefallen:** `lib/linkplan.ts` begründet im Kommentar die ersten Läden (`home`) damit, dass sie Provision zahlen können; About und `COMMISSION_NOTE` sagen, die Reihenfolge hänge nicht davon ab. `/suggest` setzt für eingeladene Freunde ein Sitzungs-Cookie, das die Datenschutzseite nicht nennt. Zur Übermittlung des Fotos in die USA nennt sie keine Grundlage.
+
+Geprüft: 1.940 Tests, tsc, ESLint; beide Seiten in beiden Sprachen bei 390 und 1280 ohne Überlauf. `npm run build` kompiliert, bricht hier aber an `check-prerender` ab, weil Open Library aus dieser Umgebung nicht erreichbar ist. Analytik-Liste: nichts Neues gezählt, gesendet oder gespeichert, nur beschrieben.
