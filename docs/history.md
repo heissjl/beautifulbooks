@@ -7906,7 +7906,7 @@ Julian: „checke nochmal die about und die datenschutz-seite und unsloppe sie".
 4. „the site cannot tell one visitor from another": für Sammlungen tut `bb_visitor` genau das.
 5. „no forms": es gibt Texteingaben und Dateiauswahl. Auch „sent once" für das Foto war falsch, ein dichtes Foto geht in Ausschnitten ein zweites Mal an das Modell.
 
-Neu genannt: die Zählung je IP im Arbeitsspeicher (`lib/ratelimit.ts`), was eine Sammlung speichert und wie lange (48 Stunden ungespeichert), der Redis-Speicher als Ort aller Einträge, Awins Datenschutzerklärung (`NETWORK_NOTICE`), Rechtsgrundlage und Widerspruch in einem Abschnitt statt je Absatz. Gestrichen: „no tracking" und „does not need a consent banner", nach der Rechtsprüfung vom selben Tag nicht haltbar bzw. strittig. Damit sind mehrere von Julian früher freigegebene Sätze ersetzt; er gibt den neuen Wortlaut frei, bevor er live geht.
+Neu genannt: die Zählung je IP im Arbeitsspeicher (`lib/ratelimit.ts`), was eine Sammlung speichert und wie lange (48 Stunden ungespeichert), der Redis-Speicher als Ort aller Einträge, Awins Datenschutzerklärung (`NETWORK_NOTICE`), Rechtsgrundlage und Widerspruch in einem Abschnitt statt je Absatz. Gestrichen: „no tracking" und „does not need a consent banner", nach der Rechtsprüfung vom selben Tag nicht haltbar bzw. strittig. Damit sind mehrere von Julian früher freigegebene Sätze ersetzt; er hat den neuen Wortlaut am selben Tag auf der Karte freigegeben („Ja, so veröffentlichen“).
 
 About: „+2" an der Kachel gibt es nicht mehr, und ein Hinweis erscheint nur bei abweichendem oder nicht vergleichbarem Bild, nicht unter jedem Link. Die Abschnitte „What this is" und „The note under a buy link" sind aufgegangen.
 
