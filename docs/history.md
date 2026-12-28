@@ -7873,3 +7873,5 @@ Julian: „filter the statistic so i can get a real sense of what is happening i
 Analytik-Liste: (4) die Signale ändern ihre Bedingung, nicht ihre Felder; (6) nichts Neues gespeichert oder gesendet, eher weniger, der Datenschutztext bleibt; (7) K18 im Plan und in features.md nachgezogen. Keine neuen Händler-Links, Pfade oder bezahlten Aufrufe.
 
 **Deployt 2026-12-28, 17:21 UTC** (d413a4f, Julian: „Push to main“ auf der Entscheidungskarte); Vercel meldet READY. Die Wirkung wird am 30.12. gelesen: Besucher je System, `/api/seen`, `/go/` nach Verweis.
+
+**Einmal in Produktion angesehen** (Browser-Bereich, `/collections`): nach dem Laden ist Vercels Skript nur vorgeladen, nach dem ersten Mausrad läuft es und schickt `/_vercel/insights/view` ab; der Browser-Bereich selbst brach diese Anfrage ab (Status 0). Von einem gewöhnlichen Chrome (159, Mac) kamen von 17:24 bis zur Abfrage kurz nach 17:27 UTC drei Aufrufe mit 200 an, auf `/admin/insights` und `/curate` — wohl Julians eigene; Vercel zählt diese Seiten mit. Kein Windows- und kein Linux-Aufruf in diesen Minuten, zu kurz für ein Urteil.
