@@ -7925,3 +7925,5 @@ Julian: „recherchiere selbst im code dazu, was aktuell der stand ist". Live se
 **Gegen einen durchgehenden Vorzug:** Thalia führt in DE ohne Partnerprogramm, genialokal und Waterstones verdienen und stehen hinter der Klappe. Vorn verdient heute nur Bookshop.org US.
 
 **Folge:** für die Sortierung stimmen die Sätze, für die Auswahl sind sie irreführend.
+
+**Entscheidung (Julian, 2026-12-28):** die Provision als Auswahlgrund wird nicht angesprochen („lass diesen teil weg“). Gestrichen sind auf About und Buchseite, englisch und deutsch, auch die alten Aussagen zur Reihenfolge und „no shop pays to be listed“. Der Provisionshinweis bleibt. Damit steht keine falsche Aussage mehr da; dass Provision bei der Auswahl mitsprach, sagt die Seite nirgends.

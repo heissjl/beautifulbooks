@@ -99,7 +99,7 @@ export default function AboutPage({ locale = DEFAULT_LOCALE }: { locale?: Locale
           <p>{t('Publishers sometimes change a cover and keep the ISBN, so a buy link can lead to a different cover from the one you picked. The site looks up the image on file for the ISBN, usually the publisher’s current one. If it is a different cover, or the two could not be compared, you see it next to the buy links. The shops themselves are not checked, so look at the photo there before you order.')}</p>
           {/* Hobby mode (E20): neutral links, and the page says so; the shop-mode sentence waits here so the two never drift apart. */}
           {commerceEnabled() ? (
-            <p>{t('Some links earn this site a commission if you buy. The order of the shops does not depend on what they pay, and no shop pays to be listed.')}</p>
+            <p>{t('Some links earn this site a commission if you buy.')}</p>
           ) : (
             <p>{t('No link on this site earns money. There are no affiliate links, ads or paid placements.')}</p>
           )}

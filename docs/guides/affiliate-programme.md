@@ -90,5 +90,5 @@ Für jedes: Bewerbung durch dich (die Netzwerke verlangen Impressum, Datenschutz
 ## 5. Was sich nicht lohnt, und warum (damit es nicht wieder gefragt wird)
 
 - **Alle Programme auf einmal:** jedes verlangt Pflege (Steuerformulare, Mindestumsätze, Kündigung bei Inaktivität). Bookshop zuerst, Amazon bei Reichweite, der Rest nach Klickzahlen.
-- **Reihenfolge der Shops nach Provision:** ausgeschlossen durch §2.4 und die About-Seite; die Reihenfolge folgt der Registrierungsgruppe der ISBN (`lib/linkplan.ts`). Ein Programm ändert die Reihenfolge nicht.
+- **Reihenfolge der Shops nach Provision:** ausgeschlossen durch §2.4 (die About-Seite sagt dazu seit 2026-12-28 nichts mehr); die Reihenfolge folgt der Registrierungsgruppe der ISBN (`lib/linkplan.ts`). Ein Programm ändert die Reihenfolge nicht.
 - **Preise oder Verfügbarkeit anzeigen:** ohne die API des jeweiligen Programms verboten (Amazon) oder technisch nicht möglich (0.1). Die Seite verspricht ein Cover, nie einen Preis.
