@@ -7913,3 +7913,15 @@ About: „+2" an der Kachel gibt es nicht mehr, und ein Hinweis erscheint nur be
 **Nicht geändert, aber aufgefallen:** `lib/linkplan.ts` begründet im Kommentar die ersten Läden (`home`) damit, dass sie Provision zahlen können; About und `COMMISSION_NOTE` sagen, die Reihenfolge hänge nicht davon ab. `/suggest` setzt für eingeladene Freunde ein Sitzungs-Cookie, das die Datenschutzseite nicht nennt. Zur Übermittlung des Fotos in die USA nennt sie keine Grundlage.
 
 Geprüft: 1.940 Tests, tsc, ESLint; beide Seiten in beiden Sprachen bei 390 und 1280 ohne Überlauf. `npm run build` kompiliert, bricht hier aber an `check-prerender` ab, weil Open Library aus dieser Umgebung nicht erreichbar ist. Analytik-Liste: nichts Neues gezählt, gesendet oder gespeichert, nur beschrieben.
+
+## 2026-12-28 — Hängt die Shop-Reihenfolge von der Provision ab? (ROADMAP 6.112)
+
+Julian: „recherchiere selbst im code dazu, was aktuell der stand ist". Live seit dem Deploy von bace47d (beide Seiten einmal geprüft, englisch).
+
+**Reihenfolge zur Laufzeit:** nein. `linkPlan` liest weder Partner-Kennung noch Provisionssatz; es entscheidet nach Markt, Registrierungsgruppe und Verdikt. `earningProviders` wird nirgends benutzt.
+
+**Auswahl der vorderen Shops:** eine feste Tabelle (`LEAD`). Heimische ISBN: US und UK Bookshop.org, Amazon; DE Thalia, Amazon. Der Kommentar steht seit dem ersten Commit (6b66d8fc, 2026-09-09): „`home` and `kdp` lead with shops that can pay commission and have a link to this exact number". SPEC §2 nennt Julians Vorrang für einen provisionsfähigen Link auf genau diese Ausgabe (2026-09-09, gesagt zur Zeile „another edition"). PLAN-1.11 und die Historie vom selben Tag nennen den anderen Grund: die Nummer passt zum Markt. Belegt sind also zwei Gründe.
+
+**Gegen einen durchgehenden Vorzug:** Thalia führt in DE ohne Partnerprogramm, genialokal und Waterstones verdienen und stehen hinter der Klappe. Vorn verdient heute nur Bookshop.org US.
+
+**Folge:** für die Sortierung stimmen die Sätze, für die Auswahl sind sie irreführend.
