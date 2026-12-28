@@ -6,7 +6,7 @@ import SiteHeader from '@/components/SiteHeader';
 import { rich } from '@/components/rich';
 import { readImprint } from '@/lib/imprint';
 import { availabilityEnabled, commerceEnabled } from '@/lib/sitemode';
-import { affiliateNetworks, affiliateShops } from '@/lib/buylinks';
+import { affiliateNetworks, affiliateShops, type AffiliateNetwork } from '@/lib/buylinks';
 import { versusEnabled } from '@/lib/hotornot/switch';
 import { inspirationEnabled } from '@/lib/inspiration/switch';
 import { wallsEnabled } from '@/lib/walls/switch';
@@ -16,8 +16,8 @@ import { translator } from '@/lib/i18n/server';
 
 /**
  * The privacy notice (SPEC F6, ROADMAP 2.3; basis docs/recht-hobbyseite.md).
- * Every processing the site does is listed, in full, because a short list is
- * easier to check than a reassuring sentence. Sections for the game, the
+ * Each processing the site does is listed. Rewritten 2026-12-28 against the code
+ * (docs/history.md): what a sentence says here is what the code does. Sections for the game, the
  * Shelf-Portrait and the friends' suggestions appear only where those are switched on, so the notice
  * never names a setting that is not set (N12).
  *
@@ -27,7 +27,7 @@ import { translator } from '@/lib/i18n/server';
 export const metadata: Metadata = {
   title: 'Privacy',
   alternates: { canonical: '/privacy' },
-  description: 'What this site does with data, which is little, and who is responsible for it.',
+  description: 'What data this site processes, who receives it, how long it is kept, and who is responsible.',
 };
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
@@ -38,6 +38,9 @@ function Section({ title, children }: { title: string; children: React.ReactNode
     </section>
   );
 }
+
+/** The network's own notice, which Awin's publisher terms ask a site to link (GDPR annex 2.5.4). */
+const NETWORK_NOTICE: Record<AffiliateNetwork, string> = { Awin: 'https://www.awin.com/privacy' };
 
 const ext = 'underline underline-offset-2 hover:text-accent';
 
@@ -51,6 +54,7 @@ export default function PrivacyPage({ locale = DEFAULT_LOCALE }: { locale?: Loca
   // A network link (Awin) reaches the network's server before the shop's, so the notice names it (ROADMAP 4.3).
   const networks = affiliateNetworks();
   const game = versusEnabled();
+  const list = (names: string[]) => new Intl.ListFormat(locale, { type: 'conjunction' }).format(names);
   return (
     <div className="flex min-h-screen flex-col">
       <SiteHeader search={<HeaderSearch />} />
@@ -58,12 +62,10 @@ export default function PrivacyPage({ locale = DEFAULT_LOCALE }: { locale?: Loca
         <h1 className="text-4xl leading-[1.1] text-ink">{t('Privacy')}</h1>
         <p className="mt-2 text-sm text-ink-3">Datenschutzerklärung · {t('last updated {date}', { date: t('28 December 2026') })}</p>
 
-        <Section title={t('In short')}>
-          {/* Shop mode (2026-12-28, wording approved by Julian the same day): the affiliate links are named, so "no advertising" does not stand beside them. */}
-          <p>{shop
-            ? t('This site has no accounts, no forms, no ad banners and no tracking. Some of its shop links earn it a commission, as described below. It does not set a tracking cookie and does not need a consent banner. What it does process is listed below.')
-            : t('This site has no accounts, no forms, no advertising and no tracking. It does not set a tracking cookie and does not need a consent banner. What it does process is listed below.')}</p>
-        </Section>
+        {/* Shop mode names the affiliate links (4.13). No claim about consent or "tracking" here: the page lists what happens and leaves the judgement to the reader. */}
+        <p className="mt-6 text-[15px] leading-relaxed text-ink-2">{shop
+          ? t('This site has no accounts and no ad banners, and it sets no cookies for advertising or statistics. Some shop links earn it a commission. Below is what it processes, who else receives it and how long it is kept.')
+          : t('This site has no accounts and no advertising, and it sets no cookies for advertising or statistics. Below is what it processes, who else receives it and how long it is kept.')}</p>
 
         <Section title={t('Who is responsible')}>
           <address className="not-italic">
@@ -80,50 +82,66 @@ export default function PrivacyPage({ locale = DEFAULT_LOCALE }: { locale?: Loca
 
         <Section title={t('Hosting')}>
           <p>
-            {t('The site is served by Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, USA. When your browser requests a page, Vercel’s servers receive your IP address, the address of the page, the time, and what your browser says about itself. That is how any web server works; without it nothing could be sent back to you. Vercel keeps these request logs for one hour on the plan this site runs on. The server-side functions run in Frankfurt, but Vercel is a US company and data may be processed in the United States; Vercel is certified under the EU-US Data Privacy Framework, which the European Commission recognises as adequate protection. Legal basis: legitimate interest in running and securing the site (Art. 6(1)(f) GDPR).')}{' '}
-            {rich(t('Vercel’s own notice: {link}.'), { link: <a className={ext} href="https://vercel.com/legal/privacy-notice" target="_blank" rel="noopener noreferrer">vercel.com/legal/privacy-notice</a> })}{' '}
-            {/* The CSP reports (ROADMAP 2.12): the browser sends them, the log keeps nothing about the reader. */}
-            {t('The pages also carry a security policy that tells your browser where scripts and images may come from. If something on a page breaks that rule, your browser reports it to this site; the report is reduced to the rule, the blocked address and the page’s path, without the search term and without anything about you, and lives in the same one-hour log.')}
+            {t('The site runs on servers of Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, USA. When your browser requests a page, Vercel receives your IP address, the address of the page, the time and what your browser says about itself. If you search, the address contains your search words. Vercel keeps these logs for one hour.')}
           </p>
+          <p>
+            {t('The site’s own code runs in Frankfurt, but Vercel is a US company and may process data in the United States. It is certified under the EU-US Data Privacy Framework, which the European Commission recognises as adequate protection.')}{' '}
+            {rich(t('Vercel’s own notice: {link}.'), { link: <a className={ext} href="https://vercel.com/legal/privacy-notice" target="_blank" rel="noopener noreferrer">vercel.com/legal/privacy-notice</a> })}
+          </p>
+          {/* The rate limits (lib/ratelimit.ts) and the CSP reports (ROADMAP 2.12). */}
+          <p>{t('To stop anyone from flooding the site with requests, the server counts requests per IP address. The count is held in working memory and never written to a database or log.')}</p>
+          <p>{t('If a page tries to load something from a source the site does not allow, your browser reports it. The site keeps the rule, the blocked address and the path of the page in the one-hour log, and nothing about you.')}</p>
         </Section>
 
         <Section title={t('Visitor statistics')}>
           <p>
-            {t('The site uses Vercel Web Analytics to count page views. It sets no cookie and stores nothing in your browser. For each page view it records the page, the referring page, your country and region, your device type and browser, and the time. To tell one visit from the next it computes a hash from the request that is discarded after 24 hours; it cannot be used to recognise you again or across other sites. The search term you typed is replaced by the word “redacted” before the page view is sent, so what you searched for stays in your browser. Legal basis: legitimate interest in knowing whether the site is used (Art. 6(1)(f) GDPR).')}{' '}
+            {t('Vercel Web Analytics counts page views, starting with your first mouse movement, tap or key press on the page. It sets no cookie and stores nothing in your browser. For each view it records the page, the page you came from, your country and region, device type, browser and the time. It tells visits apart by a hash of the request, which is discarded after 24 hours and cannot be used to recognise you later or on other sites. Your search words are removed before the view is sent.')}{' '}
             {rich(t('Details: {link}.'), { link: <a className={ext} href="https://vercel.com/docs/analytics/privacy-policy" target="_blank" rel="noopener noreferrer">vercel.com/docs/analytics/privacy-policy</a> })}
           </p>
         </Section>
 
-        <Section title={t('Cover images from other servers')}>
-          <p>
-            {t('The covers you see are not stored here. Your browser loads them directly from Open Library (Internet Archive, San Francisco, USA; images are served from archive.org) and, for a few, from Google Books (Google LLC, USA). Those servers therefore see your IP address and the image you asked for, as they would if you opened the catalogue yourself. The images are the point of the site, so there is no way to show them without this. Legal basis: legitimate interest (Art. 6(1)(f) GDPR).')}{' '}
-            {rich(t('Google is certified under the EU-US Data Privacy Framework; the Internet Archive publishes its own {terms}.'), { terms: <a className={ext} href="https://archive.org/about/terms.php" target="_blank" rel="noopener noreferrer">{t('privacy terms')}</a> })}
-          </p>
-          <p>{t('Searches and book lookups, by contrast, are made by this site’s server on your behalf. Open Library and Google Books receive the title you searched for or the book you opened, never your IP address.')}</p>
-          <p>{t('If you start a collection from your Calibre library or your Goodreads export, the file you choose is read in your browser and never sent, and this site does not contact Goodreads. For each book, its title, first author and ISBNs go to this server, which looks them up at Open Library as it does a search; they are not stored and not written to the log, which only counts how many books were asked about and found.')}</p>
+        {/* ROADMAP 3.1b. Nothing is stored on the device (§ 25 TDDDG, plan §6). */}
+        <Section title={t('What is counted when you leave a page')}>
+          <p>{t('When you leave a book page, a search, the home page, a collection or a shared Shelf-Portrait, your browser sends the site a short summary: for example which book it was, roughly how many covers you saw and whether you used a shop link. It also says what kind of site your visit began on, such as a search engine or Reddit, or which of this site’s own posts you followed.')}</p>
+          <p>{t('The site adds the summary to daily totals and keeps those for about thirteen months. It stores no ID, IP address or exact address you came from, so the totals cannot be traced to you. The words of searches that found nothing are kept for 90 days to improve the catalogue.')}</p>
+        </Section>
+
+        <Section title={t('Covers and searches')}>
+          <p>{t('Book data and covers come from Open Library, run by the Internet Archive, and from Google Books. This site’s server fetches them for you. Open Library receives your search words, and both may receive the book you open. Neither receives your IP address from this site.')}</p>
+          <p>{t('If you import a Calibre library or a Goodreads export, your browser reads the file and does not upload it. It sends the title, first author and ISBNs of each book to the server, which looks them up at Open Library and does not store them.')}</p>
         </Section>
 
         <Section title={t('What is kept in your browser')}>
-          <p>{t('Four small things, all of them only on your device and none of them sent anywhere else: your last searches (so the box can offer them again), the covers shown in the loading animation of the page you are on (cleared when the tab closes), the market you chose for the shop links, which is also set as a cookie named “market” so the server can build the right links, and the language you chose at the top of the page, a cookie named “locale” that is set only when you use that switch. Each exists only to provide something you asked for, which is why no consent is required (§ 25(2) TDDDG). Clearing your browser’s site data removes all four.')}</p>
+          <p>{t('The site remembers a few things in your browser so that its functions work:')}</p>
+          <ul className="list-disc space-y-3 pl-5 marker:text-ink-3">
+            <li>{t('your last searches, to offer them again')}</li>
+            <li>{t('the market you chose for shop links, also in a cookie named “market” that lasts a year, and the country you chose for local bookshops')}</li>
+            <li>{t('the language you chose, in a cookie named “locale” that lasts a year')}</li>
+            {wallsEnabled() && <li>{t('the collection you last added a cover to and, if you make a collection, a cookie with a random ID (see “Your collections”)')}</li>}
+            <li>{t('until you close the tab: the book you are opening, and the collection you came from or are editing')}</li>
+          </ul>
+          <p>{t('Your browser sends the cookies to this site with each request. The rest stays on your device. Each item serves a function you used (§ 25(2) TDDDG). You can delete all of it by clearing the site’s data in your browser.')}</p>
         </Section>
 
         <Section title={t('Shop links and click counting')}>
+          <p>{t('A shop link first goes through this site, which logs the shop, market, time and, where the link has one, the ISBN. That log is kept for one hour. The site also keeps daily totals by shop, market and kind of link for about thirteen months. Neither contains anything about you. Once you are at the shop, its own privacy notice applies.')}</p>
           <p>
-            {t('Clicking a shop link takes you through this site to the shop, and the click is written to the server log: which shop, which market, which ISBN where the link was built from one, and when; the log is kept for the same hour as the hosting log. The words of a search by title are not logged. The site also adds one to a daily total per shop, market and kind of link, without the ISBN, and keeps those totals for about thirteen months. Nothing about you is recorded in either — no IP address, no cookie, no browser details, no referrer. From the moment you arrive at the shop, its own privacy notice applies.')}{' '}
             {shop
-              ? t('Some links carry an affiliate parameter, which tells the shop that you came from here; it does not tell this site who you are.')
+              ? t('Some links tell the shop that you came from this site, so that it earns a commission if you buy.')
               : t('The links carry no affiliate or tracking parameter.')}
             {partners.length > 0 && (
               <>
                 {' '}
-                {t('At present these are the links to {shops}. When you follow one, the shop may store a cookie in your browser so that a purchase is credited to this site; that happens on the shop’s own site and under its privacy notice, and this site receives nothing about you from it.', { shops: partners.join(', ') })}
+                {t('At present these are the links to {shops}. The shop may set a cookie to credit the purchase to this site. That happens on the shop’s own site, and this site learns nothing about you from it.', { shops: list(partners) })}
               </>
             )}
             {/* Wording approved by Julian on 2026-10-07 (genialokal through Awin). */}
             {networks.map(({ network, shops }) => (
               <span key={network}>
                 {' '}
-                {t('Links to {shops} pass through the {network} affiliate network first: {network} records the click and may store its own cookie so that a purchase is credited to this site, under {network}’s privacy notice.', { shops: shops.join(', '), network })}
+                {rich(t('Links to {shops} go through the affiliate network {network}. It records the click and may set its own cookie to credit the purchase. Its privacy notice: {link}.', { shops: list(shops), network }), {
+                  link: <a className={ext} href={NETWORK_NOTICE[network]} target="_blank" rel="noopener noreferrer">{NETWORK_NOTICE[network].replace('https://www.', '')}</a>,
+                })}
               </span>
             ))}
           </p>
@@ -132,35 +150,39 @@ export default function PrivacyPage({ locale = DEFAULT_LOCALE }: { locale?: Loca
           )}
         </Section>
 
-        {/* ROADMAP 3.1b; wording approved by Julian on 2026-10-04. Nothing is stored on the device, hence no consent (§ 25 TDDDG, plan §6). */}
-        <Section title={t('What is counted when you leave a page')}>
-          <p>{t('When you leave a book page, a search, the home page, a collection or a shared Shelf-Portrait, your browser sends one anonymous summary — for example which book, how many covers came into view, whether a shop link was used — and the site adds it to daily totals. The summary also names the kind of site your visit began on, as one word from a fixed list (a search engine, Reddit, Pinterest, Hacker News and the like), or the word in the “via” part of a link this site posted itself. No identifier, cookie, IP address or address you came from is stored, so a summary cannot be linked to you or to another visit. Searches that found nothing are kept as text for 90 days to improve the catalogue.')}</p>
-        </Section>
-
         {game && (
           <Section title={t('The cover game')}>
-            <p>{t('Picking a cover in the game writes one line to a database: the two covers that were shown, which of them you picked, and the day — not the minute. Nothing about you is written with it: no IP address, no cookie, no browser details, no identifier of any kind, so two picks of yours cannot be recognised as yours or as belonging together. Reporting a cover as “not a cover” writes the cover and the reason, again with nothing about you, and the game stores nothing in your browser. These lines are what the ranking is counted from; they are kept while the game runs, because deleting them would delete the ranking. They live in a Redis database that this site rents from Redis through Vercel’s marketplace; it holds the lines on this site’s behalf. Legal basis: legitimate interest in a ranking that reflects what readers picked (Art. 6(1)(f) GDPR).')}</p>
+            <p>{t('When you pick a cover, the site stores the two covers shown, your pick and the day. When you report a picture as “not a cover”, it stores the picture and the reason. Neither entry says anything about you, so your picks cannot be linked to you or to each other. The ranking is counted from these entries, so they are kept as long as the game runs.')}</p>
           </Section>
         )}
 
-        {/* Both sentences approved by Julian on 2026-10-10, as he approved them (ROADMAP 2.19); the cookie's name was taken out at his word, and the report hash of 2.20 added with his „ok“. */}
         {wallsEnabled() && (
           <Section title={t('Your collections')}>
-            <p>{t('If you make a collection, your browser gets a cookie with a random ID, set only at that moment and kept for two years. The site uses it for two things only: to know which collections this browser may change, and to count a report from this browser once, however often it is pressed. The ID itself is never stored, only a one-way hash of it — next to each of your collections, and next to a collection you reported. If you only look, no cookie is set. Delete it and your collections stay online, but can be changed from this browser only after you paste your ID again.')}</p>
-            {hasApiKey() && <p>{t('Your photo is sent once to Anthropic, a company in the United States, whose model reads the book titles on it. We send the picture and nothing else — no name, no cookie, no address — and we do not keep it: it is not stored on our side and does not appear in our logs. Anthropic processes it to answer and, under its API terms, does not use it to train its models.')}</p>}
+            <p>{t('If you make a collection, the site stores its title, the books and covers in it and, if you add them, a description and a name. An unsaved collection is deleted after 48 hours; a saved one stays until it is deleted. Anyone with the link can see it; it is listed on the site only if you choose to show it.')}</p>
+            <p>{t('Your browser also gets a cookie with a random ID, which lasts two years. It shows which collections this browser may change, and it makes sure a report from this browser counts only once. The site stores only a one-way hash of the ID, next to the collections you made or reported. If you delete the cookie, your collections stay online, and you need your ID to change them again. If you only look at collections, no cookie is set.')}</p>
+            {hasApiKey() && <p>{t('If you upload a photo of your books, the site sends it to Anthropic, a company in the United States, whose model reads the titles. Anthropic receives the picture without your name, cookie or IP address and, under its API terms, does not train its models on it. This site does not store the photo.')}</p>}
           </Section>
         )}
 
-        {/* The sentence Julian approved on 2026-10-05, as he approved it (ROADMAP 5.18b). */}
         {inspirationEnabled() && (
           <Section title={t('Your Shelf-Portrait')}>
-            <p>{t('A Shelf-Portrait you finish is kept under its link: the books, the covers you chose, and the name and the line under the title if you typed them. Nothing else about you is stored with it, and no cookie is set for it. Send us the link and we remove it.')}</p>
+            <p>{t('When you finish a Shelf-Portrait, the site stores the books, the covers you chose, the day and, if you typed them, your name and the line under the title. Anyone with the link can see it. It stores nothing else about you and sets no cookie. The entry stays until you ask for it to be deleted: send the link to the address above.')}</p>
           </Section>
         )}
 
+        <Section title={t('Where the entries are stored')}>
+          <p>{t('Daily totals, game picks, collections and Shelf-Portraits are in a Redis database that this site rents from Redis through Vercel.')}</p>
+        </Section>
+
+        <Section title={t('Legal basis and objection')}>
+          <p>{shop
+            ? t('The legal basis for the processing described here is legitimate interest (Art. 6(1)(f) GDPR): running and securing the site, knowing how it is used, earning a commission through shop links, and providing the functions you use, such as the game or a collection. You may object at any time, including to the counting (Art. 21 GDPR). Write to the address above.')
+            : t('The legal basis for the processing described here is legitimate interest (Art. 6(1)(f) GDPR): running and securing the site, knowing how it is used, and providing the functions you use, such as the game or a collection. You may object at any time, including to the counting (Art. 21 GDPR). Write to the address above.')}</p>
+        </Section>
+
         <Section title={t('Your rights')}>
-          <p>{t('Under the GDPR you may ask what personal data is held about you and have it corrected, deleted or restricted, object to its processing, and receive it in a portable form (Art. 15–21). Given the list above there is almost nothing to hold: the site cannot tell one visitor from another. Write to the address at the top for anything at all. You may also complain to a data protection authority, for instance the one for the responsible person’s state of residence in Germany, or your own.')}</p>
-          <p>{t('Nothing here is required of you: you can use the site without giving any data beyond what a browser sends by itself. No automated decisions are made about you.')}</p>
+          <p>{t('Under the GDPR you may ask what personal data is held about you, have it corrected, deleted or restricted, object to its processing, and receive it in a portable form (Art. 15–21). Write to the address above. Most of what the site stores cannot be linked to a person; for a collection or a Shelf-Portrait, include its link. You may also complain to a data protection authority, for instance the one where you live.')}</p>
+          <p>{t('You do not have to provide any data beyond what your browser sends by itself. The site makes no automated decisions about you.')}</p>
         </Section>
       </main>
       <SiteFooter />
