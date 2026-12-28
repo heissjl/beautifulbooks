@@ -7871,3 +7871,5 @@ Julian: „filter the statistic so i can get a real sense of what is happening i
 **Grenzen:** Wer eine Seite öffnet und ohne eine Bewegung geht, fehlt jetzt; die Absprungrate sinkt also auch ohne bessere Seite. Die Zahlen vor und nach dem Deploy sind nicht vergleichbar. Vercels alte Zahlen lassen sich nicht nachträglich bereinigen; dort hilft bis dahin nur der Blick auf iOS, Android und Mac.
 
 Analytik-Liste: (4) die Signale ändern ihre Bedingung, nicht ihre Felder; (6) nichts Neues gespeichert oder gesendet, eher weniger, der Datenschutztext bleibt; (7) K18 im Plan und in features.md nachgezogen. Keine neuen Händler-Links, Pfade oder bezahlten Aufrufe.
+
+**Deployt 2026-12-28, 17:21 UTC** (d413a4f, Julian: „Push to main“ auf der Entscheidungskarte); Vercel meldet READY. Die Wirkung wird am 30.12. gelesen: Besucher je System, `/api/seen`, `/go/` nach Verweis.
