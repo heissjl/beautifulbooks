@@ -59,7 +59,7 @@ export default function PrivacyPage({ locale = DEFAULT_LOCALE }: { locale?: Loca
         <p className="mt-2 text-sm text-ink-3">Datenschutzerklärung · {t('last updated {date}', { date: t('28 December 2026') })}</p>
 
         <Section title={t('In short')}>
-          {/* Shop mode (2026-12-28): the affiliate links are named, so "no advertising" does not stand beside them. */}
+          {/* Shop mode (2026-12-28, wording approved by Julian the same day): the affiliate links are named, so "no advertising" does not stand beside them. */}
           <p>{shop
             ? t('This site has no accounts, no forms, no ad banners and no tracking. Some of its shop links earn it a commission, as described below. It does not set a tracking cookie and does not need a consent banner. What it does process is listed below.')
             : t('This site has no accounts, no forms, no advertising and no tracking. It does not set a tracking cookie and does not need a consent banner. What it does process is listed below.')}</p>
