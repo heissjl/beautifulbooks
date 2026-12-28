@@ -38,7 +38,7 @@ import { leadCover } from '@/lib/scene';
 import { isbnRuns } from '@/lib/isbnformat';
 import { useOverflowsX } from '@/components/useOverflowsX';
 import { useBookSignal, useReportVerdict, VerdictReport } from './useInsights';
-import { buyLinksIn, commissionNote, isWordsProvider, searchFacts, searchLinksFor, titleSearchLinksIn, trackedBuyHref, trackedSearchHref, type WordsQuery } from '@/lib/buylinks';
+import { buyLinksIn, COMMISSION_NOTE, commissionNote, type Earning, isWordsProvider, searchFacts, searchLinksFor, titleSearchLinksIn, trackedBuyHref, trackedSearchHref, type WordsQuery } from '@/lib/buylinks';
 import { linkPlan, orderEditionsForMarket } from '@/lib/linkplan';
 import { coverIdFromSegment, coverUrlFor } from '@/lib/coverurl';
 import { coverFragment, coverHref } from '@/lib/coverlink';
@@ -462,6 +462,7 @@ function BookDetail({ collections }: { collections: WorkCollectionLink[] }) {
       workId={work.id}
       workTitle={work.title}
       anyEditionLinks={shopped?.anyEditionLinks ?? pages.anyEditionLinks}
+      earning={pages.earning}
       editionsByScan={view.editionsByScan}
       author={work.authors[0]}
       query={searchParams.get('q') ?? ''}
@@ -678,6 +679,8 @@ interface CoverDetailsProps {
   /** The work's own title, to tell a printing's own title apart from it. */
   workTitle: string;
   /** The market's shops searched by the work's title (ROADMAP 1.11). */
+  /** Which shops earn, per market (`earningNow`): marks the field searches and the local-shop row. */
+  earning?: Earning;
   anyEditionLinks: BuyLink[];
   /** Edition ids per scan, from before folding (ROADMAP 6.14). */
   editionsByScan: ReadonlyMap<string, readonly string[]>;
@@ -747,7 +750,7 @@ function SimilarCovers({ coverId, query }: { coverId: string; query: string }) {
   );
 }
 
-function CoverDetails({ cover, editions, coversPerEdition, workId, workTitle, anyEditionLinks, editionsByScan, author, query, market, onMarketChange, verdictFor, share, mock }: CoverDetailsProps) {
+function CoverDetails({ cover, editions, coversPerEdition, workId, workTitle, anyEditionLinks, earning, editionsByScan, author, query, market, onMarketChange, verdictFor, share, mock }: CoverDetailsProps) {
   const t = useT();
   const wallsOn = useContext(WallsOn);
   const isDesktop = useIsDesktop();
@@ -969,9 +972,10 @@ function CoverDetails({ cover, editions, coversPerEdition, workId, workTitle, an
             workTitle={workTitle}
             author={author}
             otherCovers={(coversPerEdition.get(shown.id) ?? 1) - 1}
-            searchLinks={searchLinksFor({ title: shown.title, author, ...searchFacts(shown), coverUrl: cover.url, editionId: shown.id, isbn13: shown.isbn13 }, market)}
+            searchLinks={searchLinksFor({ title: shown.title, author, ...searchFacts(shown), coverUrl: cover.url, editionId: shown.id, isbn13: shown.isbn13 }, market, earning?.[market])}
             searchWords={{ title: shown.title, author, ...searchFacts(shown) }}
             anyEditionLinks={anyEditionLinks}
+            earning={earning}
             market={market}
             onMarketChange={onMarketChange}
             verdict={shown.isbn13 ? verdictFor(shown.isbn13) : { status: 'unknown' }}
@@ -994,6 +998,7 @@ interface EditionBlockProps {
   searchLinks: EditionView['buyLinks'];
   /** The words `searchLinks` were built from, so the counting redirect can rebuild them (ROADMAP 3.1). */
   searchWords: WordsQuery;
+  earning?: Earning;
   anyEditionLinks: BuyLink[];
   market: Market;
   onMarketChange: (market: Market) => void;
@@ -1014,7 +1019,7 @@ interface EditionBlockProps {
  * them into three zones instead, and everything that is not one of the two or
  * three shops with a chance goes behind a fold.
  */
-function EditionBlock({ edition, workTitle, author, otherCovers, searchLinks, searchWords, anyEditionLinks, market, onMarketChange, verdict, afterLead, gap = 'mt-6' }: EditionBlockProps) {
+function EditionBlock({ edition, workTitle, author, otherCovers, searchLinks, searchWords, anyEditionLinks, earning, market, onMarketChange, verdict, afterLead, gap = 'mt-6' }: EditionBlockProps) {
   const t = useT();
   const locale = useLocale();
   // Reset whenever the edition or the market changes: an answer belongs to
@@ -1109,7 +1114,8 @@ function EditionBlock({ edition, workTitle, author, otherCovers, searchLinks, se
           because that is where the reader decides to click. Hobby mode
           builds no affiliate links, so it never appears there (E20).
         */}
-        {commission && <p className="mt-2 text-xs leading-relaxed text-ink-3">{commission}</p>}
+        {/* The note in the reader's language; Amazon's own sentence stays as Amazon words it. */}
+        {commission && <p className="mt-2 text-xs leading-relaxed text-ink-3">{commission === COMMISSION_NOTE ? t(COMMISSION_NOTE) : `${t(COMMISSION_NOTE)}${commission.slice(COMMISSION_NOTE.length)}`}</p>}
       </div>
 
       {afterLead}
@@ -1158,7 +1164,7 @@ function EditionBlock({ edition, workTitle, author, otherCovers, searchLinks, se
         above are the market's retailers, this one leads to services of
         independent bookshops in a country the reader picks (ROADMAP 5.12).
       */}
-      <LocalShops edition={{ isbn13: edition.isbn13, title: edition.title, author }} market={market} />
+      <LocalShops edition={{ isbn13: edition.isbn13, title: edition.title, author }} market={market} earning={earning} />
 
       {/*
         What is known about this printing — the preview, the dates, the blurb —

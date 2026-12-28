@@ -84,6 +84,19 @@ export function earningSearchUrl(shopId: string, url: string, env: Env = process
   return viaAwin(merchant, url, publisher);
 }
 
+/**
+ * Whether a local-shop service's book link earns, given `earningNow`: the
+ * same shops `localLinkFor` tags on the server (genialokal through Awin,
+ * Bookshop.org US and UK by their partner form). Client-safe, names only.
+ */
+export function localServiceEarns(serviceId: string, earning: Partial<Earning> | undefined): boolean {
+  if (!earning) return false;
+  if (serviceId === 'genialokal') return !!earning.de?.includes('genialokal');
+  if (serviceId === 'bookshop') return !!earning.us?.includes('bookshop');
+  if (serviceId === 'bookshop-uk') return !!earning.uk?.includes('bookshop');
+  return false;
+}
+
 const withTag = (url: string, key: string, value: string | undefined) =>
   value ? `${url}${url.includes('?') ? '&' : '?'}${key}=${encodeURIComponent(value)}` : url;
 
@@ -440,7 +453,7 @@ const EBAY_DOMAIN: Record<Market, string> = { us: 'com', uk: 'co.uk', de: 'de' }
  * antiquarian and auction searches by title/publisher/year, reverse image
  * search with the cover, and catalogue provenance. Pure; safe on the client.
  */
-export function searchLinksFor(input: SearchLinkInput, market: Market = DEFAULT_MARKET): BuyLink[] {
+export function searchLinksFor(input: SearchLinkInput, market: Market = DEFAULT_MARKET, earning: readonly string[] = []): BuyLink[] {
   const q = (s: string) => encodeURIComponent(s);
   /*
     The publisher is asked in the form a shop can answer, not in the form the
@@ -476,11 +489,14 @@ export function searchLinksFor(input: SearchLinkInput, market: Market = DEFAULT_
 
     No affiliate tag here: these are built on the client, where the ids are
     not available. `/go/` rebuilds them through `wordsLinkFor`, which wraps an
-    Awin shop's search in its click link (`earningSearchUrl`).
+    Awin shop's search in its click link (`earningSearchUrl`); `earning`
+    only marks those links so the commission note appears.
   */
   for (const r of RETAILERS[market]) {
     if (!r.searchUrl || out.some(l => l.provider === `${r.id}-search`)) continue;
-    out.push({ provider: `${r.id}-search`, label: r.label, url: r.searchUrl(terms, undefined), kind: 'search' });
+    // An Awin shop's search earns once `/go/` wraps it (`earningSearchUrl`); the flag lets the page say so.
+    const earns = earning.includes(r.id) && r.id in AWIN_MERCHANTS;
+    out.push({ provider: `${r.id}-search`, label: r.label, url: r.searchUrl(terms, undefined), kind: 'search', ...(earns ? { affiliate: true } : {}) });
   }
 
   if (input.coverUrl) {

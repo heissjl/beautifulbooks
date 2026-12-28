@@ -500,6 +500,7 @@ export const de: Readonly<Record<string, string>> = {
   'Near-identical scans are folded into one tile marked “+2”. When in doubt, both are shown.': 'Fast gleiche Scans werden zu einer Kachel mit „+2“ zusammengelegt. Im Zweifel werden beide gezeigt.',
   'Very long records.': 'Sehr lange Einträge.',
   'The scan stops after 1,500 editions.': 'Die Durchsicht endet nach 1.500 Ausgaben.',
+  'Some of these links earn this site a small commission if you buy through them, at no cost to you. It does not change their order.': 'Einige dieser Links bringen der Seite eine kleine Provision, wenn du darüber kaufst; dich kostet das nichts. An ihrer Reihenfolge ändert es nichts.',
   'The note under a buy link': 'Der Hinweis unter einem Kauflink',
   'When you pick a cover, a short note under the buy links says whether it matches the image the publisher has filed for that ISBN. Only that image is checked, no shop, so the note describes the publisher’s image, not what a shop will send.': 'Wählst du ein Cover, sagt ein kurzer Hinweis unter den Kauflinks, ob es zu dem Bild passt, das der Verlag unter dieser ISBN hinterlegt hat. Geprüft wird nur dieses Bild, kein Shop – der Hinweis beschreibt also das Bild des Verlags, nicht, was ein Shop schickt.',
   'Buy links': 'Kauflinks',

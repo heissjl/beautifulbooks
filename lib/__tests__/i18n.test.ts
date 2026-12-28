@@ -15,6 +15,7 @@ import { de } from '../i18n/de';
 import { fill } from '../i18n/translate';
 import { translate } from '../i18n/server';
 import { VERDICT_LEAD, VERDICT_MEANING } from '../verdicts';
+import { COMMISSION_NOTE } from '../buylinks';
 import { SHOP_STATUS_LABEL, SHOP_STATUS_TITLE } from '@/components/AvailabilityCheck';
 import { MODES } from '@/components/SearchBar';
 import { TAB_LABELS } from '@/components/CollectionEditor';
@@ -63,6 +64,7 @@ function tableKeys(): string[] {
   return [
     ...Object.values(VERDICT_LEAD),
     ...Object.values(VERDICT_MEANING),
+    COMMISSION_NOTE,
     ...Object.values(SHOP_STATUS_LABEL),
     ...Object.values(SHOP_STATUS_TITLE),
     ...MODES.map(m => m.label),

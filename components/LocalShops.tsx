@@ -13,6 +13,7 @@ import {
   type LocalShopInput,
 } from '@/lib/localshops';
 import type { Market } from '@/lib/market';
+import { COMMISSION_NOTE, localServiceEarns, type Earning } from '@/lib/buylinks';
 import { useT } from './i18n';
 
 const EVENT = 'local-shop-country-change';
@@ -59,12 +60,14 @@ function useLocalCountry(market: Market): [LocalCountry, (country: LocalCountry)
  * bookshops. Counted like the shop links since ROADMAP 3.1 (`/go/local/…`,
  * rebuilt from `lib/localshops.ts`); no fetch, no postcode.
  */
-export default function LocalShops({ edition, market }: { edition: LocalShopInput; market: Market }) {
+export default function LocalShops({ edition, market, earning }: { edition: LocalShopInput; market: Market; earning?: Earning }) {
   const t = useT();
   const [country, setCountry] = useLocalCountry(market);
   const selectId = useId();
   const links = localShopLinks(country, edition);
   const anyFinder = links.some(l => l.kind === 'finder');
+  // The redirect tags these book links in shop mode (`localLinkFor`); the note says so, as under the buy links.
+  const earns = links.some(l => l.kind === 'book' && localServiceEarns(l.id, earning));
 
   return (
     <details className="group mt-4 border-t border-line pt-3">
@@ -91,7 +94,7 @@ export default function LocalShops({ edition, market }: { edition: LocalShopInpu
           {links.map(link => (
             <li key={link.id}>
               {/* Through the counting redirect, which rebuilds this link from the table (ROADMAP 3.1). */}
-              <a href={trackedLocalHref(country, link, edition, market)} target="_blank" rel="noopener noreferrer" className="btn">
+              <a href={trackedLocalHref(country, link, edition, market)} target="_blank" rel={link.kind === 'book' && localServiceEarns(link.id, earning) ? 'noopener noreferrer sponsored' : 'noopener noreferrer'} className="btn">
                 {link.label}
                 {link.kind === 'finder' && <span className="text-xs font-normal text-ink-3">{t('finder')}</span>}
               </a>
@@ -103,6 +106,7 @@ export default function LocalShops({ edition, market }: { edition: LocalShopInpu
           {t(LOCAL_SHOPS_COPY.noStock)}
           {anyFinder && <> {t(LOCAL_SHOPS_COPY.finderHint)}</>}
         </p>
+        {earns && <p className="text-xs leading-relaxed text-ink-3">{t(COMMISSION_NOTE)}</p>}
       </div>
     </details>
   );

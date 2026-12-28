@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { AMAZON_ASSOCIATE_NOTE, buyLinksFor, COMMISSION_NOTE, commissionNote, retailersFor, searchLinksFor, titleSearchLinksFor, affiliateShops, affiliateNetworks, wordsLinkFor } from '../buylinks';
+import { AMAZON_ASSOCIATE_NOTE, buyLinksFor, COMMISSION_NOTE, commissionNote, retailersFor, searchLinksFor, titleSearchLinksFor, affiliateShops, affiliateNetworks, wordsLinkFor, localServiceEarns } from '../buylinks';
 import { localLinkFor } from '../localshops';
 import { cookieValue, detectMarket, normalizeMarket } from '../market';
 import { isbn13to10 } from '../normalize';
@@ -294,5 +294,25 @@ describe('the links /go/ rebuilds on the server earn too (ROADMAP 4.3)', () => {
     expect(us.url).toBe('https://bookshop.org/a/129426/9780141036144');
     const plain = localLinkFor('9780141036144', new URLSearchParams({ c: 'us', id: 'bookshop' }), {})!;
     expect(plain.url).toBe('https://bookshop.org/search?keywords=9780141036144');
+  });
+});
+
+describe('the page marks what /go/ tags (ROADMAP 4.13)', () => {
+  const words = { title: 'Nineteen Eighty-Four', author: 'George Orwell', publisher: 'Penguin', year: 1989 };
+
+  it('flags an Awin shop\'s field search only when it earns', () => {
+    const flagged = searchLinksFor(words, 'uk', ['waterstones', 'bookshop']).filter(l => l.affiliate).map(l => l.provider);
+    expect(flagged).toEqual(['waterstones-search']);
+    expect(searchLinksFor(words, 'uk').some(l => l.affiliate)).toBe(false);
+    expect(commissionNote(searchLinksFor(words, 'de', ['genialokal']))).toBe(COMMISSION_NOTE);
+  });
+
+  it('knows which local-shop services earn', () => {
+    const earning = { us: ['bookshop'], uk: [], de: ['genialokal'] };
+    expect(localServiceEarns('genialokal', earning)).toBe(true);
+    expect(localServiceEarns('bookshop', earning)).toBe(true);
+    expect(localServiceEarns('bookshop-uk', earning)).toBe(false);
+    expect(localServiceEarns('hive', earning)).toBe(false);
+    expect(localServiceEarns('genialokal', undefined)).toBe(false);
   });
 });
