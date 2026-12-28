@@ -50,9 +50,10 @@ export default function PrivacyPage({ locale = DEFAULT_LOCALE }: { locale?: Loca
   const shop = commerceEnabled();
   // The shops whose links carry a partner id right now (ROADMAP 4.13 step 5): named
   // from the variables that are set, so a partner joins or leaves the notice with them.
-  const partners = affiliateShops();
   // A network link (Awin) reaches the network's server before the shop's, so the notice names it (ROADMAP 4.3).
   const networks = affiliateNetworks();
+  // Network shops hear of this site only after consent, so they stand in their own sentence below.
+  const partners = affiliateShops().filter(shop => !networks.some(n => n.shops.includes(shop)));
   const game = versusEnabled();
   const list = (names: string[]) => new Intl.ListFormat(locale, { type: 'conjunction' }).format(names);
   return (
@@ -135,11 +136,11 @@ export default function PrivacyPage({ locale = DEFAULT_LOCALE }: { locale?: Loca
                 {t('At present these are the links to {shops}. The shop may set a cookie to credit the purchase to this site. That happens on the shop’s own site, and this site learns nothing about you from it.', { shops: list(partners) })}
               </>
             )}
-            {/* Wording approved by Julian on 2026-10-07 (genialokal through Awin). */}
+            {/* The reader is asked before each of these links (ROADMAP 4.14, app/leave). */}
             {networks.map(({ network, shops }) => (
               <span key={network}>
                 {' '}
-                {rich(t('Links to {shops} go through the affiliate network {network}. It records the click and may set its own cookie to credit the purchase. Its privacy notice: {link}.', { shops: list(shops), network }), {
+                {rich(t('Links to {shops} go through the affiliate network {network} only if you agree on the page shown before the shop. {network} then records the click and sets a cookie to credit the purchase. Without your consent you go straight to the shop, {network} learns nothing about it, and this site gets no commission. You are asked each time. The network’s privacy notice: {link}.', { shops: list(shops), network }), {
                   link: <a className={ext} href={NETWORK_NOTICE[network]} target="_blank" rel="noopener noreferrer">{NETWORK_NOTICE[network].replace('https://www.', '')}</a>,
                 })}
               </span>
@@ -178,6 +179,9 @@ export default function PrivacyPage({ locale = DEFAULT_LOCALE }: { locale?: Loca
           <p>{shop
             ? t('The legal basis for the processing described here is legitimate interest (Art. 6(1)(f) GDPR): running and securing the site, knowing how it is used, earning a commission through shop links, and providing the functions you use, such as the game or a collection. You may object at any time, including to the counting (Art. 21 GDPR). Write to the address above.')
             : t('The legal basis for the processing described here is legitimate interest (Art. 6(1)(f) GDPR): running and securing the site, knowing how it is used, and providing the functions you use, such as the game or a collection. You may object at any time, including to the counting (Art. 21 GDPR). Write to the address above.')}</p>
+          {networks.map(({ network }) => (
+            <p key={network}>{t('The exception is {network}: its cookie and its record of your click rest on your consent (Art. 6(1)(a) GDPR, § 25(1) TDDDG). You can withdraw it at any time with effect for the future by deleting the cookies of awin1.com in your browser.', { network })}</p>
+          ))}
         </Section>
 
         <Section title={t('Your rights')}>

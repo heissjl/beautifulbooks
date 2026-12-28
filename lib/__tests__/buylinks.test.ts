@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { AMAZON_ASSOCIATE_NOTE, buyLinksFor, COMMISSION_NOTE, commissionNote, retailersFor, searchLinksFor, titleSearchLinksFor, affiliateShops, affiliateNetworks, wordsLinkFor, localServiceEarns } from '../buylinks';
+import { AMAZON_ASSOCIATE_NOTE, buyLinksFor, COMMISSION_NOTE, commissionNote, retailersFor, searchLinksFor, titleSearchLinksFor, titleSearchLinksIn, affiliateShops, affiliateNetworks, wordsLinkFor, localServiceEarns } from '../buylinks';
 import { localLinkFor } from '../localshops';
 import { cookieValue, detectMarket, normalizeMarket } from '../market';
 import { isbn13to10 } from '../normalize';
@@ -314,5 +314,15 @@ describe('the page marks what /go/ tags (ROADMAP 4.13)', () => {
     expect(localServiceEarns('bookshop-uk', earning)).toBe(false);
     expect(localServiceEarns('hive', earning)).toBe(false);
     expect(localServiceEarns('genialokal', undefined)).toBe(false);
+  });
+});
+
+describe('the mark on a link that earns (ROADMAP 4.14)', () => {
+  it('is not on Bookshop.org\'s title search, whose address carries no id', () => {
+    const env = { NEXT_PUBLIC_SITE_MODE: 'shop', AFFILIATE_BOOKSHOP_ID_US: '129426' };
+    const server = titleSearchLinksFor({ title: 'Emma' }, 'us', env).find(l => l.provider === 'bookshop-title')!;
+    expect(server.url).not.toContain('129426');
+    expect(server.affiliate).toBeUndefined();
+    expect(titleSearchLinksIn({ title: 'Emma' }, 'us', ['bookshop']).find(l => l.provider === 'bookshop-title')!.affiliate).toBeUndefined();
   });
 });

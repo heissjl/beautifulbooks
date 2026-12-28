@@ -9,11 +9,11 @@ import { describe, expect, it } from 'vitest';
 
 const DIRS = ['components', 'app'];
 const files = DIRS.flatMap(dir => readdirSync(dir, { recursive: true, encoding: 'utf8' }).filter(f => f.endsWith('.tsx')).map(f => path.join(dir, f)));
-const withShopLinks = files.filter(f => /tracked(?:Buy|Search|Local)Href\(|href=.\/go\//.test(readFileSync(f, 'utf8')));
+const withShopLinks = files.filter(f => /tracked(?:Buy|Search|Local)Href\(|choiceHref\(|href=.\/go\//.test(readFileSync(f, 'utf8')));
 
 describe('shop links', () => {
   it('stand where this test looks', () => {
-    expect(withShopLinks.sort()).toEqual(['components/BookDetail.tsx', 'components/LocalShops.tsx']);
+    expect(withShopLinks.sort()).toEqual(['app/leave/page.tsx', 'components/BookDetail.tsx', 'components/LocalShops.tsx']);
   });
 
   it('all carry noreferrer', () => {

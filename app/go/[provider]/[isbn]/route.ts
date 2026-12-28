@@ -4,6 +4,7 @@ import { recordClick, recordRejected, type ClickEvent } from '@/lib/clicks';
 import { isIsbn13 } from '@/lib/isbn';
 import { cleanIsbn } from '@/lib/normalize';
 import { localLinkFor } from '@/lib/localshops';
+import { askHref, choiceOf, throughNetwork, urlForChoice } from '@/lib/networkchoice';
 import { marketFromRequest } from '@/app/api/works/[id]/route';
 import { later } from '@/app/api/count';
 import { countRejected, flushInsights, queueClick } from '@/lib/insights/store';
@@ -37,12 +38,26 @@ export async function GET(request: NextRequest, context: { params: Promise<{ pro
   const link = buyLinksFor({ isbn13 }, market).find(l => l.provider === provider);
   if (!link) return NextResponse.redirect(home, 302);
 
-  countIfReader(request, { provider: link.provider, market, isbn13, kind: link.kind ?? 'search' });
-  return NextResponse.redirect(link.url, {
-    status: 302,
-    // A redirect that is cached is a click that is never counted.
-    headers: { 'Cache-Control': 'no-store' },
-  });
+  return leave(request, link.url, { provider: link.provider, market, isbn13, kind: link.kind ?? 'search' });
+}
+
+/**
+ * Sends the reader on and counts the click. A link through Awin is asked
+ * about first (`/leave`, ROADMAP 4.14) and counted only with the answer, so
+ * one visit to a shop stays one click and a question left open is none.
+ */
+function leave(request: NextRequest, url: string, click: ClickEvent): NextResponse {
+  // A redirect that is cached is a click that is never counted.
+  const go = (to: string | URL) => NextResponse.redirect(to, { status: 302, headers: { 'Cache-Control': 'no-store' } });
+  if (!throughNetwork(url)) {
+    countIfReader(request, click);
+    return go(url);
+  }
+  const { pathname, search, origin, searchParams } = request.nextUrl;
+  const choice = choiceOf(searchParams, request.headers.get('sec-fetch-site'));
+  if (!choice) return go(new URL(askHref(`${pathname}${search}`), origin));
+  countIfReader(request, click);
+  return go(urlForChoice(url, choice));
 }
 
 /**
@@ -58,8 +73,7 @@ function wordsSearch(request: NextRequest, provider: string, home: URL): NextRes
   const market = marketFromRequest(request);
   const link = query ? wordsLinkFor(provider, query, market) : undefined;
   if (!link) return NextResponse.redirect(home, 302);
-  countIfReader(request, { provider: link.provider, market, kind: 'search' });
-  return NextResponse.redirect(link.url, { status: 302, headers: { 'Cache-Control': 'no-store' } });
+  return leave(request, link.url, { provider: link.provider, market, kind: 'search' });
 }
 
 /**
@@ -99,7 +113,6 @@ function localShop(request: NextRequest, target: string, home: URL): NextRespons
   if (!link) return NextResponse.redirect(home, 302);
   const market = marketFromRequest(request);
   const provider = `local-${link.id.replace(/-finder$/, '')}`;
-  countIfReader(request, { provider, market, kind: 'search' });
-  return NextResponse.redirect(link.url, { status: 302, headers: { 'Cache-Control': 'no-store' } });
+  return leave(request, link.url, { provider, market, kind: 'search' });
 }
 

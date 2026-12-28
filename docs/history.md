@@ -7917,3 +7917,19 @@ About: „+2" an der Kachel gibt es nicht mehr, und ein Hinweis erscheint nur be
 **Nicht geändert, aber aufgefallen:** `lib/linkplan.ts` begründet im Kommentar die ersten Läden (`home`) damit, dass sie Provision zahlen können; About und `COMMISSION_NOTE` sagen, die Reihenfolge hänge nicht davon ab. `/suggest` setzt für eingeladene Freunde ein Sitzungs-Cookie, das die Datenschutzseite nicht nennt. Zur Übermittlung des Fotos in die USA nennt sie keine Grundlage.
 
 Geprüft: 1.940 Tests, tsc, ESLint; beide Seiten in beiden Sprachen bei 390 und 1280 ohne Überlauf. `npm run build` kompiliert, bricht hier aber an `check-prerender` ab, weil Open Library aus dieser Umgebung nicht erreichbar ist. Analytik-Liste: nichts Neues gezählt, gesendet oder gespeichert, nur beschrieben.
+
+## 2026-12-28 — Rechtspaket für den Shop-Modus gebaut (ROADMAP 4.14)
+
+Julian wählte „Beim Klick fragen“ für die Awin-Links. `/go/` schickt einen Awin-Link ohne Antwort auf `/leave`; gezählt wird erst mit der Antwort, also bleibt ein Besuch beim Shop ein Klick. Ein „Ja“ gilt nur, wenn die Anfrage von der eigenen Seite kommt (`Sec-Fetch-Site`), sonst könnte ein fremder Link für den Leser zustimmen. `/leave` steht in `robots.txt` und zählt nicht bei Vercel. Das Signal der Buchseite (`bought`) meldet den Klick auf den Shop-Link weiterhin auch dann, wenn die Frage offen bleibt; es kann deshalb über der Zahl aus `/go/` liegen.
+
+**Nebenbei gefunden:** Bookshops Titelsuche trägt keine Partner-Kennung, galt aber als Link, der verdient; das Sternchen hätte dort etwas Falsches gesagt (`searchEarns` in `lib/buylinks.ts`).
+
+Angesehen mit aufgezeichneten Daten bei 390 und 1280 in beiden Sprachen, kein Überlauf; beide Antworten führten zum erwarteten Host. **Nicht geprüft:** ob Awin einen Kauf mit `cons=1` wirklich zuordnet, Safari und Firefox.
+
+Auf Julians Wunsch („den satz mit "der preis bleibt gleich" noch fetten“) steht der Satz zum Preis in der Awin-Frage fett, und „Awin“ führt dort in einem neuen Tab auf Awins Startseite („noch einen link unter Awin legen“). Der Satz „An ihrer Reihenfolge ändert es nichts“ fiel aus dem Sternchen-Hinweis („lassen wir die spezifikation einfach weg“); Prüfung zu § 5b Abs. 2 UWG in recht-shop-modus.md § 3.3.
+
+**Code-Review:** zwei Funde, beide behoben. Der Satz zum Sternchen stand auch unter Shops ohne Sternchen, weil die verdienenden Links hinter der Klappe liegen; er steht jetzt bei den markierten Links (`CommissionNote` in `components/BookDetail.tsx`). Und die Datenschutzseite nannte Waterstones und genialokal zugleich als Shops, die immer von der Seite erfahren, und als Shops, die es nur nach Zustimmung tun; sie stehen jetzt nur noch im zweiten Satz.
+
+Geprüft: Tests, tsc, ESLint. `npm run build` kompiliert und erzeugt die Seiten, bricht hier aber an `check-prerender` ab, weil Open Library aus dieser Umgebung nicht erreichbar ist.
+
+**Freigegeben 2026-12-29** (Julian, Karte: „Ja, so veröffentlichen“), Push auf `main` am selben Tag.

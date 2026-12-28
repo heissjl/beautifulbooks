@@ -12,6 +12,7 @@ import { coverUrlFor } from '@/lib/coverurl';
 import { editHref } from '@/lib/walls/edit';
 import { MIN_SHOWCASE_TILES, tileCoverId, UNSAVED_HOURS, visibleTiles, type PublicWall, type WallOp } from '@/lib/walls/model';
 import { coverHref } from '@/lib/coverlink';
+import { reportMail } from '@/lib/walls/reportmail';
 
 /**
  * A reader's wall (ROADMAP 5.13a). A cover wall like every other on the site
@@ -21,7 +22,7 @@ import { coverHref } from '@/lib/coverlink';
  * "Edit collection" into the editor (5.13m) — no tools on the wall itself
  * (Julian, 2026-09-29) — and keeps, shows and withdraws it here.
  */
-export default function WallView({ initial }: { initial: PublicWall }) {
+export default function WallView({ initial, contact }: { initial: PublicWall; /** Where a report by e-mail goes; the imprint is server only. */ contact: string }) {
   const [wall, setWall] = useState(initial);
   const [canEdit, setCanEdit] = useState(false);
   const [note, setNote] = useState('');
@@ -132,7 +133,7 @@ export default function WallView({ initial }: { initial: PublicWall }) {
       )}
 
       {editable && <Showcase wall={wall} onSend={send} t={t} />}
-      {!editable && wall.showcase === 'shown' && <Report id={wall.id} t={t} />}
+      {!editable && <Report id={wall.id} shown={wall.showcase === 'shown'} contact={contact} t={t} />}
 
       {others.length > 0 && (
         <nav className="mt-12" aria-label={t('Your other collections')}>
@@ -204,11 +205,18 @@ function Showcase({ wall, onSend, t }: { wall: PublicWall; onSend: (ops: WallOp[
   );
 }
 
-function Report({ id, t }: { id: string; t: Translate }) {
+/**
+ * Two ways to report. The button counts once per browser with a collection of
+ * its own (2.20) and only for a collection on the readers' page. The e-mail is
+ * open to anyone, on every collection a link reaches, and carries what Art. 16
+ * DSA asks a notice to hold: address, reason, name, good faith (ROADMAP 4.14).
+ */
+function Report({ id, shown, contact, t }: { id: string; shown: boolean; contact: string; t: Translate }) {
   const [done, setDone] = useState<string | null>(null);
   return (
-    <p className="mt-10 text-xs text-ink-3">
-      {done ?? (
+    <p className="mt-10 flex flex-wrap gap-x-4 gap-y-2 text-xs text-ink-3">
+      {done && <span role="status">{done}</span>}
+      {shown && !done && (
         <button
           type="button"
           className="underline underline-offset-2 hover:text-accent"
@@ -220,7 +228,7 @@ function Report({ id, t }: { id: string; t: Translate }) {
                   r.ok
                     ? t('Thank you — we will have a look.')
                     : r.status === 403
-                      ? t('Reports come from browsers that have made a collection here. You can also write to us through Imprint & contact.')
+                      ? t('The one-click report works only in a browser that has made a collection here. Please use the e-mail link.')
                       : t('That did not go through.'),
                 ),
               )
@@ -230,6 +238,8 @@ function Report({ id, t }: { id: string; t: Translate }) {
           {t('Report this collection')}
         </button>
       )}
+      <a href={reportMail(contact, id, t)} className="underline underline-offset-2 hover:text-accent">{t('Report illegal content by e-mail')}</a>
+      <Link href="/contact#collections" className="underline underline-offset-2 hover:text-accent">{t('Rules for collections')}</Link>
     </p>
   );
 }

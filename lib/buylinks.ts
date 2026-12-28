@@ -62,15 +62,23 @@ const enc = encodeURIComponent;
   comes from the shop's own variable, so a shop is wrapped only once it has
   accepted us — Thalia (14158) said no on 2026-10-05, and a link wrapped for a
   programme that declined earns nothing and counts against the account.
+  `cons=0` says the reader has not agreed to Awin's cookie; `/go/` asks first
+  and changes it (`lib/networkchoice.ts`, ROADMAP 4.14).
 */
 const AWIN_GENIALOKAL = '17358';
 const AWIN_WATERSTONES = '3787';
 
 const viaAwin = (merchant: string, url: string, publisher: string | undefined) =>
-  publisher ? `https://www.awin1.com/cread.php?awinmid=${merchant}&awinaffid=${enc(publisher)}&ued=${enc(url)}` : url;
+  publisher ? `https://www.awin1.com/cread.php?awinmid=${merchant}&awinaffid=${enc(publisher)}&cons=0&ued=${enc(url)}` : url;
 
 /** The Awin merchant of each shop that has accepted us there, by retailer id. */
 const AWIN_MERCHANTS: Readonly<Record<string, string>> = { genialokal: AWIN_GENIALOKAL, waterstones: AWIN_WATERSTONES };
+
+/** The name of a shop reached through Awin, for the page that asks first; undefined for any other id. */
+export function networkShopLabel(shopId: string | undefined): string | undefined {
+  if (!shopId || !Object.hasOwn(AWIN_MERCHANTS, shopId)) return undefined;
+  return (Object.values(RETAILERS) as Retailer[][]).flat().find(r => r.id === shopId)?.label;
+}
 
 /**
  * A search address at an Awin shop, wrapped in Awin's click link when the
@@ -99,6 +107,9 @@ export function localServiceEarns(serviceId: string, earning: Partial<Earning> |
   if (serviceId === 'bookshop-uk') return !!earning.uk?.includes('bookshop');
   return false;
 }
+
+/** Whether a shop's word search can carry an id at all: Bookshop.org's cannot, so it must not be marked as earning. */
+const searchEarns = (r: Retailer): boolean => !!r.searchUrl && r.searchUrl('x', 'id') !== r.searchUrl('x', undefined);
 
 const withTag = (url: string, key: string, value: string | undefined) =>
   value ? `${url}${url.includes('?') ? '&' : '?'}${key}=${encodeURIComponent(value)}` : url;
@@ -313,7 +324,7 @@ export function titleSearchLinksFor(
   return RETAILERS[market].flatMap(r => {
     if (!r.searchUrl) return [];
     const affiliate = commerce && r.affiliateEnv ? env[r.affiliateEnv] || undefined : undefined;
-    return [{ provider: `${r.id}-title`, label: r.label, url: r.searchUrl(query, affiliate), kind: 'search' as const, ...(affiliate ? { affiliate: true } : {}) }];
+    return [{ provider: `${r.id}-title`, label: r.label, url: r.searchUrl(query, affiliate), kind: 'search' as const, ...(affiliate && searchEarns(r) ? { affiliate: true } : {}) }];
   });
 }
 
@@ -377,7 +388,7 @@ export function titleSearchLinksIn(terms: { title: string; author?: string }, ma
   if (!query.trim()) return [];
   return RETAILERS[market].flatMap(r => {
     if (!r.searchUrl) return [];
-    const earns = earning.includes(r.id);
+    const earns = earning.includes(r.id) && searchEarns(r);
     return [{ provider: `${r.id}-title`, label: r.label, url: r.searchUrl(query, undefined), kind: 'search' as const, ...(earns ? { affiliate: true } : {}) }];
   });
 }
@@ -393,7 +404,9 @@ export function titleSearchLinksIn(terms: { title: string; author?: string }, ma
  * whenever an Amazon link carries a tag (docs/vergleich-whichedition.md).
  * The order clause is true because the order follows the ISBN (SPEC 2.4).
  */
-export const COMMISSION_NOTE = 'Some of these links earn this site a small commission if you buy through them, at no cost to you. It does not change their order.';
+export const COMMISSION_NOTE = '* These links can earn this site a small commission if you buy through them, at no cost to you.';
+/** Stands after the label of every link that earns, so the note says which ones it means (ROADMAP 4.14). */
+export const COMMISSION_MARK = '*';
 export const AMAZON_ASSOCIATE_NOTE = 'As an Amazon Associate I earn from qualifying purchases.';
 
 export function commissionNote(links: ReadonlyArray<Pick<BuyLink, 'provider' | 'affiliate'>>): string | undefined {

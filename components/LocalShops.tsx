@@ -13,7 +13,7 @@ import {
   type LocalShopInput,
 } from '@/lib/localshops';
 import type { Market } from '@/lib/market';
-import { COMMISSION_NOTE, localServiceEarns, type Earning } from '@/lib/buylinks';
+import { COMMISSION_MARK, COMMISSION_NOTE, localServiceEarns, type Earning } from '@/lib/buylinks';
 import { useT } from './i18n';
 
 const EVENT = 'local-shop-country-change';
@@ -95,7 +95,7 @@ export default function LocalShops({ edition, market, earning }: { edition: Loca
             <li key={link.id}>
               {/* Through the counting redirect, which rebuilds this link from the table (ROADMAP 3.1). */}
               <a href={trackedLocalHref(country, link, edition, market)} target="_blank" rel={link.kind === 'book' && localServiceEarns(link.id, earning) ? 'noopener noreferrer sponsored' : 'noopener noreferrer'} className="btn">
-                {link.label}
+                {link.label}{link.kind === 'book' && localServiceEarns(link.id, earning) && COMMISSION_MARK}
                 {link.kind === 'finder' && <span className="text-xs font-normal text-ink-3">{t('finder')}</span>}
               </a>
               <p className="mt-1 text-xs leading-relaxed text-ink-3">{t(link.note)}</p>

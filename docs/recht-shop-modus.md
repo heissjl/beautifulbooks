@@ -9,7 +9,7 @@ Verträge, Behördenpapiere und Urteile wurden über ein Lesewerkzeug ausgewerte
 | Frage | Antwort | Sicherheit |
 |---|---|---|
 | Banner auf der ganzen Seite? | Die Seite selbst setzt kein Cookie, das eines braucht | für Cookies klar, für die Besucherzählung strittig (§ 2.3) |
-| Awin-Links (Waterstones, genialokal) | brauchen eine Einwilligung vor dem Awin-Cookie; heute meldet jeder Link Awin stillschweigend, sie liege vor | vertraglich klar |
+| Awin-Links (Waterstones, genialokal) | brauchen eine Einwilligung vor dem Awin-Cookie; bei der Prüfung meldete jeder Link Awin stillschweigend, sie liege vor (Abhilfe: § 2.1) | vertraglich klar |
 | Provisionshinweis | da und ausreichend nah am Link; er sagt nicht, *welche* Links gemeint sind | gut vertretbar |
 | Gewerbeanmeldung | Pflicht ab Beginn, keine Ausnahme für wenige Besucher | klar, Randstreit um Bagatelle |
 | Impressum | Angaben vollständig; „private Seite“ passt nicht mehr | Angaben klar, Satz riskant |
@@ -34,7 +34,9 @@ Verträge, Behördenpapiere und Urteile wurden über ein Lesewerkzeug ausgewerte
 | (c) Banner auf der ganzen Seite | üblich, hier unverhältnismäßig: gefragt würden alle für zwei Shops |
 | (d) so lassen | Vertragsverstoß gegenüber Awin, dazu das Datenschutzrisiko |
 
-**Empfehlung:** jetzt (a), (b) erst, wenn echte Leser dort klicken.
+**Empfehlung war:** jetzt (a), (b) erst, wenn echte Leser dort klicken. **Entschieden hat Julian (b)** (2026-12-28). Gebaut als eigene Seite `/leave` vor dem Shop (`lib/networkchoice.ts`): zwei gleich aussehende Knöpfe; „Ja“ führt mit `cons=1` zu Awin, „Nein“ direkt zum Shop, ohne Awin zu berühren. Ohne Antwort geht nichts an Awin, und der Link selbst trägt `cons=0`. Die Antwort gilt für einen Klick.
+
+**Was (b) offen lässt:** Die Seite speichert keinen Nachweis je Einwilligung; belegen kann sie nur, wie gefragt wird. Ob das für Ziffer 2.3 reicht, ist ungeklärt. Der Widerruf besteht darin, Awins Cookies im Browser zu löschen, weil die Seite selbst nichts hat, was sie zurücknehmen könnte. Julian sieht sich den Punkt noch einmal genauer an (ROADMAP 4.14).
 
 ### 2.2 Bookshop.org
 
@@ -68,6 +70,15 @@ Name, Anschrift und E-Mail genügen [§ 5 DDG](https://www.gesetze-im-internet.d
 ### 3.3 Werbekennzeichnung
 
 [§ 6 Abs. 1 DDG](https://www.gesetze-im-internet.de/ddg/__6.html) und § 5a Abs. 4 UWG verlangen, dass der kommerzielle Zweck erkennbar ist. Das OLG Köln ließ ein Einkaufswagen-Symbol ohne Erklärung nicht genügen ([6 W 102/20](https://ohn.haendlerbund.de/recht/urteile-entscheidungen/134234-affiliate-link-kennzeichnung-einkaufswagen-symbol)). Der Satz unter den Kauflinks erklärt die Provision im Klartext und steht dort, wo geklickt wird. **Lücke:** „Einige dieser Links“ sagt nicht, welche. Ein Sternchen an den verdienenden Knöpfen schließt sie.
+
+**Reihenfolge der Shops:** Julian will den Einfluss der Provision auf die Auswahl der vorderen Shops nicht ansprechen (2026-12-28); der Satz „An ihrer Reihenfolge ändert es nichts“ ist deshalb gestrichen. Damit ist eine womöglich falsche Aussage weg, die Frage nach einer Pflicht zur Angabe aber nicht:
+
+- [§ 5b Abs. 2 UWG](https://www.gesetze-im-internet.de/uwg_2004/__5b.html) verlangt die Hauptparameter eines Rankings von jedem Unternehmer, bei dem Verbraucher nach Waren *verschiedener Anbieter* suchen können, auch wenn anderswo gekauft wird. Laut [Omsels](https://www.omsels.info/die-verbote-oder-was-darf-ich-nicht/%C2%A7%C2%A7-5a-5b-uwg-informationspflichten/%C2%A7-5a-abs-1-uwg-wesentliche-informationspflichten/ranking-%C2%A7-5b-abs-2-uwg) fallen Vergleichsportale darunter, und eine Provision kann ein solcher Parameter sein.
+- **Dagegen:** Gesucht wird hier ein Buch, kein Angebot. Die Shop-Links sind Vorlagen aus der ISBN, ohne Preis, Bestand oder Trefferliste. **Dafür:** Ranking ist jede vom Unternehmer veranlasste relative Hervorhebung ([§ 2 UWG](https://www.gesetze-im-internet.de/uwg_2004/__2.html)), und vorn stehende Shops sind hervorgehoben.
+- Der BGH hielt schon vor dieser Regel den Hinweis für nötig, dass ein Preisportal nur Anbieter aufnimmt, die Provision zahlen ([I ZR 55/16](https://www.beck-aktuell.de/heute-im-recht/rechtsprechung/bgh-betreiber-eines-preisvergleichsportals-muss-auf-provisionspflicht-der-beim-vergleich-beruecksichtigten-anbieter-hinweisen-2017-04-27)). Hier stehen auch Shops ohne Provision, der Fall liegt also günstiger.
+- Belegt ist der Einfluss im eigenen Repository: SPEC §2.4 gibt einem provisionsfähigen Link auf genau diese Ausgabe den Vorrang (Julian, 2026-09-09).
+
+**Einschätzung:** Anwendung offen, eher nicht als eindeutig ja; ein Urteil zu einer Seite wie dieser habe ich nicht gefunden. Weglassen beseitigt das Risiko nicht, weil es gerade um eine unterlassene Angabe ginge. Sauber wären ein kurzer Satz, wonach die Shops geordnet sind, oder vordere Shops, die ohne Blick auf die Provision gewählt werden.
 
 **Pins und Posts:** Das OLG München verlangt für Vorschauen auf einen Beitrag mit Affiliate-Links eine Kennzeichnung ([29 U 2633/24 e, 30.10.2025](https://www.gesetze-bayern.de/Content/Document/Y-300-Z-GRURRS-B-2025-N-38058?hl=true)), ließ aber offen, ob das auch gilt, wenn die Links selbst ausreichend gekennzeichnet sind. Es ging um ein Medienportal. Übertragbar ist es am ehesten auf Pins, die auf Buchseiten mit Kauflinks führen; ein kurzer Hinweis in den Profilen ist billig.
 
@@ -104,6 +115,8 @@ Die Fehler im Text (Cover angeblich direkt von Open Library, „vier Dinge“ im
 - **Buchpreisbindung:** bindet Verkäufer; für die Seite zählt nur genialokals Verbot, Provision weiterzugeben ([Programmnotiz](guides/affiliate-programme.md)).
 
 ## 4. Reihenfolge
+
+Stand 2026-12-29: 1, 2, 4, 5 und 6 sind gebaut und von Julian freigegeben; 3 ist offen.
 
 1. Awin-Links: `cons=0` (Julian entscheidet zwischen (a) und (b)).
 2. Datenschutzseite: „kein Tracking“ und „braucht kein Banner“ streichen, Link auf Awins Erklärung.

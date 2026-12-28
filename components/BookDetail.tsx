@@ -38,14 +38,14 @@ import { leadCover } from '@/lib/scene';
 import { isbnRuns } from '@/lib/isbnformat';
 import { useOverflowsX } from '@/components/useOverflowsX';
 import { useBookSignal, useReportVerdict, VerdictReport } from './useInsights';
-import { buyLinksIn, COMMISSION_NOTE, commissionNote, type Earning, isWordsProvider, searchFacts, searchLinksFor, titleSearchLinksIn, trackedBuyHref, trackedSearchHref, type WordsQuery } from '@/lib/buylinks';
+import { buyLinksIn, COMMISSION_MARK, COMMISSION_NOTE, commissionNote, type Earning, isWordsProvider, searchFacts, searchLinksFor, titleSearchLinksIn, trackedBuyHref, trackedSearchHref, type WordsQuery } from '@/lib/buylinks';
 import { linkPlan, orderEditionsForMarket } from '@/lib/linkplan';
 import { coverIdFromSegment, coverUrlFor } from '@/lib/coverurl';
 import { coverFragment, coverHref } from '@/lib/coverlink';
 import type { WorkCollectionLink } from '@/lib/collections';
 import decadePages from '@/data/decade-pages.json';
 import { VERDICT_LEAD } from '@/lib/verdicts';
-import { availabilityEnabled, commerceEnabled } from '@/lib/sitemode';
+import { availabilityEnabled } from '@/lib/sitemode';
 import type { ShopStatus } from '@/lib/availability';
 import type { Market } from '@/lib/market';
 import type { Translate } from '@/lib/i18n/translate';
@@ -1056,7 +1056,9 @@ function EditionBlock({ edition, workTitle, author, otherCovers, searchLinks, se
   ];
   const rows = details.filter(([, v]) => v);
   const moreLinks = plan.rest.length;
-  const commission = commissionNote([...plan.lead, ...plan.rest, ...plan.anyEdition]);
+  // The asterisk is explained where the reader first meets one: under the lead row for the whole
+  // column, or, when no lead link carries it, beside the marked links further down (ROADMAP 4.14).
+  const leadEarns = plan.lead.some(l => l.affiliate);
   // The availability probe has its own switch (ROADMAP 0.1); without it the fold holds links only.
   const hasFold = moreLinks > 0 || (availabilityEnabled() && !!edition.isbn13);
   const hasInfo = !!edition.previewUrl || rows.length > 0 || !!edition.description;
@@ -1115,7 +1117,7 @@ function EditionBlock({ edition, workTitle, author, otherCovers, searchLinks, se
           builds no affiliate links, so it never appears there (E20).
         */}
         {/* The note in the reader's language; Amazon's own sentence stays as Amazon words it. */}
-        {commission && <p className="mt-2 text-xs leading-relaxed text-ink-3">{commission === COMMISSION_NOTE ? t(COMMISSION_NOTE) : `${t(COMMISSION_NOTE)}${commission.slice(COMMISSION_NOTE.length)}`}</p>}
+        {leadEarns && <CommissionNote links={[...plan.lead, ...plan.rest, ...plan.anyEdition]} />}
       </div>
 
       {afterLead}
@@ -1142,6 +1144,7 @@ function EditionBlock({ edition, workTitle, author, otherCovers, searchLinks, se
                 ))}
               </div>
             )}
+            {!leadEarns && <CommissionNote links={plan.rest} />}
             {/* Off unless its own switch is on (ROADMAP 0.1): the probe is not cleared for the public site. */}
             {availabilityEnabled() && edition.isbn13 && (
               <AvailabilityCheck
@@ -1216,10 +1219,11 @@ function EditionBlock({ edition, workTitle, author, otherCovers, searchLinks, se
                 rel={link.affiliate ? 'noopener noreferrer sponsored' : 'noopener noreferrer'}
                 className="btn"
               >
-                {link.label}
+                {link.label}{link.affiliate && COMMISSION_MARK}
               </a>
             ))}
           </div>
+          {!leadEarns && <CommissionNote links={plan.anyEdition} />}
           <p className="mt-2 text-xs leading-relaxed text-ink-3">
             {/* Any printing the shop lists, each with its own cover — said without a claim about stock (E12) or about this cover (§9.2). */}
             {t('These search the shop for “{title}” by title: any edition it lists, each with a cover of its own — no promise about this one.', { title: displayTitle(workTitle) })}
@@ -1308,6 +1312,14 @@ function VerdictNote({ verdict, hint }: {
   );
 }
 
+/** What the asterisk on a shop link means, in the reader's language; Amazon's own sentence stays as Amazon words it. */
+function CommissionNote({ links }: { links: Parameters<typeof commissionNote>[0] }) {
+  const t = useT();
+  const note = commissionNote(links);
+  if (!note) return null;
+  return <p className="mt-2 text-xs leading-relaxed text-ink-3">{t(COMMISSION_NOTE)}{note.slice(COMMISSION_NOTE.length)}</p>;
+}
+
 /**
  * One shop button.
  *
@@ -1335,12 +1347,12 @@ function ShopLink({ link, isbn13, market, counted, words, status }: {
     <a
       href={href}
       target="_blank"
-      // `sponsored` states a paid relationship; in hobby mode there is none (E20).
-      rel={counted && commerceEnabled() ? 'noopener noreferrer sponsored' : 'noopener noreferrer'}
+      // `sponsored` states a paid relationship: on the links that earn, the ones the mark names (E20, 4.14).
+      rel={link.affiliate ? 'noopener noreferrer sponsored' : 'noopener noreferrer'}
       className="btn"
       title={status ? t(SHOP_STATUS_TITLE[status]) : shopLinkTitle(link, t)}
     >
-      {link.label}
+      {link.label}{link.affiliate && COMMISSION_MARK}
       {/*
         No "search" tag any more (Julian, 2026-09-11: it costs room on every
         button). The label names the question the button puts, and whether

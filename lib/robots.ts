@@ -52,8 +52,8 @@ export const TOOL_CRAWLERS = [
 /** Seconds between two requests, for the crawlers that honour it. */
 export const CRAWL_DELAY = 10;
 
-/** Closed to every crawler: the API, the click counter, Julian's pages. */
-export const CLOSED_TO_ALL = ['/api/', '/go/', '/admin/'];
+/** Closed to every crawler: the API, the click counter and its question, Julian's pages. */
+export const CLOSED_TO_ALL = ['/api/', '/go/', '/leave', '/admin/'];
 
 /**
  * The one address under `/api/` a link card names as its picture: the

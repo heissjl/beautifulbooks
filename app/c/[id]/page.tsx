@@ -6,6 +6,7 @@ import HeaderSearch from '@/components/HeaderSearch';
 import SiteFooter from '@/components/SiteFooter';
 import SiteHeader from '@/components/SiteHeader';
 import WallView from '@/components/WallView';
+import { readImprint } from '@/lib/imprint';
 import { SITE_NAME } from '@/lib/seo';
 import { storePause } from '@/lib/storepause';
 import { isWallId, toPublic, type PublicWall, type Wall } from '@/lib/walls/model';
@@ -119,7 +120,7 @@ export default async function WallPage({ params, locale = DEFAULT_LOCALE }: Prop
           // A silent store is not a missing wall (SPEC N12).
           <p className="py-24 text-center text-ink-2">{t('The store did not answer. Try again in a moment.')}</p>
         ) : (
-          <WallView initial={wall} />
+          <WallView initial={wall} contact={readImprint().email} />
         )}
       </main>
       <SiteFooter />
