@@ -7933,3 +7933,17 @@ Auf Julians Wunsch („den satz mit "der preis bleibt gleich" noch fetten“) st
 Geprüft: Tests, tsc, ESLint. `npm run build` kompiliert und erzeugt die Seiten, bricht hier aber an `check-prerender` ab, weil Open Library aus dieser Umgebung nicht erreichbar ist.
 
 **Freigegeben 2026-12-29** (Julian, Karte: „Ja, so veröffentlichen“), Push auf `main` am selben Tag.
+
+## 2026-12-28 — Hängt die Shop-Reihenfolge von der Provision ab? (ROADMAP 6.112)
+
+Julian: „recherchiere selbst im code dazu, was aktuell der stand ist". Live seit dem Deploy von bace47d (beide Seiten einmal geprüft, englisch).
+
+**Reihenfolge zur Laufzeit:** nein. `linkPlan` liest weder Partner-Kennung noch Provisionssatz; es entscheidet nach Markt, Registrierungsgruppe und Verdikt. `earningProviders` wird nirgends benutzt.
+
+**Auswahl der vorderen Shops:** eine feste Tabelle (`LEAD`). Heimische ISBN: US und UK Bookshop.org, Amazon; DE Thalia, Amazon. Der Kommentar steht seit dem ersten Commit (6b66d8fc, 2026-09-09): „`home` and `kdp` lead with shops that can pay commission and have a link to this exact number". SPEC §2 nennt Julians Vorrang für einen provisionsfähigen Link auf genau diese Ausgabe (2026-09-09, gesagt zur Zeile „another edition"). PLAN-1.11 und die Historie vom selben Tag nennen den anderen Grund: die Nummer passt zum Markt. Belegt sind also zwei Gründe.
+
+**Gegen einen durchgehenden Vorzug:** Thalia führt in DE ohne Partnerprogramm, genialokal und Waterstones verdienen und stehen hinter der Klappe. Vorn verdient heute nur Bookshop.org US.
+
+**Folge:** für die Sortierung stimmen die Sätze, für die Auswahl sind sie irreführend.
+
+**Entscheidung (Julian, 2026-12-28):** die Provision als Auswahlgrund wird nicht angesprochen („lass diesen teil weg“). Gestrichen sind auf About und Buchseite, englisch und deutsch, auch die alten Aussagen zur Reihenfolge und „no shop pays to be listed“. Der Provisionshinweis bleibt. Damit steht keine falsche Aussage mehr da; dass Provision bei der Auswahl mitsprach, sagt die Seite nirgends.

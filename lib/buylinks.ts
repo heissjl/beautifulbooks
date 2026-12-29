@@ -402,7 +402,8 @@ export function titleSearchLinksIn(terms: { title: string; author?: string }, ma
  * earns nothing and must not say it does. Amazon's operating agreement asks
  * for its own sentence in so many words, so that one is added verbatim
  * whenever an Amazon link carries a tag (docs/vergleich-whichedition.md).
- * The order clause is true because the order follows the ISBN (SPEC 2.4).
+ * It says nothing about the order: no rate is read when sorting, but
+ * commission was one reason for which shops lead (Julian, 2026-12-28, 6.112).
  */
 export const COMMISSION_NOTE = '* These links can earn this site a small commission if you buy through them, at no cost to you.';
 /** Stands after the label of every link that earns, so the note says which ones it means (ROADMAP 4.14). */
