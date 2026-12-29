@@ -7947,3 +7947,5 @@ Julian: „recherchiere selbst im code dazu, was aktuell der stand ist". Live se
 **Folge:** für die Sortierung stimmen die Sätze, für die Auswahl sind sie irreführend.
 
 **Entscheidung (Julian, 2026-12-28):** die Provision als Auswahlgrund wird nicht angesprochen („lass diesen teil weg“). Gestrichen sind auf About und Buchseite, englisch und deutsch, auch die alten Aussagen zur Reihenfolge und „no shop pays to be listed“. Der Provisionshinweis bleibt. Damit steht keine falsche Aussage mehr da; dass Provision bei der Auswahl mitsprach, sagt die Seite nirgends.
+
+**4.14 ist live (2026-12-29):** `9c8d394` auf `main`, Production-Deploy `beautifulbooks-am2oc4nxp` Ready. Einmal am Deploy geprüft: `/leave` für Waterstones mit beiden Knöpfen, `/privacy` (nur Bookshop.org als direkter Partner, Awin nur nach Zustimmung) und `/contact` zeigen den freigegebenen Wortlaut. Nicht geprüft: die Domain selbst (aus dieser Umgebung gesperrt) und ein echter Klick zu Awin.
