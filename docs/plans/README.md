@@ -38,5 +38,6 @@ Stand: 2026-10-23 (6.110 dazu); 2026-10-17 (5.6c dazu); davor 2026-10-03 (Zeilen
 | [PLAN-5.5b-goodreads-clip.md](PLAN-5.5b-goodreads-clip.md) | 5.5b: Kurzvideo — Goodreads-Export auf `/create` ziehen, Cover wählen, bestellen; Aufnahme per Skript gegen `next dev` | **offen**, Plan 2026-10-09; fünf Entscheidungen Julians in §7 |
 | [PLAN-5-reichweite.md](PLAN-5-reichweite.md) | Phase 5: Seitengattungen, Agenten-Kette, Regeln gegen Slop | offen, wartet auf Phase 2–4; die Reihen-Seiten (5.4b) sind seit 5.10 eine Art Sammlung, siehe Roadmap |
 | [PLAN-4-einnahmen.md](PLAN-4-einnahmen.md) | 4.6–4.8: Einnahmen jenseits der Affiliate-Links | Analyse fertig, Regeln als E19; Bau wartet auf Reichweite |
+| [PLAN-4.15-shop-auswahl.md](PLAN-4.15-shop-auswahl.md) | 4.15: Schema für die vorderen Shops je Markt | Vorschlag 2026-12-29, Entscheidung bei Julian |
 | [PLAN-5.18c-ninebooks.md](PLAN-5.18c-ninebooks.md) | 5.18c (b): ein Shelf-Portrait mit einem Klick an Nine Books — sein Pull Request und unsere Seite, mit Skizze | **Entwurf** 2026-10-09; wartet auf Julian, dann auf ihn |
 | [PLAN-struktur.md](PLAN-struktur.md) | 0.11: Ordnerstruktur, `lab/`, der Clip als erstes Experiment | **entschieden** 2026-09-08 (`fe8f156`): Option A, `lab/` angelegt; der Clip wartet (5.5) |

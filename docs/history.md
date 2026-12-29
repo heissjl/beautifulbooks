@@ -7947,3 +7947,7 @@ Julian: „recherchiere selbst im code dazu, was aktuell der stand ist". Live se
 **Folge:** für die Sortierung stimmen die Sätze, für die Auswahl sind sie irreführend.
 
 **Entscheidung (Julian, 2026-12-28):** die Provision als Auswahlgrund wird nicht angesprochen („lass diesen teil weg“). Gestrichen sind auf About und Buchseite, englisch und deutsch, auch die alten Aussagen zur Reihenfolge und „no shop pays to be listed“. Der Provisionshinweis bleibt. Damit steht keine falsche Aussage mehr da; dass Provision bei der Auswahl mitsprach, sagt die Seite nirgends.
+
+## 2026-12-29 — Schema für die vorderen Shops vorgeschlagen (ROADMAP 4.15)
+
+`linkPlan` für US, UK und DE über acht Fälle durchgespielt. Bei bestätigtem Cover stehen Bookshop.org und Amazon vorn, in DE Thalia und Amazon. Bei `unknown`, `uncompared` und `catalogueVerified` kommt AbeBooks oder ZVAB davor; der About-Absatz nennt nur den Fall des anderen Covers. Bookshop.org US öffnet nur mit Partner-Kennung direkt die Buchseite, „direkter Link“ taugt für diesen Shop also nicht als neutrales Kriterium. Vorschlag und Alternativen: [PLAN-4.15](plans/PLAN-4.15-shop-auswahl.md). Kein Code geändert, Entscheidung offen.
