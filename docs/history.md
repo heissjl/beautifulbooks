@@ -7947,3 +7947,7 @@ Julian: „recherchiere selbst im code dazu, was aktuell der stand ist". Live se
 **Folge:** für die Sortierung stimmen die Sätze, für die Auswahl sind sie irreführend.
 
 **Entscheidung (Julian, 2026-12-28):** die Provision als Auswahlgrund wird nicht angesprochen („lass diesen teil weg“). Gestrichen sind auf About und Buchseite, englisch und deutsch, auch die alten Aussagen zur Reihenfolge und „no shop pays to be listed“. Der Provisionshinweis bleibt. Damit steht keine falsche Aussage mehr da; dass Provision bei der Auswahl mitsprach, sagt die Seite nirgends.
+
+## 2026-12-29 — Gekürzter Provisionshinweis live (ROADMAP 6.112)
+
+Freigegeben auf der Karte („Ja, live schalten“), Push 5fa89f08 nach `main`; kurz danach folgte das Paket 4.14 (9c8d3947), das die Änderung enthält. Geprüft: 1.943 Tests, tsc, ESLint, Build, `/code-review` ohne Befund; About lokal deutsch und englisch bei 390 und 1280 ohne Überlauf; `/about` einmal live (englisch): der Satz zur Reihenfolge ist weg. Der Hinweis der Buchseite ist nur im Code von `main` geprüft, nicht live. Kein neues Feature, darum keine Zeile in features.md.
