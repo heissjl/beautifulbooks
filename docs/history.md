@@ -7897,3 +7897,13 @@ Auf Julians Karte („Alles: publish + Shop-Modus"). Vercel Production: `NEXT_PU
 ## 2026-12-28 — Datenschutzerklärung im Shop-Modus (ROADMAP 4.13)
 
 Die Zusammenfassung sagte „no advertising" neben Partnerlinks; im Shop-Modus steht jetzt „no ad banners" und dass einige Shop-Links eine Provision bringen, auf Deutsch entsprechend; Datum „28 December 2026" / „28. Dezember 2026" (vorher stand auf der deutschen Seite der englische Monat). Wortlaut von Julian auf der Karte freigegeben („Ja, so veröffentlichen"). Geprüft: 1.940 Tests, tsc, ESLint.
+
+## 2026-12-30 — Der Bot-Filter nach zwei Tagen (ROADMAP 2.18t)
+
+Gelesen über den Vercel-Connector, 28.12. 17:30 bis 30.12. 18:00 UTC.
+
+- **Web Analytics, Besucher am Tag:** 26.12. 903, 27.12. 538, **29.12. 15, 30.12. (bis 18 Uhr) 8**. Linux-Chrome von 211 auf 0, Windows-Chrome von 687 auf 11 und 5. iOS und Android zählen weiter (4 und 3 Besucher), Vercels Skript lädt also.
+- **Nicht alles davon ist der Filter:** die Bots kamen auch seltener, Buchseiten-Anfragen mit Windows- oder Linux-Kennung 1.232 (26.), 737 (27.), 234 (29.), 178 (30.). Aufrufe je Anfrage: vorher 73 bis 74 %, danach rund 5 % — der Filter hält also etwa 94 % heraus.
+- **Rest:** 28 Windows-Chrome-Besucher seit dem Deploy aus 18 Ländern, alle ohne Verweis, alle bis auf einen (Deutschland, 6 Aufrufe) mit je einem Aufruf. Das sieht nach Bots aus, die eine Eingabe nachahmen; belegt ist es nicht.
+- **Eigene Signale:** 56 an `/api/seen`, keines von Linux-Chrome 152 oder einer alten Windows-Kennung.
+- **`/go/`:** 613 Anfragen, alle mit gefälschtem `Referer`, also keine gezählt. Kein echter Händler-Klick in den zwei Tagen.
